@@ -1334,9 +1334,8 @@
 
 <owl:NamedIndividual rdf:about="#G001">
   <rdf:type rdf:resource="#GapItem"/>
-  <mentionedIn rdf:resource="#C005"/>
   <derivedFrom rdf:resource="#EV_G001"/>
-  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">缺口C：禁闭边界几何为何恰好是A₄（正四单纯形）</rdfs:label>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">缺口C：前核子本体的几何为何恰好是A₄（正四单纯形）</rdfs:label>
   <status rdf:datatype="http://www.w3.org/2001/XMLSchema#string">未闭合</status>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
   <gapCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C</gapCode>
@@ -1630,8 +1629,8 @@
 
 <owl:NamedIndividual rdf:about="#H001">
   <rdf:type rdf:resource="#Hyperedge"/>
-  <hasPremise rdf:resource="#C002"/>
   <hasPremise rdf:resource="#C003"/>
+  <hasPremise rdf:resource="#C002"/>
   <hasConclusion rdf:resource="#C007"/>
   <derivedFrom rdf:resource="#EV_H001"/>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">物质先在;再生产幂等$\mu^2=\mu$ ⇒ 物质自组织</rdfs:label>
@@ -1698,8 +1697,8 @@
 
 <owl:NamedIndividual rdf:about="#H007">
   <rdf:type rdf:resource="#Hyperedge"/>
-  <hasPremise rdf:resource="#C029"/>
   <hasPremise rdf:resource="#C054"/>
+  <hasPremise rdf:resource="#C029"/>
   <hasConclusion rdf:resource="#C030"/>
   <derivedFrom rdf:resource="#EV_H007"/>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">粒子 $A_4$;中子 $D(\delta)$ ⇒ 元素嘉当矩阵 $C_{\text{element}}$</rdfs:label>
@@ -2354,7 +2353,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">749-810</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">它根据因果结构的不同深度和广度分化：FG 与 GR 是引力的两种形态，前时空在引力之前（不属引力）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.414</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.413</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2366,7 +2365,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1217-1285</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">理论主线：（1）物质先在，存在先于过程——质子/中子作为有限本体先于再生产闭环，再生产 $\mu^2=\mu$ 是维持而非生成；</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.476</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.47</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2402,7 +2401,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">17514-17716</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$$\text{离散自由度（因果集事件）} \xrightarrow{\text{前核子自组织 + 粗粒化}} \text{禁闭边界组合结构（4-单纯形）} \xrightarrow{\text{边-面关联}} M = E^T E \xrightarrow{\text{本征值分析}} \{9,4,1\} \xrightarrow{S_5 \text{表示论}} \text{SU(5) 规范群结构}$$</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.951</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.97</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2414,7 +2413,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">905-936</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">内容：量子引力的物理实在位于单个质子／中子的禁闭内部。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.816</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.839</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2450,7 +2449,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">964-1037</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">因果网络同步理论（CNST）是耦合常数量子力学（CQM）的存在论基底，是一个因果动力学理论——描述引力如何使具体的因果结构/关系成为可能。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13.766</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13.761</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2459,7 +2458,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C011</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">概念</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D007</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">21848-21921</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">21853-21926</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">承担零点谱的谱算符 $\hat{H}_{\text{HP}}$（固定层级谱实现）在谱论类型上即波利亚算符，其物理铸造是 CQM 独有主张。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">section/low</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.816</evidenceConfidence>
@@ -2498,7 +2497,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1889-1955</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">U(1)×SU(2)×SU(3) ｜ 标准模型规范群（重组实现的直接输出，不与 GL(n) 层级挂钩） ｜ 物理现实</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">section/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.666</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.663</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2507,7 +2506,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C015</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">概念</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">19959-20001</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20109-20151</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">来源：SU(5) 重组实现 ⇒ $U(1)$ 电磁群 → $\alpha$。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.049</evidenceConfidence>
@@ -2687,10 +2686,10 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C030</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">概念</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">35610-35617</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">35760-35767</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">元素嘉当矩阵：</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.112</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.118</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2738,7 +2737,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">73458-73520</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$c^2$（$E=mc^2$）是质量↔能量的特征常数，但 $[c^2]$ 不含 $M$，不消除质量量纲，故不是量纲特征常数。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.741</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.742</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2879,7 +2878,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C046</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">概念</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D001</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10300-10366</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10484-10550</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第一耦级 ｜ $\mathfrak c_1$ ｜ $200.04045483$ ｜ $1/4+\gamma_1^2$（严格）</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.821</evidenceConfidence>
@@ -2891,10 +2890,10 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C047</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">概念</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D001</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10300-10366</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10484-10550</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">第一耦级 ｜ $\mathfrak c_1$ ｜ $200.04045483$ ｜ $1/4+\gamma_1^2$（严格）</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.321</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.322</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2906,7 +2905,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6525-6673</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ζ 零点谱（相变量子 $☯ = \frac{d}{ds}\ln\xi(s)\big|_{s=1}$、零点虚部 $\gamma_n$、零点差 $\gamma_2-\gamma_1$）属 GL(1) 电磁因子层，直接作为该因子层下使用的谱（GL(1) 是 SU(5) 破缺后电磁因子的自守对偶残留）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.518</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.519</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2954,7 +2953,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10743-10783</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">FG的完整数学对象是朗兰兹纲领的GL(n)各层+广义黎曼猜想（GRH）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.707</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.708</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2966,7 +2965,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">17514-17716</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$$\text{离散自由度（因果集事件）} \xrightarrow{\text{前核子自组织 + 粗粒化}} \text{禁闭边界组合结构（4-单纯形）} \xrightarrow{\text{边-面关联}} M = E^T E \xrightarrow{\text{本征值分析}} \{9,4,1\} \xrightarrow{S_5 \text{表示论}} \text{SU(5) 规范群结构}$$</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4.105</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4.099</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -2975,10 +2974,10 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C054</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">概念</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18084-18199</evidenceSpan>
-  <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">一证七联框架：4-单纯形/SU(5) 结构是“一证七联”框架的核心对象——核心定理（未证明）：前核子自组织在禁闭边界的稳态是正四单纯形，代数签名 $A_4 = \text{Cartan}(\text{SU}(5))$。</evidenceQuote>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18084-18214</evidenceSpan>
+  <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">一证七联框架：4-单纯形/SU(5) 结构是“一证七联”框架的核心对象——核心定理（未证明）：前核子自组织的稳态是正四单纯形，即前核子本体几何为 $A_4 = \text{Cartan}(\text{SU}(5))$（先于强力与禁闭边界）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">section/low</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.055</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.803</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3014,7 +3013,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">19897-19976</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">步骤 4 中 $L_n = 2\pi n / \gamma_n$ 的选择是构造性的——它被设计为使 $k_n \approx \gamma_n$。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">section/low</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.794</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.795</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3023,7 +3022,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C058</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">概念</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D001</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10480-10533</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10664-10717</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">谱修正 ｜ $\kappa$ ｜ $(31+☯)/30$ ｜ 4-单纯形/Adele 周期（构造）</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.209</evidenceConfidence>
@@ -3035,7 +3034,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C059</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">概念</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">19061-19091</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">19078-19108</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">关键：$S_5$ 是 SU(5) 的 Weyl 群。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">section/medium</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.035</evidenceConfidence>
@@ -3074,7 +3073,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10532-10553</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4.2 与标准海森堡代数的严格同构</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.698</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.705</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3098,7 +3097,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">50023-50072</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">因此“配对”的本质不是制造电子，而是同一批电子在亏角涨落满足资格条件后自组织为 $n$ 体束缚态。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.222</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.223</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3194,7 +3193,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">32777-32790</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">赝能隙是“锚点的预形成”。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.197</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.221</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3206,7 +3205,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">16562-16653</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">FG在不同物质组织层级有不同实现，每层由纤维丛四元组 $(M_\ell, P_\ell, \mathcal{A}_\ell, \hat{\mathcal{S}}_\ell)$ 刻画：</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">section/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.132</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.133</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3242,7 +3241,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3785-3892</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$$\boxed{G_k \;\xrightarrow{\text{共形固定点}}\; \hat{G}_k \text{ (Kac–Moody代数)} \;\oplus\; \text{Virasoro代数}}$$</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.104</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.108</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3311,10 +3310,10 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C082</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">概念</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D001</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11145-11281</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11329-11465</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">→ GN 可能公式、GN 第一性推导公理化证明稿、Wyler 常数</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">name/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.278</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.279</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3350,7 +3349,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7276-7305</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">时空与标准模型都是耦合常数量子力学在禁闭边界上涌现。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.444</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.484</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3362,7 +3361,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">749-810</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">它根据因果结构的不同深度和广度分化：FG 与 GR 是引力的两种形态，前时空在引力之前（不属引力）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.06</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.059</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3374,7 +3373,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1037-1097</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CNST 的核心命题是：物质先在，物理实在不是先验地存在于时空之中，而是通过物质的自组织（表现为退相干）同步展开为时空。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.986</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.984</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3434,7 +3433,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">15711-15743</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CFT描述了临界自组织态扩大的机制，同时也是同步的过程机制。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">15.906</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">15.9</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3446,7 +3445,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">158-208</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">体系采用候选二（禁闭内部只是 QCD），故这些内容落在 FG，而不在禁闭内部（§三、§四）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.971</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.996</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3467,10 +3466,10 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P011</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">命题</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D015</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">21804-21856</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">21810-21862</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">引力因果限制场退相干理论将退相干重新定义为质子集体引力因果限制结构对非本体粒子经典波函数的截断。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.202</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.203</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3482,7 +3481,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">935-995</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQM 提出一种“跨层级退相干深耦合”机制，在概念层面给出唯一性难题的机制，并将整个退相干过程统一起来；</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13.569</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13.568</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3494,7 +3493,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5520-5594</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">\text{3个已知} + \text{2个待推} + \text{物理存在性} \;\longrightarrow\; \text{交叉RH成立}</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.955</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.957</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3518,7 +3517,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7728-7751</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">定理 1.5（相变量子三重恒等定理）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.267</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.268</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3539,7 +3538,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P017</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">命题</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D021</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3330-3368</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3345-3383</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wyler 常数完全由 $A_4$ 的群论不变量决定，因此自然嵌入这个链条：</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.34</evidenceConfidence>
@@ -3566,7 +3565,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">23712-23733</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">规范对称性重组（埃利泽定理与后续）</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.529</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.527</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3602,7 +3601,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">276-388</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">在耦合常数量子力学（CQM）框架下，对 Hilbert–Pólya 猜想的扬弃（Aufheben）：保留其“自伴算符—离散实谱”的合理内核，否定其柏拉图主义的本体论预设，超越至“物理过程必然铸造算符”的唯物主义路径。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.144</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.142</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3614,7 +3613,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">14439-14475</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CQM 作为新层级涌现论，是这个否定之否定的合题。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.532</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.538</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3626,7 +3625,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">452-551</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$$\boxed{\text{FG} = \text{GR基态的非平庸激发} = \text{主丛 } P(M,G) \text{ 上的联络 } \mathcal{A}_{\text{FG}}}$$</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.583</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.584</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3650,7 +3649,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">120882-121007</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$T_c$ ｜ 单一 $T_c$ ｜ 两阶段：$T^*$（局域配对）与 $T_c$（全局相位刚度，$\min\{T^*,T_{\rm BKT},T_\theta\}$）；外参泛函的拐点只把 $K$ 提升为质数／RH 形式，不直接给 $T_c$</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.495</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.496</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3698,7 +3697,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">408-445</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">_build/build_lean.py 仍可运行，但抽取结果为空集。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.045</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.046</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3719,10 +3718,10 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">G001</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">缺口</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18331-18359</evidenceSpan>
-  <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">缺口 C（未闭合）：禁闭边界几何为何恰好是 $A_4$。</evidenceQuote>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18346-18376</evidenceSpan>
+  <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">缺口 C（未闭合）：前核子本体的几何为何恰好是 $A_4$。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.154</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.476</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3758,7 +3757,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6773-6802</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">若零点猜想不成立，配对不变量离开实轴，物理规范群无法涌现。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/low</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.916</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.92</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3767,7 +3766,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">G005</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">缺口</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">25781-25816</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">25931-25966</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">步骤 5：映射回 $L^2(e^{-u}du)$ 的边界条件。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/low</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.251</evidenceConfidence>
@@ -3779,7 +3778,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">G006</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">缺口</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">34568-34580</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">34718-34730</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">其显式推导为未决缺口）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/low</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.748</evidenceConfidence>
@@ -3794,7 +3793,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2148-2207</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">每一部分标注严格性状态；关键缺口（如中子缺陷 $\delta$、几何耦合 $\beta$ 的第一性来源）在结论中审计。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.889</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.89</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3803,7 +3802,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">G008</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">缺口</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">55383-55418</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">55535-55570</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">未严格建立（关键缺口，本章局部编号 A–E，不与 G2–G8 混用）：</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.163</evidenceConfidence>
@@ -3842,7 +3841,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">106326-106396</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">G11 ｜ $\mathcal{D}_{\text{lattice}}$ 从正四单纯形组合构型到声子谱的具体推导 ｜ 未闭合</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.385</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">11.384</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3878,7 +3877,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">110998-111060</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SPAF ｜ §2.5 晶胞路线 ｜ 元素嘉当矩阵、因果耦合 $t_{ij}$、Regge 边长、中子缺陷谱判据</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.913</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.911</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3914,7 +3913,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">108539-108568</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">耦合参数第一性化缺口仍开放（G18 本体，待推 W-3）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.581</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.582</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3974,7 +3973,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">16865-16951</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$$\boxed{\delta \to \text{Regge 亏角 } \epsilon(\delta) \quad (\text{缺口 N2：显式几何公式未写})}$$</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.308</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.305</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -3986,7 +3985,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">19113-19170</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">核心缺口是：质量-谱映射（N1）、亏角-δ 显式公式（N2）、β 衰变动力学条件（N3）、氘核结合能（N4）；</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.593</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.594</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4031,7 +4030,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">G030</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">命题</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D007</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">22095-22111</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">22100-22116</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">紧化投影 ｜ 构造性假设</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/low</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.207</evidenceConfidence>
@@ -4067,7 +4066,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">H001</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">论证</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">49425-49444</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">49575-49594</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">是物质自组织的基态规范骨架，不可还原。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.449</evidenceConfidence>
@@ -4079,7 +4078,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">H002</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">论证</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D007</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">22953-23139</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">22958-23144</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GL(5) ｜ 基态伽罗瓦表示；ζ(s) 欧拉乘积属 GL(1) 电磁因子层（破缺后残留），在该层下直接使用 ｜ $L(s,\Pi)$ ｜ 基态零点/黎曼零点 $\gamma_n$ ｜ 广义黎曼猜想（黎曼猜想为其 GL(1) 特例） ｜ $\hat{\mathcal{S}}_0$ ｜ $SU(5)$ 统一 ⇒ 重组实现 ｜ $☯ = 0.02309570897$</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.321</evidenceConfidence>
@@ -4091,10 +4090,10 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">H003</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">论证</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20001-20058</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20151-20208</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">具体地，$M$ 本征值 $\{9,4,1\}$ 通过 $S_5$ 表示论与 SU(5) 规范群结构锁定组合不变量：</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.571</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.567</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4103,10 +4102,10 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">H004</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">论证</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">55444-55484</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">55596-55636</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A ｜ 二阶层方程在禁闭边界（前核子自组织关键实现区）严格退相干为一阶层</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.429</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.417</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4118,7 +4117,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">16616-16676</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">FG ｜ 中子-质子对提供 $A_4$ 末端缺陷，形成 Regge 铰链（质子-质子对也能形成铰链，但一般较难）</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.645</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8.644</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4142,7 +4141,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">21045-21084</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$D(\delta)$ 仍然是有限型广义嘉当矩阵，不是仿射型或双曲型。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4.843</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4.846</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4166,7 +4165,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">54468-54606</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">超导扇区为 $U(1)_{\rm em}$，涨落 $u_{U(1)}$，跃迁耦级谱 $2\ln n$（$n=2,4,6,\ldots$），资格条件 $\Delta\varepsilon_0\ge\pi\,☯\sqrt{1-\varepsilon/(2\pi)}/\ln n$。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.283</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.284</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4238,7 +4237,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5520-5594</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">\text{3个已知} + \text{2个待推} + \text{物理存在性} \;\longrightarrow\; \text{交叉RH成立}</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12.051</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12.053</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4259,10 +4258,10 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">H017</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">论证</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D021</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6354-6434</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6369-6449</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">在 CQM 的 SU(5) 重组实现框架中，Wyler 常数有可能是 $\alpha$ 的正确表达式，而 $16384\pi/375$ 只是其粗略近似。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.49</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.491</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4274,7 +4273,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9744-9785</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">前时空 ｜ 精细引力 FG ｜ 经典引力 GR</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.699</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.698</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4310,7 +4309,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">17514-17716</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$$\text{离散自由度（因果集事件）} \xrightarrow{\text{前核子自组织 + 粗粒化}} \text{禁闭边界组合结构（4-单纯形）} \xrightarrow{\text{边-面关联}} M = E^T E \xrightarrow{\text{本征值分析}} \{9,4,1\} \xrightarrow{S_5 \text{表示论}} \text{SU(5) 规范群结构}$$</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/low</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.388</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.382</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4514,7 +4513,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">30628-30713</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">和乐 $W(\gamma)$ ｜ monodromy $e^{2\pi ih}$ ｜ $h = \varepsilon\hat{T}/(2\pi)$ ｜ §9.4</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.619</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.62</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4526,7 +4525,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7456-7492</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dirac条件是共形自举方程（OPE结合律）在CQM中的具体化。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">16.5</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">16.501</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4538,7 +4537,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">24656-24774</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">结构群 $G$（如 $GL(5)$／$SU(5)$）经重组实现为本征群 $R$（如 $U(1)\times SU(2)\times SU(3)$、壳层本征群 $SU(2)_{k}$），等价地重组为群算符 $\hat{H}$；</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.833</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.834</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4571,7 +4570,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A026</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">论证</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D005</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">36413-36465</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">36563-36615</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">超导的组织学定位（因果网络同步）见 11.6 与 CQM_核心_因果网络同步理论.md（CNST）。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6.963</evidenceConfidence>
@@ -4586,7 +4585,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12785-12800</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">三类退相干的核心区分：</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/low</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.447</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.448</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4727,7 +4726,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A039</rdfs:label>
   <evidenceKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">论证</evidenceKind>
   <sourceDoc rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D015</sourceDoc>
-  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18341-18359</evidenceSpan>
+  <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18347-18365</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">因此固有时流速退化为 1：</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/high</evidenceMethod>
   <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9.126</evidenceConfidence>
@@ -4754,7 +4753,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7960-7994</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">该链不改变本文的规范重组主链，只为其提供时间域与几何上游的补充读法。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.684</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.683</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4766,7 +4765,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3205-3252</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$A_4$ 嘉当矩阵 ｜ 量子嘉当矩阵 $A_4^{(q)}$ ｜ 禁闭边界的代数结构</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.579</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.622</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4778,7 +4777,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2428-2441</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">物质要展开就必须自我限制。</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.45</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.451</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4838,7 +4837,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">54195-54218</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">物理侧：时间量纲 $T$，固有时，可测量；</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.427</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.428</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4850,7 +4849,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">54195-54218</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">物理侧：时间量纲 $T$，固有时，可测量；</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.427</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.428</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4862,7 +4861,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">54195-54218</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">物理侧：时间量纲 $T$，固有时，可测量；</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.427</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.428</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4874,7 +4873,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">54195-54218</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">物理侧：时间量纲 $T$，固有时，可测量；</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.427</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.428</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
@@ -4886,7 +4885,7 @@
   <evidenceSpan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">54195-54218</evidenceSpan>
   <evidenceQuote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">物理侧：时间量纲 $T$，固有时，可测量；</evidenceQuote>
   <evidenceMethod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">doc/medium</evidenceMethod>
-  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.427</evidenceConfidence>
+  <evidenceConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7.428</evidenceConfidence>
   <humanVerified rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</humanVerified>
 </owl:NamedIndividual>
 
