@@ -1,5 +1,7 @@
 # 耦合常数量子力学（CQM）——集成理论
 
+
+
 **作者**：ruster
 
 > **符号约定**：相变量子主符号为 **$☯$**（太极，表辩证与相变）；英文符号为 $\mathscr{C}$（花体 C，script C），用于国际交流语境。二者指称同一物理量：$☯ = \frac{d}{ds}\ln\xi(s)\big|_{s=1} \approx 0.02309570897$。
@@ -354,9 +356,9 @@ $$S_2[\Phi] = \int d\tau \int du\, e^{-u}\left[|\partial_\tau \Phi|^2 - (-\parti
 
 这不是温度驱动的热力学相变，而是因果结构驱动的**“存在论相变”**。
 
-**代数侧严格表述**。禁闭内部可观测量代数记 $\mathcal A_{\mathrm{in}}$（非交换 C*-代数）；退相干后有效可观测量代数为交换 C*-代数 $\mathcal A_{\mathrm{cl}}\cong C_{0}(X)$，其中 $X$ 局部紧 Hausdorff（＝经典时空），谱三元组退化为其交换特例（经典黎曼流形）【标准数学（Gel'fand–Naimark 对偶：Gel'fand–Naimark 1943, Mat. Sbornik 12 (54), 197–217）】。
+**代数侧严格表述**。禁闭内部可观测量代数记 $\mathcal A_{\mathrm{in}}$（非交换 C*-代数）；退相干后有效可观测量代数为交换 C*-代数 $\mathcal A_{\mathrm{cl}}\cong C_{0}(X)$，其中 $X$ 局部紧 Hausdorff（＝经典时空），谱三元组退化为其交换特例（经典黎曼流形）标准数学（Gel'fand–Naimark 对偶：Gel'fand–Naimark 1943, Mat. Sbornik 12 (54), 197–217）。
 
-上列“非交换代数 → 交换代数”的代数侧实现是到 $\mathcal A_{\mathrm{cl}}$ 的压缩 $\Phi:\mathcal A_{\mathrm{in}}\to\mathcal A_{\mathrm{cl}}$——条件期望型映射（与 `03 引力与退相干/CQM_退相干_引力因果场.md` §4.2 的 $\mathbb E_{\mathcal C}$ 同型：完全正、保迹，但一般不可逆）【CQM 构造假设（退相干＝到交换代数的压缩）】；“量子叠加态 → 经典混合态（密度矩阵对角化）”是同一退相干的态侧——对角化后的态即 $\mathcal A_{\mathrm{cl}}$ 上的经典概率测度（Gel'fand 对偶下为 $X$ 上的概率测度）【标准数学（交换 C*-代数上的态＝谱空间上的概率测度）】。
+上列“非交换代数 → 交换代数”的代数侧实现是到 $\mathcal A_{\mathrm{cl}}$ 的压缩 $\Phi:\mathcal A_{\mathrm{in}}\to\mathcal A_{\mathrm{cl}}$——条件期望型映射（与 `03 引力与退相干/CQM_退相干_引力因果场.md` §4.2 的 $\mathbb E_{\mathcal C}$ 同型：完全正、保迹，但一般不可逆）CQM 构造假设（退相干＝到交换代数的压缩）；“量子叠加态 → 经典混合态（密度矩阵对角化）”是同一退相干的态侧——对角化后的态即 $\mathcal A_{\mathrm{cl}}$ 上的经典概率测度（Gel'fand 对偶下为 $X$ 上的概率测度）标准数学（交换 C*-代数上的态＝谱空间上的概率测度）。
 
 条件性幺正（§6.3）的代数对应：$\mathcal A_{\mathrm{in}}$ 内演化幺正，$\Phi$ 非单、不可逆——相干自由度被筛去而未被消灭，仍随全局幺正演化（Stinespring 膨胀，见 `03 引力与退相干/CQM_退相干_引力因果场.md` §4.2），边界局部非幺正即压缩不可逆性的表现。严格化路径：以禁闭内部谱算符的泛函演算所生成的 C*-代数为 $\mathcal A_{\mathrm{in}}$，构造 $\Phi$，确定其非单方向（相干自由度）与退相干临界条件 $\lambda_c$（§6.4）的对应。
 

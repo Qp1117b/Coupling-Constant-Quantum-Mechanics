@@ -1,5 +1,7 @@
 # CQM 超导推导链（发生学序列，推演记录）
 
+
+
 > **定位**：`10 探索` 的推演记录，**非权威源**。只记推演与开放问题；不改写既有定义、数值与缺口状态。
 > **权威**：`06 超导/CQM_超导核心理论.md`。入口与次序：`01 核心理论/CQM_核心_历史唯物主义与超导发生学.md`。
 > **用法**：每次推导的起点，阅读顺序见 `10 探索/AGENTS.md`。
@@ -8,9 +10,9 @@
 
 ### 0.1 环的判据与编号
 
-环是发生学链条的一步，判据只有一条：**去掉这一环，下一环就不能发生**。环号 `1`–`27` 即步骤序号，按发生顺序排列，不设并列的"轴"；目标 `T_c` 没有发生动作，只有形式，列在环 19 之后并标【目标】。
+环是发生学链条的一步，判据只有一条：**去掉这一环，下一环就不能发生**。环号 `1`–`27` 即步骤序号，按发生顺序排列，不设并列的"轴"；目标 `T_c` 没有发生动作，只有形式，列在环 19 之后并标目标。
 
-每环按同一模板展开：**前件**（这一步必须已经成立的东西）→ **式**（这一步生成什么）→ **依据** → **状态** → **缺口**；**后件**写在式后，说明这一步给下一环留下什么。缺口紧跟本环末行，不设集中缺口表。状态标签沿用 06：`【严格】`／`【几何严格】`／`【条件严格】`／`【构造】`／`【构造假设】`／`【假设】`／`【未推】`／`【目标】`／`【诠释】`／`【标准数学】`；外部标签同样沿用 06：T1／T3 为定理，K1／K2 为推论，DM.n 为定义，其余 M／G／E／W／N／D 编号为缺口。推导用 `→`；`⇒` 只表重组实现。
+每环按同一模板展开：**前件**（这一步必须已经成立的东西）→ **式**（这一步生成什么）→ **依据** → **状态** → **缺口**；**后件**写在式后，说明这一步给下一环留下什么。缺口紧跟本环末行，不设集中缺口表。状态标签沿用 06：`严格`／`几何严格`／`条件严格`／`构造`／`构造假设`／`假设`／`未推`／`目标`／``／``；外部标签同样沿用 06：T1／T3 为定理，K1／K2 为推论，DM.n 为定义，其余 M／G／E／W／N／D 编号为缺口。推导用 `→`；`⇒` 只表重组实现。
 
 ### 0.2 建模对象与体积三层
 
@@ -80,7 +82,7 @@ $$\text{相变（锚）}\ \rightarrow\ \{\mathcal D\ \text{达阈，且}\ \mathc
 
 $$\bigl(\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\bigr)\ \wedge\ \Gamma(E;\chi)\ \wedge\ \beta\ \text{有峰}\ \rightarrow\ K(\tau_i)=-\sum_n\frac{e^{i\gamma_n\tau_i}}{\rho_n}\ \ (\text{留数和}),\quad T_c\ \text{唯一}$$
 
-相变事件本身不在这三项里：它落在环 19（危机）＋目标区（`目标.1`–`目标.5`），仍【未推】；冻结只是它的必要条件之一。
+相变事件本身不在这三项里：它落在环 19（危机）＋目标区（`目标.1`–`目标.5`），仍未推；冻结只是它的必要条件之一。
 
 ### 0.5 要素索引
 
@@ -88,46 +90,46 @@ $$\bigl(\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\bigr)\ \wedge\ \Gam
 
 | 要素 | 记号／式 | 内容 | 链内位置 | 主层（兼及） | 状态 | 缺口 |
 |:---|:---|:---|:---|:---:|:---|:---|
-| 再生产 | (1.1)–(1.3) | 一次再生产的自定位—自测动；对易子与基态方差 | 环 1 | L1 | (1.1)【诠释】；(1.2)(1.3)【严格】 | 哲学接口 |
-| 声子谱 | $\omega_k$ | 图拉普拉斯本征值给出的集体模式 | 环 2 | L1 | 【几何严格】；量纲因子已定（R71）：$\omega_q^2=c_s^2\lambda_q/\Omega^{2/d}$ | W-3（量纲层闭合，残量＝3D 格型纯数 $K$） |
-| 亏角 | $\varepsilon_{ij}$ | 每键 Regge 亏角，06 §3（DM.1） | 环 3 | L1 | 【几何严格】 | W-3、临-18 |
-| 亏角涨落与方差 | $\sigma^2$、$\rho_{ij}$、$\kappa_f$ | 亏角方差及其关联，DM.5 | 环 4、9 | L1 | 【条件严格】 | 审-2、审-3、M2 |
-| 固有时流速场 | $v_\tau$ | 逐点钟速，06 §0.4；DM.28（FG 接口） | 环 5 | L1 | 【假设】 | E4、FG 接口 |
+| 再生产 | (1.1)–(1.3) | 一次再生产的自定位—自测动；对易子与基态方差 | 环 1 | L1 | (1.1)；(1.2)(1.3)严格 | 哲学接口 |
+| 声子谱 | $\omega_k$ | 图拉普拉斯本征值给出的集体模式 | 环 2 | L1 | 几何严格；量纲因子已定（R71）：$\omega_q^2=c_s^2\lambda_q/\Omega^{2/d}$ | W-3（量纲层闭合，残量＝3D 格型纯数 $K$） |
+| 亏角 | $\varepsilon_{ij}$ | 每键 Regge 亏角，06 §3（DM.1） | 环 3 | L1 | 几何严格 | W-3、临-18 |
+| 亏角涨落与方差 | $\sigma^2$、$\rho_{ij}$、$\kappa_f$ | 亏角方差及其关联，DM.5 | 环 4、9 | L1 | 条件严格 | 审-2、审-3、M2 |
+| 固有时流速场 | $v_\tau$ | 逐点钟速，06 §0.4；DM.28（FG 接口） | 环 5 | L1 | 假设 | E4、FG 接口 |
 | 节点固有时 | $\tau_i$ | 流速场沿世界线的积分，(5.2) | 环 5 | L1 | 派生（给定 $v_\tau$） | 零点未钉（环 13） |
-| 固有时流速乘积传递 | (5.1)–(5.3c) | 相邻节点钟速相乘，比值由两节点间亏角定 | 环 5、6 | L1 | 【假设】＋(5.3a–c)【严格】 | E4、审-13 |
-| 全对历史族 | $\mathsf H$、$\mathcal H_{ij}$ | 节点对历史总和，(6.1)(6.2) | 环 6 | L1 | 【严格】 | M10、临-24 |
-| 测度与投影 | $\mu_t$、$\mathcal T$、$\mathcal D$ | 节点对经验测度、总差异与历史分化度，(6.4)(6.5) | 环 6 | L1 | 【严格】 | 临-17、临-24 |
-| 三项平衡 | $\mathcal B^\pm$、$\mathcal D_{\rm new}$、$\dot M_t$ | 生产、平均、扩大，(6.6)(6.7) | 环 6／17 | L1 | 【严格】（给定 $\dot M_t\ge0$） | 临-25 |
-| 差异—扩大—平均动力学 | (6.4)–(6.7)、(7.1) | 全对历史分化度 $\mathcal D$ 的生产 $\mathcal B^+$、平均 $\mathcal B^-$ 与扩大 $\dot M_t(\mathcal D_{\rm new}-\mathcal D)/M_t$ | 环 6、7、17、19 | L1 | 【严格】（恒等式）／【构造】（三项读法） | 临-1、临-25 |
-| 关联矩阵 | $C_{ij}$ | 分布式不对易的系数，DM.2 | 环 8 | L2 | 【条件严格】（给定 A12） | M5、E4 |
-| 约束 A12 | (DM.3) | $\sum_{j\ne i}C_{ij}=0$ | 环 8 | L2 | 【构造】 | 未从 Regge 推出 |
-| 配对强度 | $V$、$\lambda$ | 键刚度的配对投影，环 10 | 环 10 | L1 | 【条件严格】 | 审-2、N-A |
-| 配对荷 | $2e$、$n\in\mathbb Z$ | 一份配对的电荷与绕数，环 11–12 | 环 11–12 | L2 | 【严格】／【构造】 | 临-6、G22 |
-| 配对算符化／概率化 | $\hat{\mathcal P}_{\rm pair}$、$\rho_{\rm pair}^{(n)}$ | 配对先算符化，并以 2 配对为基准加权；质数化是其实现 | 环 12／13.A | L1 | 【构造】 | 临-5、临-6、临-26 |
-| 平凡零点形式配对 | $\zeta(-n)=0$ | 配对算符的形式核；在关系性电子读法下先于质数化 | 环 12 | L2（兼 L1） | 【标准数学】＋【构造】 | 临-5、临-6、G22 |
-| 节点算术化／质数化实现 | $u_n=u_1+2\ln n$ | 配对算符实现后的节点侧读数；不是配对的前提 | 环 12、13.A、23 | L1（兼 L2） | 【标准数学】＋(23.3)【严格】＋【构造】 | 临-5、临-26 |
-| 相变等效原理 | (13.3)–(13.6) | 任取节点及其局域配对域作参考，相变描述一致；判据层严格、读数层不成立；配对等效原理为质数化实现后的派生名 | 环 13 | L2 | 【构造】／【严格】／【条件严格】 | 临-10、临-11、临-13、临-22、临-26 |
-| 节点质数化 | (13.A1)(13.A2) | 配对算符在节点侧的实现：平均固有时流速 $\bar v_\tau$ 附近的涨落按 $2\ln n$ 阶梯分档 | 环 13.A | L1（兼 L2） | 【定义】／【构造】 | 临-26 |
-| 局域配对域与零点 | $D_i$、$t_0$ | 配对连通域与第一配对时刻，(13.1)(13.2) | 环 13 | L2 | 【构造】 | 临-10、临-13 |
-| 记忆核 | $K$、$\rho_n$、$\gamma_n$ | 留数加权和，DM.20、06 §0.6 | 环 14／26 | L1 | 【构造识别】 | M1、审-9、临-15、临-8 |
-| 渗流比例 | $p_{\rm sync}$、$p_{\rm loop}$ | 配对岛连通到阈值才成片的比例，环 15（$p_{\rm sync}=p_c$） | 环 15 | L2 | 【构造】 | M8、审-4 |
-| 容量 | $n_{\rm eff}$ | 可分域的有效点数，环 16 | 环 16 | L2 | 【构造】 | 临-21、临-3 |
-| 量子递归博弈论 | (16.1) | 多域配置的等边际 | 环 16 | L2 | 【标准数学＋构造】 | 临-2 |
-| 危机 | (19.2) | 三条抹平通道全封，差异只累积 | 环 19 | L1 | 【构造】（本环未推） | 审-11、临-25 |
+| 固有时流速乘积传递 | (5.1)–(5.3c) | 相邻节点钟速相乘，比值由两节点间亏角定 | 环 5、6 | L1 | 假设＋(5.3a–c)严格 | E4、审-13 |
+| 全对历史族 | $\mathsf H$、$\mathcal H_{ij}$ | 节点对历史总和，(6.1)(6.2) | 环 6 | L1 | 严格 | M10、临-24 |
+| 测度与投影 | $\mu_t$、$\mathcal T$、$\mathcal D$ | 节点对经验测度、总差异与历史分化度，(6.4)(6.5) | 环 6 | L1 | 严格 | 临-17、临-24 |
+| 三项平衡 | $\mathcal B^\pm$、$\mathcal D_{\rm new}$、$\dot M_t$ | 生产、平均、扩大，(6.6)(6.7) | 环 6／17 | L1 | 严格（给定 $\dot M_t\ge0$） | 临-25 |
+| 差异—扩大—平均动力学 | (6.4)–(6.7)、(7.1) | 全对历史分化度 $\mathcal D$ 的生产 $\mathcal B^+$、平均 $\mathcal B^-$ 与扩大 $\dot M_t(\mathcal D_{\rm new}-\mathcal D)/M_t$ | 环 6、7、17、19 | L1 | 严格（恒等式）／构造（三项读法） | 临-1、临-25 |
+| 关联矩阵 | $C_{ij}$ | 分布式不对易的系数，DM.2 | 环 8 | L2 | 条件严格（给定 A12） | M5、E4 |
+| 约束 A12 | (DM.3) | $\sum_{j\ne i}C_{ij}=0$ | 环 8 | L2 | 构造 | 未从 Regge 推出 |
+| 配对强度 | $V$、$\lambda$ | 键刚度的配对投影，环 10 | 环 10 | L1 | 条件严格 | 审-2、N-A |
+| 配对荷 | $2e$、$n\in\mathbb Z$ | 一份配对的电荷与绕数，环 11–12 | 环 11–12 | L2 | 严格／构造 | 临-6、G22 |
+| 配对算符化／概率化 | $\hat{\mathcal P}_{\rm pair}$、$\rho_{\rm pair}^{(n)}$ | 配对先算符化，并以 2 配对为基准加权；质数化是其实现 | 环 12／13.A | L1 | 构造 | 临-5、临-6、临-26 |
+| 平凡零点形式配对 | $\zeta(-n)=0$ | 配对算符的形式核；在关系性电子读法下先于质数化 | 环 12 | L2（兼 L1） | ＋构造 | 临-5、临-6、G22 |
+| 节点算术化／质数化实现 | $u_n=u_1+2\ln n$ | 配对算符实现后的节点侧读数；不是配对的前提 | 环 12、13.A、23 | L1（兼 L2） | ＋(23.3)严格＋构造 | 临-5、临-26 |
+| 相变等效原理 | (13.3)–(13.6) | 任取节点及其局域配对域作参考，相变描述一致；判据层严格、读数层不成立；配对等效原理为质数化实现后的派生名 | 环 13 | L2 | 构造／严格／条件严格 | 临-10、临-11、临-13、临-22、临-26 |
+| 节点质数化 | (13.A1)(13.A2) | 配对算符在节点侧的实现：平均固有时流速 $\bar v_\tau$ 附近的涨落按 $2\ln n$ 阶梯分档 | 环 13.A | L1（兼 L2） | 定义／构造 | 临-26 |
+| 局域配对域与零点 | $D_i$、$t_0$ | 配对连通域与第一配对时刻，(13.1)(13.2) | 环 13 | L2 | 构造 | 临-10、临-13 |
+| 记忆核 | $K$、$\rho_n$、$\gamma_n$ | 留数加权和，DM.20、06 §0.6 | 环 14／26 | L1 | 构造识别 | M1、审-9、临-15、临-8 |
+| 渗流比例 | $p_{\rm sync}$、$p_{\rm loop}$ | 配对岛连通到阈值才成片的比例，环 15（$p_{\rm sync}=p_c$） | 环 15 | L2 | 构造 | M8、审-4 |
+| 容量 | $n_{\rm eff}$ | 可分域的有效点数，环 16 | 环 16 | L2 | 构造 | 临-21、临-3 |
+| 量子递归博弈论 | (16.1) | 多域配置的等边际 | 环 16 | L2 | 标准数学＋构造 | 临-2 |
+| 危机 | (19.2) | 三条抹平通道全封，差异只累积 | 环 19 | L1 | 构造（本环未推） | 审-11、临-25 |
 | 相变锚核 | $A_\tau$ | 零亏角边的极大连通子图，06 §7.3(a) | 环 22 | L1（极限读法） | 文档显式 | M9、临-16 |
-| 占据集与阈值 | $\mathcal A(T)$、$T_{\rm anch}$ | 锚上被占据的边集与阈值，06 §7.3(b) | 环 22 | L2 | 【构造】 | N-7、N-9、M8 |
-| 刚度读数 | $\Upsilon_{\!\mathcal A}(T)$ | 锚上相位刚度，06 §7.3(c) | 环 22 | L2 | 【构造】 | N-7 |
-| 冻结常数 | $c_{ij}$ | 全对冻结后的逐对常数，(22.3)(22.4) | 环 22 | L1 | 【严格】（冻结）／【构造】（物理性） | 临-16、临-17 |
-| 平台 | $K^{\rm SC}$ | 有序相的记忆核平台，06 §0.7 | 环 24–25 | L1 | 【构造】 | M9 |
-| 记忆积分 | $\mathcal I_K$ | 记忆核的累积读数，06 §0.6 | 环 25 | L1 | 【构造】 | M10、$D_c$ 未定义 |
-| 键刚度 | $J_{ij}$／$J_e$ | DM.9 | 目标 | L3 | 【构造】／形状【条件严格】 | M6（**形状已导、能标外生**：$J/J_0=(1-\rho)\cos(s\ell)$，$\rho$ 为零点差方差关联；**饱和定理** $\rho\to0\Rightarrow1-\rho\to1$ ⇒ $J$ 键局域，全对求和发散，见 `超导第一性研究/03_推导工作台/环10_M6键几何.md`）、N-7（N-7 已降为适用域分类：Wiener 界＋Dykhne 精确点＋Bruggeman 中远场＋渗流幂律近阈，见 `超导第一性研究/03_推导工作台/环10_N7刚度组装.md`） |
-| 相位刚度和阈值 | $\Upsilon$、$\Upsilon_c$ | 相位梯度的二阶导，(目标.2) | 目标 | L3 | 【目标】（外借式） | 临-19、临-20 |
-| 终端温度 | $T^*$、$T_{\rm BKT}$、$T_\theta$ | 配对、BKT 与相位端子，(目标.1) | 目标 | L3 | 【目标】 | D1、临-19 |
-| 去相干与相关时间 | $\Gamma_n$、$\tau_g$、$\sigma_v$ | 均匀展宽与 OU 关联时间，(26.1b) | 环 26 | L1 | 【条件严格】（给定 OU）；$\tau_g$ 无式子 | 与 `审-2` 同族的定量空位（$\tau_g$ 形状已给 $c/\omega_D$，$c$ 未定，见 `环26_临22阻尼率物理桥.md`） |
-| 谱丰富度刻度 | $N_{\rm eff}$ | 可进记忆的模数，06 §0.6 | 环 26 | L2 | 【构造】 | —— |
-| 读出泛函 | $\Gamma(E;\chi)$ | 与 $S=\ln\Gamma$ 一起把能量刻度读成温度刻度，(补.1a) | 目标补充 | L3（兼 L1） | 【构造】 | 审-14 |
-| 约束函数 | $\beta=\partial S/\partial E$ | 峰条件 $x^n=n-1$ 输出 $T_c=E_0/(n-1)^{(n-1)/n}$；$n=1$ 无峰无相变，(补.1b)(补.3) | 目标补充 | L3 | 【构造】 | 审-14 |
-| 冻结 | $\dot{\mathcal H}_{ij}=0\ \forall i<j$ | 全对冻结给 $\mathcal V_{\bar v}=0$、$\mathcal D$ 驻定；只给形式稳定（权重恒等、$K$ 幅不飘），不等于相变 | 环 6→20→26 | L1 | (20.1)【严格】／(20.2)【未推】／(26.2)【构造】 | 临-4、临-16 |
+| 占据集与阈值 | $\mathcal A(T)$、$T_{\rm anch}$ | 锚上被占据的边集与阈值，06 §7.3(b) | 环 22 | L2 | 构造 | N-7、N-9、M8 |
+| 刚度读数 | $\Upsilon_{\!\mathcal A}(T)$ | 锚上相位刚度，06 §7.3(c) | 环 22 | L2 | 构造 | N-7 |
+| 冻结常数 | $c_{ij}$ | 全对冻结后的逐对常数，(22.3)(22.4) | 环 22 | L1 | 严格（冻结）／构造（物理性） | 临-16、临-17 |
+| 平台 | $K^{\rm SC}$ | 有序相的记忆核平台，06 §0.7 | 环 24–25 | L1 | 构造 | M9 |
+| 记忆积分 | $\mathcal I_K$ | 记忆核的累积读数，06 §0.6 | 环 25 | L1 | 构造 | M10、$D_c$ 未定义 |
+| 键刚度 | $J_{ij}$／$J_e$ | DM.9 | 目标 | L3 | 构造／形状条件严格 | M6（**形状已导、能标外生**：$J/J_0=(1-\rho)\cos(s\ell)$，$\rho$ 为零点差方差关联；**饱和定理** $\rho\to0\Rightarrow1-\rho\to1$ ⇒ $J$ 键局域，全对求和发散，见 `超导第一性研究/03_推导工作台/环10_M6键几何.md`）、N-7（N-7 已降为适用域分类：Wiener 界＋Dykhne 精确点＋Bruggeman 中远场＋渗流幂律近阈，见 `超导第一性研究/03_推导工作台/环10_N7刚度组装.md`） |
+| 相位刚度和阈值 | $\Upsilon$、$\Upsilon_c$ | 相位梯度的二阶导，(目标.2) | 目标 | L3 | 目标（外借式） | 临-19、临-20 |
+| 终端温度 | $T^*$、$T_{\rm BKT}$、$T_\theta$ | 配对、BKT 与相位端子，(目标.1) | 目标 | L3 | 目标 | D1、临-19 |
+| 去相干与相关时间 | $\Gamma_n$、$\tau_g$、$\sigma_v$ | 均匀展宽与 OU 关联时间，(26.1b) | 环 26 | L1 | 条件严格（给定 OU）；$\tau_g$ 无式子 | 与 `审-2` 同族的定量空位（$\tau_g$ 形状已给 $c/\omega_D$，$c$ 未定，见 `环26_临22阻尼率物理桥.md`） |
+| 谱丰富度刻度 | $N_{\rm eff}$ | 可进记忆的模数，06 §0.6 | 环 26 | L2 | 构造 | —— |
+| 读出泛函 | $\Gamma(E;\chi)$ | 与 $S=\ln\Gamma$ 一起把能量刻度读成温度刻度，(补.1a) | 目标补充 | L3（兼 L1） | 构造 | 审-14 |
+| 约束函数 | $\beta=\partial S/\partial E$ | 峰条件 $x^n=n-1$ 输出 $T_c=E_0/(n-1)^{(n-1)/n}$；$n=1$ 无峰无相变，(补.1b)(补.3) | 目标补充 | L3 | 构造 | 审-14 |
+| 冻结 | $\dot{\mathcal H}_{ij}=0\ \forall i<j$ | 全对冻结给 $\mathcal V_{\bar v}=0$、$\mathcal D$ 驻定；只给形式稳定（权重恒等、$K$ 幅不飘），不等于相变 | 环 6→20→26 | L1 | (20.1)严格／(20.2)未推／(26.2)构造 | 临-4、临-16 |
 | 自由能 | $f(T,P,B;\varphi)$ | 未写 | 环 19／目标 | L3 | 缺失 | 审-11 |
 
 **两个能标是外生的**：$J_0$ 与 $\theta_D$ 无框架内第一性定义（06 §4 量纲指针；命题 Z2：几何层 19 字段中 18 个无量纲，数论层亦无量纲）。故链的闭合范围是"形状＋相变条件"，不含 $T_c$ 的绝对值；要绝对值须新增带量纲公设（框架扩展，不是补缺口）。
@@ -139,7 +141,7 @@ $$\bigl(\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\bigr)\ \wedge\ \Gam
 > **预言措辞精确化补注（2026-11-23；见 `10 探索/超导第一性研究/03_推导工作台/FE10_可证伪预言精确化.md`、`05_Lean验证/DisorderDistinction.lean`）**：上句 P-FE10 的"随无序度增"中"无序度"一词含混，精确化为**几何曲率涨落** $c_\varepsilon=\kappa\,\mathrm{RMS}(\varepsilon^{(0)})$——它与 Anderson 定理（常规 s 波对**非磁性杂质散射／平均自由程 $\ell$** 稳健，Anderson, Phys. Rev. **109**, 1492 (1958)）的"无序"是**不同对象**，链内无"杂质→亏角"映射（不虚构），故 Anderson 定理不构成对 FE10 的反证，也不矛盾。判别实验相应精确为：用改变**晶格几何曲率**的系列（应变／压力／晶格常数），而非普通化学掺杂无序；$\eta$ 由隧穿 $\alpha^2F$ 独立测定。预言仍属候选、未验证。
 >
 > **框架扩展落地注记 FE01（2026-11-23，用户明确授权"改动理论和环节、修正理论／方程／模型"且"必须复合历史唯物主义"；推导／Lean／数值／端到端判定见 `10 探索/超导第一性研究/08_框架扩展候选/FE01_带量纲公设与绝对Tc闭合.md`、`FE03_完整Tc式与矩选择敏感性.md`、`FE05_端到端独立参数Tc判定.md`、`FE07_统一验证判定与诚实总账.md`、`FE08_MgB2首个L1验证.md`）**：承 FE10 先例，按命题 Z2 的授权通道，把**唯一带量纲公设**——声学支标度 $v_s=a\sqrt{\kappa_s/M}$、德拜波数 $k_D=(6\pi^2n)^{1/3}$——作为**框架扩展公设**接入，给 $\omega_D=v_s k_D$ 的第一性（公设级）来源；代入链内已推的 $T^\ast$ 形状式（含 Karakozov 前因子 $e^{-1/6}$ 与质量增强 $Z=1+\lambda$），得能标结构
-> $$T_c^{\rm ext}=1.13\,e^{-1/6}\,\hbar a\sqrt{\frac{\kappa_s}{M}}\,(6\pi^2 n)^{1/3}\,\frac{e^{-(1+\lambda)/\lambda}}{k_B}.\tag{FE.3}$$
+> $$T_c^{\rm ext}=1.13\,e^{-1/6}\,\hbar a\sqrt{\frac{\kappa_s}{M}}\,(6\pi^2 n)^{1/3}\,\frac{e^{-(1+\lambda)/\lambda}}{k_B}.\qquad(\text{FE.3})$$
 > **历史唯物主义合规**：①此为命题 Z2 明确保留的框架扩展通道（新增带量纲公设，非补缺口、非还原——不声称 CQM＝BCS、不声称两系统互相推导，§0.2 结构同构不是还原）；②必然性与偶然性的统一——链内无量纲形状／前因子 $e^{-1/6}$／指数 $-(1+\lambda)/\lambda$ 是**必然性**（基础），材料量 $a,\kappa_s,M,n,\lambda$ 给量纲归一是**偶然性**（上层建筑式读数），二者分层统一而非互相还原；③写明**不能推出什么**：$\kappa_s$、$M$、$a$、$n$、$\lambda$ 数值、绝对 $T_c$ 数值、$\mu^\ast$（属 `审-14`）、多带公式（`临-5`／`临-6` 未闭合），且未用社会范畴作物理证据（§0.3）。**边界与验证**：绝对 $T_c$ 的**能标结构**由公设闭合，但仍依赖外部 Allen–Dynes 工具与外生材料参数，**非纯链内第一性**；端到端独立参数判定（FE05）：单带声子超导定量有效（Mo₂NF₂ 两相位 3–8%），多带失效（MgB₂ 单带 0.33×，需各向异性 Eliashberg，与 Pb 双带 gap ratio 结论互证），MgB₂ 各向同性层首个 L1 量级通过（FE08）。按 FE07 分级属**候选框架扩展＋量级验证**，不是普适精确预测。**`审-10`／命题 Z2 等缺口编号与状态原样**；绝对 $T_c$ 的"链内不可推"仍然成立。**框架扩展公设，非链内已证，缺口未闭合。**
 
 **要素分布**：构造项集中在"方差→配对"（环 9–10）、"渗流→容量"（环 15–16）、"占据集→读数"（环 22–25）三段，三段也正是断口所在。
@@ -152,11 +154,11 @@ $$\bigl(\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\bigr)\ \wedge\ \Gam
 
 **前件**：无。链条第一个词是再生产，不是相互作用（哲学 §0.1）。
 
-$$\text{一次再生产}\ \equiv\ \text{一次"自定位—自测动"的最小操作} \tag{1.1}$$
+$$\text{一次再生产}\ \equiv\ \text{一次"自定位—自测动"的最小操作} \qquad(\text{1.1})$$
 
-$$[\hat X_i,\hat P_j]=i\hbar\,\delta_{ij},\qquad \Delta X_i\Delta P_j\ge\frac{\hbar}{2}\delta_{ij} \tag{1.2}$$
+$$[\hat X_i,\hat P_j]=i\hbar\,\delta_{ij},\qquad \Delta X_i\Delta P_j\ge\frac{\hbar}{2}\delta_{ij} \qquad(\text{1.2})$$
 
-$$\text{二次型基态}\ \rightarrow\ \langle X_i^2\rangle_0=\frac{\hbar}{2m\omega} \tag{1.3}$$
+$$\text{二次型基态}\ \rightarrow\ \langle X_i^2\rangle_0=\frac{\hbar}{2m\omega} \qquad(\text{1.3})$$
 
 **符号边界**：`(1.2)` 的作用量子是 $\hbar$；$☯$ 是 $\xi$ 函数的无量纲谱常数（README 的“相变量子”），只在 `(8.1)` 的 $(u,p_u)$ 对中经 $p_u=v_\tau/☯$ 进入，不替代 $\hbar$。
 
@@ -164,7 +166,7 @@ $$\text{二次型基态}\ \rightarrow\ \langle X_i^2\rangle_0=\frac{\hbar}{2m\om
 
 **后件**：一个"位置与动量不可同时定到零"的最小单位，且其基态方差带一个频率 $\omega$——下一环要用的就是这个 $\omega$。
 
-**状态**：`(1.1)` 【诠释】；`(1.2)(1.3)` 【严格】。
+**状态**：`(1.1)` ；`(1.2)(1.3)` 严格。
 
 **缺口**：(1.1) 是哲学接口，不是推导，物理严格性自 (1.2) 起算（哲学 §0.3 第 1 条：本文不新增物理）。
 
@@ -178,13 +180,13 @@ $$\text{二次型基态}\ \rightarrow\ \langle X_i^2\rangle_0=\frac{\hbar}{2m\om
 
 **前件**：环 1 的后件——基态方差 (1.3) 已含一个频率 $\omega$，需被"某种集体模式"承担。
 
-$$\Delta\varepsilon(\mathbf r,t)=\sum_{\mathbf q}\sqrt{\frac{\hbar}{2\rho_m\omega_{\mathbf q}}}\bigl(b_{\mathbf q}+b^\dagger_{-\mathbf q}\bigr)e^{i\mathbf q\cdot\mathbf r} \tag{2.1}$$
+$$\Delta\varepsilon(\mathbf r,t)=\sum_{\mathbf q}\sqrt{\frac{\hbar}{2\rho_m\omega_{\mathbf q}}}\bigl(b_{\mathbf q}+b^\dagger_{-\mathbf q}\bigr)e^{i\mathbf q\cdot\mathbf r} \qquad(\text{2.1})$$
 
 **依据**：根号内 $\sqrt{\hbar/2\rho_m\omega}$ 与 (1.3) **逐位相同**，不是另设系数。
 
 **后件**：几何自由度；没有它，环 3 的"角"没有载体。
 
-**状态**：【几何严格】（DM.26）。
+**状态**：几何严格（DM.26）。
 
 **缺口**：`W-3`——$L$ 本征值与 $\omega_k^2$ 之间的量纲因子未定；线性声子不产生非高斯性，故三阶累积量为零。**R71 进展**：量纲因子已定＝**节点测度** $\Omega^{2/d}$——$\omega_q^2=c_s^2\lambda_q/\Omega^{2/d}$（$\cot$ 权重是 FEM 刚度，算子化须除以质量矩阵；外部依据见 `01_文献基线/文献卡_L71a`、`L71c`）；纯数 $K$ 由声学极限定，二维正三角网格 $K=1$ **精确**（$\lambda_q=A_vq^2$ 解析＋数值，$q\ell\le10^{-3}$ 时偏差 $<2\times10^{-3}$），三维各格型 $K$ 为 $O(1)$ 纯数、不进任何标度；截断由模式计数钉成 $Q=(6\pi^2n)^{1/3}$、$\Theta_D=(\hbar c_s/k_B)(6\pi^2n)^{1/3}$（与 `审-10` 的谱支集一致）；$(2.1)$ 的角／位移量错位由 $\Delta\varepsilon_e=G_{eq}u_q$、$[G]=1/L$ 分离。**`W-3` 量纲层至此闭合**，残量仅三维各格型的纯数 $K$ 与 FG 接口的 $\mathrm{RMS}(\varepsilon^{(0)})$；**状态栏不动**。依据：`超导第一性研究/03_推导工作台/环02_W3量纲桥与振幅预算.md`、Lean `PhononDimensionalBridge.lean`（3 定义＋14 定理，退出码 0）、`04_计算验证/环02_W3量纲桥.py`（四断言全过）。**R72 进展**：三维纯数已算出——BCC 的 $\cot$ 权 $W=6\cot60^\circ=2\sqrt3$，$K=2^{2/3}\sqrt3=2.749459$（$[100]/[110]/[111]$ 在 $q^2$ 阶各向同性，差 $<10^{-5}$）；$L$ 的四性质（对称／零行和／半正定／单零模）在 BCC 上**首次实测成立**；校准关系为 $\omega_q=\sqrt Kc_sq$（几何刚度）⇔ 刚度除以 $K$ 后 $\omega_q=c_sq$，$K$ 是格型纯数、无自由参数。**`W-3` 的三维残量至此闭合**，仅余其它格型（FCC／HCP 需先定八面体对角线）。依据：`03_推导工作台/环02_环03_BCC的cot拉普拉斯与K.md`、Lean `BCCLatticeLaplacian.lean`（12 定理，退出码 0）。
 
@@ -194,19 +196,19 @@ $$\Delta\varepsilon(\mathbf r,t)=\sum_{\mathbf q}\sqrt{\frac{\hbar}{2\rho_m\omeg
 
 **前件**：环 2 的形变场——位移必须落在具体格点上。
 
-$$\varepsilon_{ij}=2\pi-\sum_{T\supset e_{ij}}\theta^T_{ij}\in[0,2\pi),\qquad L_{ij}\big|_{i\ne j}=-\frac12\sum_{T\supset e_{ij}}\cot\theta^T \tag{3.1}$$
+$$\varepsilon_{ij}=2\pi-\sum_{T\supset e_{ij}}\theta^T_{ij}\in[0,2\pi),\qquad L_{ij}\big|_{i\ne j}=-\frac12\sum_{T\supset e_{ij}}\cot\theta^T \qquad(\text{3.1})$$
 
-$$L\ \text{四性质}:\ \text{对称、零行和、半正定、单零模}\ \rightarrow\ \text{均匀模为精确本征矢量} \tag{3.2}$$
+$$L\ \text{四性质}:\ \text{对称、零行和、半正定、单零模}\ \rightarrow\ \text{均匀模为精确本征矢量} \qquad(\text{3.2})$$
 
-$$\text{压强入口}:\ \varepsilon_{ij}(P)=\varepsilon^{(0)}_{ij}+\frac{\partial\varepsilon}{\partial P}\Big|_{T}P,\qquad \frac{\partial\varepsilon}{\partial P}\ \text{由形变势}/ \text{弹性模量合成} \tag{3.3}$$
+$$\text{压强入口}:\ \varepsilon_{ij}(P)=\varepsilon^{(0)}_{ij}+\frac{\partial\varepsilon}{\partial P}\Big|_{T}P,\qquad \frac{\partial\varepsilon}{\partial P}\ \text{由形变势}/ \text{弹性模量合成} \qquad(\text{3.3})$$
 
-$$\text{只有梯度生产差异}:\ \nabla P=0\ \rightarrow\ \varepsilon\ \text{整体移位，}\mathcal H_{ij}\ \text{不变};\qquad \nabla P\ne0\ \text{或剪切}\ \rightarrow\ \mathrm{Var}(\varepsilon)\ne0 \tag{3.4}$$
+$$\text{只有梯度生产差异}:\ \nabla P=0\ \rightarrow\ \varepsilon\ \text{整体移位，}\mathcal H_{ij}\ \text{不变};\qquad \nabla P\ne0\ \text{或剪切}\ \rightarrow\ \mathrm{Var}(\varepsilon)\ne0 \qquad(\text{3.4})$$
 
 > **修正注记（2026-11-22，用户授权，`临-18`）**：工作台 `超导第一性研究/03_推导工作台/环03_临18_压强映射与褶皱条件.md` 由面角的边长比齐次性证明：固定三角化＋仿射均匀形变下 $\nabla P=0$ 给 $\varepsilon$ **不变**（而非"整体移位"），$\mathcal H_{ij}$ 不变仍成立；若坚持"整体移位"须新增非仿射形变势机制（`临-18` 挂账）。非均匀应变生 $\mathrm{Var}(\varepsilon)>0$ 由 (18.2) 给。褶皱须边界约束，不是均匀压强的必然后果；阈值需外部力学，未给。原 (3.4) 式保留为历史表述，以本注记为准。
 
 **后件**：每键几何标量 $\varepsilon_{ij}\in[0,2\pi)$；均匀模精确本征，即"平"是精确解——环 9 的方差归零才有代数依据。外压只经 (3.3) 改 $\varepsilon$，(3.4) 决定它改平均还是改方差。
 
-**状态**：亏角关系【几何严格】；$|\cot|$ 稳健化为【构造选择】；(3.3)(3.4) 属【构造】（给定 $\partial\varepsilon/\partial P$）。
+**状态**：亏角关系几何严格；$|\cot|$ 稳健化为构造选择；(3.3)(3.4) 属构造（给定 $\partial\varepsilon/\partial P$）。
 
 **缺口**：`W-3`（与环 2 同一处；R71 已闭合其量纲层，见环 2 缺口行）；$|\cot|$ 的处理无几何唯一性依据（**R72：适用域已划**——绕铰链角和为 $2\pi$ 时，$k\le4$ 必有某个 $\theta\ge\pi/2$（Lean `three_hinge_exists_obtuse`／`four_hinge_exists_obtuse`），权 $\sum_T\cot\theta$ 的符号不受保证，$|\cot|$ 只在这类铰链上必要；BCC 实测 $k=6,\theta=60^\circ$（权 $2\sqrt3>0$）与 $k=4,\theta=90^\circ$（权 $0$），裸 $\cot$ 即半正定，$|\cot|$ 在 BCC 上**空转**）；`临-18`——$\partial\varepsilon/\partial P$ 无第一性来源，只能由形变势 $(V=-g^2/\kappa)$ 与 $\kappa$ 合成分量，系数未定；二维材料的**褶皱（rippling）**使 (3.4) 的"平面"前提在有限 $P$ 下失效，褶皱阈值未给。**注记（第 77 轮，新登记 `审-18`）**：工作台 `超导第一性研究/03_推导工作台/环03_平直三角化与三环乘积判定.md` 把 (3.1) 的赋值落到 BCC 的 Delaunay 三角化（菱形四面体，4 条 $\sqrt3a/2$ + 2 条 $a$，体积 $1/12$）：其二面角是**精确值** $\pi/2$（短边）与 $\pi/3$（长边），绕边四面体数分别为 $4$ 与 $6$，均闭合到 $2\pi$（**R72 订正**：原记 $2\pi/3$ 与 $3$；两类仍各闭合到 $2\pi$，$\varepsilon_e=0$ 与三值判定不变，变的只是 $\cot$ 符号），故每条内部边 $\varepsilon_e=0$、任意内部闭环 $\prod_Cr=1$。于是 06 第 139／944 行的三环乘积 $0.177/0.707/0.500$ 需常曲率 $\varepsilon_0=4.3024/1.2967/2.3250$ rad，而正则三角化、常曲率（$\varepsilon_0=4.302$ 要求绕边角总和仅 $113.5^\circ$，与 $60^\circ\times6=360^\circ$ 冲突）、环 4 涨落（需 $3.45$ rad/边）三条来源均不成立。**`审-18`：$r_{ij}$ 的几何赋值口径未定**；06 三个数未改（数值不改）；本条不闭合。
 
@@ -216,13 +218,13 @@ $$\text{只有梯度生产差异}:\ \nabla P=0\ \rightarrow\ \varepsilon\ \text{
 
 **前件**：环 3 给的 $\varepsilon$ 是确定值；若它真是常数，环 5 的钟速全同，后面全部不发生。
 
-$$\varepsilon_e=\varepsilon^{(0)}_e+\Delta\varepsilon_e,\qquad \langle(\Delta\varepsilon_e)^2\rangle_T=\sum_k G_{ek}^2\frac{\hbar}{2\rho_m\omega_k}\Bigl[1+2n_B(\omega_k)\Bigr],\quad n_B=\frac{1}{e^{\hbar\omega_k/k_BT}-1} \tag{4.1}$$
+$$\varepsilon_e=\varepsilon^{(0)}_e+\Delta\varepsilon_e,\qquad \langle(\Delta\varepsilon_e)^2\rangle_T=\sum_k G_{ek}^2\frac{\hbar}{2\rho_m\omega_k}\Bigl[1+2n_B(\omega_k)\Bigr],\quad n_B=\frac{1}{e^{\hbar\omega_k/k_BT}-1} \qquad(\text{4.1})$$
 
 **依据**：$G_{ek}$ 是"简正坐标 → 亏角"的几何投影，不含 $\hbar$。**全链 $\hbar$ 在 (1.2) 进入、在此承接。**方括号里的 $[1+2n_B]$ 是零点项加热占据项：$T\to0$ 时退回 $\frac{\hbar}{2\rho_m\omega}$，$T$ 升高时涨落随占据数增长。**全链只有这里含 $T$**——判据的一切温度依赖都由此进入。
 
 **后件**：$\varepsilon$ 有方差 ⇒ 钟速有差 ⇒ 环 5 能发生；方差随 $T$ 单调增 ⇒ 判据随 $T$ 变 ⇒ $T_c$ 有来源。
 
-**状态**：【条件严格】；$[1+2n_B]$ 属【构造】（热占据按简正模标准给出，但"亏角是否由简正模完全承载"仍是 `W-3′`）。
+**状态**：条件严格；$[1+2n_B]$ 属构造（热占据按简正模标准给出，但"亏角是否由简正模完全承载"仍是 `W-3′`）。
 
 **缺口**：`W-3′`——$G$ 的显式由 Regge 关联矩阵给；工作台 `超导第一性研究/03_推导工作台/环04_W3prime简正模完全性.md` 已把"亏角是否被简正坐标完全展开"**判定为否**：闭球面三角化 $E=3V-6$，亏角映射 $\mathbb R^E\to\mathbb R^V$ 在 $V\ge4$ 时必非单射、$\dim\ker\ge2V-6$；核模（保角形变＋平坦位移）改连接不改亏角，属相位扇区，亏角模属振幅扇区，给矩阵分支以结构根据；`审-10`——(4.1) 若只保留零点项，则 $T$ 不入判据、$T_c$ 无从产生；补入热占据项后 $T$ 才有唯一入口，但**"哪个模先被占据"（$\omega_k$ 谱的截断位置）未定**，故 $T_c$ 的数值仍不可算。工作台 `超导第一性研究/03_推导工作台/环10_审10截断与同位素.md` 判定该问为范畴错误：截断是方差测度支集 $\omega_D$，$\omega_{\log}$ 是配对核对数矩；并给 2D/3D 权重一致性回改与同位素端点分类；本条不闭合（绝对能标仍外生，06 §0.5／命题 Z2）。**第 84 轮**：$G$ 的谱权重定形——$\varepsilon$ 是铰链亏角（06 环节表②／符号表：曲率载体、与顶点角亏无关），对位移至少求一阶导，故 $|G_q|^2\propto q^{2n}$、$n\ge1$；等时关联为有限布里渊区的 Bessel 核 $\rho_m(k)=\int_0^Qq^mJ_0(qk)\,dq/(Q^{m+1}/(m+1))$，$m=2n\ge2$ 时 $\rho_k=O(k^{-3/2})$、$\sum_k\rho_k$ 收敛（$S_\rho=-0.0226/-0.0756/-0.1021$，m=2/3/4），故 $\mathrm{Var}(\Phi_C)=n\sigma^2(1+S_\rho)+O(1)$ 是**纯周长律**；$\sigma_0^2\propto Q^{2n+1}$（应变／声学 $Q^3$，曲率／柔性 $Q^4$）。$m=0$（位移载体）的 $1/r$ 与 $n\ln n$ 不是铰链亏角，已撤销；$m=2$ vs $3$ 的几何分叉待授权（`超导第一性研究/03_推导工作台/环04_零点涨落谱与关联形状.md`、Lean `DebyeMomentNormalization.lean` 6 条、数值七断言）。**第 85 轮**：$q$ 幂定形——$\Delta\varepsilon_e=\sum_{e'}A_{ee'}\delta l_{e'}$（$A$ 不含导数）；若参考亏角为零，顶点全在 $\mathbb R^3$、四面体平铺凸包，故 $\varepsilon\equiv0$（数值 $2.7\times10^{-15}$，任意振幅），**平坦参考不能承载 $\varepsilon$**；链内 06 的 $\varepsilon\in[0,2\pi)$ 与 FG 接口非平凡要求参考亏角非零，于是 $\Delta\varepsilon=O(\text{应变})$、$|G_q|^2\propto q^2$（$n=1$，数值斜率 $1.002$）。合成律 $m_{\rm eff}=2n+1-s$，$\sigma_0^2\propto Q^{m_{\rm eff}+1}$：06 的 3D Regge 体（铰链＝边、Delaunay 四面体化）＋体声子 $s=1$ 给 $m_{\rm eff}=2$、$\sigma_0^2\propto Q^3$、$S_\rho=-0.0226<0$；第 84 轮的"$m=3$"是 $(n=2,s=2)$（曲率阶＋柔性色散）的错配，降为对照，**分叉解除**；$\rho_0=J_1(Qr)$（非 $1/r$，发散结论不变）。剩余 O(1) 角向因子与材料常数（`超导第一性研究/03_推导工作台/环04_亏角q幂与谱指数合成律.md`、Lean `SpectralExponentComposition.lean` 1 定义＋13 条、数值七断言）。**第 86 轮**：零点幅度归属定案——$\Delta\varepsilon_q=G_qu_q$，$\hbar/(2\rho_m\omega_q)$ 属**位移模**，$(2.1)$ 直接当亏角幅度会与 $(4.1)$ 差 $|G_q|^2\propto q^2$；转移函数 $C_e:\epsilon$ 满足**膨胀不变性** $\mathrm{tr}_\epsilon C=0$（数值相对 $1.9\times10^{-8}$），亏角只响应偏斜；$c_\varepsilon=\kappa\,\mathrm{RMS}(\varepsilon^{(0)})$，$\kappa\approx0.53$（$\eta$ 斜率 $1.043$），纵向 $0.207$、横向 $0.313$；**维数定律** $m_{\rm eff}^{(d)}=2n+(d-1)-s$，$\sigma_0^2\propto Q^{m_{\rm eff}+1}$——第 85 轮的 $m_{\rm eff}=2$／$Q^3$／$S_\rho=-0.0226$ 是 $d=2$ 值，按 3D 载体取 $m_{\rm eff}=3$／$\sigma_0^2\propto Q^4$／$S_\rho=1/6$（精确，$\mathrm{Var}(\Phi_C)\to\frac76n\sigma^2$）；"相对亏损律" $\Delta\varepsilon_e\propto\varepsilon_e^{(0)}$ 被否证（对角 corr$\approx0$）。模求和维数 $d$ 登记为待定（`超导第一性研究/03_推导工作台/环04_亏角转移函数与膨胀不变性.md`、Lean `CurvatureTransferFunction.lean` 2 定义＋17 条、数值七断言）。**R73 判定（载体订正，见 `03_推导工作台/环04_亏角的承载者与内禀扇区.md`）**：`W-3′` 之后仍有一个更前置的问题——$G_{ek}$ 到底是不是几何投影。数值判定：**固定组合的三角化嵌入 $\mathbb R^3$ 时，绕内部铰链的二面角之和恒为 $2\pi$，故 $\varepsilon_e\equiv0$，与顶点位置无关**（BCC $4\times4\times4$、20 条内部铰链：随机位移到 $0.1a$、平面波 $q\le2$、均匀应变、六个应变模，全部 $\le1.8\times10^{-15}$）；只有**非可嵌入**的边长扰动才使 $\varepsilon\ne0$ 且线性（单边 $\delta$：斜率 $-2.599$，$|\delta|\le2\%$ 残差 $3.9\times10^{-4}$；整体均匀缩放仍为 $1.8\times10^{-15}$；随机内禀扰动 $10^{-4}$ 给 $1.4\times10^{-3}$）。故 $G_{ek}\equiv0$、**(4.1) 按字面恒等于零**，其 $(4.1')$ 改载体为 $\langle(\Delta\varepsilon_e)^2\rangle_T=\sum_{e'}A_{ee'}^2\langle(\delta\ell^{\rm intr}_{e'})^2\rangle$（$A$ 是几何传递，可算；$\delta\ell^{\rm intr}$ 属 FG 扇区）。这解释了历轮"$\sigma_0^2$ 归一不了"的根因：被归一的量本身为零。新登记 **`审-21`**（内禀扇区的统计与温度），编号与状态栏不动；R71 的标度保留、振幅来源撤销（振幅预算数值不变、可靠性下降）。**第 87 轮补（R-96，`审-21` 推进不闭合）**：位移模是 Regge Hessian **规范零模**（$Y_I^eA_{ee'}|_{\rm flat}=0$、$Y_I^eH_{ee'}=0$，arXiv:0912.1817 §4／0810.3594），不承载亏角；载体精确为 $\ker H$ 正交补上的**非规范曲率激发模** $v_k$（$Hv_k=k_kv_k,\ k_k>0$）。线性化 Regge 二阶作用量（arXiv:1110.6866 §2）给 $\langle\xi_k^2\rangle_T=c_k^0[1+2n_B(\omega_k)]$，故 (4.1′) 取 $\langle(\Delta\varepsilon_e)^2\rangle_T=\sum_k|A\cdot v_k|_e^2c_k^0[1+2n_B(\omega_k)]$——**结构等同 (4.1)，只换载体，全链 $T$ 入口仍唯一**。三点可检：零点有限正值（否证恒零）、对 $T$ 严格单增、高温上界 $\le\sum c+2T\sum(c/a)$。残余（模谱归一／热化判据外生）⇒ `审-21` **未闭合**；不改编号与状态栏。依据：`超导第一性研究/03_推导工作台/环04_亏角涨落载体_Regge曲率模与温度入口重建.md`、Lean `ReggeCurvatureModes.lean`（8 定理，退出码 0）、`04_计算验证/环04_Regge曲率模温度入口.py`（四面板九断言）。**第 88 轮补（R-97，`审-10` 推进不闭合）**：曲率模谱对接余切拉普拉斯——Regge Hessian 非零 sector 由格点拉普拉斯支配（arXiv:0707.4513 式27–28）、余切权＝R71/R72 的 $L_{ij}=-\tfrac12\sum_T\cot\theta_T$（arXiv:2408.04877），故曲率模 ↔ 非零 $\lambda_q$、色散同为 $\omega_q^2=c_s^2\lambda_q/\Omega^{2/d}$；零模（顶点位移↔均匀平移）是规范模、不进 (4.1′)，模重数不同但色散相同。先占据最低非零模（$n_B\to k_BT/\hbar\omega_q$、单模 $\propto1/\omega_q^2$）；Debye 模计数 $F(q)=(q/Q)^3$、$F(Q)=1$ ⇒ **截断＝谱支集端点 $\Theta_D$，不是 $\omega_{\log}$**（后者对数矩、差 $e^{1/6}$，`审-17` B 类不动）；2D 红外 $\ln(L/a)$ 与 §0.2 的 $T_{\rm BKT}(L)\sim1/\ln L$ 同标度族（只形状对应、不证明 BKT）。残余（$c_s,n$、绝对能标、`审-21` 热化判据外生）⇒ `审-10` **未闭合**；状态栏不动。依据：`超导第一性研究/03_推导工作台/环04_审10_曲率模谱与占据截断.md`、Lean `CurvatureModeSpectrum.lean`（7 定理，退出码 0）、`04_计算验证/环04_审10_曲率模谱与占据截断.py`（四面板九断言）。
 
@@ -242,17 +244,17 @@ $$\varepsilon_e=\varepsilon^{(0)}_e+\Delta\varepsilon_e,\qquad \langle(\Delta\va
 
 **前件**：环 4 的涨落后的 $\varepsilon$ 分布。
 
-$$v_\tau=\sqrt{1-\frac{\varepsilon}{2\pi}}\qquad(\text{FG 接口}) \tag{5.1}$$
+$$v_\tau=\sqrt{1-\frac{\varepsilon}{2\pi}}\qquad(\text{FG 接口}) \qquad(\text{5.1})$$
 
-$$v_{\tau,j}=v_{\tau,i}\,r_{ij},\quad r_{ij}=\sqrt{1-\frac{\ell_{ij}}{2\pi}},\quad \tau_i=\int_0^t v_{\tau,i}\,dt' \tag{5.2}$$
+$$v_{\tau,j}=v_{\tau,i}\,r_{ij},\quad r_{ij}=\sqrt{1-\frac{\ell_{ij}}{2\pi}},\quad \tau_i=\int_0^t v_{\tau,i}\,dt' \qquad(\text{5.2})$$
 
-$$\text{闭环单值性}\ \rightarrow\ \prod_k r_k=1 \tag{5.3}$$
+$$\text{闭环单值性}\ \rightarrow\ \prod_k r_k=1 \qquad(\text{5.3})$$
 
-$$\lambda_{ij}\equiv\tfrac12\ln r_{ij}^{2}=\ln r_{ij},\qquad \lambda_{ji}=-\lambda_{ij},\qquad \text{和乐}(C)\equiv\sum_{k\in C}\lambda_k \tag{5.3a}$$
+$$\lambda_{ij}\equiv\tfrac12\ln r_{ij}^{2}=\ln r_{ij},\qquad \lambda_{ji}=-\lambda_{ij},\qquad \text{和乐}(C)\equiv\sum_{k\in C}\lambda_k \qquad(\text{5.3a})$$
 
-$$\text{相容性}:\ \text{所有最小环和乐为零}\ \rightarrow\ \text{所有闭环和乐为零};\qquad \#\{\text{约束}\}=E-V+1=\#\{\text{最小环}\} \tag{5.3b}$$
+$$\text{相容性}:\ \text{所有最小环和乐为零}\ \rightarrow\ \text{所有闭环和乐为零};\qquad \#\{\text{约束}\}=E-V+1=\#\{\text{最小环}\} \qquad(\text{5.3b})$$
 
-$$\text{有向约定不可省}:\ \text{共享边若同号相加，外环和乐}=-2\lambda_b\neq0 \tag{5.3c}$$
+$$\text{有向约定不可省}:\ \text{共享边若同号相加，外环和乐}=-2\lambda_b\neq0 \qquad(\text{5.3c})$$
 
 **三种时间量**（以下严格区分，不得混用）：
 
@@ -262,15 +264,15 @@ $$\text{有向约定不可省}:\ \text{共享边若同号相加，外环和乐}=
 | $v_{\tau,i}=\sqrt{1-\varepsilon_i/2\pi}$ | **固有时流速场** | 场，逐点定义 | **物理对象**——相对论里钟速就是场的分量 | 不能，但它是差异的**生产者** |
 | $\tau_i=\int_{t_0}^{t}v_{\tau,i}dt'$ | **节点固有时** | 沿世界线的**积分**（派生量） | 派生量，逐节点定义 | 能，$\mathcal H_{ij}=\tau_i-\tau_j$ 即由此生 |
 
-$$t\ \text{只经}\ d\tau_i=v_{\tau,i}\,dt\ \text{进入物理，不直接作记忆核的坐标} \tag{5.4}$$
+$$t\ \text{只经}\ d\tau_i=v_{\tau,i}\,dt\ \text{进入物理，不直接作记忆核的坐标} \qquad(\text{5.4})$$
 
 **依据**：(5.3) 三晶格数值核查表明不自动成立（BCC 三角最小环 $0.177/0.707/0.500$），环上差异即和乐的流速侧对应。**约束的存在性是恒等式，不是限制项**：若 $v_\tau$ 单值，则必存在 $\phi_i=\ln v_{\tau,i}$ 使 $\lambda_{ij}=\phi_j-\phi_i$，任意闭环 $\sum_C\lambda_k=\phi_{\text{末}}-\phi_{\text{起}}=0$ 自动成立；故 (5.3) 是"$v_\tau$ 是单值标量场"的展开，真正非平凡的是亏角赋值**不**保证 $\phi$ 存在（BCC 即反例），此时和乐非零即拓扑缺陷（涡旋侧），冻结的作用是把 $\ell\to0$ 才使 $\phi$ 存在。(5.3b) 是格同调事实：最小环张成环路空间的 $\mathbb{Z}$-基，故约束数恰等于环路维数 $E-V+1$，方程组不超定、不欠定——方格 $L\times L$ 上 $2L(L-1)-L^2+1=(L-1)^2$ 与最小环数相等（$3\times3$ 为 $4$）。(5.3c) 说明 (5.2) 的 $r_{ij}$ 只能是"从 $i$ 到 $j$"的有向量、$r_{ji}=1/r_{ij}$，不能当无向边权；反例：$P_1=-1+1+0+0=0$、$P_2=1-1+0+0=0$，同号相加则外环 $-2$。(5.4) 是定义层澄清：坐标时与固有时是两样东西，$K$ 的坐标只能是 $\tau$ 系，不能是 $t$。**要点：场是对象，积分是派生**——相对论里可写进方程的钟速是 $v_\tau$ 场（$g_{00}$ 侧），$\tau_i$ 只是沿一条世界线把场积起来的结果，故一切"改造时间"的操作都必须落在场上，不能落在积分上。
 
 **后件**：各格点自有**节点固有时** $\tau_i$；同几何、不同钟速——这是后面所有差异的唯一来源。
 
-**状态**：【假设】（FG 接口）；传递关系为乘积非加和；(5.3a)–(5.3c)【严格】；(5.4) 属【定义澄清】。
+**状态**：假设（FG 接口）；传递关系为乘积非加和；(5.3a)–(5.3c)严格；(5.4) 属定义澄清。
 
-**缺口**：FG 接口属【假设】，未由 (1.2) 推出；`E4`；漂移率**均值**零 $\iff\ell^{(0)}_{ij}=0$，但均值零不等于涨落零（M9 相关限定）；**积分下限未钉**，$\tau_i$ 的零点自由（环 13 才钉）；`审-13`——(5.3b) 的"最小环生成"只在**单连通平面**成立：材料带孔（多连通）时 $\pi_1$ 非平凡，最小环不再张成整个环路空间，须补环绕生成元的和乐；三维的面数账也未核；有限样品（0.2 的读数层）下 $\partial D_i$ 是开的，"闭环"定义本身要改。**注记（第 76 轮，`审-1`／`M5` 同源）**：工作台 `超导第一性研究/03_推导工作台/环05_审1_比值传递与和乐边量的分层.md` 判定 (5.2) 的等式读法不能与 (5.3) 的数值反例共存——若 $v_{\tau,i}$ 逐点单值，则 $r_{ij}=v_{\tau,j}/v_{\tau,i}$ 沿任意闭环的乘积恒为 $1$（望远镜恒等式），而 (5.3) 给 $\prod_Cr\ne1$；故 $r_{ij}$ 归和乐侧（有向边量）、$v_{\tau,i}$ 归固有时侧（节点标量、单值），二者只在 $O(\ell)$ 阶近似（非线性项即和乐）。此判定保住 $\mathcal H$ 的上闭链与 $|V_t|-1$ 自由度，并使 `环07` 的"几何强制"结论不再需要反例作前件；但 `C1=1` 的"中心对称壳层下任意奇 $f$ 自动成立"在 BCC 亏角量级下失效（反对称残差 $\frac12\ln(1-x^2)$ 的相对破坏 $18.8\%$–$54.8\%$），`C1=1` 回到实质约束。本条不闭合；(5.1)／(5.2) 正文改写待用户授权。**第 139 轮（R-148，接口严格化）**：$\varepsilon$ 的统计已判归 FG／材料（R147），故须问链的下游需要 $\varepsilon$ 的什么。有理化恒等式 $\sqrt a-\sqrt b=(a-b)/(\sqrt a+\sqrt b)$ 给**精确**一阶传递 $v_\tau(\varepsilon_0+\delta)-v_\tau(\varepsilon_0)=-\dfrac{\delta/2\pi}{v_\tau(\varepsilon_0+\delta)+v_\tau(\varepsilon_0)}$（$\delta=10^{-3}$ 时与线性式偏差 $4.2\times10^{-5}$），故 $v_\tau'=-1/(4\pi v_0)$ 不是近似；由此 $\kappa_f=-v_\tau'/v_0=1/(4\pi v_0^2)=1/[4\pi(1-\varepsilon_0/2\pi)]$，**与 `审-2` 的 FG 推导逐字相同**——两条独立路线给同一 $\kappa_f$，是 (5.1) 与 $\kappa_f$ 相容的检验。矩传递：$\mathrm{Var}(v_\tau)=\kappa_f^2v_0^2\sigma^2+O(\sigma^4)$、$\mathrm{Var}(\lambda_{ij})=2\kappa_f^2\sigma^2(1-\rho)$（即 (9.1)）；Jensen 给 $\langle v_\tau\rangle\le v_0$、$v_0-\langle v_\tau\rangle=\sigma^2/(32\pi^2v_0^3)+O(\mu_3)$（$\sigma\le0.05$ 时二阶偏差 $0.01\%$）。**鲁棒性判定**（三分布同 $(\varepsilon_0,\sigma^2)$、求积无抽样噪声）：$\mathrm{Var}(v_\tau)$ 与 $\mathrm{Var}(\lambda_{ij})$ 形状无关（离散 $\le1.8\%$）；Jensen 三阶修正依赖 $\mu_3$（$\sigma\gtrsim0.03$ 分道）；环 15 的 $p_{\rm pair}$ 完全依赖分布族（原隐含在 R90 的高斯假设里，现显式化）。故 R147 **不伤环 5／9**。(5.1) 仍【假设】，未升格；状态栏未变动。依据：`超导第一性研究/03_推导工作台/环05_eps到vtau的矩传递与鲁棒性审计.md`、Lean `MomentTransfer.lean`（7 条，退出码 0）、`04_计算验证/环04_eps到vtau的矩传递.py`。
+**缺口**：FG 接口属假设，未由 (1.2) 推出；`E4`；漂移率**均值**零 $\iff\ell^{(0)}_{ij}=0$，但均值零不等于涨落零（M9 相关限定）；**积分下限未钉**，$\tau_i$ 的零点自由（环 13 才钉）；`审-13`——(5.3b) 的"最小环生成"只在**单连通平面**成立：材料带孔（多连通）时 $\pi_1$ 非平凡，最小环不再张成整个环路空间，须补环绕生成元的和乐；三维的面数账也未核；有限样品（0.2 的读数层）下 $\partial D_i$ 是开的，"闭环"定义本身要改。**注记（第 76 轮，`审-1`／`M5` 同源）**：工作台 `超导第一性研究/03_推导工作台/环05_审1_比值传递与和乐边量的分层.md` 判定 (5.2) 的等式读法不能与 (5.3) 的数值反例共存——若 $v_{\tau,i}$ 逐点单值，则 $r_{ij}=v_{\tau,j}/v_{\tau,i}$ 沿任意闭环的乘积恒为 $1$（望远镜恒等式），而 (5.3) 给 $\prod_Cr\ne1$；故 $r_{ij}$ 归和乐侧（有向边量）、$v_{\tau,i}$ 归固有时侧（节点标量、单值），二者只在 $O(\ell)$ 阶近似（非线性项即和乐）。此判定保住 $\mathcal H$ 的上闭链与 $|V_t|-1$ 自由度，并使 `环07` 的"几何强制"结论不再需要反例作前件；但 `C1=1` 的"中心对称壳层下任意奇 $f$ 自动成立"在 BCC 亏角量级下失效（反对称残差 $\frac12\ln(1-x^2)$ 的相对破坏 $18.8\%$–$54.8\%$），`C1=1` 回到实质约束。本条不闭合；(5.1)／(5.2) 正文改写待用户授权。**第 139 轮（R-148，接口严格化）**：$\varepsilon$ 的统计已判归 FG／材料（R147），故须问链的下游需要 $\varepsilon$ 的什么。有理化恒等式 $\sqrt a-\sqrt b=(a-b)/(\sqrt a+\sqrt b)$ 给**精确**一阶传递 $v_\tau(\varepsilon_0+\delta)-v_\tau(\varepsilon_0)=-\dfrac{\delta/2\pi}{v_\tau(\varepsilon_0+\delta)+v_\tau(\varepsilon_0)}$（$\delta=10^{-3}$ 时与线性式偏差 $4.2\times10^{-5}$），故 $v_\tau'=-1/(4\pi v_0)$ 不是近似；由此 $\kappa_f=-v_\tau'/v_0=1/(4\pi v_0^2)=1/[4\pi(1-\varepsilon_0/2\pi)]$，**与 `审-2` 的 FG 推导逐字相同**——两条独立路线给同一 $\kappa_f$，是 (5.1) 与 $\kappa_f$ 相容的检验。矩传递：$\mathrm{Var}(v_\tau)=\kappa_f^2v_0^2\sigma^2+O(\sigma^4)$、$\mathrm{Var}(\lambda_{ij})=2\kappa_f^2\sigma^2(1-\rho)$（即 (9.1)）；Jensen 给 $\langle v_\tau\rangle\le v_0$、$v_0-\langle v_\tau\rangle=\sigma^2/(32\pi^2v_0^3)+O(\mu_3)$（$\sigma\le0.05$ 时二阶偏差 $0.01\%$）。**鲁棒性判定**（三分布同 $(\varepsilon_0,\sigma^2)$、求积无抽样噪声）：$\mathrm{Var}(v_\tau)$ 与 $\mathrm{Var}(\lambda_{ij})$ 形状无关（离散 $\le1.8\%$）；Jensen 三阶修正依赖 $\mu_3$（$\sigma\gtrsim0.03$ 分道）；环 15 的 $p_{\rm pair}$ 完全依赖分布族（原隐含在 R90 的高斯假设里，现显式化）。故 R147 **不伤环 5／9**。(5.1) 仍假设，未升格；状态栏未变动。依据：`超导第一性研究/03_推导工作台/环05_eps到vtau的矩传递与鲁棒性审计.md`、Lean `MomentTransfer.lean`（7 条，退出码 0）、`04_计算验证/环04_eps到vtau的矩传递.py`。
 
 ▸**不能推出**：$v_\tau$ 的 FG 形式能由 (1.2) 导出。
 
@@ -280,32 +282,32 @@ $$t\ \text{只经}\ d\tau_i=v_{\tau,i}\,dt\ \text{进入物理，不直接作记
 
 **本体（全对族）**：当前连通同步域 $V_t$（$N_t=|V_t|$）上，历史总和不是标量 $\mathcal H(t)$，而是节点对族
 
-$$\mathsf H(t)=\bigl(\mathcal H_{ij}(t)\bigr)_{i,j\in V_t},\qquad \mathcal H_{ij}(t)\equiv\int_0^t\bigl(v_{\tau,i}-v_{\tau,j}\bigr)dt'=\tau_i-\tau_j \tag{6.1}$$
+$$\mathsf H(t)=\bigl(\mathcal H_{ij}(t)\bigr)_{i,j\in V_t},\qquad \mathcal H_{ij}(t)\equiv\int_0^t\bigl(v_{\tau,i}-v_{\tau,j}\bigr)dt'=\tau_i-\tau_j \qquad(\text{6.1})$$
 
-$$\mathcal H_{ii}=0,\qquad \mathcal H_{ij}=-\mathcal H_{ji},\qquad \mathcal H_{ij}+\mathcal H_{jk}=\mathcal H_{ik} \tag{6.2}$$
+$$\mathcal H_{ii}=0,\qquad \mathcal H_{ij}=-\mathcal H_{ji},\qquad \mathcal H_{ij}+\mathcal H_{jk}=\mathcal H_{ik} \qquad(\text{6.2})$$
 
-$$\Phi_{n,i}-\Phi_{n,j}=\gamma_n\mathcal H_{ij}\qquad(\text{漂移定理 T1}) \tag{6.3}$$
+$$\Phi_{n,i}-\Phi_{n,j}=\gamma_n\mathcal H_{ij}\qquad(\text{漂移定理 T1}) \qquad(\text{6.3})$$
 
 **标量投影**：记 $\mathcal P_t=\{(i,j):i<j,\ i,j\in V_t\}$、$M_t=|\mathcal P_t|=\binom{N_t}{2}$，节点对经验测度与两个投影为
 
 $$\mu_t=\frac1{M_t}\sum_{(i,j)\in\mathcal P_t}\delta_{\mathcal H_{ij}},\qquad
-\mathcal T=\sum_{(i,j)\in\mathcal P_t}\mathcal H_{ij}^2=M_t\!\int h^2d\mu_t \tag{6.4}$$
+\mathcal T=\sum_{(i,j)\in\mathcal P_t}\mathcal H_{ij}^2=M_t\!\int h^2d\mu_t \qquad(\text{6.4})$$
 
-$$\mathcal D=\int h^2d\mu_t=\frac1{M_t}\sum_{(i,j)\in\mathcal P_t}\mathcal H_{ij}^2=\frac{2}{N_t-1}\sum_{i\in V_t}\bigl(\tau_i-\bar\tau\bigr)^2,\qquad \bar\tau=\frac1{N_t}\sum_i\tau_i \tag{6.5}$$
+$$\mathcal D=\int h^2d\mu_t=\frac1{M_t}\sum_{(i,j)\in\mathcal P_t}\mathcal H_{ij}^2=\frac{2}{N_t-1}\sum_{i\in V_t}\bigl(\tau_i-\bar\tau\bigr)^2,\qquad \bar\tau=\frac1{N_t}\sum_i\tau_i \qquad(\text{6.5})$$
 
 **差异-扩大-平均**：由 $\dot{\mathcal H}_{ij}=v_{\tau,i}-v_{\tau,j}$，在 $\dot M_t\ge0$、分段可微的意义下
 
 $$\boxed{\dot{\mathcal D}=\mathcal B+\frac{\dot M_t}{M_t}\bigl(\mathcal D_{\rm new}-\mathcal D\bigr),\qquad
-\mathcal B=\frac{2}{M_t}\sum_{(i,j)\in\mathcal P_t}\mathcal H_{ij}\dot{\mathcal H}_{ij}=\mathcal B^+-\mathcal B^-} \tag{6.6}$$
+\mathcal B=\frac{2}{M_t}\sum_{(i,j)\in\mathcal P_t}\mathcal H_{ij}\dot{\mathcal H}_{ij}=\mathcal B^+-\mathcal B^-} \qquad(\text{6.6})$$
 
 $$\mathcal B^{\pm}=\frac{2}{M_t}\sum_{(i,j)\in\mathcal P_t}\bigl[\mathcal H_{ij}\dot{\mathcal H}_{ij}\bigr]^{\pm},\qquad
-\mathcal D_{\rm new}=\frac{1}{\dot M_t}\sum_{(i,j)\in\partial\mathcal P_t}\mathcal H_{ij}^2\ (\dot M_t=0\ \text{时扩大项取零}) \tag{6.7}$$
+\mathcal D_{\rm new}=\frac{1}{\dot M_t}\sum_{(i,j)\in\partial\mathcal P_t}\mathcal H_{ij}^2\ (\dot M_t=0\ \text{时扩大项取零}) \qquad(\text{6.7})$$
 
 **全局冻结判据**：全对冻结与速度方差是同一件事
 
-$$\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\iff v_{\tau,i}=v_{\tau,j}\ \forall i,j\in V_t\iff \mathcal V_{\bar v}:=\frac1{N_t}\sum_i\bigl(v_{\tau,i}-\bar v_\tau\bigr)^2=\frac{1}{N_t^2}\sum_{(i,j)\in\mathcal P_t}\bigl(v_{\tau,i}-v_{\tau,j}\bigr)^2=0 \tag{6.8}$$
+$$\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\iff v_{\tau,i}=v_{\tau,j}\ \forall i,j\in V_t\iff \mathcal V_{\bar v}:=\frac1{N_t}\sum_i\bigl(v_{\tau,i}-\bar v_\tau\bigr)^2=\frac{1}{N_t^2}\sum_{(i,j)\in\mathcal P_t}\bigl(v_{\tau,i}-v_{\tau,j}\bigr)^2=0 \qquad(\text{6.8})$$
 
-**依据**：(6.1)(6.2) 是定义与恒等式；(6.3) 即 T1；(6.4)(6.5) 是代数恒等式（$\sum_{i<j}(x_i-x_j)^2=N\sum_i(x_i-\bar x)^2$）；(6.6)(6.7) 是 $\mathcal D$ 求导的恒等式；(6.8) 由 (7.1) 直接得到。**关键点**：$\dot{\mathcal D}=0$ **不等价于**全对冻结——三点组态 $\tau=(1,-1,0)$、$v=(0,0,1)$ 给 $\dot{\mathcal D}=0$ 而 $v_1\ne v_3$。故"$\mathcal H(t)$ 的一阶导趋于 0"若指 $\dot{\mathcal D}$，只给驻定；若指冻结，必须写 (6.8) 的全对量词。$\mathcal V_{\bar v}$ 是节点间**空间**方差，不是单节点的时间涨落方差 $\sigma_v^2=\mathrm{Var}[\Delta v_\tau]$；把二者等同需各态历经假设（【构造】，06 §0.6）。
+**依据**：(6.1)(6.2) 是定义与恒等式；(6.3) 即 T1；(6.4)(6.5) 是代数恒等式（$\sum_{i<j}(x_i-x_j)^2=N\sum_i(x_i-\bar x)^2$）；(6.6)(6.7) 是 $\mathcal D$ 求导的恒等式；(6.8) 由 (7.1) 直接得到。**关键点**：$\dot{\mathcal D}=0$ **不等价于**全对冻结——三点组态 $\tau=(1,-1,0)$、$v=(0,0,1)$ 给 $\dot{\mathcal D}=0$ 而 $v_1\ne v_3$。故"$\mathcal H(t)$ 的一阶导趋于 0"若指 $\dot{\mathcal D}$，只给驻定；若指冻结，必须写 (6.8) 的全对量词。$\mathcal V_{\bar v}$ 是节点间**空间**方差，不是单节点的时间涨落方差 $\sigma_v^2=\mathrm{Var}[\Delta v_\tau]$；把二者等同需各态历经假设（构造，06 §0.6）。
 
 **差异丰富度的承载**：$\mathsf H$ 的分量有 $\binom{N_t}{2}$ 个，但 (6.2) 的上闭链把它压到 $N_t-1$ 个独立自由度，故丰富度的承载是 $\{\tau_i\}$ 的分布，不是差值集合；$\mathcal D$（(6.5)）只是它的**二阶矩投影**，三／四阶结构（非高斯累积量）不在 $\mathcal D$ 里。
 
@@ -318,7 +320,7 @@ $$\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\iff v_{\tau,i}=v_{\tau,j}
 
 **后件**：全对族、典型分化度 $\mathcal D$ 与总差异 $\mathcal T$，以及"生产／平均／扩大"三分量——环 7 给 $\mathcal B^\pm$ 的微观来源，环 17 给 $\dot M_t$ 的扩大通道，环 19 的危机由 $\dot M_t=0$ 与 $\mathcal B\ge0$ 合取。
 
-**状态**：(6.1)–(6.5)、(6.8)【严格】（给定环 5）；(6.6)(6.7)【严格】（给定 $\dot M_t\ge0$ 且分段可微）；"生产／平均／扩大"的物理读法【构造】；丰富度的纵向承载（$N_t-1$ 维）【严格】，两层分派与泛函选择【构造】。
+**状态**：(6.1)–(6.5)、(6.8)严格（给定环 5）；(6.6)(6.7)严格（给定 $\dot M_t\ge0$ 且分段可微）；"生产／平均／扩大"的物理读法构造；丰富度的纵向承载（$N_t-1$ 维）严格，两层分派与泛函选择构造。
 
 **缺口**：`M10`——全对测度 $\mu_t$ 与 $\mathcal I_K$ 是体现／识别关系，不是数值相等；`G19`——比值传递与和乐的定量关系未定；工作台 `超导第一性研究/03_推导工作台/环06_G19容差标定.md` 已把该条拆为三件事：①量纲（\(\xi_{\rm coher}\to N=\xi/a\)）；②周期（物理量是保真度 \(\cos W\)，"容差"＝BKT 穿越）；③热项（须取非相干 \(\Theta(T)\)，不能取相干振幅）；\(\alpha\) 由 Regge 和乐＋表示权定 \(\theta=s\ell\)、\(\alpha_{\rm lin}=-4\pi s\)，自由量只剩离散 \(s\)；赝能隙"芯先配对"归**振幅** \(A(\varepsilon)\) 而非相位窗口。因 \(s\) 与 \(A(\varepsilon)\) 归一未定、06 原文未改，本条**不闭合**；`临-24`——全对聚合的归一与支集：$\mathcal T$ 随 $M_t$ 增长、$\mathcal D$ 为强度量，二者与 $K$ 的接口须固定，且 $\mu_t$ 的支集随活跃集变化；`临-25`——扩大项的 $\mathcal D_{\rm new}$ 与 $\dot M_t$ 无独立动力学，其符号不可算；工作台 `超导第一性研究/03_推导工作台/环06_三项平衡与临25判定.md` 已给协方差读法 $\mathcal B=\frac{4}{N-1}\sum x_iy_i$、尖锐界 $\mathcal B^2\le4\mathcal DW$、三点反例（$\mathcal W>0$ 而 $\mathcal B=0$）与“扩大可抵消正生产”判据，并据停止条件登记为**不可判定（当前链内）**，故本条**不闭合**。第 93 轮补（R-102）：准静态热扫描下由曲率模谱给 $\mathcal D_{new}/\mathcal D=1/3$、扩大项符号 $=-\operatorname{sgn}(\dot T)$（加热平均化、冷却差异化），符号结构已定但时间依赖仍外生、状态不动；`临-17`——纵向分布（$\{c_{ij}\}$／$\{\tau_i\}$）未定，丰富度的纵向部分因此不可算；横向入口 $\tau_g$ 无第一性式子（与 `审-2` 同族的定量空位，不新增编号）。
 
@@ -328,11 +330,11 @@ $$\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\iff v_{\tau,i}=v_{\tau,j}
 
 **前件**：环 6 的 $\mathcal H_{ij}$ 已存在；但"存在差异"与"差异以多快产生"是两件事，扩大的速率要后者。
 
-$$\dot{\mathcal H}_{ij}=v_{\tau,i}-v_{\tau,j},\qquad v(\varepsilon)=\sqrt{1-\frac{\varepsilon}{2\pi}} \tag{7.1}$$
+$$\dot{\mathcal H}_{ij}=v_{\tau,i}-v_{\tau,j},\qquad v(\varepsilon)=\sqrt{1-\frac{\varepsilon}{2\pi}} \qquad(\text{7.1})$$
 
-$$\dot{\mathcal H}_{ij}\simeq-\frac{\varepsilon_i-\varepsilon_j}{4\pi\sqrt{1-\varepsilon/(2\pi)}}\equiv-K(\varepsilon)\bigl(\varepsilon_i-\varepsilon_j\bigr),\qquad K>0 \tag{7.2}$$
+$$\dot{\mathcal H}_{ij}\simeq-\frac{\varepsilon_i-\varepsilon_j}{4\pi\sqrt{1-\varepsilon/(2\pi)}}\equiv-K(\varepsilon)\bigl(\varepsilon_i-\varepsilon_j\bigr),\qquad K>0 \qquad(\text{7.2})$$
 
-$$\text{若 } f\ \text{奇且单调（可逆）}:\quad \dot{\mathcal H}_{ij}=-K(\varepsilon)\,f^{-1}\bigl(C_{ij}\bigr) \tag{7.3}$$
+$$\text{若 } f\ \text{奇且单调（可逆）}:\quad \dot{\mathcal H}_{ij}=-K(\varepsilon)\,f^{-1}\bigl(C_{ij}\bigr) \qquad(\text{7.3})$$
 
 **全对读法**：(7.1) 是 $\mathsf H$ 的**反对称漂移场**；(6.6) 的 $\mathcal B^\pm$ 按 $\mathcal H_{ij}\dot{\mathcal H}_{ij}$ 的符号分流，其微观来源就是 $\varepsilon_i-\varepsilon_j$ 的符号——同号拉开（$\mathcal B^+$）、反号追赶（$\mathcal B^-$）。单对写法看不到 $\dot M_t$ 与新对差异。
 
@@ -340,7 +342,7 @@ $$\text{若 } f\ \text{奇且单调（可逆）}:\quad \dot{\mathcal H}_{ij}=-K(
 
 **后件**：差异产生率，且该率与环 8 的关联矩阵由一个单调条件互译——`审-1` 收窄的由来。
 
-**状态**：(7.1)(7.2)【严格】；(7.3) 以 $f$ 可逆为条件【条件严格】。
+**状态**：(7.1)(7.2)严格；(7.3) 以 $f$ 可逆为条件条件严格。
 
 **缺口**：`临-1`——$\varepsilon$ 的时间演化（$\dot{\mathcal H}$ 的驱动源）无方程；**候选驱动源**：电场经压电耦合 $\Delta\varepsilon_E=\chi E$ 给时间尺度，若成立则 `临-1` 有候选，但 $\chi$ 的第一性来源未给，状态不动；`M5`——$f$ 的显式未定，故 (7.3) 只到"可互译"；工作台 `超导第一性研究/03_推导工作台/环07_审1矩阵分支几何强制.md` 判定矩阵分支由 BCC 三环 $\prod r\ne1$ **几何强制**，且中心对称壳层下 `C1=1` 对任意奇 $f$ 自动成立、`f` 不能由 `C1=1` 反推；`审-1` 收窄后**未闭合**（累积层仍需 $f^{-1}$ 的时间积分，且 $f$ 显式仍缺）。
 
@@ -354,19 +356,19 @@ $$\text{若 } f\ \text{奇且单调（可逆）}:\quad \dot{\mathcal H}_{ij}=-K(
 
 **前件**：环 7 的差异率要作用到可观测量上，必须先把"差异"写成可测量的代数对象。
 
-$$[\hat u_i,\hat v_{\tau,j}]=i☯\,C_{ij},\qquad C_{ij}=f(\varepsilon_i-\varepsilon_j),\quad C_{ii}=1 \tag{8.1}$$
+$$[\hat u_i,\hat v_{\tau,j}]=i☯\,C_{ij},\qquad C_{ij}=f(\varepsilon_i-\varepsilon_j),\quad C_{ii}=1 \qquad(\text{8.1})$$
 
-$$\sum_{j\ne i}C_{ij}=0\ (\text{A12})\ \rightarrow\ C\mathbf 1=\mathbf 1 \tag{8.2}$$
+$$\sum_{j\ne i}C_{ij}=0\ (\text{A12})\ \rightarrow\ C\mathbf 1=\mathbf 1 \qquad(\text{8.2})$$
 
-$$\Delta u_i\cdot\Delta v_{\tau,j}\ \ge\ \frac{☯}{2}\,|C_{ij}| \tag{8.3}$$
+$$\Delta u_i\cdot\Delta v_{\tau,j}\ \ge\ \frac{☯}{2}\,|C_{ij}| \qquad(\text{8.3})$$
 
-$$[\hat u_G,\textstyle\sum_j v_\tau^{(j)}]=i☯,\qquad [\hat u_G,v_\tau^{(j)}]=i☯/N \tag{8.4}$$
+$$[\hat u_G,\textstyle\sum_j v_\tau^{(j)}]=i☯,\qquad [\hat u_G,v_\tau^{(j)}]=i☯/N \qquad(\text{8.4})$$
 
-**依据**：单点 $[\hat u_i,\hat p_{u,j}]=i\delta_{ij}$ 与 $p_u=v_\tau/☯$ 给 (8.1) 的逐点形式（DNR 为【构造假设】）；(8.3) 由 Robertson 不等式直接代入。
+**依据**：单点 $[\hat u_i,\hat p_{u,j}]=i\delta_{ij}$ 与 $p_u=v_\tau/☯$ 给 (8.1) 的逐点形式（DNR 为构造假设）；(8.3) 由 Robertson 不等式直接代入。
 
 **后件**：关联矩阵 $C_{ij}$，且 (8.2) 保证"均匀模是精确本征"——环 9 的方差归零由此成立。
 
-**状态**：DNR【构造假设】；A12【构造】。
+**状态**：DNR构造假设；A12构造。
 
 **缺口**：`E4`（DNR 的代数地位）；`M5`（$f$ 的显式未定，(8.1) 只是领头阶表示；工作台 `超导第一性研究/03_推导工作台/环08_M5齐次线性与形状能标.md` 已给齐次线性化 $D\mathbf f=0$：$f\equiv0$ 总是解，解集为线性子空间，故 $f$ 永不唯一；最好情形 $\dim\ker D=1$ 只给形状、尺度并入外生 $\kappa_f$（审-2），BCC 逐边亏角未给故其 $\dim\ker$ 不可算，本条不闭合）；A12 未从 Regge 几何推出；DNR **不制造差异**（差异由环 7 产生）。**第 82 轮**：回查 06 三环乘积 $0.177/0.707/0.500$ 的生成口径（`cqm_analysis/ring_1d_flow.py` 逐行复现，三值精确重现 $0.1769/0.7070/0.5002$），逐边定位显示它们全部来自 $n=1$ 有限样品的**凸包边界边**（$\varepsilon=\pi$ 或 $3\pi/2$；体内边 $\varepsilon\sim10^{-13}$ 且与 jitter $10^{-6}$–$10^{-3}$ 无关；边界占比随 $n$ 按 $1/n$ 降），属 §0.2 的**读数层**，不是结构层输入——故"矩阵分支由三环 $\ne1$ 几何强制"的依据失效、矩阵分支退回候选；静态平直体内 $\ell=0\Rightarrow C_{ij}=\delta_{ij}$，不产生差异编码，差异只能来自环 4 零点涨落（`审-3`），环形流若存在则来自**涨落环量**（未推）。`审-18` 口径查明、仍不闭合（`超导第一性研究/03_推导工作台/环08_三环乘积边界分层口径.md`、Lean `BoundaryLayerDeficit.lean`）。**第 83 轮**：从环 4 零点涨落 $\Delta\varepsilon_e$ 出发，按格点 Hodge 分解 $\Delta\varepsilon=\mathrm da+\delta b+h$，可收缩闭环上梯度分量逐样本望远镜抵消，故环量 $\Phi_C=\sum_C\Delta\varepsilon_e$ 只由余确切分量（单连通片）与调和分量（$b_1=2g+b$，`审-13`）承担；$\mathbb E[\Phi_C]=0$、$\mathrm{Var}(\Phi_C)=\sigma^2[n+2\sum_{i<j}\rho_{ij}]$（非负关联下 $\in[n\sigma^2,n^2\sigma^2]$）（$\rho$ 即 (9.1) 的关联，由 $\delta C=\kappa_f\Delta\varepsilon$ 反解，无新参数）；$\langle\ln\prod_Cr\rangle=-n\sigma^2/(16\pi^2)+O(\sigma^4)$（一阶抵消、二阶恒负，速率与关联无关、无自由参数），$\langle\prod_Cr\rangle=\exp\{\sigma^2[2\sum\rho-n]/32\pi^2\}$ 的符号由关联强弱决定，$|\langle e^{\mathrm is\Phi_C}\rangle|=e^{-s^2\mathrm{Var}/2}$、$n_*\sim2/(s^2\sigma^2)$。故矩阵分支的一阶环流是**零均值、只在 RMS 意义**存在的涨落（幅度 $\sigma\sqrt{n+2\sum\rho}$；完整 $\sum_C\lambda$ 另有确定二阶负偏移 $-n\sigma^2/16\pi^2$），既非静态几何常数、也非"候选逃生路线"；`审-18`／`审-1`／`M5` 仍不闭合（`超导第一性研究/03_推导工作台/环08_涨落环量与闭环乘积.md`、Lean `LoopFluctuationCirculation.lean` 15 条、数值六面板八断言）。**第 84 轮**：$\rho$ 已定形为有限 BZ 的 Bessel 核（$m\ge1$、$S_\rho<0$），故 $\mathrm{Var}(\Phi_C)=n\sigma^2(1+S_\rho)$ 为纯周长律（m=2 给 $0.955n\sigma^2$），平均闭环乘积恒 $<1$；第 83 轮的 $n\ln n$ 括区与"平均可 $>1$"两处**撤销**（`03_推导工作台/环04_零点涨落谱与关联形状.md`）。**第 85 轮**：$\rho$ 的指数定为 $m_{\rm eff}=2n+1-s$ 的链内值 $m_{\rm eff}=2$（$S_\rho=-0.0226$，纯周长律不变）；「参考亏角为零 ⇒ $\varepsilon\equiv0$」使 (4.1) 的定义域必须是非零参考亏角，环量与 $\rho$ 的同源关系不变（`03_推导工作台/环04_亏角q幂与谱指数合成律.md`）。**第 86 轮**：$d=3$ 的角向核 $j_0$ 给 $S_\rho=1/6$（**精确**，由 $\sum_{k\ge1}\sin(qk)/(qk)=(\pi-q)/(2q)$），$\mathrm{Var}(\Phi_C)\to\frac76n\sigma^2$；$d=2$ 的 $S_\rho=-0.0226$ 保留对照（`03_推导工作台/环04_亏角转移函数与膨胀不变性.md`）。**第 91 轮补（R-100，`审-1` 累积层）**：矩阵分支由 Hessian 规范/曲率二分重证（不依赖已撤回的三环边界读数）；锚邻域 $f'(0)=-1/v_\tau^2<0$ ⇒ 局部 $f^{-1}$ 存在且一阶闭合 $\lambda=v_\tau^2(C-I)+O(u^3)$，逆级数 $u$／$u^3$ 系数精确抵消、误差 $O(u^5)$；梯度扇区 no-go 不推翻，$d$／全局可逆外生，`审-1` 仍不闭合（`03_推导工作台/环08_审1_矩阵分支的Hessian重证与f逆的锚邻域闭合.md`、Lean `MatrixBranchInverse.lean` 10 条）。
 
@@ -376,13 +378,13 @@ $$[\hat u_G,\textstyle\sum_j v_\tau^{(j)}]=i☯,\qquad [\hat u_G,v_\tau^{(j)}]=i
 
 **前件**：环 8 给了 $C_{ij}$ 是矩阵；(8.2) 说均匀模不携带方差。
 
-$$\langle(\delta C_{ij})^2\rangle=2\kappa_f^2\sigma^2\bigl(1-\rho_{ij}\bigr) \tag{9.1}$$
+$$\langle(\delta C_{ij})^2\rangle=2\kappa_f^2\sigma^2\bigl(1-\rho_{ij}\bigr) \qquad(\text{9.1})$$
 
 **依据**：由 (8.2) 的 $C\mathbf 1=\mathbf 1$，方差只能来自非均匀模；$\rho_{ij}\to1$ 时归零是代数结果。
 
 **后件**：方差显式，且 $\rho_{ij}\to1$ 时归零——环 10 的 $V$ 与目标里的 $J$ 都靠这个 $(1-\rho)$。
 
-**状态**：给定 A12 后【条件严格】。
+**状态**：给定 A12 后条件严格。
 
 **缺口**：`M2`（方差与配对通道的接续）；`审-2`——工作台 `超导第一性研究/03_推导工作台/环09_审2_kappa_f第一性.md` 给 $\kappa_f$ 的几何表达式：读作亏角—钟速对数响应 $\kappa_f=-\partial_\varepsilon\ln v_\tau$，由 FG 接口得 $\kappa_f(\varepsilon_0)=1/[4\pi(1-\varepsilon_0/2\pi)]$、$\kappa_f(0)=1/(4\pi)$，矩阵分支归一 $c\equiv1$；条件于 FG（假设/E4）与 $\delta C=\delta\lambda$ 识别，**不闭合**；$\sigma^2$ 未标零点方差／热方差（`审-3`）。
 
@@ -396,17 +398,17 @@ $$\langle(\delta C_{ij})^2\rangle=2\kappa_f^2\sigma^2\bigl(1-\rho_{ij}\bigr) \ta
 
 **前件**：环 9 的方差 ⇒ 键刚度有限 ⇒ 电子可以把格点往里拉。
 
-$$H_{\rm int}=g\sum_{\langle ij\rangle}\hat n_{ij}\,\Delta\varepsilon_{ij},\quad \Delta\varepsilon^*=-\frac{g\,n}{\kappa}\ \rightarrow\ V_{ij}=-\frac{g^2}{\kappa_{ij}} \tag{10.1}$$
+$$H_{\rm int}=g\sum_{\langle ij\rangle}\hat n_{ij}\,\Delta\varepsilon_{ij},\quad \Delta\varepsilon^*=-\frac{g\,n}{\kappa}\ \rightarrow\ V_{ij}=-\frac{g^2}{\kappa_{ij}} \qquad(\text{10.1})$$
 
-$$\kappa_{ij}=\frac{\hbar\omega_{ij}}{2\langle(\Delta\ell_{ij})^2\rangle_0}\ \rightarrow\ |V_{ij}|=\frac{4g^2\sigma^2(1-\rho_{ij})}{\hbar\omega_{ij}} \tag{10.2}$$
+$$\kappa_{ij}=\frac{\hbar\omega_{ij}}{2\langle(\Delta\ell_{ij})^2\rangle_0}\ \rightarrow\ |V_{ij}|=\frac{4g^2\sigma^2(1-\rho_{ij})}{\hbar\omega_{ij}} \qquad(\text{10.2})$$
 
-$$\lambda_i=N(0)\sum_j|V_{ij}| \tag{10.3}$$
+$$\lambda_i=N(0)\sum_j|V_{ij}| \qquad(\text{10.3})$$
 
 **依据**：负号是极小化的代数结果；$\hbar\omega$ 分母即 (10.1) 的刚度尺度；$\kappa$ 与 $T$ 无关，故 $\lambda$ 与 $T$ 无关。
 
 **后件**：$V<0$ 恒成立 ⇒ $\lambda>0$ 恒成立 ⇒ **链里没有"负净耦合"这个态**——后面表达不了"为什么不超导"。
 
-**状态**：【条件严格】。
+**状态**：条件严格。
 
 **缺口**：`缺口 N-A`——$g$ 是唯一模型假设；`κ_f` 未定 ⇒ (10.3) 的 $\lambda$ **绝对系数未定**；(9.1) 与 (10.2) 的 $\sigma^2$ **未标零点方差还是热方差**。**(审-3) 工作台进展**：由 (4.1) 的 $[1+2n_B]$ 分解 $\sigma^2(T)=\sigma_0^2[1+2n_B]$、$\sigma_0^2=\sum_kG_{ek}^2\frac{\hbar}{2\rho_m\omega_k}$（$T=0$）；(10.2) 的 $\kappa_{ij}$ 下标 $_0$ 明确零点方差 ⇒ (9.1)(10.2) 的 $\sigma^2$ **钉死为 $\sigma_0^2$**（与 $T$ 无关），温度只经 (4.1)→(15.1) 唯一入口进入（详见 `超导第一性研究/03_推导工作台/环09_审3_零方差钉死与温度唯一入口.md`）。$\sigma_0^2$ 材料归一外生，本条不闭合；**$\lambda\to T^*$ 的一步不在本环**——本环止于 $\lambda$，(目标.2) 是外来式（06 DM.8），中间的 Cooper 不稳定性与对数求和属环节⑨、未推；**不得以"与 BCS 形式相同"充当该步已完成**。
 
@@ -416,9 +418,9 @@ $$\lambda_i=N(0)\sum_j|V_{ij}| \tag{10.3}$$
 
 **前件**：环 10 说"有配对"，但一份配对是多少没有定义——不定义它就数不了格点，环 15 的占据比例无从谈起。
 
-$$q_{\rm pair}=2e,\qquad \text{配对荷}\ n=2 \tag{11.1}$$
+$$q_{\rm pair}=2e,\qquad \text{配对荷}\ n=2 \qquad(\text{11.1})$$
 
-$$n=\int_0^{E_F}N(E)\,dE\ \longrightarrow\ \text{态数}\ \longrightarrow\ \text{零点计数 (DM.22)} \tag{11.2}$$
+$$n=\int_0^{E_F}N(E)\,dE\ \longrightarrow\ \text{态数}\ \longrightarrow\ \text{零点计数 (DM.22)} \qquad(\text{11.2})$$
 
 **依据**：(11.1) 由 06 §9 电荷量子化；(11.2) 是 Weyl 律型计数对应，两侧都是"数格子"。
 
@@ -436,7 +438,7 @@ $$n=\int_0^{E_F}N(E)\,dE\ \longrightarrow\ \text{态数}\ \longrightarrow\ \text
 
 **后件**：配对荷为整数 2，电子密度只经 (11.2) 的计数进入。
 
-**状态**：(11.1)【严格】（06 §9）；(11.2)【构造】（有形式、缺标度）。
+**状态**：(11.1)严格（06 §9）；(11.2)构造（有形式、缺标度）。
 
 **缺口**：`临-6`——荷标号 $n$ 与 $\zeta(-n)$ 只有索引对齐，无方程；`临-7`——电子密度与配对荷不同源，只有 (11.2) 的计数桥且标度未定（`审-7`）。
 
@@ -446,21 +448,21 @@ $$n=\int_0^{E_F}N(E)\,dE\ \longrightarrow\ \text{态数}\ \longrightarrow\ \text
 
 **前件**：环 11 给了配对荷的单位 $2e$；在问“哪些通道被允许”之前，必须先有配对算符及其概率权重。
 
-$$\text{配对算符化／概率化}\ \longrightarrow\ \text{节点质数化（实现）} \tag{12.0}$$
+$$\text{配对算符化／概率化}\ \longrightarrow\ \text{节点质数化（实现）} \qquad(\text{12.0})$$
 
 **次序先钉死**：不是先质数化再配对。质数化是配对算符在节点侧的**实现**（13.A），不是前提。把配对写成作用在局域关系密度上的算符 $\hat{\mathcal P}_{\rm pair}$；本节只给它的模式集与权重，不写完整作用域（`临-5`）。
 
-$$\{\zeta(-n)=0\}=\{n=2,4,6,\ldots\}\qquad\bigl(\zeta(1-m)=-B_m/m,\ B_{\rm 奇}=0\bigr) \tag{12.1}$$
+$$\{\zeta(-n)=0\}=\{n=2,4,6,\ldots\}\qquad\bigl(\zeta(1-m)=-B_m/m,\ B_{\rm 奇}=0\bigr) \qquad(\text{12.1})$$
 
-$$\rho_k=-2k\ \rightarrow\ e^{(\rho_k-\frac12)t}=e^{-(2k+\frac12)t}=e^{-(n+\frac12)t},\qquad n=2k \tag{12.2}$$
+$$\rho_k=-2k\ \rightarrow\ e^{(\rho_k-\frac12)t}=e^{-(2k+\frac12)t}=e^{-(n+\frac12)t},\qquad n=2k \qquad(\text{12.2})$$
 
-$$\frac{\Phi_n}{\Phi_2}=\frac{2}{n}=\frac{1}{k} \tag{12.3}$$
+$$\frac{\Phi_n}{\Phi_2}=\frac{2}{n}=\frac{1}{k} \qquad(\text{12.3})$$
 
 **依据**：(12.1) 是 $\zeta$ 的平凡零点（标准数学）。在电子关系性读法（前提，非定理）下，平凡零点**直接**充当配对算符的形式核：每个 $n$ 是一个配对模式，零点无虚部只给衰减；(12.2) 给该模式的衰减权重，(12.3) 由 06 §0.8 给通道步长。这里说的不是“$\zeta$ 零点就是物理电子对”，而是“形式核取零点的模式谱”；物理同一未证（`临-6`、`临-5`、`G22`）。
 
 **后件**：配对算符有了模式谱与概率权重；12.A 给高模式填档，13.A 才把模式落到节点质数标签。所谓**允许通道**只是算符模式集的后件，不是先于算符的门。
 
-**状态**：(12.0)【次序定义】；(12.1)(12.2)【标准数学】；(12.3)【严格】（06 §0.8）。
+**状态**：(12.0)次序定义；(12.1)(12.2)；(12.3)严格（06 §0.8）。
 
 **缺口**：`临-5`——$\hat{\mathcal P}_{\rm pair}$ 的完整作用域与 $n\ge4$ 权重归一未写出；`临-6`——零点模式与物理配对只有形式对应，无方程；`临-26`——配对算符→节点质数化的实现次序未证。**不是不存在**：12.A 给可填条件，$n=4,6,\ldots$ 由局域配对涨落／耦合常数涨落填档，材料通常只显第一档；与 `M1`、`G22` 的谱对应未证。
 
@@ -470,7 +472,7 @@ $$\frac{\Phi_n}{\Phi_2}=\frac{2}{n}=\frac{1}{k} \tag{12.3}$$
 
 **前件**：环 12 的 (12.1) 给的是算符的模式**集**，不是一档。
 
-$$\mathfrak C=\{n:\zeta(-n)=0\}=\{2,4,6,\ldots\}=2\mathbb Z_{\ge1}\quad(\text{(12.1) 的全部解}),\qquad \{2\}\subset\mathfrak C\ \text{只是第一档} \tag{12.A1}$$
+$$\mathfrak C=\{n:\zeta(-n)=0\}=\{2,4,6,\ldots\}=2\mathbb Z_{\ge1}\quad(\text{(12.1) 的全部解}),\qquad \{2\}\subset\mathfrak C\ \text{只是第一档} \qquad(\text{12.A1})$$
 
 **$n$ 的物理含义是绕数，不是新荷**：$2\pi n$ 的相位缠绕对应 $n$ 个磁通量子 $h/2e$，$n$ 个单量子通道各承载一份配对。故 $n=4,6$ 与 $n=2$ 同类型，不需要新粒子、不需要新对称性。
 
@@ -478,13 +480,13 @@ $$\mathfrak C=\{n:\zeta(-n)=0\}=\{2,4,6,\ldots\}=2\mathbb Z_{\ge1}\quad(\text{(1
 
 **填档条件是局域的**：
 
-$$n\ \text{档在局域对}\ (i,j)\ \text{可实现}\iff J_{ij}\ge J_{\rm cr}\ \text{且}\ \sigma_\ell\ \text{达该档的涨落幅度} \tag{12.A2}$$
+$$n\ \text{档在局域对}\ (i,j)\ \text{可实现}\iff J_{ij}\ge J_{\rm cr}\ \text{且}\ \sigma_\ell\ \text{达该档的涨落幅度} \qquad(\text{12.A2})$$
 
 $J_{ij}$ 是**关系量**：$J_{ij}=J_0\dfrac{\langle(\delta C_{ij})^2\rangle}{\langle(\delta C)^2\rangle_{\rm ref}}\cos\mathcal H_{ij}$（DM.9），$\langle(\delta C)^2\rangle$ 由节点对的关联给，不由外参数给。故"能不能涨落到某档"是**关系够不够强**的问题，不是群论允不允许的问题：任意档（含 $n=4,6$）都能被局域配对涨落／耦合常数涨落填上，只要那一对的关系强度够。
 
 **高级档被压，是被权重压，不是被禁止**：
 
-$$\frac{\Phi_n}{\Phi_2}=\frac{2}{n}=\frac1k\ \rightarrow\ n=2k\ \text{的通道步长按}\ 1/k\ \text{递减} \tag{12.A3}$$
+$$\frac{\Phi_n}{\Phi_2}=\frac{2}{n}=\frac1k\ \rightarrow\ n=2k\ \text{的通道步长按}\ 1/k\ \text{递减} \qquad(\text{12.A3})$$
 
 材料通常只显第一档，原因是高 $k$ 通道权重小、读数被第一档遮蔽（可观测性），不是 $n\ge4$ 不存在（可能性）。
 
@@ -497,7 +499,7 @@ $$\frac{\Phi_n}{\Phi_2}=\frac{2}{n}=\frac1k\ \rightarrow\ n=2k\ \text{的通道�
 
 **判定**：`临-5` 记的是**载体未写出**（$n\ge4$ 的态—算子映射、权重归一、$n$ 档在 $\Phi_n$ 阶梯上的位置），不是禁止。多档共存时谱是多支叠加，$K$ 的类型由"一个 $L$"放宽为"有限个 $L$ 的并"，每支权重按 (12.A3) 递减、第一档主导；$\beta$ 单峰仍只定 $T_c$，不选档数。
 
-**状态**：(12.A1)【标准数学】；(12.A2)【构造】（关系量由 DM.9 给）；(12.A3)【严格】（由 (12.3)）。
+**状态**：(12.A1)；(12.A2)构造（关系量由 DM.9 给）；(12.A3)严格（由 (12.3)）。
 
 **缺口**：`临-5`（$n\ge4$ 的载体与权重归一）、`临-6`（荷标号与 $\zeta(-n)$ 的索引对齐）、`审-7`（三处"2"仍是假连接）、`G22`（$n\ge4$ 的自守承载）。
 
@@ -507,23 +509,23 @@ $$\frac{\Phi_n}{\Phi_2}=\frac{2}{n}=\frac1k\ \rightarrow\ n=2k\ \text{的通道�
 
 **前件**：环 12 给了配对算符及其模式权重，但“配对在哪一片、以谁为原点”还没有定义——不定它，环 14 的 $K$ 连时间原点都没有。
 
-$$D_i=\{j:\ i\leftrightarrow j\ \text{由配对键连通}\},\qquad \partial D_i\ \text{为断开的第一层（有限簇，不要求跨阈）} \tag{13.1}$$
+$$D_i=\{j:\ i\leftrightarrow j\ \text{由配对键连通}\},\qquad \partial D_i\ \text{为断开的第一层（有限簇，不要求跨阈）} \qquad(\text{13.1})$$
 
-$$K(\tau_i)\ \text{的零点}\ \equiv\ t_0(D_i)\equiv\text{第一配对出现在 }D_i\text{ 的时刻} \tag{13.2}$$
+$$K(\tau_i)\ \text{的零点}\ \equiv\ t_0(D_i)\equiv\text{第一配对出现在 }D_i\text{ 的时刻} \qquad(\text{13.2})$$
 
 > **注记（`临-12`，2026-11-22）**：工作台 `超导第一性研究/03_推导工作台/环14_临12_记忆核零点换元.md` 给出 (13.2) 的定量必要性——$t_0\to t_0+\delta$ 使 $\tau_i'=\tau_i-\Delta_i$，(14.1) 的 $K$ 获逐模相因子 $e^{-i\gamma_n\Delta_i}$（谱依赖畸变，非整体相移），(14.2) 的差同样带此因子 ⇒ 读数层**不是** $t_0$-不变的；零点不变的是判据（场量）、幅度谱、时差相关量。故 (13.2) 是必要的规范固定，不是分析便利。$\Delta_i$ 材料值仍缺，本条不闭合。
 
 **相变等效原理**：任取节点 $i$ 与其局域配对域 $D_i$ 作参考，对**相变过程**的描述一致。
 
-$$\text{（原理本体，【构造】）}\ \ \text{取}\ (i,D_i)\ \text{或}\ (j,D_j)\ \text{描述同一材料的相变，结论不变} \tag{13.3}$$
+$$\text{（原理本体，构造）}\ \ \text{取}\ (i,D_i)\ \text{或}\ (j,D_j)\ \text{描述同一材料的相变，结论不变} \qquad(\text{13.3})$$
 
 原理拆成三条，只有第一条无条件成立：
 
-$$\text{判据等效}:\ \text{相变判据}\ \{\ell_e=0,\ \mathcal V_{\bar v}=0\}\ \text{只含场量，不含}\ i\ \Rightarrow\ \text{任取}\ i\ \text{判据同} \tag{13.4}$$
+$$\text{判据等效}:\ \text{相变判据}\ \{\ell_e=0,\ \mathcal V_{\bar v}=0\}\ \text{只含场量，不含}\ i\ \Rightarrow\ \text{任取}\ i\ \text{判据同} \qquad(\text{13.4})$$
 
-$$\text{读数不等效}:\ K_i\ \text{的读数点}\ \tau_i\ \text{依赖}\ t_{0,i}\ \Rightarrow\ \text{任取}\ i\ \text{得不同}\ K_i\ \ (\text{差值 (14.2) 才可比}) \tag{13.5}$$
+$$\text{读数不等效}:\ K_i\ \text{的读数点}\ \tau_i\ \text{依赖}\ t_{0,i}\ \Rightarrow\ \text{任取}\ i\ \text{得不同}\ K_i\ \ (\text{差值 (14.2) 才可比}) \qquad(\text{13.5})$$
 
-$$\text{抽样等效}:\ \{K(\tau_j)\}_{j\in D_i}\ \text{与}\ \{K(\tau_{j'})\}_{j'\in D_{i'}}\ \text{同分布}\ \ (\text{以遍历性为条件}) \tag{13.6}$$
+$$\text{抽样等效}:\ \{K(\tau_j)\}_{j\in D_i}\ \text{与}\ \{K(\tau_{j'})\}_{j'\in D_{i'}}\ \text{同分布}\ \ (\text{以遍历性为条件}) \qquad(\text{13.6})$$
 
 **配对等效原理（派生，配对算符完成节点质数化实现后成立）**：它读作"配对能否相容不取决于把哪个节点当作参考"。这一点在配对算符完成节点质数化实现后自然成立（13.A4），故它是相变等效原理的推论；保留这一提法，但不把它提作与相变等效原理并列的最高原理，也不反过来拿它当前提。
 
@@ -535,7 +537,7 @@ $$\text{抽样等效}:\ \{K(\tau_j)\}_{j\in D_i}\ \text{与}\ \{K(\tau_{j'})\}_{
 
 **后件**：一个有用的等价——判据可任取节点计算（不含节点标签），读数不可（含节点标签）；环 14 因此只需节点自己的坐标，环 24 则必须分谱与位两层。
 
-**状态**：(13.1)(13.2)【构造】；(13.3)【构造】；(13.4)【严格】；(13.5)【严格】；(13.6)【条件严格】。
+**状态**：(13.1)(13.2)构造；(13.3)构造；(13.4)严格；(13.5)严格；(13.6)条件严格。
 
 **缺口**：`临-10`——"读数等效"（任取 $i$ 得同一 $K$）等价于全对 $\mathcal H_{ij}=0$，即相变末端，不能作相变前提；`临-11`——(13.6) 抽样等效需遍历与自平均，有限域误差未估（$|D_i|^{-1/2}$ 量级未经推导）；`临-13`——$\partial D_i$ 上的配对状态未知，截断如何改变 $K$ 未定；`临-22`——(13.6) 失效（域不等价）时 $n$ 带域标号，阶梯与权重随之带域依赖，即阻尼率不统一（与环 27 同一缺口的两端）；`临-26`——配对算符化／概率化到节点质数化的实现次序、2 配对基准密度的物理归一、参考节点扩大化／距离关联与危机动力学的接口、DFT 四项分解未证（13.A）。
 
@@ -543,19 +545,19 @@ $$\text{抽样等效}:\ \{K(\tau_j)\}_{j\in D_i}\ \text{与}\ \{K(\tau_{j'})\}_{
 
 **前件**：环 12 已把配对写成算符并给模式权重；本环问的是“它如何在节点上实现”。**实现不是前提，而是结果**：先有配对算符化／概率化，后以节点质数化落地。平均化的是**固有时流速**，不是节点标签。
 
-$$\bar v_\tau(t)=\frac1{N_t}\sum_{i\in V_t}v_{\tau,i}(t),\qquad \delta v_{\tau,i}=v_{\tau,i}-\bar v_\tau \tag{13.A1}$$
+$$\bar v_\tau(t)=\frac1{N_t}\sum_{i\in V_t}v_{\tau,i}(t),\qquad \delta v_{\tau,i}=v_{\tau,i}-\bar v_\tau \qquad(\text{13.A1})$$
 
-$$\text{阶梯判据 (实现判据, 非谱定理)}:\ \forall i\in V_t,\ \exists n\in2\mathbb Z_{\ge1},\ \eta\ge0:\ \left|\frac{\delta v_{\tau,i}}{\bar v_\tau}-2\ln n\right|\le\eta \tag{13.A2}$$
+$$\text{阶梯判据 (实现判据, 非谱定理)}:\ \forall i\in V_t,\ \exists n\in2\mathbb Z_{\ge1},\ \eta\ge0:\ \left|\frac{\delta v_{\tau,i}}{\bar v_\tau}-2\ln n\right|\le\eta \qquad(\text{13.A2})$$
 
 (13.A2) 不写 $\operatorname{spec}$：有限比值集没有被证明的谱定理，$\eta$ 是**未定的分档半宽**（`临-26`）。它沿用 26.B2 的**间距判别**（不等距 vs 等距），但具体刻度取环 12 的 $2\ln n$；26.B2 的 $\{\log p\}$ 是 Euler 侧素数尺度，与 $2\ln n$ 是两套刻度，不能互相替换。判据只要求比值落在阶梯邻域，不把“节点等于质数”当本体断言——质数化是**配对算符实现后的节点侧读数**：节点在平均值附近的流速涨落按计数阶梯分档，不是配对得以发生的前提。
 
 **参考节点与和乐环**：
 
-$$\mathcal H_{\mathcal C}=\exp\!\left(i\oint_{\mathcal C}\omega\right),\qquad \prod_{e\in\mathcal C}r_e\ \text{为流速侧的绕环读数} \tag{13.A3}$$
+$$\mathcal H_{\mathcal C}=\exp\!\left(i\oint_{\mathcal C}\omega\right),\qquad \prod_{e\in\mathcal C}r_e\ \text{为流速侧的绕环读数} \qquad(\text{13.A3})$$
 
 取任意节点 $k$ 作参考，若相变等效原理 (13.3) 成立，则另一节点 $j$ 的相变描述可标为某一质数标签；这是条件命题：
 
-$$\text{若 (13.3) 成立, 则}\ \forall j,k\ \exists p\in\mathbb P:\ j\ \text{在参考}\ k\ \text{下带质数标签}\ p \tag{13.A4}$$
+$$\text{若 (13.3) 成立, 则}\ \forall j,k\ \exists p\in\mathbb P:\ j\ \text{在参考}\ k\ \text{下带质数标签}\ p \qquad(\text{13.A4})$$
 
 此处 $p$ 是质数标签，环 12 的 $n$ 是偶数通道序号（$n=2,4,6,\ldots$），两者不互换；13.A2 的谱阶梯用 $n$，Goldbach 配对供给用 $p,q$。在配对算符完成节点质数化实现后，“配对与参考节点无关”即**配对等效原理**；它由本条件命题派生，条件性也继承本命题，不另立最高原理。
 
@@ -563,7 +565,7 @@ $$\text{若 (13.3) 成立, 则}\ \forall j,k\ \exists p\in\mathbb P:\ j\ \text{�
 
 **配对供给（Goldbach 条件）**：若强 Goldbach 猜想成立（任一大于 2 的偶数为两素数之和），则任一偶数配对名额可由一对质数化节点、或一对**孤狼节点**（不在任何配对域集合 $D_i$ 内的节点）承担；质数化节点的相容性由素数分解给出，故配对能相容并进入环 15 的渗流连通。Goldbach 按外部假设使用；此条在假设下成立，不把猜想写成已证定理。
 
-$$\text{Goldbach}\ \rightarrow\ \text{偶数配对名额}=p+q\quad(p,q\ \text{为质数化或孤狼节点}) \tag{13.A5}$$
+$$\text{Goldbach}\ \rightarrow\ \text{偶数配对名额}=p+q\quad(p,q\ \text{为质数化或孤狼节点}) \qquad(\text{13.A5})$$
 
 **DFT 的复合读法（结构定义，不是已证等式）**：电子是关系性实在，配对是局域配对密度的凝聚。以 2 配对为基准定义密度：$\rho_{\rm pair}^{(2)}(i)=p_{\rm pair}^{(2)}(i)/\sum_{j\in D_i}p_{\rm pair}^{(2)}(j)$，高通道按 $\rho_{\rm pair}^{(n)}=\frac{2}{n}\rho_{\rm pair}^{(2)}$ 降权。DFT 读作四项之和：
 
@@ -571,7 +573,7 @@ $$\mathrm{DFT}\;\equiv\;
 \underbrace{\{\zeta(-n)=0\}_{n\in2\mathbb Z_{\ge1}}}_{\text{平凡零点形式配对}}
 +\underbrace{\text{危机下的配对算符}}_{\text{环 19 (19.2)}}
 +\underbrace{\rho_{\rm pair}^{(2)}}_{\text{2 配对基准}}
-+\underbrace{\text{参考节点扩大化}+\text{距离关联}}_{\text{环 17/22, 危机动力学}} \tag{13.A6}$$
++\underbrace{\text{参考节点扩大化}+\text{距离关联}}_{\text{环 17/22, 危机动力学}} \qquad(\text{13.A6})$$
 
 四项依次落在环 12 的形式核、环 19 的危机条件、环 13／15 的 2 配对基准密度、环 17／22 的扩大化与 $c_{ij}$ 距离关联。等号是**结构分解**，不是已证等式；四项的数学接口尚未写出，DFT 在均匀弱耦合单带极限的还原仍是条件命题（`链外-D`、`临-26`）。
 
@@ -579,7 +581,7 @@ $$\mathrm{DFT}\;\equiv\;
 
 **后件**：节点侧有了“配对算符如何实现”的判据，环 14 的 $K$ 阶梯不再只是数论输入；环 15 的配对供给多了一条 Goldbach 条件路径；DFT 被定位为“形式配对＋危机算符＋2 基准密度＋参考节点扩大化／距离关联”的复合读法，而不是独立的电子对实体。
 
-**状态**：(13.A1)【定义】；(13.A2)【构造】；(13.A3)【几何严格＋构造】；(13.A4)【条件命题】；(13.A5)【条件命题】（Goldbach 按外部假设使用）；(13.A6)【构造】——结构分解，等式未证。
+**状态**：(13.A1)定义；(13.A2)构造；(13.A3)几何严格＋构造；(13.A4)条件命题；(13.A5)条件命题（Goldbach 按外部假设使用）；(13.A6)构造——结构分解，等式未证。
 
 **缺口**：`临-26`——配对算符化／概率化到节点质数化的实现次序未证；平凡零点作形式核的物理同一未证；2 配对基准密度的物理归一未证；参考节点扩大化／距离关联与危机动力学的接口未写；DFT 四项分解不是已证等式；`临-5`——高通道 $n\ge4$ 的态—算子映射与权重归一；`链外-D`——DFT／能带与 DOS 的载体；`G22`——自守侧的表示论证明。
 
@@ -591,23 +593,23 @@ $$\mathrm{DFT}\;\equiv\;
 
 **坐标的选择**（三种时间量的区分见环 5）：前夜 $K$ 只能以**节点固有时** $\tau_i$ 为坐标；跨节点的公共读数不是前提，是产物（(14.0b) 属环 22）。
 
-$$(\text{a})\ \ K_i\ \text{以}\ \tau_i\ \text{为坐标（节点自己的）；参考节点}\ i\ \text{的选择是规范选择——不同的}\ i\ \text{给出不同的}\ K_i\ \text{，域间不可比} \tag{14.0a}$$
+$$(\text{a})\ \ K_i\ \text{以}\ \tau_i\ \text{为坐标（节点自己的）；参考节点}\ i\ \text{的选择是规范选择——不同的}\ i\ \text{给出不同的}\ K_i\ \text{，域间不可比} \qquad(\text{14.0a})$$
 
-$$(\text{b})\ \ \ell_{ij}=0\ \wedge\ t_{0,i}=t_{0,j}\ \rightarrow\ \mathcal H_{ij}=0\ \rightarrow\ \tau_i=\tau_j\ \ (\text{两积分相等，不是新的时间对象；(22.4) 判其不可达}) \tag{14.0b}$$
+$$(\text{b})\ \ \ell_{ij}=0\ \wedge\ t_{0,i}=t_{0,j}\ \rightarrow\ \mathcal H_{ij}=0\ \rightarrow\ \tau_i=\tau_j\ \ (\text{两积分相等，不是新的时间对象；(22.4) 判其不可达}) \qquad(\text{14.0b})$$
 
-$$(\text{c})\ \ \text{坐标时}\ t\ \text{不直接作}\ K\ \text{的坐标，只经}\ d\tau_i=v_{\tau,i}\,dt\ \text{进入} \tag{14.0c}$$
+$$(\text{c})\ \ \text{坐标时}\ t\ \text{不直接作}\ K\ \text{的坐标，只经}\ d\tau_i=v_{\tau,i}\,dt\ \text{进入} \qquad(\text{14.0c})$$
 
 本环只用 (14.0a) 的**节点自己的**坐标；(14.0b) 是相变的产物、由环 21 与环 22 给，**不作本环前提**——故不构成循环。
 
-$$K(\tau_i)=-\sum_n\frac{e^{i\Phi_{n,i}}}{\rho_n},\qquad \Phi_{n,i}=\gamma_n\tau_i,\quad \tau_i=\int_{t_0}^{t}v_{\tau,i}\,dt' \tag{14.1}$$
+$$K(\tau_i)=-\sum_n\frac{e^{i\Phi_{n,i}}}{\rho_n},\qquad \Phi_{n,i}=\gamma_n\tau_i,\quad \tau_i=\int_{t_0}^{t}v_{\tau,i}\,dt' \qquad(\text{14.1})$$
 
-$$K(\tau_i)-K(\tau_j)=-\sum_n\frac{e^{i\Phi_{n,j}}\bigl(e^{i\gamma_n\mathcal H_{ij}}-1\bigr)}{\rho_n} \tag{14.2}$$
+$$K(\tau_i)-K(\tau_j)=-\sum_n\frac{e^{i\Phi_{n,j}}\bigl(e^{i\gamma_n\mathcal H_{ij}}-1\bigr)}{\rho_n} \qquad(\text{14.2})$$
 
-$$\mathcal H_{ij}=c_{ij}\ (\text{逐对常数})\ \rightarrow\ K(\tau_i)=-\sum_n\frac{e^{i\gamma_n(\tau_j+c_{ij})}}{\rho_n}=K(\tau_j+c_{ij}) \tag{14.3}$$
+$$\mathcal H_{ij}=c_{ij}\ (\text{逐对常数})\ \rightarrow\ K(\tau_i)=-\sum_n\frac{e^{i\gamma_n(\tau_j+c_{ij})}}{\rho_n}=K(\tau_j+c_{ij}) \qquad(\text{14.3})$$
 
 **注（代数事实）**：若 $c_{ij}$ 对所有对统一为同一个 $c$，且域内 $\ge3$ 点，则由 $\tau_i-\tau_j=c$ 与 $\tau_j-\tau_k=c$ 得 $\tau_i-\tau_k=2c$，而按统一性又须 $=c$，故 $c=0$。**统一常数只在两点域非平凡**；一般情形是逐对各异的 $c_{ij}$。
 
-$$\rho_n=\tfrac12+i\gamma_n \tag{14.4}$$
+$$\rho_n=\tfrac12+i\gamma_n \qquad(\text{14.4})$$
 
 | $n$ | $\gamma_n$ | $\gamma_n/\gamma_1$ | $\gamma_n/\gamma_{n-1}$ | 环 12 幅度梯 $2/n$ |
 |:---|:---|:---|:---|:---|
@@ -625,7 +627,7 @@ $$\rho_n=\tfrac12+i\gamma_n \tag{14.4}$$
 
 **后件**：一个域内自洽、域间不可比的记忆对象；$K$ 的规范依赖在此确立，环 22 的公有化确立的是**共同斜率**，不是共同截距。
 
-**状态**：(14.0a)【构造识别】；(14.0b)【条件严格】（以 $\mathcal H=0$ 可达为条件）；(14.0c)【定义澄清】；(14.1)(14.2)【构造】；(14.3)【严格】；(14.4) 值【标准数学】。
+**状态**：(14.0a)构造识别；(14.0b)条件严格（以 $\mathcal H=0$ 可达为条件）；(14.0c)定义澄清；(14.1)(14.2)构造；(14.3)严格；(14.4) 值。
 
 **缺口**：`M9`；`审-9`——(14.3) 曾以"统一常数"为前提，该前提在 $\ge3$ 点域内只可能取 $0$（自相矛盾），已改为逐对 $c_{ij}$，本环状态不降；`临-15`——(14.0a) 的节点对应无更底层依据（"参考点＝节点时钟"是构造识别而非推演），若拒认则整环失效。**工作台进展**：`超导第一性研究/03_推导工作台/环14_临15_节点时钟坐标的排除性论证.md` 给排除性依据——全局坐标 $K_i=K$ 会使读数恒等（与 (13.5) 及 `临-12` 逐模相因子矛盾，除非全对 $c_{ij}=0$ 不可达），节点固有时坐标保留标签且可重构（$\tau_i=\tau_{i_0}+\mathcal H_{i_0i}$）；但"节点＝独立差异模式支撑"本身仍属残余公设，不冒充推演；本条不闭合；`临-12`——$K$ 的零点依赖 $t_0$（**工作台进展**：显式换元 $\tau_i'=\tau_i-\Delta_i$ 给 (14.1) 与 (14.2) 逐模相因子 $e^{-i\gamma_n\Delta}$，读数层非 $t_0$-不变；判据层／幅度谱／时差相关量零点无关；(13.2) 必要规范固定已定量；$\Delta_i$ 材料值仍缺，不闭合）；`临-14`——(14.3) 的冻结前提能否在前夜成立。**工作台进展**：由 $\dot{\mathcal H}_{ij}=v_{\tau,i}-v_{\tau,j}$ 得全对冻结 ⇔ 流速场全域公有化（补 (22.3) 反向，充要）；冻结关系是等价关系、连通分量给部分冻结；三态分类（涨落／冻结未齐 $c_{ij}=a_i-a_j$／全齐不可达）与 $\dot c_{ij}$ 可证伪判据已给；前夜实际场状态仍外生，不闭合；`M1`——$\gamma_n$ 的物理解释未证。
 
@@ -645,9 +647,9 @@ $$\rho_n=\tfrac12+i\gamma_n \tag{14.4}$$
 
 **前件**：环 14 已给 $K$ 的形式（$\zeta$ 侧），但没说这个核在物理上是什么。
 
-$$V_{\rm eff}(\omega)=|g_q|^2D_0(\omega),\qquad V_{\rm eff}(t)=-i\theta(t)\big\langle[\hat\phi(t),\hat\phi(0)]\big\rangle \tag{14.A1}$$
+$$V_{\rm eff}(\omega)=|g_q|^2D_0(\omega),\qquad V_{\rm eff}(t)=-i\theta(t)\big\langle[\hat\phi(t),\hat\phi(0)]\big\rangle \qquad(\text{14.A1})$$
 
-$$\text{响应}(t)=\int_0^{t}K(t-t')\,x(t')\,dt' \tag{14.A2}$$
+$$\text{响应}(t)=\int_0^{t}K(t-t')\,x(t')\,dt' \qquad(\text{14.A2})$$
 
 **依据**：(14.A1) 是声子介导的推迟作用（$D_0$ 为声子传播子，$\hat\phi$ 为格点位移场），(14.A2) 是记忆核的卷积定义。二者的时域结构相同：**推迟、带极点、带相位延迟**。物理读法——第一个电子把格点位移场推离平衡，第二个电子感受的是**该场在寿命内尚未弛豫的残余响应**。
 
@@ -672,11 +674,11 @@ $$\text{响应}(t)=\int_0^{t}K(t-t')\,x(t')\,dt' \tag{14.A2}$$
 
 > **注记（`审-15`，2026-11-22）**：工作台 `超导第一性研究/03_推导工作台/环14A_审15_对数与幂律的刻度相容性.md` 判定"刻度冲突"主要是**坐标混用**：幂律谱 $E_n=E_1n^p$ 的对数步长统一为 $\Delta\ln E_n=p\ln(1+1/n)=p/n+O(n^{-2})$（(15.1)，Lean 证）；CQM (12.3) 是 $p=2$，2D 弯曲声子（$\omega=\alpha q^2$、等距 $q$ 格点）也是 $p=2$ ⇒ **同一对数坐标下步长相同**；3D 线性声子 $p=1$ 给 $1/n$，差一个因子 2 属维度/色散差异（外部）。本轮把"同刻度未证"细化为：对数步长层同形已证、态密度层不同（CQM 计独立差异模式＝参与比，非波矢态）；粗化 $\mathcal H\to\tau$ 的**结构**由参考节点规范 (14.0a)＋参与比 (`临-21`)＋熵 $S=\ln\Gamma$ 拼出（场公有化条件见 `临-14`），动力学与归一外生。只处理幅度阶梯 $2\ln n$，不碰 $\gamma_n$（`临-8` no-go 不动）。本条不闭合。
 
-**提升关系（【构造】）**：BCS 的延迟配对是 CQM 的一个极限图像，不是骨架。CQM 把"电子通过晶格极化云产生推迟吸引"提升为更普遍的**差异-记忆核机制**：$K(t)$ 是差异在时间中的**总效应**，声子传播子只是 $K$ 在弱耦合、单带、声子介导极限下的一种核；相变后锚核把同一谱阶梯与斜率在全局共享（等高不等位；单一平台另需 $c_{ij}=0$），$K$ 取质数／RH 形式时给稳定性判据。提升不证明 BCS，退化也不证明提升；两者都由 `M1`–`M4`、`临-8`、`审-15` 卡住。
+**提升关系（构造）**：BCS 的延迟配对是 CQM 的一个极限图像，不是骨架。CQM 把"电子通过晶格极化云产生推迟吸引"提升为更普遍的**差异-记忆核机制**：$K(t)$ 是差异在时间中的**总效应**，声子传播子只是 $K$ 在弱耦合、单带、声子介导极限下的一种核；相变后锚核把同一谱阶梯与斜率在全局共享（等高不等位；单一平台另需 $c_{ij}=0$），$K$ 取质数／RH 形式时给稳定性判据。提升不证明 BCS，退化也不证明提升；两者都由 `M1`–`M4`、`临-8`、`审-15` 卡住。
 
 **与宏观记忆效应分层（勿混）**：(14.A1) 是**微观**核——配对寿命（$\sim10^{-13}$ s）内的推迟响应；宏观记忆效应（亚稳占据、数小时滞留、淬火/退火切换）是**吸引子占据**层，尺度差九个量级，二者不是同一层。宏观层见 25.A 的 (25.A3)(25.A4)。
 
-**状态**：(14.A1)(14.A2)【外部·标准物理】；同形判定【构造】；刻度判定【未推】。
+**状态**：(14.A1)(14.A2)；同形判定构造；刻度判定未推。
 
 **缺口**：`审-15`——刻度不一致（对数 vs 幂律）与粗化步骤缺失。**工作台进展**：刻度冲突归为坐标混用（同一对数坐标下 CQM 与 2D 弯曲声子同为 $p=2$ 步长、3D 为 $p=1$）；粗化结构（参考节点规范＋参与比计数＋熵对数）已给；同形限于对数步长层、态密度层不同，精确退化仍受阻于序列差异与外生归一，本条不闭合；`M1`——$\gamma_n$ 的物理解释未证；`临-8`——物理 $K$ 与 (26.2) 右端的焊接；工作台已判定**不可焊接（强 no-go）**，$\zeta$ 形式只能作规范读出（见环 26 缺口行）。
 
@@ -690,9 +692,9 @@ $$\text{响应}(t)=\int_0^{t}K(t-t')\,x(t')\,dt' \tag{14.A2}$$
 
 **前件**：环 14 的记忆核已在跑，但"配对成片"是另一件事——连通要看占据比例跨过阈值。
 
-$$p_{\rm pair}(T)=\Pr\bigl[\sigma_\ell(T)>\sigma_c\bigr],\qquad p_{\rm sync}=p_{\rm pair}^{\,t},\qquad p_{\rm sync}=p_c \tag{15.1}$$
+$$p_{\rm pair}(T)=\Pr\bigl[\sigma_\ell(T)>\sigma_c\bigr],\qquad p_{\rm sync}=p_{\rm pair}^{\,t},\qquad p_{\rm sync}=p_c \qquad(\text{15.1})$$
 
-$$\text{2D 方格键 } p_c=1/2,\quad \text{3D 简立方 } p_c\approx0.249,\quad \text{2D 座 } p_c=0.592746 \tag{15.2}$$
+$$\text{2D 方格键 } p_c=1/2,\quad \text{3D 简立方 } p_c\approx0.249,\quad \text{2D 座 } p_c=0.592746 \qquad(\text{15.2})$$
 
 **依据**：$m_C>0$ 使条件成左尾事件：$T$ 降 → $\sigma_\ell$ 升 → 左尾变肥 → 概率单调升，饱和于 $1/2$。
 
@@ -702,10 +704,10 @@ $$\text{2D 方格键 } p_c=1/2,\quad \text{3D 简立方 } p_c\approx0.249,\quad 
 
 | 层 | 量 | 判什么 | 刻度 | 状态 |
 |:---|:---|:---|:---|:---|
-| A 共时层（点／时） | $p_{\rm pair}(\mathbf r,t)=\Pr[\sigma_\ell(\mathbf r,t)>\sigma_c]$ | 局域配对的**概率涨落** | $a$（格点邻域） | 【构造】（(15.1)） |
-| B 区域层（域） | $n_{\rm pair}(\mathbf r)=p_{\rm pair}(\mathbf r)\,n_{\rm site}$，$p(\mathbf r)$ | 配对**密度场** | $n_{\rm eff}$ | 【构造】 |
-| C 连通层（区域／全局） | $p_{\rm sync}=\langle p\rangle$ 对 $p_c$ | **连通性**判定 | $L^2$ | 【构造】（(15.2)、DM.12） |
-| D 质变 | $\Upsilon(T_c)=\Upsilon_c$ | 相变本身 | 体相 | 【目标】 |
+| A 共时层（点／时） | $p_{\rm pair}(\mathbf r,t)=\Pr[\sigma_\ell(\mathbf r,t)>\sigma_c]$ | 局域配对的**概率涨落** | $a$（格点邻域） | 构造（(15.1)） |
+| B 区域层（域） | $n_{\rm pair}(\mathbf r)=p_{\rm pair}(\mathbf r)\,n_{\rm site}$，$p(\mathbf r)$ | 配对**密度场** | $n_{\rm eff}$ | 构造 |
+| C 连通层（区域／全局） | $p_{\rm sync}=\langle p\rangle$ 对 $p_c$ | **连通性**判定 | $L^2$ | 构造（(15.2)、DM.12） |
+| D 质变 | $\Upsilon(T_c)=\Upsilon_c$ | 相变本身 | 体相 | 目标 |
 
 危机在层 A 上是**涨落幅度**：差异越累积、扩大越逼近 $\dot M_t=0$，$\sigma_\ell$ 越肥，$p_{\rm pair}$ 越高——危机深则配对概率高，同一时刻成立，不是先后。层 B→C 的换算由连通渗流完成，$p^t$ 的指数 $t$ 即这一粗粒化的指数，未定。
 
@@ -715,7 +717,7 @@ $$\text{2D 方格键 } p_c=1/2,\quad \text{3D 简立方 } p_c\approx0.249,\quad 
 
 **质变的显现**：相变落在固有时流速的全局一致（$\ell_e=0$、全对等速）上，显现为电磁的——$\Upsilon$ 定出 $\lambda_L$、穿透深度与 $H_{c2}$，伴随 Meissner 排斥。缺电磁响应一端（`链外-B`）时，只能给"$\Upsilon$ 塌"，给不出"超导是什么样"。
 
-**状态**：【构造】。
+**状态**：构造。
 
 **缺口**：`M8`（$p_{\rm sync}=p_c$ 与 $T_c$ 的等价性未证）——工作台 `超导第一性研究/03_推导工作台/环19_相位自由能与渗流刚度.md` 已把该等价性降为“$p_c$ 必要＋上界 $T_c\le\min\{T_{\rm BKT}^{\rm pure},T_{\rm pair}(p_c)\}$＋相界方程 $p_{\rm pair}(T)=p_*(T)$”，但因子化与渗流指数 $t_\Upsilon\approx1.3$ 仍属构造；工作台 `超导第一性研究/03_推导工作台/环19_M8相界斜率.md` 进一步从相界方程推得可微后果：$T_c\propto(p_{\rm pair}-p_c)^{t_\Upsilon}$、对数斜率 $t_\Upsilon$、绝对斜率 $\propto(p_{\rm pair}-p_c)^{t_\Upsilon-1}\to0$，与 Uemura 值律互补且不含 $\Upsilon_0$，故本条**不闭合**；`审-4`——饱和 $1/2$ 的量是 $p_{\rm loop}$（激活边比例），与本式 $p_{\rm pair}$（配对格点比例）口径不同，分别对应键渗流 $1/2$ 与座渗流 $0.592746$，**不可互换**；环 19 进一步指出座→键诱导相关，不能写成 $p_{\rm pair}^2$；工作台 `超导第一性研究/03_推导工作台/环15_座键口径.md` 已给定量判定：诱导键共点协方差 $p^3(1-p)>0$，正确阈值是座阈值 $p_c^{\rm site}=0.592746$（诱导键占比 $0.351348$），误用 $p^2\ge1/2$ 会把阈值抬到 $0.707107$（相对误差 $19.29\%$）；并据此回改环 19／目标区的 $\Phi$ 阈值为座阈值。本条**不闭合**（$p_{\rm loop}$ 键动力学与推 6 待重验）；指数 $t$ 未定（层 B→C 的粗粒化指数），且**不是**环 19 的刚度指数 $t_\Upsilon$；层 A→B 在非均匀样品上须按 $\mu_t$、$\mathcal D$ 加权，简单平均会偏置 $p(\mathbf r)$（`临-11`、`临-24`）；**有限尺寸标度未扣**——$p_c=1/2$ 是无限体积的值，有限样品把转变抹开到 $\Delta p\sim L^{-1/\nu}$，2D 时 $\nu=4/3$ 故 $\Delta p\sim L^{-3/4}$（$L=100$ 给 $\Delta p\approx0.03$，$L=1000$ 给 $\approx0.0056$）；把抹开读成"新的 $p_c$"即属把有限尺寸效应误读为阈值移动的错误；**符号未对齐**——(4.1) 给"$T$ 升 ⇒ 方差升"，本节又把阈值写成左尾事件（$T$ 降 ⇒ 左尾变肥 ⇒ $p$ 升），两处方向必须对齐，否则"温度升高对相变是好是坏"无法判定（`审-3`＋`审-10` 合并处）。**第 140 轮（R-149，形状敏感度定量）**：R148 判"$p_{\rm pair}$ 完全依赖分布族"，本轮量化后发现该判断在**阈值处不成立**。Cantelli 不等式（无分布假设，Lean `cantelli`）给 $\Pr[z\ge k\sqrt v]\le1/(1+k^2)$，钉住形状的天花板（界很松，因子 $10^4$）。同 $(\mu,\sigma^2)$ 的四种分布：$r=2$（$p\approx0.035$，右尾）处 $p_{\rm pair}$ 相对离散 $28.2\%$；但在 $p_c=0.592746$ 处反解，对应 $r\approx0.82<1$（**左尾**），四种分布要求的 $\sigma_c$ 只差 $0.4\%$–$1.5\%$——与 $p_c$ 的 $1\%$ 精度同量级，**边缘而非决定性**。原因：右尾由重尾控制、对偏度极敏感；左尾被"方差固定"钉住。**判定**：阈值判据**不必**引入分布族（修正 R148）；若链用低 $p$ 区（赝能隙 $p\sim0.03$），则必须给分布族。`审-4` 不降级，只加"阈值处敏感度 $1.5\%$／右尾 $28\%$"的定量注记（不设新编号）；状态栏未变动。依据：`超导第一性研究/03_推导工作台/环15_pair概率的形状依赖与阈值敏感度.md`、Lean `PairProbabilityBound.lean`（2 条，退出码 0）、`04_计算验证/环15_pair概率的形状依赖.py`。**第 141 轮补（R-150）**：R149 的"阈值处值敏感 1.5%"不能推广到导数——固定同一交点反解阈值后，$\partial_Tp_{\rm pair}$ 相对正态变 $59.8\%$–$69.7\%$、修正因子 $r$ 离散 $10.35\%$、严格斜率离散 $48.7\%$（O'Neill 2014 峰度→$DF_n$ 通道）。故 `审-4` 的**阈值位置判据仍不降级**，但**相界斜率需分布族（至少峰度 $\kappa$）为显式输入**（新增注记、不改编号）。
 > **注记（第 145 轮，R-154；上式不改，仅登记 $\sigma_c$ 口径判定）**：工作台 `超导第一性研究/03_推导工作台/环15_sigma_c口径的链内判定与两个方差的分离.md` 判定——相对口径 $\sigma_c^2=\rho V$ 给 $dp_{\rm pair}/dT=0$、渗流交点无唯一 $T_*$，否证；链内只剩绝对口径，反解 $\sigma_c^2=x_\ast Z/n_{\rm cell}$（$x_\ast=\bar F_\nu^{-1}(p_c^{1/t})$，$\nu=9,p_c$ 给 $x_\ast=7.4271$、$\sigma_c^2/Z=0.8252$），$Z,n_{\rm cell},t$ 外生。$V_{\rm coh}=Zw(T)$（系综矩，随升温减）与 $s^2=\operatorname{Var}(\ell)$（样本方差，随升温增）为不同随机变量，$L\ell=0$、$\tilde AB=0\Rightarrow\partial p/\partial s=0$。编号与状态不变。
@@ -732,7 +734,7 @@ $$\text{2D 方格键 } p_c=1/2,\quad \text{3D 简立方 } p_c\approx0.249,\quad 
 
 **前件**：环 15 的 $p_c$ 是全局阈值，但材料里同时有多个可扩的域（环 13）；谁先扩、扩多少，需要分配规则。
 
-$$\sum_{k=1}^{K}n_k\le n_{\rm eff},\qquad n_{\rm eff}\sim\left(\frac{\xi}{a}\right)^2,\qquad \text{均衡}:\ \frac{\partial\lambda_k}{\partial n_k}=\mu\quad\forall k\ (\text{活跃域}) \tag{16.1}$$
+$$\sum_{k=1}^{K}n_k\le n_{\rm eff},\qquad n_{\rm eff}\sim\left(\frac{\xi}{a}\right)^2,\qquad \text{均衡}:\ \frac{\partial\lambda_k}{\partial n_k}=\mu\quad\forall k\ (\text{活跃域}) \qquad(\text{16.1})$$
 
 | $\partial\lambda_k/\partial n_k$ | dome 段 |
 |:---|:---|
@@ -744,7 +746,7 @@ $$\sum_{k=1}^{K}n_k\le n_{\rm eff},\qquad n_{\rm eff}\sim\left(\frac{\xi}{a}\rig
 
 **后件**：$\lambda_k$ 的边际条件，以及"电子总量有限"这一约束——环 18 的资源上限就是它。
 
-**状态**：(16.1)【标准数学＋构造】，约束本身为【构造】。
+**状态**：(16.1)标准数学＋构造，约束本身为构造。
 
 **缺口**：`临-2`——$\lambda_k(n_k)$ 的显式未定，故 (16.1) 的符号不可算；`临-3`——$N(0)$ 与 $n$ 的显式关系；`临-21`——$n_{\rm eff}$ 只有量纲估计 $(\xi/a)^2$，其**定义式**（取相干长度、能窗宽度、还是费米面壳层）未定，直接决定容量上限与 $T_c$ 的绝对值。**工作台进展**：`超导第一性研究/03_推导工作台/环16_临21_有效点数的参与比.md` 把 $n_{\rm eff}$ 归约为参与比泛函 $1/\sum_i p_i^2$，证得 $1\le n_{\rm eff}\le|\mathrm{supp}\,p|$（等权饱和）、细分不减、筛选可减；三候选是不同筛选、无一般序，权重选择与材料归一外生；$\pi(\xi/a)^2$ 只是二维空间等权截止的读数。泛函形式与结构界已钉，材料值仍缺，本条不闭合；`链外-D`（需 $N(E)$ 才能给 $\lambda(n)$）。
 
@@ -752,15 +754,15 @@ $$\sum_{k=1}^{K}n_k\le n_{\rm eff},\qquad n_{\rm eff}\sim\left(\frac{\xi}{a}\rig
 
 **补充：$\lambda_k(n_k)$ 的两个候选**（(16.1) 的左端需要一个显式，否则"边际收益"的符号无法判）：
 
-$$\lambda_k^{(1)}(n_k)=\lambda_\infty\Bigl(1-e^{-n_k/n_0}\Bigr)\qquad(\text{饱和型，边际递减}) \tag{16.A1}$$
+$$\lambda_k^{(1)}(n_k)=\lambda_\infty\Bigl(1-e^{-n_k/n_0}\Bigr)\qquad(\text{饱和型，边际递减}) \qquad(\text{16.A1})$$
 
-$$\lambda_k^{(2)}(n_k)=\lambda_0\,n_k^{\beta},\quad 0<\beta<1\qquad(\text{幂律型，边际递减}) \tag{16.A2}$$
+$$\lambda_k^{(2)}(n_k)=\lambda_0\,n_k^{\beta},\quad 0<\beta<1\qquad(\text{幂律型，边际递减}) \qquad(\text{16.A2})$$
 
 **判定**：两式都递减 ⇒ 落在 dome 的**下降支**；上升支要么 $\beta<0$，要么前因子随 $n$ 增（即强耦合区的另一支）。取哪一个**决定 dome 的形状**，这一点现在**没有第一性依据**（`临-2`）。
 
 > **注记（`临-2`，2026-11-22）**：工作台 `超导第一性研究/03_推导工作台/环16_临2_等边际与dome两支的凹性判据.md` 补齐 (16.1) 等边际的充分性与唯一性：令离散边际 $m(n)=\lambda(n+1)-\lambda(n)$，则 $m$ 严格反单调（凹 $\lambda$）⇒ 等边际点唯一、单步转移增益 $m(i)-m(j-1)>0$、均等分配为唯一全局最大（多域共存、下降支）；$m$ 严格递增（凸 $\lambda$）⇒ 增益反向、均等为最小、最大在角点（单域主导、上升支）。饱和型 (16.A1) 的 $m^{(1)}=\lambda_\infty(1-e^{-1/n_0})e^{-n/n_0}$ 严格反单调（Lean 证）。故**支由凹性判定、函数族选择仍外生**；(16.A1)(16.A2) 都凹故同在下降支，与上方判定一致。dome 顶点只是凹性切换的结构标志，影子价格 $\mu$ 只给单调方向。本条不闭合。
 
-**状态**：【构造】。
+**状态**：构造。
 
 **缺口**：`临-2`（$\lambda(n)$ 的显式与符号；**工作台进展**：支由凹性判定——凹⇒下降支内点唯一、凸⇒上升支角点；等边际充分性与唯一性已补、饱和型边际闭式已证；函数族与参数外生，不闭合）、`临-3`（$N(0)$ 与 $n$ 的关系）、`链外-D`（需 $N(E)$ 才能给 $\lambda(n)$）。
 
@@ -770,15 +772,15 @@ $$\lambda_k^{(2)}(n_k)=\lambda_0\,n_k^{\beta},\quad 0<\beta<1\qquad(\text{幂律
 
 **前件**：环 16 的分域竞争 + 环 15 的 $p$；被点亮的比例随时间上升。
 
-$$p_{\rm sync}(t)=p\bigl(\sigma_\ell(t)\bigr),\qquad N_t=p_{\rm sync}(t)\,N_{\rm eff},\qquad M_t=\binom{N_t}{2},\qquad \dot M_t=(N_t-1)N_{\rm eff}\,\dot p_{\rm sync} \tag{17.1}$$
+$$p_{\rm sync}(t)=p\bigl(\sigma_\ell(t)\bigr),\qquad N_t=p_{\rm sync}(t)\,N_{\rm eff},\qquad M_t=\binom{N_t}{2},\qquad \dot M_t=(N_t-1)N_{\rm eff}\,\dot p_{\rm sync} \qquad(\text{17.1})$$
 
-$$\boxed{\dot{\mathcal D}=\underbrace{\mathcal B}_{\text{生产}-\text{平均}}+\underbrace{\frac{\dot M_t}{M_t}\bigl(\mathcal D_{\rm new}-\mathcal D\bigr)}_{\text{扩大}},\qquad \mathcal B=\mathcal B^+-\mathcal B^-} \tag{17.2}$$
+$$\boxed{\dot{\mathcal D}=\underbrace{\mathcal B}_{\text{生产}-\text{平均}}+\underbrace{\frac{\dot M_t}{M_t}\bigl(\mathcal D_{\rm new}-\mathcal D\bigr)}_{\text{扩大}},\qquad \mathcal B=\mathcal B^+-\mathcal B^-} \qquad(\text{17.2})$$
 
 **依据**：哲学 §2.2 的扩大化即激活比例上升；生产／平均来自环 7 的 $\dot{\mathcal H}_{ij}$（(6.6)(6.7)），扩大来自新节点对进入（$M_t$ 随 $p_{\rm sync}$ 增长）。这是 (17.2) 作为 $\Phi$ 的**候选结构**：$\Phi$ 不再是一个未分解的标量函数，而是 $\mathcal B^+$、$\mathcal B^-$、$\dot M_t(\mathcal D_{\rm new}-\mathcal D)$ 三个通道。
 
 **后件**：扩大的运动方程（形式已分解、系数未定）；有速度，就必然撞上限。
 
-**状态**：(17.1)【构造】；(17.2)【构造】（三项结构【严格】，$p_{\rm sync}(t)$ 与 $\mathcal D_{\rm new}$ 的显式未定）。
+**状态**：(17.1)构造；(17.2)构造（三项结构严格，$p_{\rm sync}(t)$ 与 $\mathcal D_{\rm new}$ 的显式未定）。
 
 **缺口**：`审-6`——环 15 给 $p_{\rm pair}(T)$（降温路径），本环要 $p(t)$（体系自身扩大），符号相同、物理不同；`临-2`（生产项需 $\lambda_k(n_k)$）；`临-24`（$\mathcal D$ 的归一与 $K$ 接口）；`临-25`——$\mathcal D_{\rm new}$ 与 $\dot M_t$ 无独立动力学，三项符号不可算。
 
@@ -798,8 +800,8 @@ $$\boxed{\dot{\mathcal D}=\underbrace{\mathcal B}_{\text{生产}-\text{平均}}+
 
 | 上限 | 来源 | 作用域 | 状态 |
 |:---|:---|:---|:---|
-| 几何上限 | 键渗流 $p_c=1/2$（自对偶精确） | 仅 2D | 【严格】 |
-| 资源上限 | $\sum_k n_k\le n_{\rm eff}$ 被分完 | 全维度 | 【构造】 |
+| 几何上限 | 键渗流 $p_c=1/2$（自对偶精确） | 仅 2D | 严格 |
+| 资源上限 | $\sum_k n_k\le n_{\rm eff}$ 被分完 | 全维度 | 构造 |
 
 **依据**：几何上限是 2D 自对偶结果（(15.2)）；资源上限是 (16.1) 的约束本身。
 
@@ -807,7 +809,7 @@ $$\boxed{\dot{\mathcal D}=\underbrace{\mathcal B}_{\text{生产}-\text{平均}}+
 
 **后件**：终止条件，环 19 的危机由此成立。
 
-**状态**：几何上限【严格】；资源上限【构造】。
+**状态**：几何上限严格；资源上限构造。
 
 **缺口**：`审-5`——两个上限被混用；`临-3`——资源上限的载体 $N(0)$ 与 $n$ 的关系未给。
 
@@ -821,9 +823,9 @@ $$\boxed{\dot{\mathcal D}=\underbrace{\mathcal B}_{\text{生产}-\text{平均}}+
 
 **前件**：环 18 的终止——扩大撞上限，但相变本身不是"扩到满"的同义词。
 
-$$\underbrace{1\to\cdots\to 18}_{\text{已推}}\ \Big|\ \text{断}\ \Big|\ \underbrace{\cdots}_{\text{目标形式}} \tag{19.1}$$
+$$\underbrace{1\to\cdots\to 18}_{\text{已推}}\ \Big|\ \text{断}\ \Big|\ \underbrace{\cdots}_{\text{目标形式}} \qquad(\text{19.1})$$
 
-$$\text{危机}\ \equiv\ \{\mathcal V_{\bar v}>0\}\ \cap\ \{\dot M_t=0\}\ \cap\ \{\mathcal B\ge0\} \tag{19.2}$$
+$$\text{危机}\ \equiv\ \{\mathcal V_{\bar v}>0\}\ \cap\ \{\dot M_t=0\}\ \cap\ \{\mathcal B\ge0\} \qquad(\text{19.2})$$
 
 > **四步口径注记（用户授权修正，2026-11-22）**：四步链条＝①**差异化**（$\mathcal B^+$ 生产、差异产生）→②**扩大化**（$\dot M_t>0$、新节点对进入）→③**平均化**（$\mathcal B^-$ 压过 $\mathcal B^+$、差异收窄）→④**危机化**。④的内容是**平均量／平均线持续下降**（平均侧 $\bar v_\tau$ 降）。**因果位置**：增长率追不上平均化率（扩大／差异生产的增长率低于平均化率，净增长率为负）即"变负"，它是③平均化的**驱动力**、不是独立第五步；**变负经过③平均化（差异收窄）与④平均量下降（危机化）两个阶段，危机化是后一阶段**——不是"平均量下降才推出变负"；(19.2) 导出的 $\dot{\mathcal D}=\mathcal B\ge0$（差异不减小、可持平）是同一过程的**差异侧**读数，与平均侧并列、不互相取代。反趋势因素**内化于④作为其内在波动节奏**（$\sigma_v^2$、$\tau_g$ 残余底，精确冻结不可达），不引入外在于④的独立机制。③→④不需额外机制：平均化封死差异空间，继续积累只能压薄平均量，下降是平均化的必然推论。危机 ≠ 相变（L1 必要条件、非门槛）不变。见 `超导第一性研究/03_推导工作台/全链_四步链条口径修正.md`。
 
@@ -839,7 +841,7 @@ $$\text{危机}\ \equiv\ \{\mathcal V_{\bar v}>0\}\ \cap\ \{\dot M_t=0\}\ \cap\ 
 
 **分界**：危机是 $\dot{\mathcal H}\to0$，**趋于**零而非等于零——差异波动（$\sigma_v^2$、$\tau_g$）不可消除，$\mathcal V_{\bar v}$ 恒有残余底，精确冻结不可达，(19.2) 的 $\mathcal V_{\bar v}>0$ 即"残余仍在"。它属于**差异—扩大—平均—危机**这一层，在环 15 的层 A 上就是涨落幅度（$\sigma_\ell$ 越肥则 $p_{\rm pair}$ 越高）；渗流在层 C 是连通判定。两者是同一批相变要素在不同刻度上，不构成"渗流→危机"的箭头；真实材料里各自在同一控制参数窗口内成立，不必排队。**层级上危机更基础**：$K$ 以 $\tau_i$ 为自变量，$\dot{\mathcal H}_{ij}=v_{\tau,i}-v_{\tau,j}$ 直接写在 $K$ 的坐标运动上（逐对局域成立、全对量词给全局），渗流只改域尺度与单值性，不改坐标（26.A 的 L1–L3）。危机在相变之前，但不是相变的原因。质变是 $K$ 由 OU 阻尼型转为质数振荡型，$\Upsilon$ 塌到 $\Upsilon_c$（$\omega_0^2(T_c)=0$ 是同一点另一读法）为宏观读数；相变锚在其后，此后核与超导域的扩张是平凡扩大与平凡连通——$\mathcal D_{\rm new}\approx\mathcal D$，扩大项不再稀释，三项式退化为 $\dot{\mathcal D}=\mathcal B$，连通性不再重新判定。判据只取 $\Upsilon(T_c)=\Upsilon_c$；$\dot{\mathcal H}=0$ 无判别力，渗流只作连通条件与刚度乘子（`M8`）。热力学身份属 `审-11`。
 
-**状态**：(19.1)(19.2)【未推】——(19.2) 的形式是【构造】，其**解**（全对 $\mathcal H_{ij}=0$，环 22）属相变后，故本环整体仍未推。
+**状态**：(19.1)(19.2)未推——(19.2) 的形式是构造，其**解**（全对 $\mathcal H_{ij}=0$，环 22）属相变后，故本环整体仍未推。
 
 > **第 141 轮链式法则修正注记**：工作台 `超导第一性研究/03_推导工作台/环19_相界斜率链式法则修正与峰度通道.md` 判定 `环19_M8相界斜率.md` (M8S.1) 的 $p_{\rm pair}(\delta)$ 记号漏掉 $\partial_Tp_{\rm pair}\,T_c'$。严格式 $\frac{dT_c}{d\delta}=\frac{\partial_\delta p_{\rm pair}-\partial_\delta p_*}{\partial_Tp_*-\partial_Tp_{\rm pair}}$；偏读/严格 $=1/r$、$r=\partial_Tp_*/(\partial_Tp_*-\partial_Tp_{\rm pair})\in(0,1)$ ⇒ 系统性高估（正态基准 $9.47\%$，恒等式核到 $10^{-16}$）。Lean `PhaseBoundarySlope.lean`（10 条，退出码 0）。M8 因子化、$t_\Upsilon$、状态栏均不改。
 
@@ -855,7 +857,7 @@ $$\text{危机}\ \equiv\ \{\mathcal V_{\bar v}>0\}\ \cap\ \{\dot M_t=0\}\ \cap\ 
 
 $$\text{与 BCS（或任何既有理论）形式相同}\ \not\Rightarrow\ \text{已推出}$$
 
-$$T_c=\min\{T^*,\ T_{\rm BKT},\ T_\theta\},\qquad \Delta T_{\rm pg}=T^*-T_c \tag{目标.1}$$
+$$T_c=\min\{T^*,\ T_{\rm BKT},\ T_\theta\},\qquad \Delta T_{\rm pg}=T^*-T_c \qquad(\text{目标.1})$$
 
 > **口径注记（2026-11-23，依据历史唯物主义 §2.3；推导与 Lean 见 `10 探索/超导第一性研究/03_推导工作台/目标_闭合min判据.md`、`05_Lean验证/MinCriterion.lean`）**：(目标.1) 中由 `01 核心理论/CQM_核心_历史唯物主义与超导发生学.md` §2.3 的**回溯必然**原文命题（相变发生 → 原子化／先锋队连通／同步振荡三必要条件全部已具备）把三条件映射到链内三支（配对支 $T^\ast$／BKT 支 $T_{\rm BKT}$／相位支 $T_\theta$，锚点环 11–13.A／环 19 M8／环 22 DM.13），每条件给温度上限 $C_i\rightarrow T\le T_i$，合取的形式推导给 $T_c\le\min T_i$（合取→min 由 Lean `three_uppers_to_min`／`backward_necessity` 承载）。**相变条件与 $T_c$ 未推、暂时未定**：等号 $T_c=\min$ 属 §2.3 的**前瞻偶然**（条件齐备也未必发生，Lean `forward_contingency_possible` 承载"不推出"），三支绝对值仍外生，环节⑨ 的 $\lambda\to T^\ast$ 推导仍未推；$T_c=\min\{T^*,T_{\rm BKT},T_\theta\}$ 仅为候选／目标形式；与 R8 不可能性定理相容（该形式推导是合取判据结构，非绝对数值／BCS 三要素）。**缺口编号与状态栏原样保留。**
 
@@ -863,11 +865,11 @@ $$T_c=\min\{T^*,\ T_{\rm BKT},\ T_\theta\},\qquad \Delta T_{\rm pg}=T^*-T_c \tag
 
 > **闭合注记 3（2026-11-23，用户授权，推导与 Lean 见 `10 探索/超导第一性研究/03_推导工作台/目标_闭合磁场方向判据.md`、`05_Lean验证/FieldDirection.lean`）**：`临-19` 场依赖的**方向判据**闭合。由已登记前提 $f(0)=1$、$f$ 单调减、$x=B/B_{c2}\ge0$（L19.4，主链第 1589 行）严格推出 $\forall x\ge0:\ f(x)\le f(0)=1$，故 $\Upsilon(B)=\Upsilon(0)f(x)\le\Upsilon(0)$——**磁场不增大相位刚度**；结合 §0.3 外参接口（磁场只移动拐点、不改结构）与 Uemura 上界 $T_c=\frac{\pi}{2k_B}\Upsilon_{\rm bare}Q$，得 $T_c$ 上界随磁场**不增（非严格减，允许平台）**。**保持未闭合**：$f$ 单调减本身的第一性推导（它是已登记前提）、$a$、$\xi$、$B_{c2}$ 数值、$T_c(B)$ 精确函数、`临-19` 其余。外部文献（Pfleiderer, RMP **81**, 1551 (2009)：磁场经轨道/自旋抑制超导）只作对照，同形不等于同源。与 R8 定理相容（方向判据，非绝对数值）。**该方向判据子块口径更新为已闭合，其余原样保留。**
 
-$$T^*=1.13\,e^{-1/6}\,\hbar\omega_{\log}\,e^{-(1+\lambda)/\lambda}=1.13\,e^{-1/2}\,\hbar\theta_D\,e^{-(1+\lambda)/\lambda},\qquad k_BT_{\rm BKT}=\frac{\pi}{2}\Upsilon,\qquad \Upsilon\equiv\frac{\partial^2 f_{\rm ph}}{\partial(\nabla\phi)^2}\Big|_{\nabla\phi=0}=\frac{1}{2A}\sum_{ij}J_{ij}r_{ij}^2\ \ (\text{仅当 }J\ \text{指数衰减时两者相等}) \tag{目标.2}$$
+$$T^*=1.13\,e^{-1/6}\,\hbar\omega_{\log}\,e^{-(1+\lambda)/\lambda}=1.13\,e^{-1/2}\,\hbar\theta_D\,e^{-(1+\lambda)/\lambda},\qquad k_BT_{\rm BKT}=\frac{\pi}{2}\Upsilon,\qquad \Upsilon\equiv\frac{\partial^2 f_{\rm ph}}{\partial(\nabla\phi)^2}\Big|_{\nabla\phi=0}=\frac{1}{2A}\sum_{ij}J_{ij}r_{ij}^2\ \ (\text{仅当 }J\ \text{指数衰减时两者相等}) \qquad(\text{目标.2})$$
 
-> **修正注记（2026-11-22，用户授权，工作台 `环目标_Z重整化的授权修正.md`）**：指数由裸 BCS $-1/\lambda$ 改为含 Eliashberg 质量增强 $Z=1+\lambda$ 的 $-(1+\lambda)/\lambda$（Marsiglio, arXiv:1807.04907 式14；$Z$ 对应链内 $v_\tau$ 场被声子云拖曳 $v_\tau\to v_\tau/(1+\lambda)$，场是对象、改造落在场）。**形状中性**：$Z$ 对 $T^*$ 与 $\Delta(0)$ 同乘 $e^{-1}$，gap ratio $2\Delta/k_BT^*=2\pi/e^\gamma=3.528$ 不变；已推形状（凹性、扇区结构、V2 P1–P3、dome、Uemura）全部不受影响，受影响仅 $T_c$ 绝对值（本就外生）。**定量依据**：上轮恒定比 $0.312$ 精确等于 $e^{-7/6}=e^{-1}$（质量增强）$\times e^{-1/6}$（对数矩口径差，第54轮注记），写入后反解 $\lambda$ 与 Eliashberg Eq37 平均偏差 $31.4\%\to6.4\%$；剩余 $6.4\%$ 来自对数矩口径 $e^{-1/6}$ 与 $\mu^\ast$（`审-14`），**P4 仍不闭合**。此为【构造修正】（文献依据＋代数核对＋定量改善），非 CQM 第一性证明；06 DM.8 原文未动，缺口编号与状态栏不动。原式 $-1/\lambda$ 保留于此注记作为历史表述。
+> **修正注记（2026-11-22，用户授权，工作台 `环目标_Z重整化的授权修正.md`）**：指数由裸 BCS $-1/\lambda$ 改为含 Eliashberg 质量增强 $Z=1+\lambda$ 的 $-(1+\lambda)/\lambda$（Marsiglio, arXiv:1807.04907 式14；$Z$ 对应链内 $v_\tau$ 场被声子云拖曳 $v_\tau\to v_\tau/(1+\lambda)$，场是对象、改造落在场）。**形状中性**：$Z$ 对 $T^*$ 与 $\Delta(0)$ 同乘 $e^{-1}$，gap ratio $2\Delta/k_BT^*=2\pi/e^\gamma=3.528$ 不变；已推形状（凹性、扇区结构、V2 P1–P3、dome、Uemura）全部不受影响，受影响仅 $T_c$ 绝对值（本就外生）。**定量依据**：上轮恒定比 $0.312$ 精确等于 $e^{-7/6}=e^{-1}$（质量增强）$\times e^{-1/6}$（对数矩口径差，第54轮注记），写入后反解 $\lambda$ 与 Eliashberg Eq37 平均偏差 $31.4\%\to6.4\%$；剩余 $6.4\%$ 来自对数矩口径 $e^{-1/6}$ 与 $\mu^\ast$（`审-14`），**P4 仍不闭合**。此为构造修正（文献依据＋代数核对＋定量改善），非 CQM 第一性证明；06 DM.8 原文未动，缺口编号与状态栏不动。原式 $-1/\lambda$ 保留于此注记作为历史表述。
 
-$$\text{对数矩按扇区分裂（本轮授权修正，见 `超导第一性研究/03_推导工作台/环04_审10_双扇区omega_log.md`）}:\quad \frac{\omega_{\log}^{\rm amp}}{\theta_D}=\exp\!\int_0^1 3y^2\ln y\,dy=e^{-1/3}=0.7165\ (\text{振幅支，进 (目标.2) 的 }T^*),\qquad \frac{\omega_{\log}^{\rm ph}}{\theta_D}=\exp\!\int_0^1 2y\ln y\,dy=e^{-1/2}=0.6065\ (\text{相位支，进 }w(T)\text{ 与 BKT}). \tag{目标.3}$$
+$$\text{对数矩按扇区分裂（本轮授权修正，见 `超导第一性研究/03_推导工作台/环04_审10_双扇区omega_log.md`）}:\quad \frac{\omega_{\log}^{\rm amp}}{\theta_D}=\exp\!\int_0^1 3y^2\ln y\,dy=e^{-1/3}=0.7165\ (\text{振幅支，进 (目标.2) 的 }T^*),\qquad \frac{\omega_{\log}^{\rm ph}}{\theta_D}=\exp\!\int_0^1 2y\ln y\,dy=e^{-1/2}=0.6065\ (\text{相位支，进 }w(T)\text{ 与 BKT}). \qquad(\text{目标.3})$$
 
 > **回改注记（2026-11-22）**：旧式只写一个 $\omega_{\log}=e^{-1/3}\theta_D$，把振幅支与相位支混用；此前工作台曾提议"2D 支统一改成 $e^{-1/2}$"，那是过度修正（会破坏 (目标.2) 的 3D BCS 型 $T^*$）。正确修正是按扇区**分裂**而非替换：两矩都 $\propto\theta_D$，独立能标仍只有一个；同位素端点 $\alpha\in\{0,1/2\}$ 分类不变。(目标.2) 式本身不改，06 原文未动。
 
@@ -877,9 +879,9 @@ $$\text{对数矩按扇区分裂（本轮授权修正，见 `超导第一性研�
 
 > **二次修正注记（2026-11-23，用户授权，工作台 `环目标_Karakozov前因子修正.md`）**：前因子 $1.13$ 补 Karakozov 因子 $e^{-1/6}$（对数矩形式），即 $1.13\hbar\omega_{\log}\to1.13e^{-1/6}\hbar\omega_{\log}=1.13e^{-1/2}\hbar\theta_D$。依据 Marsiglio arXiv:1807.04907 式26（"Karakozov et al. obtained $1.134/e^{1/2}$ instead of $2e^\gamma/\pi$"）——截断形式 $e^{-1/2}$ 经 CQM 对数矩 $\omega_{\log}=e^{-1/3}\theta_D$ 换算即 $e^{-1/6}$（$e^{-1/2}=e^{-1/6}e^{-1/3}$，Lean `cutoff_to_logmoment`）。**定量**：修正后前因子 $0.68538$ 与 Eliashberg Eq37 逐位相同，8 元素反解 $\lambda$ 与 Eq37 偏差 $6.4\%\to0$（形状仍中性，gap ratio 3.5278 不变）。**P4 刻度障碍清零**：前因子＋指数均与 Eq37 对齐，唯一剩余是 $\mu^\ast$（`审-14`，链外材料输入，红线不凭空造）。第54轮"1.13 口径注记"所述差 $e^{-1/3}$ 的精确分解＝对数矩 $e^{-1/3}$（(目标.3)，保留）＋Karakozov $e^{-1/6}$（本注记，已补），二者分别处理。构造修正，非第一性证明；06 原文、状态栏、编号、账面不动。
 
-$$k_BT_{\rm BKT}(B)=\frac{\pi}{2}\Upsilon(B),\qquad \Upsilon(B)=\Upsilon(0)\,f\!\big(B_\perp/B_{c2}\big),\quad f(0)=1,\ f\ \text{单调减} \tag{目标.4}$$
+$$k_BT_{\rm BKT}(B)=\frac{\pi}{2}\Upsilon(B),\qquad \Upsilon(B)=\Upsilon(0)\,f\!\big(B_\perp/B_{c2}\big),\quad f(0)=1,\ f\ \text{单调减} \qquad(\text{目标.4})$$
 
-$$T_c=T_c(P,\ B,\ E)\ \ \text{是曲面：链只给形状与单调方向，不给数值} \tag{目标.5}$$
+$$T_c=T_c(P,\ B,\ E)\ \ \text{是曲面：链只给形状与单调方向，不给数值} \qquad(\text{目标.5})$$
 
 **依据**：(目标.3) 由 $\int_0^{\omega_c}d\xi/\xi$ 的对数测度与 Debye 能量测度之差给出。(目标.4) 是 (目标.2) 的第二端子加上磁场依赖：$\mathbf B$ 只压相位支，不改 $T^*$。(目标.5) 只登记曲面存在的形式：$T_c$ 不是数而是三参数曲面，三层（驱动／移位／改速率）见 §0.3。$\Upsilon$ 取**相位刚度**（对相位梯度的二阶导，能量密度量纲），不取原始求和：二维无限晶格上 $\sum r^2$ 按 $L^2$ 发散，只有 $J_{ij}$ 指数衰减使有效范围有限时两种写法才相等；Nelson–Kosterlitz 关系里的 $\Upsilon$ 本就是刚度。
 
@@ -891,7 +893,7 @@ $$T_c=T_c(P,\ B,\ E)\ \ \text{是曲面：链只给形状与单调方向，不�
 | 论断 2 | **剪切／应变梯度抬高 $T_c$**：加大 $\mathrm{Var}(\varepsilon)$ ⇒ 加大 $\lambda$ ⇒ 抬高 $T^*$ | 弯曲衬底／失配样品 |
 | 论断 3 | **磁场只能压低**：两条通道（$\Upsilon$、Pauli）都单调降；能"抬高"的通道（自旋涨落被抑、Jaccarino–Peter 补偿场）链里**无载体** | 属链外，不得由链推出 |
 
-**状态**：【目标】；(目标.4) 属【构造】（给定 $f$）；(目标.5) 与三条论断属【构造】级判断。
+**状态**：目标；(目标.4) 属构造（给定 $f$）；(目标.5) 与三条论断属构造级判断。
 
 **缺口**：$T_\theta$ **是空端子**，只有符号无公式（`D1` 最高优先）；$\omega_{\log}\ne\theta_D$，用 $\theta_D$ 高估 $1.65$ 倍（2D 权重 $2y$；旧 3D 权重 $3y^2$ 给 $1.40$ 倍）；工作台 `超导第一性研究/03_推导工作台/环10_审10截断与同位素.md` 判定：$\omega_{\log}$ 是配对核的**对数矩**、不是方差积分的截断，截断=谱支集 $\omega_D$；并发现 (目标.3) 的 3D 权重 $3y^2$ 与链内 2D 权重 $2y$（$w(T)$ 的 $T^2$）维度不一致。本轮 `超导第一性研究/03_推导工作台/环04_审10_双扇区omega_log.md` 判定该不一致的正确解法是**按扇区分裂** $\omega_{\log}$（振幅支 $e^{-1/3}$、相位支 $e^{-1/2}$），不是把 (目标.3) 整体替换成 $e^{-1/2}$（那是过度修正，会破坏 (目标.2) 的 3D BCS 型 $T^*$）；(目标.3) 已按授权带注记修正，06 原文未动。同位素端点分类：$\alpha\to0$（$\Upsilon_0$ 质量无关）或 $\alpha=1/2$（$\Upsilon_0\propto\omega_D$），链内无 $\mu^\ast$ 不能给中间值。本条**不闭合**绝对 $T_c$（06 §0.5／命题 Z2 定位）；$p_{\rm sync}=p_c$ 是**必要**条件之一，**不是充分**；$\Delta T_{\rm pg}$ 是差值，不是函数；`临-19`——$\Upsilon(B)$ 的 $f$ 无显式，$B_{c2}$ 未由 $\Delta$ 与 $\xi$ 定出；`临-20`——$\Upsilon$ 的**刚度定义**只给了原则，体相求和的收敛条件（$J_{ij}$ 衰减律）与"$\partial^2f_{\rm ph}/\partial(\nabla\phi)^2$ 与 $\frac{1}{2A}\sum Jr^2$ 何时相等"均未证，缺它 $\Upsilon$ 的数值不可算。工作台 `超导第一性研究/03_推导工作台/目标区_Uemura标度.md` 在目标区（非环）由 BKT 跳变给恒等式 $T_c=\frac{\pi}{2k_B}\Upsilon_{\rm bare}(0)Q$、$Q=r g_{\rm ren}\le1$，并给 Uemura 线性段条件与三因子偏离机制；它把 (目标.2) 的裸刚度读数改为上界（斜率 $\pi g_{\rm ren}/(2k_B)\le\pi/2$），但 $\rho_s\leftrightarrow\Upsilon$ 属链外-B、$\sigma_{\rm dc}$ 属链外-F，Homes 律不可推，故本条**不闭合**。**第 155 轮补（R-164，目标区注记，状态不动）**：工作台 `超导第一性研究/03_推导工作台/环19_Uemura闭合与g_ren热力学反演.md` 回改第 154 轮裸交点近似——真实跳变 $g_{\rm ren}\Upsilon_0w_c\Phi_c=\frac{2}{\pi}k_BT_c$ 给 $\Phi_c=\kappa/g_{\rm ren}$、可行性 $\kappa\le g_{\rm ren}\le1$；$g_{\rm ren}$ 在 (U.1) 中精确抵消（单测 $(T_c,U(0))$ 定不出它），以低温曲率 $c_2=a(1+B(x_c))$ 为第三观测量得闭合反演 $(T_c,U(0),\omega_D,c_2)\to x_c\to\Phi_0\to\Upsilon_0\to\kappa\to g_{\rm ren}$（外部输入仅 $\nu,t_\Upsilon,p_c$，无拟合自由度，合成恢复误差 $\le8.9\times10^{-16}$），并与 RG 分离点 $g_{\rm ren}^{\rm RG}=(2/\pi)/K_c$ 构成内部可证伪交叉检验；`临-25` 动态方程仍开放，编号与状态不变。**第 156 轮补（R-165，`审-4` 接入，状态不动）**：工作台 `超导第一性研究/03_推导工作台/环15_审4_关联阈值接入相界与反演.md` 完成 R-99 遗留的"关联阈值接入相界"——座/键近阈比 $\Phi_b(q(p))/\Phi_s(p)\to C_{sb}=(2p_c/(1+p_c))^{t_\Upsilon}=0.681205$ 可吸收进外生 $\Upsilon_0$（临界区同指数、同相界结构，只差归一）；$p_c^{\rm eff}=p_c(0)-\bar c/(2p_c(0))$ 接入相界给 $p_*=p_c^{\rm eff}+(1-p_c^{\rm eff})(\kappa/g)^{1/t_\Upsilon}$、$x_c=\bar F_\nu^{-1}(p_*)$，$\delta>0\Rightarrow x_c\uparrow\Rightarrow\sigma_c^2\uparrow$；忽略关联的反演 $g$ 有正偏差 $\Delta g/g\approx7.7\delta$（$\delta=0.02$ 给 $+0.146\%$），$\delta=10^{-3}$ 已超两通路舍入残差，故关联效应可测而 $\rho$ 绝对值不必先给。`审-4`／`M8`／`临-25` 状态栏未变动，编号仍 37、闭合数仍 0。**第 157 轮补（R-166，`审-4` 归一，状态不动）**：工作台 `超导第一性研究/03_推导工作台/环04审4_rho归一与载体维数判别.md` 把上轮"不必先给 $\rho$"再推进为"$\rho$ 链内可算"——诱导键共享节点给 $r=a$、$Qa=\pi$，$\rho_{nn}(m)=(m+1)\int_0^1u^mJ_0(\pi u)du$；$z=\Phi^{-1}(1-p_c)$、$\bar c=\rho_{nn}\phi(z)^2$、$\delta=\bar c/(2p_c)$，$m=1/2/3/4$ 给 $\delta=+0.0230/+0.0062/-0.0040/-0.0106$。由 $\Delta g/g\approx7.7\delta$ 得符号对应、幅度全超舍入残差，零穿越 $m^\*=2.556493$ 在 2D 与 3D 载体之间 ⇒ 偏差符号可判别载体维数，第 86 轮"模求和维数 2 vs 3 待定"化为可测离散选择。`审-4`／`W-3′`／`审-3` 状态栏未变动，编号仍 37、闭合数仍 0。**第 158 轮补（R-167，$G$ 高温端，状态不动）**：工作台 `超导第一性研究/03_推导工作台/环19_G_y高温截断与载体出口.md` 补 $\Phi$ 的有限支撑——$y_*=x_cw_c/\bar F_\nu^{-1}(p_c^{\rm eff})$、$G(y\le y_*)=0$，$p_{\rm pair}(T_c)=p_*>p_c^{\rm eff}$ 给严格 $T_c<T_*$（工作点 $T_*=0.651929\,\omega_D>0.3\,\omega_D$）；截断出口 $\Upsilon\propto(T_*-T)^{t_\Upsilon}$（数值指数 $1.29995$），$G'\to0$、$G''$ 发散；低温曲率与高温截断两通路给同一 $x_c$（均 $4.500000$）构成新的内部一致性判据。$T_*$（连通）与目标区 $T^*$（振幅）是不同对象。`M8`／`审-4`／`临-25` 状态栏未变动，编号仍 37、闭合数仍 0。**第 159 轮补（R-168，`审-6` 残余推进，状态不动）**：工作台 `超导第一性研究/03_推导工作台/环15锁定整数与E_c反演.md` 由诱导键几何定 **$m_{\rm lock}=1$**（"全星" $m=2$ 属节点级条件用于边级渗流，排除），$p_{\rm sync}=p_{\rm pair}(1-y)$、$t(T_c)\le1.0509$；阈值抬升给 $T_c\le T_{\rm sync}<T_*$（工作点 $0.3<0.627385<0.651929$）。L51 裸刚度 $E_c=\pi^2\Upsilon_0/2$ 接第 155 轮反演给 $E_c=\pi^2U(0)/(2\Phi_0)$、$\gamma=U(0)/(\Phi_0\omega_D)$（工作点 $3.207211$／$0.649917$），误用重整化刚度给 $y=0.271521>0.025007$ 违反 BKT 界。`审-6`／`M8`／`临-25` 状态栏未变动，编号仍 37、闭合数仍 0。**第 160 轮补（R-169，预注册 R12 数据盲测，状态不动）**：`超导第一性研究/07_数据与现象/预注册判定_R12.md` 跑数前锁死判据，盲测结果：P1（A 类）9 元素实测 $\alpha$ 全落 $[0,0.5]$；P2（B 类）链内 (目标.2) $T^*=0.95653\,\omega_{\log}e^{-(1+\lambda)/\lambda}$ 对三独立参数系统给 $6.3257/14.5060/50.3397$ K，全 $\ge T_c^{\rm exp}$；P3（B 类）余量随 $\lambda$ 严格减（$r=-1$）；P4 登记 MgB2 外部 $\alpha\approx0.3$ 属须 $\mu^\ast$ 链外成分。$\omega_{\log}$ 跨定义差 $e^{1/6}$（R-62），P2/P3 不升格、不声称绝对 $T_c$；`审-14`／`M6` 状态栏未变动，编号仍 37、闭合数仍 0。**第 161 轮补（R-170，`审-6` 映射与推 6 终结，状态不动）**：工作台 `超导第一性研究/03_推导工作台/环15和乐动力学映射与推6终结.md` 由 (9.1) 高斯 $\lambda$ 与 G19 $\theta=\alpha\lambda$ 得 $p_{\rm lock}=\operatorname{erf}(\pi/(\sqrt2\sigma_\theta))$、$y=\operatorname{erfc}(\cdot)$，只匹配指数得 $\sigma_\theta^2=k_BT/\Upsilon_0$、$K=1/\sigma_\theta^2$（前因子差为外部熵因子）；高温给结构式 $\Upsilon_0=\hbar\omega/[4\alpha^2\kappa_f^2\sigma_0^2(1-\rho)]$，仍受 `审-21`／`临-26`／Z2 阻断。推 6 定量终结：三载体 $q_c=0.378641/0.358718/0.346664<0.5$，达键阈值需 $\rho_{nn}\ge0.986862>0.181192$。`审-6`／`G19`／`临-26` 状态栏未变动，编号仍 37、闭合数仍 0。
 
@@ -901,13 +903,13 @@ $$T_c=T_c(P,\ B,\ E)\ \ \text{是曲面：链只给形状与单调方向，不�
 
 **性质**：不编号成环，也不是新端子；它给 (19.2) 与 `审-11` 一个**候选载体**——把 $T$ 读成约束的函数输出，而不是外部参数。
 
-$$\Gamma(E;\chi)=1+\Bigl(\frac{E}{E_0}\Bigr)^{n},\qquad S=\ln\Gamma \tag{补.1a}$$
+$$\Gamma(E;\chi)=1+\Bigl(\frac{E}{E_0}\Bigr)^{n},\qquad S=\ln\Gamma \qquad(\text{补.1a})$$
 
-$$\beta(E)\equiv\frac{\partial S}{\partial E}=\frac{n}{E_0}\cdot\frac{x^{n-1}}{1+x^n},\qquad x\equiv\frac{E}{E_0} \tag{补.1b}$$
+$$\beta(E)\equiv\frac{\partial S}{\partial E}=\frac{n}{E_0}\cdot\frac{x^{n-1}}{1+x^n},\qquad x\equiv\frac{E}{E_0} \qquad(\text{补.1b})$$
 
-$$\frac{d\beta}{dx}=\frac{n}{E_0}\cdot\frac{x^{n-2}\bigl[(n-1)-x^n\bigr]}{(1+x^n)^2}\ \Longrightarrow\ \frac{d\beta}{dx}=0\iff x^n=n-1 \tag{补.2}$$
+$$\frac{d\beta}{dx}=\frac{n}{E_0}\cdot\frac{x^{n-2}\bigl[(n-1)-x^n\bigr]}{(1+x^n)^2}\ \Longrightarrow\ \frac{d\beta}{dx}=0\iff x^n=n-1 \qquad(\text{补.2})$$
 
-$$T_c=\frac{1}{\beta_{\max}}=\frac{E_0}{(n-1)^{(n-1)/n}} \tag{补.3}$$
+$$T_c=\frac{1}{\beta_{\max}}=\frac{E_0}{(n-1)^{(n-1)/n}} \qquad(\text{补.3})$$
 
 **依据**：$1/T=\partial S/\partial E$（标准热力学）；$\beta$ 是能量约束的 Lagrange 乘子。全部内容是"$\beta$ 单峰 ⇒ $T_c$ 唯一"，**不是**"$T_c$ 的值"。
 
@@ -923,7 +925,7 @@ $$T_c=\frac{1}{\beta_{\max}}=\frac{E_0}{(n-1)^{(n-1)/n}} \tag{补.3}$$
 
 **与链的关系**：链里 $T$ 的唯一入口是环 4 的 $[1+2n_B]$（`审-10`）；本补充给的是**另一条**入口（$T$ 由 $\beta$ 的倒数读）。二者不能同时用——否则 $T$ 有两个来源、$T_c$ 有两处可算。故本条是**替代路径的候选**，与环 4 的入口互斥。工作台 `超导第一性研究/03_推导工作台/目标_审14_Gamma第一性.md` 已判定该互斥按**支持环 4** 解决：Debye 谱来源给 $T_c\sim0.63\hbar\omega_D$，比观测高 1–2 个量级，故 (补.3) 不作物理 $T_c$ 入口。
 
-**状态**：【构造】；(补.1a)(补.1b) 的求导【严格】（给定 $\Gamma$）；外部热力学对照属【外部·标准物理】。
+**状态**：构造；(补.1a)(补.1b) 的求导严格（给定 $\Gamma$）；外部热力学对照属。
 
 **缺口**：`审-14`——工作台 `超导第一性研究/03_推导工作台/目标_审14_Gamma第一性.md` 给 $\Gamma$ 的形式来源：$\Gamma$ 是累积态数 ⇒ $n=d_{\rm spec}$、$E_0\sim\hbar\omega_D$；但 (补.3) 给 $T_c=0.629961\hbar\omega_D$，比 Al/Nb/Pb 观测高 $9$–$225$ 倍，故**替代 $T$ 入口判为非物理**（支持环 4 唯一入口），$\chi$ 只经 $E_0(\chi)$ 移峰位；$\beta$ 与零点 $\beta_n$ 同名异物。形式有来源但不给绝对 $T_c$，保留编号与未闭合状态；`审-11` **不因此闭合**（$f(T,P,B;\varphi)$ 仍未写，(补.3) 给的峰只是候选非解析点，不是自由能）。
 
@@ -937,9 +939,9 @@ $$T_c=\frac{1}{\beta_{\max}}=\frac{E_0}{(n-1)^{(n-1)/n}} \tag{补.3}$$
 
 **前件**：环 19 的危机需要定量判据——"扩不动"要能被写成等式，否则只能当修辞。
 
-$$\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\iff v_{\tau,i}=v_{\tau,j}\ \forall i,j\in V_t\iff \mathcal V_{\bar v}=0\iff \ell_e=0\ \forall e\subset A_\tau \tag{20.1}$$
+$$\dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\iff v_{\tau,i}=v_{\tau,j}\ \forall i,j\in V_t\iff \mathcal V_{\bar v}=0\iff \ell_e=0\ \forall e\subset A_\tau \qquad(\text{20.1})$$
 
-$$\text{极限条件}:\ \mathcal V_{\bar v}\to0\ \text{on}\ A_\tau\quad\text{且}\quad p_{\rm sync}\to p_c \tag{20.2}$$
+$$\text{极限条件}:\ \mathcal V_{\bar v}\to0\ \text{on}\ A_\tau\quad\text{且}\quad p_{\rm sync}\to p_c \qquad(\text{20.2})$$
 
 **依据**：(7.1) 与 (22.1) 的 $\ell_e=0$ 逐项对应；由 (6.2) 的上闭链，$A_\tau$ 内相邻对等速等价于域内**所有节点对**等速。(20.1) 左侧是全对量词：单对 $\dot{\mathcal H}_{ij}=0$ 不能作锚的判据（环 6 三点反例）。
 
@@ -947,7 +949,7 @@ $$\text{极限条件}:\ \mathcal V_{\bar v}\to0\ \text{on}\ A_\tau\quad\text{且
 
 **(20.1) 是同一条件的四种读法**（等价，不是互证）。式上的"$=0$"是极限读法：物理上取 $\to0$，$\mathcal V_{\bar v}$ 有残余底（环 19「分界」），故 (20.2) 才是它可成立的形式。本式只作冻结判据，是平凡必要——两侧同真、无判别力，不能当相变判据（§9.A(五)）。
 
-**状态**：(20.1)【严格】；(20.2)【未推】。
+**状态**：(20.1)严格；(20.2)未推。
 
 **缺口**：`临-4`——(20.2) 的**必要性**成立但平凡（条件于 T1／M1，两侧同真、无判别力），**充分性未证**（哲学 §2.3 必然性／偶然性）。**工作台进展**：`超导第一性研究/03_推导工作台/环20_临4_判据充分性的否证与接口.md` 以三点反例 $\tau=(1,-1,0)$、$v=(0,0,1)$ 给 $\dot{\mathcal D}=2[0-1+1]=0$ 而 $v_1\ne v_3$（Lean 证）⇒ **(20.2) 充分性严格不成立**（判否，非悬置）；判据接口按 §9.A(五) 同口径写——回溯必然／前瞻偶然，充分判据需偶然项（`审-11`／`临-16`／材料统计，外生）；"与 $T$ 无关"不构成对必要性的反驳。本条不闭合；`M8`——渗流阈值非独立 $T_c$。
 
@@ -957,7 +959,7 @@ $$\text{极限条件}:\ \mathcal V_{\bar v}\to0\ \text{on}\ A_\tau\quad\text{且
 
 **前件**：环 20 给了全对 $\dot{\mathcal H}_{ij}=0\ \forall i<j$（冻结）；但"冻结"与"各模同相"之间还差一步——须证明同相**只能**由 $\mathcal H_{ij}=0\ \forall i<j$ 造成（冻结只给逐对常数，常数不为零时该对不同相）。
 
-$$e^{i\gamma_n\mathcal H_{ij}}=1\ \ (\forall n,\ \forall(i,j)\in\mathcal P_t)\ \iff\ \mathcal H_{ij}=0\ \ \forall(i,j)\in\mathcal P_t \tag{21.1}$$
+$$e^{i\gamma_n\mathcal H_{ij}}=1\ \ (\forall n,\ \forall(i,j)\in\mathcal P_t)\ \iff\ \mathcal H_{ij}=0\ \ \forall(i,j)\in\mathcal P_t \qquad(\text{21.1})$$
 
 **引理 A**。设 $\mathcal H\in\mathbb R$，$\{\gamma_n\}$ 中至少一对满足 $\gamma_n/\gamma_{n'}\notin\mathbb Q$。若 $e^{i\gamma_n\mathcal H}=1$ 对一切 $n$ 成立，则 $\mathcal H=0$。
 
@@ -969,7 +971,7 @@ $$e^{i\gamma_n\mathcal H_{ij}}=1\ \ (\forall n,\ \forall(i,j)\in\mathcal P_t)\ \
 
 **后件**：全对同相 ⟺ $\mathcal H_{ij}=0\ \forall i<j$，故环 26 的留数和只有一个开关；同时这使环 13 的"读数等效"（(13.5)）只能在全对 $\mathcal H_{ij}=0$ 时成立。
 
-**状态**：【条件严格】——以引理 A 的假设为条件。
+**状态**：条件严格——以引理 A 的假设为条件。
 
 **缺口**：`临-9`——零点虚部比的无理性无一般证明，引理 A 以此为条件。**工作台进展**：前提纠正为"一对无理比"（非"无穷理性"），并弱化到分母无界（$q_n\mid k$ ⇒ 无界 ⇒ $k=0$，Lean 证）；分母有界 ⇒ 格点结构与 $N(T)$ 超线性矛盾（条件于每格点零点数有界）；LI 与重数有界仍属外部数论，本条不闭合。
 
@@ -979,15 +981,15 @@ $$e^{i\gamma_n\mathcal H_{ij}}=1\ \ (\forall n,\ \forall(i,j)\in\mathcal P_t)\ \
 
 **前件**：环 20 给极限，环 21 给同相；两者合起来才有"空间上的一片等值区"——但两者只给**斜率**（全对 $\dot{\mathcal H}_{ij}=0$），**截距不由本环补**：它是各自已发生的事件，不可公有化（(22.4)）。
 
-$$A_\tau=\{\text{零亏角边的极大连通子图}\},\quad \ell_e=0\ \forall e\subset A_\tau,\ |A_\tau|\ge2,\ d\in\{1,2\} \tag{22.1}$$
+$$A_\tau=\{\text{零亏角边的极大连通子图}\},\quad \ell_e=0\ \forall e\subset A_\tau,\ |A_\tau|\ge2,\ d\in\{1,2\} \qquad(\text{22.1})$$
 
-$$A_\tau\xrightarrow{\text{占据}}\mathcal A(t)\subseteq A_\tau\xrightarrow{\text{读出}}K^{\rm SC} \tag{22.2}$$
+$$A_\tau\xrightarrow{\text{占据}}\mathcal A(t)\subseteq A_\tau\xrightarrow{\text{读出}}K^{\rm SC} \qquad(\text{22.2})$$
 
-$$\text{固有时流速公有化}:\ \ \ell_e=0\ \Rightarrow\ \dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\ \Rightarrow\ \mathcal H_{ij}=c_{ij}\ \ (\text{全对冻结，不归零}) \tag{22.3}$$
+$$\text{固有时流速公有化}:\ \ \ell_e=0\ \Rightarrow\ \dot{\mathcal H}_{ij}=0\ \forall(i,j)\in\mathcal P_t\ \Rightarrow\ \mathcal H_{ij}=c_{ij}\ \ (\text{全对冻结，不归零}) \qquad(\text{22.3})$$
 
 **注**：(22.3) 只作用于场 $v_\tau$；节点固有时 $\tau_i$ 与起点 $t_{0,i}$ 不在其作用范围内（(22.4)）。由 (6.2) 的上闭链，冻结常数族仍是反称上闭链 $c_{ij}+c_{jk}=c_{ik}$，故 $\{c_{ij}\}$ 由 $\{\tau_i\}$ 生成、只有 $N_t-1$ 个独立分量；$c_{ij}=0\ \forall i<j$ 等价于全域 $\tau_i$ 相等。
 
-$$t_{0,i}\ \text{由 (13.2) 钉为物理事件，不是规范自由度}\ \Rightarrow\ \{c_{ij}\}\ \text{是物理量，全对}\ \mathcal H_{ij}=0\ \text{不可由锚推出} \tag{22.4}$$
+$$t_{0,i}\ \text{由 (13.2) 钉为物理事件，不是规范自由度}\ \Rightarrow\ \{c_{ij}\}\ \text{是物理量，全对}\ \mathcal H_{ij}=0\ \text{不可由锚推出} \qquad(\text{22.4})$$
 
 > **注记（`临-16`，2026-11-22）**：工作台 `超导第一性研究/03_推导工作台/环22_临16_全对归零的测度零与规范平凡.md` 把定性"不可达"升级为**测度零＋规范平凡**双重判据：$c_{ij}=a_i-a_j$ 的核是常向量（`临-17`），故"不能靠规范消掉"精确化为**相对值（$N-1$ 维）不可消、整体平移（1 维）可消但无效应**；物理上 $a_i$ 来自连续分布（$\sigma_a>0$），全对相等是测度零事件（离散近似 $M/M^N\to0$，Lean `prob_le_geometric`），人为归零只是同步规范、无可观测效应。故全对平台既非相变必要条件、亦非可实现目标；不是逻辑矛盾而是双重排除。本条不闭合（$a_i$ 材料分布外生）。
 
@@ -995,7 +997,7 @@ $$t_{0,i}\ \text{由 (13.2) 钉为物理事件，不是规范自由度}\ \Righta
 
 **后件**：共同斜率与各自截距并存；$K$ 各差逐对常数 $c_{ij}$ 的平移。
 
-**状态**：(22.1)(22.2)【构造】；(22.3)【严格】；(22.4)【构造】。
+**状态**：(22.1)(22.2)构造；(22.3)严格；(22.4)构造。
 
 **缺口**：`M9`——$A_\tau$ 与 $K^{\rm SC}$ 的数值同一未证，只有结构桥梁；**相变锚是相变的体现，不是前提**，故任何以 $A_\tau$ 有无为条件的 $T_c$ 判据都在颠倒因果（K2 加强）；`审-8`——(22.1) 的判据只写 $\ell_e=0$（斜率），曾据缺截距判为"不足"，现按"公有化只落在场、不落在积分"重写为只给冻结，状态栏不降；`临-16`——$c_{ij}$ 的**物理性**：起点由 (13.2) 钉死，故 $c_{ij}$ 不能靠规范选择消掉，$\mathcal H=0$ 不可实现，公有化只能停在流速层；`临-17`——$\mathcal H$ 冻结为**全对逐对常数族** $\{c_{ij}\}$，其分布或界未定，直接决定全对平台能否单一（推 10 的机制根）；`审-12`——**锚不要求饱和**（$\ell_e=0$ 是逐域条件，尺度 $n_{\rm eff}$），而渗流达阈是全局条件（尺度 $L^2$），故"局域先锚、全局后连通"能否成立未证，推 11 由此而来。
 
@@ -1007,17 +1009,17 @@ $$t_{0,i}\ \text{由 (13.2) 钉为物理事件，不是规范自由度}\ \Righta
 
 **前件**：环 22 的锁定给了"圈起来的区域"，圈法有类别之分，须写成群。
 
-$$U(1)\ \text{完整保留},\qquad \text{超导相}=(U(1)//\mathbb{Z}_n)\ \text{商实现} \tag{23.1}$$
+$$U(1)\ \text{完整保留},\qquad \text{超导相}=(U(1)//\mathbb{Z}_n)\ \text{商实现} \qquad(\text{23.1})$$
 
-$$\text{圈数}\ n\ \longrightarrow\ U(1)//\mathbb{Z}_n\ \longrightarrow\ \Phi_0=hc/2e\ \text{的 }n\text{ 倍量子化} \tag{23.2}$$
+$$\text{圈数}\ n\ \longrightarrow\ U(1)//\mathbb{Z}_n\ \longrightarrow\ \Phi_0=hc/2e\ \text{的 }n\text{ 倍量子化} \qquad(\text{23.2})$$
 
-$$\text{计数的算术化前提}:\ n\in\mathbb{Z}\ (\text{环闭合，(5.3)});\qquad \dim(\text{环路空间})=E-V+1\ (\text{有限，(5.3b)}) \tag{23.3}$$
+$$\text{计数的算术化前提}:\ n\in\mathbb{Z}\ (\text{环闭合，(5.3)});\qquad \dim(\text{环路空间})=E-V+1\ (\text{有限，(5.3b)}) \qquad(\text{23.3})$$
 
 **依据**：06 §5.6。**不是"局域规范自发破缺"**：基底不被取消，残余结构在基底上组织新秩序。(23.3) 的右半由 (5.3b) 给：方格 $L\times L$ 上 $E-V+1=(L-1)^2$ 恰等于最小环数，故 $n$ 的取值集合是有限生成的自由 $\mathbb{Z}$-模，计数可做；若材料带孔（`审-13`），须补环绕生成元。
 
 **后件**：圈数 $n$ 作为拓扑类别，环 24 的等值按它成立。
 
-**状态**：【文献＋构造】；(23.3)【严格】（条件：单连通平面）。
+**状态**：文献＋构造；(23.3)严格（条件：单连通平面）。
 
 **缺口**：`M1`——圈数 $n$ 与零点标签的对应；`G22`——表示论证明；`审-13`——多连通与三维下最小环不再张成环路空间（$n$ 的计数须加环绕生成元）。
 
@@ -1031,11 +1033,11 @@ $$\text{计数的算术化前提}:\ n\in\mathbb{Z}\ (\text{环闭合，(5.3)});\
 
 **前件**：环 22 的锚只给**冻结**（$\mathcal H_{ij}=c_{ij}$），不给归零；故本环要判"冻结到什么程度才算等值"。
 
-$$\text{谱等值}:\ \text{锚核内各点}\ K\ \text{共用同一}\ \{\gamma_n\}\ \text{阶梯，函数形式相同} \tag{24.1}$$
+$$\text{谱等值}:\ \text{锚核内各点}\ K\ \text{共用同一}\ \{\gamma_n\}\ \text{阶梯，函数形式相同} \qquad(\text{24.1})$$
 
-$$\text{相位冻结}:\ \mathcal H_{ij}=c_{ij}\ \forall(i,j)\in\mathcal P_t\ \Rightarrow\ K(\tau_i)=K(\tau_j+c_{ij})\ \ (\text{各对差一个固定平移}) \tag{24.2}$$
+$$\text{相位冻结}:\ \mathcal H_{ij}=c_{ij}\ \forall(i,j)\in\mathcal P_t\ \Rightarrow\ K(\tau_i)=K(\tau_j+c_{ij})\ \ (\text{各对差一个固定平移}) \qquad(\text{24.2})$$
 
-$$\text{函数等值}:\ K(\tau_i)=K(\tau_j)\ \forall i,j\in V_t\ \iff\ c_{ij}=0\ \forall(i,j)\in\mathcal P_t\ \ (\text{条件命题，以全对}\ \mathcal H=0\ \text{为条件}) \tag{24.3}$$
+$$\text{函数等值}:\ K(\tau_i)=K(\tau_j)\ \forall i,j\in V_t\ \iff\ c_{ij}=0\ \forall(i,j)\in\mathcal P_t\ \ (\text{条件命题，以全对}\ \mathcal H=0\ \text{为条件}) \qquad(\text{24.3})$$
 
 **依据**：(24.2) 即 (14.3)。(24.3) 由 (14.2) 逐项为零给出，条件是全对 $c_{ij}=0$；而 $c_{ij}=0$ **不能由锚推出**（`临-16`），故 (24.3) 只能作条件命题，不能作锚的推论。
 
@@ -1045,7 +1047,7 @@ $$\text{函数等值}:\ K(\tau_i)=K(\tau_j)\ \forall i,j\in V_t\ \iff\ c_{ij}=0\
 
 **范围**：(24.2) 的主语是核 $A_\tau$，与 $T$ 无关，对未被 $\mathcal A(T)$ 占据的边同样成立（§9.A(三)）。跨畴的"同一平台"另需 $[r]=0$（和乐平庸）与 $c_{ij}=0$（同位）（§9.A(四)）。
 
-**状态**：(24.2)【严格】；(24.3)【条件严格】（条件不可由锚推出）。
+**状态**：(24.2)严格；(24.3)条件严格（条件不可由锚推出）。
 
 **缺口**：`M9`——原表述"$A_\tau$ 与 $K^{\rm SC}$ 数值同一"在本口径下不成立（只能到等高不等位），须与 06 对账改述；`临-17`——$c_{ij}$ 的分布未定，平台能否单一取决于它。
 
@@ -1057,15 +1059,15 @@ $$\text{函数等值}:\ K(\tau_i)=K(\tau_j)\ \forall i,j\in V_t\ \iff\ c_{ij}=0\
 
 **前件**：环 14 的 $K$ 是从第一配对起累积的；要有可比较的量，须积分。
 
-$$\mathcal I_K(t)=\int_{t_0}^t K(t')\,dt' \tag{25.1}$$
+$$\mathcal I_K(t)=\int_{t_0}^t K(t')\,dt' \qquad(\text{25.1})$$
 
-$$\text{若 } K \text{ 为线性响应核【外部】}:\ \lim_{t\to\infty}\mathcal I_K(t)=\chi(\omega\to0) \tag{25.2}$$
+$$\text{若 } K \text{ 为线性响应核外部}:\ \lim_{t\to\infty}\mathcal I_K(t)=\chi(\omega\to0) \qquad(\text{25.2})$$
 
 **依据**：$\mathcal I_K$ 是全对族 $\mathsf H$ 经测度 $\mu_t$ 在记忆侧的**读数**，不是某个 $\mathcal H_{ij}$；积分下限取 $t_0$（环 13 的规范固定）。
 
 **后件**：一个可读的累积量，且它与 $\mathcal H$ 只是体现关系。
 
-**状态**：【构造】；(25.2) 【外部·标准物理】。
+**状态**：构造；(25.2) 待推。
 
 **缺口**：`M10`；`D_c` 未定义，$\mathcal I_K$ 的某个临界值**不是** $T_c$ 判据。
 
@@ -1077,9 +1079,9 @@ $$\text{若 } K \text{ 为线性响应核【外部】}:\ \lim_{t\to\infty}\mathc
 
 **术语钉死**（作者定义，结构层，不含其他含义）：
 
-$$K(t)\equiv\text{记忆核}\equiv\text{总效应}\quad(\text{同一对象的两个名字，不是两个量}) \tag{25.A1}$$
+$$K(t)\equiv\text{记忆核}\equiv\text{总效应}\quad(\text{同一对象的两个名字，不是两个量}) \qquad(\text{25.A1})$$
 
-$$\text{总效应}=\text{全部配对记忆的留数加权和}:\quad K(\tau)=\sum_n r_n(\tau)\,e^{i\gamma_n\tau},\qquad r_n=-\frac{e^{(\rho_n-\frac12)\tau}}{\rho_n} \tag{25.A2}$$
+$$\text{总效应}=\text{全部配对记忆的留数加权和}:\quad K(\tau)=\sum_n r_n(\tau)\,e^{i\gamma_n\tau},\qquad r_n=-\frac{e^{(\rho_n-\frac12)\tau}}{\rho_n} \qquad(\text{25.A2})$$
 
 **"稳定"的三条**（缺一条即不稳）：
 
@@ -1095,7 +1097,7 @@ $$\text{总效应}=\text{全部配对记忆的留数加权和}:\quad K(\tau)=\su
 
 **06 推论 K1 的约束**：不能"用几何换相干"——降 $J$ 必然同时降 $\Gamma^{\rm link}$（T3），故总效应不能靠牺牲刚度换稳定；稳定只能来自结构（零点共线），不能来自参数调谐。
 
-**状态**：(25.A1)【定义】；(25.A2)【构造】（即 (14.1) 的留数和，逐项【严格】）；三条判定【构造】。
+**状态**：(25.A1)定义；(25.A2)构造（即 (14.1) 的留数和，逐项严格）；三条判定构造。
 
 **缺口**：`临-23`——总效应作为**整体量**没有独立的守恒或变分表述（没有"哪个量在相变中不变"的写法，故"稳定"只能逐条判、不能一句证）；`临-17`——$c_{ij}$ 分布未定，谱稳不等于位齐；`M9`——$K^{\rm SC}$ 与 $A_\tau$ 的数值同一仍未证。
 >
@@ -1107,11 +1109,11 @@ $$\text{总效应}=\text{全部配对记忆的留数加权和}:\quad K(\tau)=\su
 
 **前件**：环 14 的核与频率阶梯——核在本环分两支：有空间分化／时间涨落走 (26.1a)(26.1b)，无分化走 (14.3)；要退化为留数和还需环 21 的全对 $\mathcal H_{ij}=0$。
 
-$$\mathcal D>0\ \Rightarrow\ \hat\mu_t(\gamma_n)<1\ \Rightarrow\ R_n<1:\ \text{全对相位不相干，}K_{\rm normal}\ \text{无非平凡平台} \tag{26.1a}$$
+$$\mathcal D>0\ \Rightarrow\ \hat\mu_t(\gamma_n)<1\ \Rightarrow\ R_n<1:\ \text{全对相位不相干，}K_{\rm normal}\ \text{无非平凡平台} \qquad(\text{26.1a})$$
 
-$$\sigma_v^2>0:\ \langle e^{i\Phi_{n,i}}\rangle=e^{i\gamma_n\langle\tau_i\rangle}e^{-\Gamma_nt},\qquad \Gamma_n=\gamma_n^2\sigma_v^2\tau_g\quad(\text{单节点时间涨落支}) \tag{26.1b}$$
+$$\sigma_v^2>0:\ \langle e^{i\Phi_{n,i}}\rangle=e^{i\gamma_n\langle\tau_i\rangle}e^{-\Gamma_nt},\qquad \Gamma_n=\gamma_n^2\sigma_v^2\tau_g\quad(\text{单节点时间涨落支}) \qquad(\text{26.1b})$$
 
-$$\text{全对}\ \mathcal H_{ij}=0\ \forall(i,j)\in\mathcal P_t\ \Rightarrow\ K(\tau_i)=-\sum_n\frac{e^{i\gamma_n\tau_i}}{\rho_n}=e^{-t/2}\bigl(\psi(e^t)-e^t\bigr),\quad \psi(x)=\sum_{p^m\le x}\ln p \tag{26.2}$$
+$$\text{全对}\ \mathcal H_{ij}=0\ \forall(i,j)\in\mathcal P_t\ \Rightarrow\ K(\tau_i)=-\sum_n\frac{e^{i\gamma_n\tau_i}}{\rho_n}=e^{-t/2}\bigl(\psi(e^t)-e^t\bigr),\quad \psi(x)=\sum_{p^m\le x}\ln p \qquad(\text{26.2})$$
 
 **依据**：(14.1) 在 (21.1) 的全对条件下全部模同相；(26.2) 右端即 DM.20，二者相等由 von Mangoldt 显式公式给出（标准数学）。(26.1a) 的 $\mathcal D$（(6.5)）是**节点对空间分化度**，不是单节点的时间涨落方差 $\sigma_v^2$；两者分别给非均匀展宽（高斯型）与均匀展宽（指数型，06 §0.6 表），不可混用。(26.1b) 的三步（桥梁稿 §6，给定 OU）：$\delta v$ 为 OU，$\langle\delta v(s)\delta v(s')\rangle=\sigma_v^2e^{-|s-s'|/\tau_g}$，积分方差
 
@@ -1121,7 +1123,7 @@ $$\mathrm{Var}\Big[\int_0^t\!\delta v\,ds\Big]=2\sigma_v^2\big[\tau_gt-\tau_g^2(
 
 $$\langle e^{i\Phi_{n,i}}\rangle=e^{i\gamma_n\langle\tau_i\rangle}\exp\!\Big(-\tfrac12\gamma_n^2\cdot2\sigma_v^2\tau_gt\Big)=e^{i\gamma_n\langle\tau_i\rangle}e^{-\Gamma_nt}$$
 
-三步均【严格】给定 OU——故本环的缺口不在推导，而在"物理的 $K$ 是否等于 (26.2) 右端"（`临-8`）；工作台已判定该恒等式**不可能**，见本环缺口行。桥梁稿 §6 的结论属下表第二行"前夜·涨落"，**不覆盖**第一行"前夜·未冻结"与第三行"锚核内·冻结"；不可把退相干当普遍情形。
+三步均严格给定 OU——故本环的缺口不在推导，而在"物理的 $K$ 是否等于 (26.2) 右端"（`临-8`）；工作台已判定该恒等式**不可能**，见本环缺口行。桥梁稿 §6 的结论属下表第二行"前夜·涨落"，**不覆盖**第一行"前夜·未冻结"与第三行"锚核内·冻结"；不可把退相干当普遍情形。
 
 **五区判定**（前夜按"$\mathsf H$ 是仍在变还是已冻结、有无分化"分开；这是 (14.3)、(22.3)、(26.1a)(26.1b) 三式的分别）：
 
@@ -1137,7 +1139,7 @@ $$\langle e^{i\Phi_{n,i}}\rangle=e^{i\gamma_n\langle\tau_i\rangle}\exp\!\Big(-\t
 
 **后件**：$K$ 的显式公式形式，环 27 的谱由此可写。
 
-**状态**：(26.1a)(26.1b)【构造】（两项展宽分支给定测度／OU）；(26.2)【构造】／右端【严格】（DM.20）；二者相等【构造】（`M1`、`G22`）。
+**状态**：(26.1a)(26.1b)构造（两项展宽分支给定测度／OU）；(26.2)构造／右端严格（DM.20）；二者相等构造（`M1`、`G22`）。
 
 **缺口**：`临-8`——物理的 $K$ 是否**等于** (26.2) 右端，这是全链唯一的物理—数论焊接点；工作台 `超导第一性研究/03_推导工作台/环26_临8焊接no-go.md` 已判定为**不可焊接（当前链内）**：物理核逐模率 $\alpha+\gamma_n^2\sigma_v^2\tau_g$ 依 $n$ 变而 (26.2) 率 $1/2$ 模无关，两模同时对齐须 $(\gamma_n^2-\gamma_m^2)\sigma_v^2\tau_g=0$，与 $\sigma_v^2\tau_g>0$ 矛盾；即使涨落为零仍须 $\alpha=1/2$（规范归一）。辅证：正定型核需 $K(0)\ge0$ 而链约定 $K_\zeta(0)=-1<0$；全对 $\mathcal H_{ij}=0$ 是同步规范（`临-16`）。正结果是滤波器 $W_n=e^{-(\alpha+\Gamma_n-1/2)t}$：$\zeta$ 形式是规范截面 $W_n\equiv1$ 上的读出，不是物理矩阵元。保留编号与未闭合状态；`G22`——表示论证明。
 
@@ -1149,9 +1151,9 @@ $$\langle e^{i\Phi_{n,i}}\rangle=e^{i\gamma_n\langle\tau_i\rangle}\exp\!\Big(-\t
 
 **S1 代数稳定（与声子、温度无关）**
 
-$$\sigma=\tfrac12\ \text{的模式纯振荡}\ e^{i\gamma t};\qquad \sigma>\tfrac12\ \text{的模式按}\ e^{(\sigma-\frac12)t}\ \text{抬起} \tag{26.A1}$$
+$$\sigma=\tfrac12\ \text{的模式纯振荡}\ e^{i\gamma t};\qquad \sigma>\tfrac12\ \text{的模式按}\ e^{(\sigma-\frac12)t}\ \text{抬起} \qquad(\text{26.A1})$$
 
-$$\forall\varepsilon>0:\ K(t)=O(e^{\varepsilon t})\iff \text{零点全部共线} \tag{26.A2}$$
+$$\forall\varepsilon>0:\ K(t)=O(e^{\varepsilon t})\iff \text{零点全部共线} \qquad(\text{26.A2})$$
 
 RH 下更强的 von Koch 界成立：$K(t)=O(t^2)$。这一层**只依赖 (14.4) 的 $\rho_n=\tfrac12+i\gamma_n$**，不依赖声子、不依赖温度。
 
@@ -1159,9 +1161,9 @@ RH 下更强的 von Koch 界成立：$K(t)=O(t^2)$。这一层**只依赖 (14.4)
 
 温度经声子把公共衰减率 $\tfrac12$ 换成 $\tfrac{\langle v_\tau\rangle}{2}$，并给每模加 $\Gamma_n=\gamma_n^2\sigma_v^2\tau_g$（(26.1b)）。两条结论：
 
-$$\text{结构判据不变}:\ \{\exists\,\sigma>\tfrac12\}\ \text{的存在性不受单调重标影响} \tag{26.A3}$$
+$$\text{结构判据不变}:\ \{\exists\,\sigma>\tfrac12\}\ \text{的存在性不受单调重标影响} \qquad(\text{26.A3})$$
 
-$$\text{可读窗口被压缩}:\ \gamma_n\sigma_v\sqrt{\tau_g}\ll\sqrt{\langle v_\tau\rangle/2}\ \Rightarrow\ \text{只低阶可读} \tag{26.A4}$$
+$$\text{可读窗口被压缩}:\ \gamma_n\sigma_v\sqrt{\tau_g}\ll\sqrt{\langle v_\tau\rangle/2}\ \Rightarrow\ \text{只低阶可读} \qquad(\text{26.A4})$$
 
 故声子**不能造出**也不能**抹掉**质数形式，只能决定**看得见几阶**。这条把"形式存在"与"实验能否测到"分开：前者结构，后者窗口。
 
@@ -1200,17 +1202,17 @@ $\ell_e=0$ → $\dot{\mathcal H}_{ij}=0\ \forall i<j$ → $\mathcal H_{ij}=c_{ij
 
 **三层之外的动力学层（与宏观记忆效应对接）**：平台稳不稳只是「势形」，系统**实际占哪个吸引子**由历史决定。三层映射是
 
-$$A_\tau\ (\text{静态稳定性边界})\ \to\ \mathcal A(t)\ (\text{占据，历史依赖})\ \to\ K^{\rm SC}\ (\text{读出}) \tag{25.A3}$$
+$$A_\tau\ (\text{静态稳定性边界})\ \to\ \mathcal A(t)\ (\text{占据，历史依赖})\ \to\ K^{\rm SC}\ (\text{读出}) \qquad(\text{25.A3})$$
 
 质数谱进入记忆效应的唯一通道是相干窗口
 
-$$t_{\rm coh}=\frac{1}{2\gamma_1^2\sigma_v^2\tau_g} \tag{25.A4}$$
+$$t_{\rm coh}=\frac{1}{2\gamma_1^2\sigma_v^2\tau_g} \qquad(\text{25.A4})$$
 
-$\gamma_1$ 给节奏、$\sigma_v$ 给衰减。这一层**不属于 (25.A2) 的谱判定**：谱定「能维持多久」，占据定「落在哪个极小」。双极小 $U(\varphi)$ 来自 $U(1)//\mathbb Z_2$ 的高阶谐波（【构造】，系数来源 `W-3`／`G18`，未闭合）；外部 UTe₂ 的亚稳滞留（arXiv:2603.02450）是【外部】对照，**不 import**。
+$\gamma_1$ 给节奏、$\sigma_v$ 给衰减。这一层**不属于 (25.A2) 的谱判定**：谱定「能维持多久」，占据定「落在哪个极小」。双极小 $U(\varphi)$ 来自 $U(1)//\mathbb Z_2$ 的高阶谐波（构造，系数来源 `W-3`／`G18`，未闭合）；外部 UTe₂ 的亚稳滞留（arXiv:2603.02450）是外部对照，**不 import**。
 
 **判定**：三层不可互替，且**谁都不给 $T_c$**——第一层是结构（\(\sigma\) 是否统一），第二层是窗口（能读几阶），第三层是共享（平台是否会漂）。形式稳定不等于相变；06 推论 T3 的 K2 已排除率型判据。
 
-**状态**：(26.A1)(26.A2)【标准数学＋构造】（以 RH 为条件的 von Koch 界属外部）；(26.A3)(26.A4)【构造】（给定 (26.1a)(26.1b)）；第三层【构造】。
+**状态**：(26.A1)(26.A2)标准数学＋构造（以 RH 为条件的 von Koch 界属外部）；(26.A3)(26.A4)构造（给定 (26.1a)(26.1b)）；第三层构造。
 
 **缺口**：`临-8`（物理 $K$ 与 (26.2) 右端的焊接，决定第一层能否落到材料上；已判定不可焊接为恒等式，只能作规范读出）；`临-22`——工作台 `超导第一性研究/03_推导工作台/环26_临22阻尼率物理桥.md` 判定为**不可由物理侧桥接**：$\tau_g=c/\omega_D$（形状）、$\Gamma_n\propto\gamma_n^2 T/\omega_D^2$ 模依赖，与 $\beta_n\equiv\frac12$ 的统一性不相容；外参只能定时间单位（规范），RH 仍外部假设，第一层"共线"不可由链推出；`临-17`（全对常数族 $\{c_{ij}\}$ 的分布，第三层的漂移率不可算）；`临-24`（全对相干 $\hat\mu_t$、$R_n$ 与平台读数的归一接口）。
 
@@ -1234,13 +1236,13 @@ $K(t)$ 是记忆核（物理对象），是差异-记忆核的**总效应**；�
 | 函数方程 $\Lambda(s)=\epsilon\Lambda(k-s)$ | **无**：三类里没有反演（$S$） | 缺；载体在环 8 的 DNR（三类之外） |
 | 尖点／增长条件 | 冻结（谱不散）＋$\beta_n$ 统一 | 依赖上一行与 `临-22` |
 
-$$\text{三类子要素}\ \Rightarrow\ \text{自守形式的结构件}\ 5/6\ \text{齐};\quad \text{缺的恰是函数方程（反演 }S\text{），其载体不在三类之内} \tag{26.B1}$$
+$$\text{三类子要素}\ \Rightarrow\ \text{自守形式的结构件}\ 5/6\ \text{齐};\quad \text{缺的恰是函数方程（反演 }S\text{），其载体不在三类之内} \qquad(\text{26.B1})$$
 
 **判定**：故"自守形式–$L$ 是三类要素的总和体现"接近而不成立——只缺一件，而这一件属于**性质上不在三类要素里**（在环 8 的 DNR），并非“还没算”。三层各自的有效项也要点明：L1 供自变量与骨架（写 $K$ 坐标），L2 供 level 与特征（域与读数），L3 只供物理取值——$\beta$ 单峰给 $T_c$ 唯一，不进 $L$ 的构造，不能把它记成结构件。权 $k$ 的两候选（$\Gamma$ 的 $n$ 与 $\beta_n$）缺的是**对齐**，不是缺参数。
 
 **（二）算术 $L$ 与离散标度不变：以间距判别**
 
-$$\text{谱峰落在}\{\log p\}\ \text{上不等距}\Rightarrow\text{算术 }L;\qquad \text{谱峰等距}\ \ln\Rightarrow\text{log-periodic／DSI} \tag{26.B2}$$
+$$\text{谱峰落在}\{\log p\}\ \text{上不等距}\Rightarrow\text{算术 }L;\qquad \text{谱峰等距}\ \ln\Rightarrow\text{log-periodic／DSI} \qquad(\text{26.B2})$$
 
 $\zeta$ 零点与 $\{\log p\}$ 的绑定由 von Mangoldt 显式公式给出，(26.2) 即其显式形状；log-periodic／DSI 一支是另一族，不能读成算术 $L$。故"对上形式"先过这道间距判别。
 
@@ -1258,15 +1260,15 @@ $\mathbb{Z}_n$ 直接给的是**加性**特征；nebentypus 是**乘法**特征�
 
 **（四）从 Heisenberg 到自守表示的那一步**
 
-$$[\hat u_i,\hat v_{\tau,j}]=i☯C_{ij}\ \xrightarrow{\ \omega_\psi\ \text{on}\ \mathrm{Mp}(W)\ }\ \Theta_\psi(g)=\sum_y\bigl(\omega_\psi(g)\varphi\bigr)(y)\ \xrightarrow{\ \text{theta 对应}\ }\ \mathrm{GL}(2)\ \text{自守表示} \tag{26.B3}$$
+$$[\hat u_i,\hat v_{\tau,j}]=i☯C_{ij}\ \xrightarrow{\ \omega_\psi\ \text{on}\ \mathrm{Mp}(W)\ }\ \Theta_\psi(g)=\sum_y\bigl(\omega_\psi(g)\varphi\bigr)(y)\ \xrightarrow{\ \text{theta 对应}\ }\ \mathrm{GL}(2)\ \text{自守表示} \qquad(\text{26.B3})$$
 
 $\omega_\psi$ 是 Weil 表示，定义在 metaplectic 二重覆盖上、核为 $\mu_2$；$\Theta_\psi$ 的自守性由 Poisson 求和给出；Shimura 对应（半整权 ↔ 整权）是 theta 对应的特例。DNR 给"非阿贝尔"，但不给 $\mathrm{SL}(2)$：从 Heisenberg 到 $\mathrm{GL}(2)$ 由 theta 完成，不能跳过（`G22` 即这一步的证明位）。
 
 **（五）耦合常数涨落的关联落在 $a_p$**
 
-$$L(s,f,\chi)=\prod_p\Bigl(1-a_pp^{-s}+\chi(p)p^{k-1-2s}\Bigr)^{-1},\qquad a_{mn}=a_ma_n\ \bigl((m,n)=1\bigr) \tag{26.B4}$$
+$$L(s,f,\chi)=\prod_p\Bigl(1-a_pp^{-s}+\chi(p)p^{k-1-2s}\Bigr)^{-1},\qquad a_{mn}=a_ma_n\ \bigl((m,n)=1\bigr) \qquad(\text{26.B4})$$
 
-$$a_p\ \longleftrightarrow\ \langle\delta C_{ij}^2\rangle\big|_{\ell=\log p}\qquad\text{（候选）} \tag{26.B5}$$
+$$a_p\ \longleftrightarrow\ \langle\delta C_{ij}^2\rangle\big|_{\ell=\log p}\qquad\text{（候选）} \qquad(\text{26.B5})$$
 
 $a_p$ 每素数一个数；把 $\log p$ 当长度尺度，它就是耦合常数涨落在该尺度上的读数，而 $\langle(\delta C)^2\rangle$ 既是 DM.9 的分子、也是环 10 配对强度的来源。三处待证：$\langle\delta C\,\delta C\rangle$ 是否幂律（只有幂律的 Mellin 变换才按 $\log p$ 分档、出 Euler 形态）；$C_{ij}$ 反对称、无二次型，theta 需其对称部分或 $\operatorname{Re}C^2$（`审-1` 的 $f$ 显式）；$C$ 只含加法差 $f(\varepsilon_i-\varepsilon_j)$，Hecke 关系所需的乘法内容缺（`审-7`）。
 
@@ -1282,7 +1284,7 @@ $a_p$ 每素数一个数；把 $\log p$ 当长度尺度，它就是耦合常数�
 
 **判定**：②已从"无载体"变成"有载体、缺参数"；①③仍是断口，故三者未连通。结构件对账给 5/6（(26.B1)），第 6 件（函数方程）的载体在环 8，不在这三座桥里。三处待钉的参数是导子 $q$、二次型 $Q$、权 $k$：钉住后读出器才定到具体形式，钉不住则只到 (26.B1) 的 5/6。
 
-**状态**：体现关系的定性【判定】；(26.B1) 对账【判定】（逐项有出处）；(26.B2)【构造】；(26.B3)【文献＋构造】（Weil／theta／Shimura 属外部标准数学，接入未证）；(26.B4)【标准数学】；(26.B5)【候选】。
+**状态**：体现关系的定性判定；(26.B1) 对账判定（逐项有出处）；(26.B2)构造；(26.B3)文献＋构造（Weil／theta／Shimura 属外部标准数学，接入未证）；(26.B4)；(26.B5)候选。
 
 **缺口**：`临-8`（物理 $K$ 是否等于 (26.2) 右端，全链唯一焊接点；已判定不可焊接为恒等式）；`临-22`（$\beta_n$ 无出处，(26.A2) 的共线不可由链推；权一致也卡在此）；`临-5`（导子与允许特征群）；`审-1`（二次型与 $f$ 显式）；`审-7`（乘法内容）；`G22`（自守表示的表示论证明，即函数方程与 $S$ 侧）；`M1`（加性↔乘性等号）；`审-14`（$\Gamma$ 的第一性来源，权 $k$ 的第一候选）。
 
@@ -1292,17 +1294,17 @@ $a_p$ 每素数一个数；把 $\log p$ 当长度尺度，它就是耦合常数�
 
 **前件**：环 26 的谱——编码对象已存在，剩下的是"相变唯一"与零点实部的关系。
 
-$$\text{谱}=\Bigl\{\frac{e^{i\gamma_n t}}{\rho_n}\Bigr\},\qquad \rho=\tfrac12+i\gamma \tag{27.1}$$
+$$\text{谱}=\Bigl\{\frac{e^{i\gamma_n t}}{\rho_n}\Bigr\},\qquad \rho=\tfrac12+i\gamma \qquad(\text{27.1})$$
 
-$$\text{RH}\ \iff\ \mathrm{Re}\,\rho_n=\tfrac12\ \forall n\ \iff\ \text{所有非平凡零点给同一 }T_\theta\ \iff\ \text{相变唯一} \tag{27.2}$$
+$$\text{RH}\ \iff\ \mathrm{Re}\,\rho_n=\tfrac12\ \forall n\ \iff\ \text{所有非平凡零点给同一 }T_\theta\ \iff\ \text{相变唯一} \qquad(\text{27.2})$$
 
-$$\rho_n=\beta_n+i\gamma_n\ \text{时阻尼率}\ \propto\beta_n;\qquad \mathrm{RH}\ \iff\ \beta_n\equiv\tfrac12\ \iff\ \text{所有模态阻尼率相同} \tag{27.3}$$
+$$\rho_n=\beta_n+i\gamma_n\ \text{时阻尼率}\ \propto\beta_n;\qquad \mathrm{RH}\ \iff\ \beta_n\equiv\tfrac12\ \iff\ \text{所有模态阻尼率相同} \qquad(\text{27.3})$$
 
 **依据**：(14.1) 的谱侧；全对 $\mathcal H_{ij}=0\ \forall i<j$ 时各模同相（环 26）。(27.3) 是本链与 RH 的**精确位置**：全对冻结（(14.3)、(22.1)）只把频率阶梯钉成 $2\ln n$（$\gamma_n$ 侧），而 $\beta_n$ 是 $\zeta$ 的性质、不是模型参数——模型能钉"横向"（频率），钉不了"纵向"（阻尼）。故"全对 $\dot{\mathcal H}_{ij}=0$ ⇒ 质数振荡形式"可立，"全对 $\dot{\mathcal H}_{ij}=0$ ⇒ RH"不可立；缺口的名字就是**阻尼率统一**（`临-22`）。
 
 **后件**：无。链在此封闭于数论。
 
-**状态**：【构造】；(27.3) 为 RH 的物理改写，非其证明。
+**状态**：构造；(27.3) 为 RH 的物理改写，非其证明。
 
 **外部假设**：RH 按假设使用，不由本链证明；**零点不等于临界点**，须经"GL(5) 固定层级的 $L$ 函数非平凡零点谱 → 紧化约束方程 → 同步算符谱"链路；平凡零点不参与 (27.1)；`G22`；`临-22`——**阻尼率统一**：冻结只统一频率阶梯，$\beta_n$ 的物理出处/桥接仍无模型，故 (27.3) 的右端不能由本链独立推出。谱侧的群论接口与三处未定参数（导子 $q$、二次型 $Q$、权 $k$）见 26.B。
 
@@ -1320,7 +1322,7 @@ $$\rho_n=\beta_n+i\gamma_n\ \text{时阻尼率}\ \propto\beta_n;\qquad \mathrm{R
 
 (20.1) 的四种写法是**同一条件的四种读法**；下面的逐对恒等式只用到 $i,j$ 两点：
 
-$$K(\tau_i)-K(\tau_j)=-\sum_n\frac{e^{i\Phi_{n,j}}\bigl(e^{i\gamma_n\mathcal H_{ij}}-1\bigr)}{\rho_n}+O(e^{-\tau/2}) \tag{9A.2}$$
+$$K(\tau_i)-K(\tau_j)=-\sum_n\frac{e^{i\Phi_{n,j}}\bigl(e^{i\gamma_n\mathcal H_{ij}}-1\bigr)}{\rho_n}+O(e^{-\tau/2}) \qquad(\text{9A.2})$$
 
 ### （二）三层判定
 
@@ -1334,7 +1336,7 @@ $$K(\tau_i)-K(\tau_j)=-\sum_n\frac{e^{i\Phi_{n,j}}\bigl(e^{i\gamma_n\mathcal H_{
 
 $\dot{\mathcal H}=0$ 对整个核成立、与 $T$ 无关，故等高关系也在**整核**成立，包括尚未被 $\mathcal A(T)$ 占据的部分。本蕴含只能用 $A_\tau$ 表述：
 
-$$\text{共享（等高不等位）}:\ A_\tau\ \text{内逐对成立，}\ \forall T;\qquad \text{单一平台}:\ \text{另需}\ c_{ij}=0\ \forall(i,j)\ \text{（`临-16`）} \tag{9A.3}$$
+$$\text{共享（等高不等位）}:\ A_\tau\ \text{内逐对成立，}\ \forall T;\qquad \text{单一平台}:\ \text{另需}\ c_{ij}=0\ \forall(i,j)\ \text{（`临-16`）} \qquad(\text{9A.3})$$
 
 写成"$\mathcal A(T)$ 给出共享"，是把 $T$ 无关的几何后果挂到 $T$ 有关的占据集上——因果与时序都错（06 推论 K2 加强）。
 
@@ -1355,7 +1357,7 @@ $$\text{共享（等高不等位）}:\ A_\tau\ \text{内逐对成立，}\ \foral
 
 危机 (19.2) 与 $\dot{\mathcal H}=0$ 方向相反（$\mathcal V_{\bar v}>0$，残余仍在），既不是冻结条件，也不是相变；它是 **$K$ 取质数形式的必要条件**：
 
-$$\text{危机}\ \Longrightarrow\ \text{三条抹平通道全封}\ \Longrightarrow\ c_{ij}\ \text{成为永久记录}\ \Longrightarrow\ \text{谱阶梯可读（偏移不被抹掉）} \tag{9A.4}$$
+$$\text{危机}\ \Longrightarrow\ \text{三条抹平通道全封}\ \Longrightarrow\ c_{ij}\ \text{成为永久记录}\ \Longrightarrow\ \text{谱阶梯可读（偏移不被抹掉）} \qquad(\text{9A.4})$$
 
 必要不充分：单一平台仍需 $c_{ij}=0$；定量映射属 M10。位置与时序见环 19「分界」。
 
@@ -1369,7 +1371,7 @@ $$\text{危机}\ \Longrightarrow\ \text{三条抹平通道全封}\ \Longrightarr
 | P2 用已有概率拼 | $P_{\rm tr}(T)=\Pr\{\exists\ \text{连通}\ A\subseteq A_\tau:\ J_e(T)\ge k_BT/c_d\ \forall e\in A\}$ | 退化为过阈键集的**渗流概率**，只给 $T^{\rm perc}_{\rm anch}$（几何转变，$c=0$），不是 $T_c$（M8）；$p_{\rm loop}$ 饱和于 $1/2$，拼不出"0→1 锐变" |
 | P3 约束满足 | $P\asymp e^{-\mathcal I/k_B}$ | 需 $(\mathcal D,\mathcal B,\dot M_t)$ 的测度；无自由能即无测度，空形式、不可证伪 |
 
-**温度泛函一支**（不是概率）：见「目标补充」(补.1)–(补.3)，【构造】，`审-14` 未闭合；给"$\beta$ 单峰 ⇒ $T_c$ 唯一"，不给概率。
+**温度泛函一支**（不是概率）：见「目标补充」(补.1)–(补.3)，构造，`审-14` 未闭合；给"$\beta$ 单峰 ⇒ $T_c$ 唯一"，不给概率。
 
 ### （八）三分工
 
@@ -1379,7 +1381,7 @@ $$\text{危机}\ \Longrightarrow\ \text{三条抹平通道全封}\ \Longrightarr
 | 锁定（相变后窗口保持） | $p_{\rm loop}$（06 §0.5、DM.9–DM.13） | 概率 |
 | 危机 | (19.2) 的合取，后件为空 | 无判别力，只作 K 质数形式的必要前提 |
 
-**状态**：(一)–(五)【判定】（由既有式直接读出）；(六)【构造】；(七) 的 P2【构造】，P1／P3 为**否定性判决**，以 `审-11` 为界；(八)【判定】。
+**状态**：(一)–(五)判定（由既有式直接读出）；(六)构造；(七) 的 P2构造，P1／P3 为**否定性判决**，以 `审-11` 为界；(八)判定。
 
 **缺口**：`审-11`——无自由能即无测度，P1／P3 的否定结论以此为界，不因这些判定闭合；`M8`——渗流非独立 $T_c$；`临-4`——(20.2) 必要性为真但平凡，充分性未证；`M1`——(五)(六) 的条件；`临-16`（$c_{ij}=0$ 不可由锚推出）、`临-17`（$\{c_{ij}\}$ 分布未定）；`临-25`——危机三项符号无独立动力学；`审-14`——温度泛函无第一性来源。
 
@@ -1399,7 +1401,7 @@ $$\text{危机}\ \Longrightarrow\ \text{三条抹平通道全封}\ \Longrightarr
 
 **推 5（窗口必存在）**：
 
-$$\frac{T^*}{T_{\rm BKT}}=\frac{c_1}{\sigma^2}\exp\!\Bigl(-\frac{1}{c_2\sigma^2}\Bigr) \tag{推5.1}$$
+$$\frac{T^*}{T_{\rm BKT}}=\frac{c_1}{\sigma^2}\exp\!\Bigl(-\frac{1}{c_2\sigma^2}\Bigr) \qquad(\text{推5.1})$$
 
 指数陡、线性缓 → 存在阈值 $\sigma^2_*$，窗口在 $\sigma^2>\sigma^2_*$ 打开。
 
@@ -1487,13 +1489,13 @@ $$\bigl(\exists D_i:\ \ell_e^{(D_i)}=0\bigr)\ \wedge\ \bigl(p_{\rm sync}<p_{\rm 
 
 | 哲学要求 | 链的实现 | 判定 |
 |:---|:---|:---|
-| §0.1 入口＝再生产 | (1.1) 为【诠释】，物理自 (1.2) 起 | 接口存在，严格性不成立 |
+| §0.1 入口＝再生产 | (1.1) 为，物理自 (1.2) 起 | 接口存在，严格性不成立 |
 | §2.2 扩大化＝渗流 | 环 15 ＋ 环 17 | 部分实现（`审-6` 变量错位） |
 | §2.3 ⑦ 差异化→扩大化→平均化→危机化（变负＝增长率追不上平均化率→经平均化→平均量下降；反趋势内化） | 环 6 (6.6) 三项（①$\mathcal B^+$／③$\mathcal B^-$）、环 7 给差异生产、环 17 给②扩大（$\dot M_t$）、环 19 (19.2) 给④危机化，**反馈闭合仍无** | 部分实现（四步骨架已写，闭合未证；危机 ≠ 相变） |
 | §2.3 必然／偶然 | (15.1) 用 $\to$ 连向相变；(20.2) 只给必要 | 必要写成充分，须改 |
 | §5.1 局域／全局＋KZ | (目标.2) 有 BKT，无 KZ | 半实现 |
 | §5.2 骨干先满足 | 无高曲率种子环 | 实质缺失 |
-| §4.1.1 五条同构 | 环 13 相变等效、环 22 共享 $K$、环 19 危机；社会范畴只作【诠释】 | 部分实现（不改环号、不升级缺口） |
+| §4.1.1 五条同构 | 环 13 相变等效、环 22 共享 $K$、环 19 危机；社会范畴只作 | 部分实现（不改环号、不升级缺口） |
 | §1.2 关系性实在论 | $K$ 是差异总效应；隐变量位置由因果结构（引力侧）取代；退相干＝自组织 | 诠释接口（不改贝尔预测） |
 | §2.3 危机 → 相变的线性次序 | (22.3) 的锚只要求 $\ell_e=0$，**不要求饱和**（`审-12`、推 11） | 简化：危机被读成相变的必要前置 |
 
@@ -1512,9 +1514,9 @@ $$\text{锚}:\ \ell_e^{(D_i)}=0\ \ \text{是逐域条件（尺度}\ n_{\rm eff}\
 | 非均匀 | 近似成立 | 低 $\ell_e$ 骨架（晶界、向错芯）让危机容易在相变前先发生 |
 | 均匀 | **不成立** | 域只能靠涨落自造，锚与连通可以同时/交错，危机未必先在 |
 
-▸**不能推出**：不能由此反向修改哲学原文，也不能推出"哲学错了"——简化是叙述的必要手段，错只在把它当**严格前提**用。对账落点：`01 核心理论` §2.3 的【通用说明】（叙述次序 ≠ 时间次序，按回溯必然读）。
+▸**不能推出**：不能由此反向修改哲学原文，也不能推出"哲学错了"——简化是叙述的必要手段，错只在把它当**严格前提**用。对账落点：`01 核心理论` §2.3 的通用说明（叙述次序 ≠ 时间次序，按回溯必然读）。
 
-### 14.1 流速公有与共享差异的历史总和【诠释】
+### 14.1 流速公有与共享差异的历史总和
 
 术语按结构层定义（不含制度含义）：
 
@@ -1538,7 +1540,7 @@ $$\text{锚}:\ \ell_e^{(D_i)}=0\ \ \text{是逐域条件（尺度}\ n_{\rm eff}\
 
 物理侧桥梁：$\ell_e=0\to\dot{\mathcal H}_{ij}=0\ \forall i<j\to\mathcal H_{ij}=c_{ij}\to\gamma_n\mathcal H_{ij}$ 冻结 $\to K(\tau_i)=K(\tau_j+c_{ij})$（(22.3)、(14.3)、(24.2)），即锚核内节点共享**同一谱与同一斜率**，但各自带一个固定相位偏移；全对相干由 $\hat\mu_t(\gamma_n)$、$R_n$ 读。共享的两级范围见 §9.A(四)。
 
-【哲学诠释】"共享"三特征，须同时保留：
+"共享"三特征，须同时保留：
 
 1. **共享的是历史，不是当下**：$K$ 是差异在时间中的累积，不是某一时刻的分布。
 2. **共享不取消差异**：公有化冻结的是**时间层**（$\mathcal H$），不是**几何层**（$\varepsilon$）；$\ell_e=0$ 是平均等速，瞬时 $\varepsilon$ 差仍在，$C_{ij}$ 通道照旧（环 9、环 10）。
@@ -1554,34 +1556,34 @@ $$\text{锚}:\ \ell_e^{(D_i)}=0\ \ \text{是逐域条件（尺度}\ n_{\rm eff}\
 
 | 环 | 名称 | 06 别名 | 前件 | 发生什么 | 状态 | 缺口 |
 |:---|:---|:---|:---|:---|:---|:---|
-| 1 | 再生产 → 对易子 | 入口 | — | 位置-动量不可同定零 | 【诠释】／【严格】 | 入口为诠释 |
-| 2 | 声子场 | ① | 环 1 的 $\omega$ | 几何自由度 | 【几何严格】 | W-3（量纲因子＝节点测度；3D 的 $K=2^{2/3}\sqrt3$ 已算出；残量仅其它格型） |
-| 3 | 亏角 | ② | 环 2 的形变 | 每键标量 $\varepsilon$；压强经 (3.3) 进入 | 【几何严格】／【构造选择】／【构造】 | W-3（量纲层已闭合）、$\lvert\cot\rvert$（R72：仅 $k\le4$ 铰链必要）、临-18 |
-| 4 | 亏角涨落 | ③ | 环 3 的 $\varepsilon$ | $\varepsilon$ 有方差，含热占据 $[1+2n_B]$——**全链 $T$ 的唯一入口**；R73 判定 $\varepsilon$ 由内禀度规承载，(4.1) 改载体为 (4.1′) | 【条件严格】／【构造】 | W-3′、审-10（第 88 轮推进截断＝$\Theta_D$，未闭合）、审-21（第 87 轮推进载体与 $T$ 入口；第 136 轮判定顶点谱不承载 $\varepsilon$、载体改为 $N_I$，未闭合）、审-22（第 136 轮新增：缺陷激活的第二温度入口，未解决）、第 137 轮：非仿射刚度谱已算出（$H_{N_I}=\tilde A$，上缘有界、$\mathrm{PR}/r\approx0.46$）；第 138 轮：$M\vert _{N_I}=0$ ⇒ (4.1″) 第一项撤销、坍缩为缺陷支，`审-21` 判链内无载体（B 类），$M$ 归 FG，未闭合 |
-| 5 | 固有时流速 | ④ | 环 4 的方差 | 各格点不同钟速；流速场是对象、$\tau_i$ 是其积分（(5.4)）；多路径相容性由最小环生成（(5.3b)） | 【假设】／(5.3a)–(5.3c)【严格】 | FG 接口、E4、零点未钉、审-13；第 139 轮：$v_\tau'$ 与 $\kappa_f$ 的一致性已核、矩传递形状无关（$\le1.8\%$），(5.1) 仍【假设】 |
-| 6 | 全对历史 $\mathsf H$ 与历史分化度 $\mathcal D$ | — | 环 5 的钟速差 | 全对族＋上闭链；$\mathcal T$、$\mathcal D$、$\mu_t$；三项平衡 (6.6)；全对冻结 $\mathcal V_{\bar v}=0$ | 【严格】／三部分读法【构造】 | M10、G19、临-24、临-25（第 93 轮热扫描给扩大项符号 $-\operatorname{sgn}(\dot T)$，未闭合）；丰富度＝$\mathsf H$ 的结构（纵向 `临-17`／横向 $\tau_g$ 无式子） |
-| 7 | 差异生产率 | — | 环 6 的 $\mathcal H$ | 差异产生率、与 $C$ 互译；$\lambda_k$ 与压强 | 【严格】／【条件严格】 | 临-1（$\mathbf E$ 为候选）、M5、审-1（第 91 轮矩阵分支 Hessian 重证＋锚邻域 $f^{-1}$，未闭合） |
-| 8 | 分布式不对易 | ⑤ | 环 7 的差异 | 关联矩阵 $C_{ij}$ | 【构造假设】 | E4、M5、A12 |
-| 9 | 方差 | ⑥ | 环 8 的非均匀模 | $\langle(\delta C)^2\rangle$ | 【条件严格】 | M2、审-2、审-3 |
-| 10 | 配对强度 | — | 环 9 的方差 | $V<0$、$\lambda>0$ 恒成立 | 【条件严格】 | N-A、审-2、审-3 |
-| 11 | 配对荷量子化 | — | 环 10 的配对 | 一份＝$2e$，整数 $n$ | 【严格】／【构造】 | 临-6、临-7 |
-| 12 | 配对算符化与概率化 | — | 环 11 的整数 $n$ | 平凡零点作配对算符的形式核；模式集 $2\mathbb Z_{\ge1}$，{2} 为第一档、高 $k$ 档按 $1/k$ 压（12.A）；**质数化是其后实现，不是前提** | 【标准数学】／【构造】 | 临-5、临-6、M1、G22 |
-| 13 | 局域配对域与参考节点 | — | 环 12 的算符与模式权重 | 域 $D_i$、零点 $t_0$、**相变等效原理**：判据等效【严格】、读数不等效【严格】；配对等效原理为质数化实现后的派生名；13.A 给配对算符的节点质数化实现与 DFT 四项分解 | 【构造】／【严格】／【条件严格】 | 临-10、临-11、临-13、临-22、临-26 |
-| 14 | 记忆核起点（06-⑦） | ⑦ | 环 13 的域与零点 | $K$ 以**节点固有时**为坐标，随参考节点变；冻结时各对平移不同（(14.3)） | 【构造识别】／【构造】／【严格】 | M9、审-9、临-15、临-12、临-14、M1、审-15 |
-| 15 | 渗流 | — | 环 14 的域 | $p_{\rm sync}$ 接 $p_c$；有限尺寸标度 $\Delta p\sim L^{-3/4}$ | 【构造】 | M8、审-4（第 90 轮关联修正 $p^2+\bar c$、阈值位移，未闭合）、符号未对齐 |；第 140 轮：$p_{\rm pair}$ 在 $p_c$ 处的形状敏感度 $1.5\%$（边缘），右尾 $28\%$，Cantelli 界已证
-| 16 | 多域资源分配 | — | 环 15 的阈值 | $\lambda_k$ 等边际，容量取 $n_{\rm eff}=(\xi/a)^2$ | 【标准数学＋构造】 | 临-2、临-3、临-21、链外-D |
-| 17 | 扩大 | — | 环 16 的分域 | 三项式 $\dot{\mathcal D}=\mathcal B+\frac{\dot M_t}{M_t}(\mathcal D_{\rm new}-\mathcal D)$；$M_t=\binom{p_{\rm sync}N_{\rm eff}}{2}$ | 【构造】（三项结构【严格】） | 审-6、临-2、临-24、临-25（第 93 轮热扫描符号结构，未闭合）；第 142 轮 R-151：$\dot M$ 系数偏读、$\dot p$ 温度通道、非零均值 $\ell$ 的通量 $K$ 三重修正，$g(2s-CK)=CA$ 给反馈型上限 $\eta=1$，尾部选择定反馈符号，仍不闭合；第 143 轮 R-152：$A$ 的 $\mathcal B^\pm$ 桥否证（仿射伸缩 $A>0$ 而 $\dot\varepsilon=0$），须拆仿射／非仿射；$p_s$ 若采用环 15 尾式则 $p_s=\epsilon_\nu p/s$、$\eta=\frac{2N-1}{2(N-1)}\epsilon_\nu a\lambda(a)$，$p_c$ 处失效面可触发（$\nu=9$ 时 $a_\ast=0.3686$），仍不闭合；第 144 轮 R-153：$\tilde AB=0\Rightarrow\forall\dot x$ 下 $\dot\varepsilon=0$、$\delta\dot\ell\in\operatorname{im}B$ 使上一轮桥恒零（非仿射归 FG），两 $\mu$ 量纲分离（符号撞车），$\mu_{(17)}=\bar\gamma C_V\dot T/(3K_TV)$（Grüneisen，低温 $T^3$ 冻结），$\sigma_c$ 口径分叉未定。第 145 轮 R-154：口径判定——相对口径给 $dp/dT=0$、无唯一 $T_*$，否证，链内只剩绝对口径 $\sigma_c^2=x_\ast Z/n_{\rm cell}$；R-152 的 $p_s=\epsilon_\nu p/s$ 为对象错配（$V_{\rm coh}$ 与 $s^2$ 不同随机变量、$\partial p/\partial s=0$）；$g=\epsilon_\nu\dot w/w$ 外生、无 $s$ 自洽回路，失效 $a_\ast\lambda=r=2\mu/\vert g\vert $（材料率比，R-152 普适 $a_\ast=0.3686$ 撤销）。第 146 轮 R-155（上式不改，回修注记）：R154.5「可解 $ga\lambda+2\mu>0$」撤销——物理可解 $s>0$ 在升温 $g<0$ 时要求 $a\lambda>r$（$a\lambda\downarrow r^+$ 发散、$a\lambda\le r$ 无物理解），降温恒可解；$\dot T$ 约掉给可测判据 $r(T)=2\alpha_V/(3\epsilon_\nu\vert d\ln w/dT\vert )$（绝缘体 $r\propto T^2\to0$、金属常数、高温 $r\propto T$）；超导温区反馈发散材料不可达、瓶颈为 $A\to0$ 无生产源；仍不闭合 第 147 轮 R-156（原式不改）：R154.2 乘回 $w(T_c)$；$Z=\frac38c_\varepsilon^2\hbar\omega_D/(Mc_s^2)$ 与 $\lambda$ 同源（两路径差 $1/z$）；**$Z_{\rm chain}\ne1+\lambda$**（`审-6` 第四层同名对象错配）；$t$ 属渗流普适类不可材料化、只经 $\epsilon_\nu(t)$ 入 $r$；$r$ 两支闭式不含 $Z$；仍不闭合；第 148 轮 R-157（原式不改）：$A=2\operatorname{Cov}(\ell,\dot\ell)=d(\operatorname{Var}\ell)/dt$ 是导数，$Z$、冻结缺陷 $n_d^{(0)}$ 等静态分量率贡献恒零——R-147 的缺陷／$Z$ 桥判否；扫描反向使 $(g,\mu,A)$ 同时变号、方程不变，故 $s(-\dot T)=s(\dot T)$ 与扫描速率／方向无关；R-155「降温恒可解」默认 $\mu>0$，物理降温 $\mu<0$，该段撤销，升降统一判据 $s>0\iff a\lambda(a)>r(T)$（$r=2\alpha_Vw/[3\epsilon_\nu\vert w'\vert ]$）；绝缘体低温 $r\propto T^2\to0$ 使 $s\to2/(Ca\lambda)$ 有限、$A\to0$ 非瓶颈；强非谐 $r(T_x)=a\lambda$ 的 $T_x$ 是适用域边界、不是 $T_c$（$T_c$ 仍走刚度口径）；仍不闭合 |
-| 18 | 终止：上限两源 | — | 环 17 的扩大 | 终止条件 | 【严格】＋【构造】 | 审-5、临-3 |
-| 19 | 危机＝链断 | — | 环 18 的终止 | 三条件合取：$\mathcal V_{\bar v}>0$＋$\dot M_t=0$＋$\mathcal B\ge0$ ⇒ 历史不可通约 | 【未推】（(19.2) 形式【构造】） | 环节⑨ 未推、审-11（第 89 轮三扇区＋第 95 轮 Ehrenfest 级数判定：argmin 定级数、3D 二级 1.426／2D 无限阶，未闭合）、临-25；身份＝$K$ 质数形式的必要前提（§9.A(六)） |；第 141 轮：M8 斜率链式法则修正（漏 $\partial_Tp_{\rm pair}$，偏读高估 $1/r$）、斜率需峰度输入
-| — | 目标 $T_c$ | 目标 | — | 四个端子（含 $B$ 依赖），外场决定哪支先触底；$\Upsilon$ 取相位刚度；$T_c=T_c(P,B,E)$ 曲面只给形状 | 【目标】／(目标.4)(目标.5)【构造】 | $T_\theta$ 空端子、D1、临-19、临-20、审-11、审-14 |
-| 20 | 极限与锚同构 | — | 环 19 的危机 | 全对 $\mathcal V_{\bar v}=0\iff A_\tau$ | 【严格】／【未推】 | 临-4、M8 |
-| 21 | 锚开关（引理 A） | — | 环 20 的全对冻结 | 全对同相 ⟺ $\mathcal H_{ij}=0\ \forall i<j$ | 【条件严格】 | 临-9 |
-| 22 | 相变锚核 | §7.3 | 环 20＋环 21（斜率） | **流速公有化**：场取常值 ⇒ 全对 $\mathcal H_{ij}=c_{ij}$ 冻结；积分不可拉平；锚不要求饱和 | 【构造】／(22.3)【严格】 | M9、审-8、审-12、临-16、临-17；共享只到核内逐对（§9.A(三)(四)） |
-| 23 | 序参量群结构 | — | 环 22 的锁定 | 圈数 $n$、商群；计数的算术化：$n\in\mathbb{Z}$、环路空间维数 $E-V+1$（(23.3)） | 【文献＋构造】／(23.3)【严格】 | M1、G22、审-13 |
-| 24 | 记忆核空间等值 | — | 环 21＋环 22 | 谱等值＋相位冻结：各点**等高不等位**；全对相干 $\hat\mu_t$、$R_n$ | (24.2)【严格】／(24.3)【条件严格】 | M9、临-17、临-24 |
-| 25 | 记忆核积分（06-⑧） | ⑧ | 环 14 的 $K$ | $\mathcal I_K$：全对族 $\mathsf H$ 的记忆侧读数 | 【构造】 | M10、$D_c$、临-23 |
-| 26 | 质数振荡 | — | 环 21＋环 14 | $K$ 的显式公式形式；五区判定（空间分化 $\mathcal D$／时间涨落 $\sigma_v^2$ 两支） | 【构造】 | 临-8、G22、临-17、临-24 |
-| 27 | RH 编码 | — | 环 26 的谱 | 相变唯一 ⟺ RH；阻尼率统一（(27.3)：RH ⟺ $\beta_n\equiv\frac12$） | 【构造】 | RH 外部假设、G22、临-22（物理桥） |
+| 1 | 再生产 → 对易子 | 入口 | — | 位置-动量不可同定零 | ／严格 | 入口为诠释 |
+| 2 | 声子场 | ① | 环 1 的 $\omega$ | 几何自由度 | 几何严格 | W-3（量纲因子＝节点测度；3D 的 $K=2^{2/3}\sqrt3$ 已算出；残量仅其它格型） |
+| 3 | 亏角 | ② | 环 2 的形变 | 每键标量 $\varepsilon$；压强经 (3.3) 进入 | 几何严格／构造选择／构造 | W-3（量纲层已闭合）、$\lvert\cot\rvert$（R72：仅 $k\le4$ 铰链必要）、临-18 |
+| 4 | 亏角涨落 | ③ | 环 3 的 $\varepsilon$ | $\varepsilon$ 有方差，含热占据 $[1+2n_B]$——**全链 $T$ 的唯一入口**；R73 判定 $\varepsilon$ 由内禀度规承载，(4.1) 改载体为 (4.1′) | 条件严格／构造 | W-3′、审-10（第 88 轮推进截断＝$\Theta_D$，未闭合）、审-21（第 87 轮推进载体与 $T$ 入口；第 136 轮判定顶点谱不承载 $\varepsilon$、载体改为 $N_I$，未闭合）、审-22（第 136 轮新增：缺陷激活的第二温度入口，未解决）、第 137 轮：非仿射刚度谱已算出（$H_{N_I}=\tilde A$，上缘有界、$\mathrm{PR}/r\approx0.46$）；第 138 轮：$M\vert _{N_I}=0$ ⇒ (4.1″) 第一项撤销、坍缩为缺陷支，`审-21` 判链内无载体（B 类），$M$ 归 FG，未闭合 |
+| 5 | 固有时流速 | ④ | 环 4 的方差 | 各格点不同钟速；流速场是对象、$\tau_i$ 是其积分（(5.4)）；多路径相容性由最小环生成（(5.3b)） | 假设／(5.3a)–(5.3c)严格 | FG 接口、E4、零点未钉、审-13；第 139 轮：$v_\tau'$ 与 $\kappa_f$ 的一致性已核、矩传递形状无关（$\le1.8\%$），(5.1) 仍假设 |
+| 6 | 全对历史 $\mathsf H$ 与历史分化度 $\mathcal D$ | — | 环 5 的钟速差 | 全对族＋上闭链；$\mathcal T$、$\mathcal D$、$\mu_t$；三项平衡 (6.6)；全对冻结 $\mathcal V_{\bar v}=0$ | 严格／三部分读法构造 | M10、G19、临-24、临-25（第 93 轮热扫描给扩大项符号 $-\operatorname{sgn}(\dot T)$，未闭合）；丰富度＝$\mathsf H$ 的结构（纵向 `临-17`／横向 $\tau_g$ 无式子） |
+| 7 | 差异生产率 | — | 环 6 的 $\mathcal H$ | 差异产生率、与 $C$ 互译；$\lambda_k$ 与压强 | 严格／条件严格 | 临-1（$\mathbf E$ 为候选）、M5、审-1（第 91 轮矩阵分支 Hessian 重证＋锚邻域 $f^{-1}$，未闭合） |
+| 8 | 分布式不对易 | ⑤ | 环 7 的差异 | 关联矩阵 $C_{ij}$ | 构造假设 | E4、M5、A12 |
+| 9 | 方差 | ⑥ | 环 8 的非均匀模 | $\langle(\delta C)^2\rangle$ | 条件严格 | M2、审-2、审-3 |
+| 10 | 配对强度 | — | 环 9 的方差 | $V<0$、$\lambda>0$ 恒成立 | 条件严格 | N-A、审-2、审-3 |
+| 11 | 配对荷量子化 | — | 环 10 的配对 | 一份＝$2e$，整数 $n$ | 严格／构造 | 临-6、临-7 |
+| 12 | 配对算符化与概率化 | — | 环 11 的整数 $n$ | 平凡零点作配对算符的形式核；模式集 $2\mathbb Z_{\ge1}$，{2} 为第一档、高 $k$ 档按 $1/k$ 压（12.A）；**质数化是其后实现，不是前提** | ／构造 | 临-5、临-6、M1、G22 |
+| 13 | 局域配对域与参考节点 | — | 环 12 的算符与模式权重 | 域 $D_i$、零点 $t_0$、**相变等效原理**：判据等效严格、读数不等效严格；配对等效原理为质数化实现后的派生名；13.A 给配对算符的节点质数化实现与 DFT 四项分解 | 构造／严格／条件严格 | 临-10、临-11、临-13、临-22、临-26 |
+| 14 | 记忆核起点（06-⑦） | ⑦ | 环 13 的域与零点 | $K$ 以**节点固有时**为坐标，随参考节点变；冻结时各对平移不同（(14.3)） | 构造识别／构造／严格 | M9、审-9、临-15、临-12、临-14、M1、审-15 |
+| 15 | 渗流 | — | 环 14 的域 | $p_{\rm sync}$ 接 $p_c$；有限尺寸标度 $\Delta p\sim L^{-3/4}$ | 构造 | M8、审-4（第 90 轮关联修正 $p^2+\bar c$、阈值位移，未闭合）、符号未对齐 |；第 140 轮：$p_{\rm pair}$ 在 $p_c$ 处的形状敏感度 $1.5\%$（边缘），右尾 $28\%$，Cantelli 界已证
+| 16 | 多域资源分配 | — | 环 15 的阈值 | $\lambda_k$ 等边际，容量取 $n_{\rm eff}=(\xi/a)^2$ | 标准数学＋构造 | 临-2、临-3、临-21、链外-D |
+| 17 | 扩大 | — | 环 16 的分域 | 三项式 $\dot{\mathcal D}=\mathcal B+\frac{\dot M_t}{M_t}(\mathcal D_{\rm new}-\mathcal D)$；$M_t=\binom{p_{\rm sync}N_{\rm eff}}{2}$ | 构造（三项结构严格） | 审-6、临-2、临-24、临-25（第 93 轮热扫描符号结构，未闭合）；第 142 轮 R-151：$\dot M$ 系数偏读、$\dot p$ 温度通道、非零均值 $\ell$ 的通量 $K$ 三重修正，$g(2s-CK)=CA$ 给反馈型上限 $\eta=1$，尾部选择定反馈符号，仍不闭合；第 143 轮 R-152：$A$ 的 $\mathcal B^\pm$ 桥否证（仿射伸缩 $A>0$ 而 $\dot\varepsilon=0$），须拆仿射／非仿射；$p_s$ 若采用环 15 尾式则 $p_s=\epsilon_\nu p/s$、$\eta=\frac{2N-1}{2(N-1)}\epsilon_\nu a\lambda(a)$，$p_c$ 处失效面可触发（$\nu=9$ 时 $a_\ast=0.3686$），仍不闭合；第 144 轮 R-153：$\tilde AB=0\Rightarrow\forall\dot x$ 下 $\dot\varepsilon=0$、$\delta\dot\ell\in\operatorname{im}B$ 使上一轮桥恒零（非仿射归 FG），两 $\mu$ 量纲分离（符号撞车），$\mu_{(17)}=\bar\gamma C_V\dot T/(3K_TV)$（Grüneisen，低温 $T^3$ 冻结），$\sigma_c$ 口径分叉未定。第 145 轮 R-154：口径判定——相对口径给 $dp/dT=0$、无唯一 $T_*$，否证，链内只剩绝对口径 $\sigma_c^2=x_\ast Z/n_{\rm cell}$；R-152 的 $p_s=\epsilon_\nu p/s$ 为对象错配（$V_{\rm coh}$ 与 $s^2$ 不同随机变量、$\partial p/\partial s=0$）；$g=\epsilon_\nu\dot w/w$ 外生、无 $s$ 自洽回路，失效 $a_\ast\lambda=r=2\mu/\vert g\vert $（材料率比，R-152 普适 $a_\ast=0.3686$ 撤销）。第 146 轮 R-155（上式不改，回修注记）：R154.5「可解 $ga\lambda+2\mu>0$」撤销——物理可解 $s>0$ 在升温 $g<0$ 时要求 $a\lambda>r$（$a\lambda\downarrow r^+$ 发散、$a\lambda\le r$ 无物理解），降温恒可解；$\dot T$ 约掉给可测判据 $r(T)=2\alpha_V/(3\epsilon_\nu\vert d\ln w/dT\vert )$（绝缘体 $r\propto T^2\to0$、金属常数、高温 $r\propto T$）；超导温区反馈发散材料不可达、瓶颈为 $A\to0$ 无生产源；仍不闭合 第 147 轮 R-156（原式不改）：R154.2 乘回 $w(T_c)$；$Z=\frac38c_\varepsilon^2\hbar\omega_D/(Mc_s^2)$ 与 $\lambda$ 同源（两路径差 $1/z$）；**$Z_{\rm chain}\ne1+\lambda$**（`审-6` 第四层同名对象错配）；$t$ 属渗流普适类不可材料化、只经 $\epsilon_\nu(t)$ 入 $r$；$r$ 两支闭式不含 $Z$；仍不闭合；第 148 轮 R-157（原式不改）：$A=2\operatorname{Cov}(\ell,\dot\ell)=d(\operatorname{Var}\ell)/dt$ 是导数，$Z$、冻结缺陷 $n_d^{(0)}$ 等静态分量率贡献恒零——R-147 的缺陷／$Z$ 桥判否；扫描反向使 $(g,\mu,A)$ 同时变号、方程不变，故 $s(-\dot T)=s(\dot T)$ 与扫描速率／方向无关；R-155「降温恒可解」默认 $\mu>0$，物理降温 $\mu<0$，该段撤销，升降统一判据 $s>0\iff a\lambda(a)>r(T)$（$r=2\alpha_Vw/[3\epsilon_\nu\vert w'\vert ]$）；绝缘体低温 $r\propto T^2\to0$ 使 $s\to2/(Ca\lambda)$ 有限、$A\to0$ 非瓶颈；强非谐 $r(T_x)=a\lambda$ 的 $T_x$ 是适用域边界、不是 $T_c$（$T_c$ 仍走刚度口径）；仍不闭合 |
+| 18 | 终止：上限两源 | — | 环 17 的扩大 | 终止条件 | 严格＋构造 | 审-5、临-3 |
+| 19 | 危机＝链断 | — | 环 18 的终止 | 三条件合取：$\mathcal V_{\bar v}>0$＋$\dot M_t=0$＋$\mathcal B\ge0$ ⇒ 历史不可通约 | 未推（(19.2) 形式构造） | 环节⑨ 未推、审-11（第 89 轮三扇区＋第 95 轮 Ehrenfest 级数判定：argmin 定级数、3D 二级 1.426／2D 无限阶，未闭合）、临-25；身份＝$K$ 质数形式的必要前提（§9.A(六)） |；第 141 轮：M8 斜率链式法则修正（漏 $\partial_Tp_{\rm pair}$，偏读高估 $1/r$）、斜率需峰度输入
+| — | 目标 $T_c$ | 目标 | — | 四个端子（含 $B$ 依赖），外场决定哪支先触底；$\Upsilon$ 取相位刚度；$T_c=T_c(P,B,E)$ 曲面只给形状 | 目标／(目标.4)(目标.5)构造 | $T_\theta$ 空端子、D1、临-19、临-20、审-11、审-14 |
+| 20 | 极限与锚同构 | — | 环 19 的危机 | 全对 $\mathcal V_{\bar v}=0\iff A_\tau$ | 严格／未推 | 临-4、M8 |
+| 21 | 锚开关（引理 A） | — | 环 20 的全对冻结 | 全对同相 ⟺ $\mathcal H_{ij}=0\ \forall i<j$ | 条件严格 | 临-9 |
+| 22 | 相变锚核 | §7.3 | 环 20＋环 21（斜率） | **流速公有化**：场取常值 ⇒ 全对 $\mathcal H_{ij}=c_{ij}$ 冻结；积分不可拉平；锚不要求饱和 | 构造／(22.3)严格 | M9、审-8、审-12、临-16、临-17；共享只到核内逐对（§9.A(三)(四)） |
+| 23 | 序参量群结构 | — | 环 22 的锁定 | 圈数 $n$、商群；计数的算术化：$n\in\mathbb{Z}$、环路空间维数 $E-V+1$（(23.3)） | 文献＋构造／(23.3)严格 | M1、G22、审-13 |
+| 24 | 记忆核空间等值 | — | 环 21＋环 22 | 谱等值＋相位冻结：各点**等高不等位**；全对相干 $\hat\mu_t$、$R_n$ | (24.2)严格／(24.3)条件严格 | M9、临-17、临-24 |
+| 25 | 记忆核积分（06-⑧） | ⑧ | 环 14 的 $K$ | $\mathcal I_K$：全对族 $\mathsf H$ 的记忆侧读数 | 构造 | M10、$D_c$、临-23 |
+| 26 | 质数振荡 | — | 环 21＋环 14 | $K$ 的显式公式形式；五区判定（空间分化 $\mathcal D$／时间涨落 $\sigma_v^2$ 两支） | 构造 | 临-8、G22、临-17、临-24 |
+| 27 | RH 编码 | — | 环 26 的谱 | 相变唯一 ⟺ RH；阻尼率统一（(27.3)：RH ⟺ $\beta_n\equiv\frac12$） | 构造 | RH 外部假设、G22、临-22（物理桥） |
 
 > 13.A 不另设环号，是环 13 的机制补充；`临-26` 记其桥接。表中"缺口"列仍按环归属，新增 `临-26` 不改变任何既有状态。
 
@@ -1631,7 +1633,7 @@ python "10 探索/cqm_tc_two_branch.py"
 | 12 | `审-3` | 环 9 | 把 $\sigma^2$ 钉死为 $\sigma^2_0$，并核对 (9.1)(10.2)。**工作台进展**：(4.1) 的 $[1+2n_B]$ 给 $\sigma^2(T)=\sigma_0^2\coth(\hbar\omega/2k_BT)$，$\sigma_0^2$ 为 $T=0$ 零点项；(10.2) 的 $\kappa_{ij}$ 下标 $_0$ 钉死 (9.1)(10.2) 用 $\sigma_0^2$、与 $T$ 无关，温度只经 (4.1)→(15.1) 唯一入口（coth 恒等式数值误差 $5.7\times10^{-14}$）。$\sigma_0^2$ 材料归一外生，本条不闭合。**第 84 轮**：$\sigma_0^2$ 的标度已定为 $\propto Q^{2n+1}$（$\vert G_q\vert ^2\propto q^{2n}$：应变／声学 $Q^3$、曲率／柔性 $Q^4$），剩余仅 O(1) 角向因子与材料常数；仍不闭合（`03_推导工作台/环04_零点涨落谱与关联形状.md`、Lean `DebyeMomentNormalization.lean`）。**第 85 轮**：标度指数与形状指数同源——$m_{\rm eff}=2n+1-s$，$\sigma_0^2\propto Q^{m_{\rm eff}+1}$；06 的 3D Regge 体＋体声子 $(n,s)=(1,1)$ 给 $\sigma_0^2\propto Q^3$（Lean `sigma_exponent`／`meff_ge_one`），剩余 O(1) 角向因子与材料常数；仍不闭合（`03_推导工作台/环04_亏角q幂与谱指数合成律.md`、Lean `SpectralExponentComposition.lean`）。**第 86 轮**：$\sigma_0^2=c_\varepsilon^2\hbar Q^4/(16\pi^2\rho_m c)$（$d=3$），$c_\varepsilon=\kappa\,\mathrm{RMS}(\varepsilon^{(0)})$；剩余 $\kappa$、$\rho_m$、$c$；仍不闭合（`03_推导工作台/环04_亏角转移函数与膨胀不变性.md`、Lean `CurvatureTransferFunction.lean`） |
 | 13 | `审-1` | 环 6 → 环 8 | $\mathcal H_{ij}\to C_{ij}$ 的映射（`M5`）。最靠前的断口，不得单独宣布闭合。**工作台判定**：局域 $f(\mathcal H_{ij})$ 在 $C_{ii}=1$＋$C\mathbf1=\mathbf1$ 下任意 $N\ge2$ 无非平凡解（泛函方程强制常数）；非平凡 $C$ 必须换自变量为边量 $\lambda_{ij}$（矩阵分支）。**新进展（`环07_审1矩阵分支几何强制.md`）**：06 BCC 三环 $\prod r=0.177/0.707/0.500\ne1$ ⇒ $\sum\lambda\ne0$，矩阵分支由链内几何**强制**（不是候选逃生路线）；**第 82 轮更正**：该三值经逐边复现判定为 $n=1$ 有限样品凸包边界边读数（体内边 $\varepsilon\equiv0$），属读数层，故"几何强制"依据失效、矩阵分支退回候选（见环 8 缺口行）；中心对称近邻壳层下任意奇 $f$ 自动给 `C1=1`，无需显式 $f$，故 `C1=1` 不能反推 $f$；结构问题已清，但 $f$ 显式与累积层 $f^{-1}$ 仍在，$\theta=\alpha\lambda$ 属 `G19`，故本条不闭合。**第 83 轮**：矩阵分支的一阶环流身份是零均值涨落支撑（$\mathbb E[\Phi_C]=0$、$\mathrm{Var}=\sigma^2[n+2\sum\rho]$、RMS 幅度 $\sigma\sqrt{n+2\sum\rho}$；完整 $\sum_C\lambda$ 另有确定二阶负偏移 $-n\sigma^2/16\pi^2$），不是静态几何常数；$\rho$ 用 (9.1) 的同一个关联。**第 91 轮补（R-100）**：矩阵分支由 Hessian 规范/曲率二分重证（不复用三环读数）；锚邻域 $f'(0)=-1/v_\tau^2<0$ ⇒ 局部 $f^{-1}$ 存在，逆级数 $u$／$u^3$ 系数精确抵消、误差 $O(u^5)$，一阶 $\lambda=v_\tau^2(C-I)+O(u^3)$；残余（$d$、可逆半径、全局可逆）⇒ 仍不闭合 |
 | 14 | `临-4` | 环 20 | 必要已成立但**平凡**（条件于 T1／M1 两大前提，两侧同真）；缺的是充分性／判据接口，须与 §9.A(五) 同口径写，不得再以"与 $T$ 无关"否定必要性。**工作台进展**：三点反例 $\tau=(1,-1,0)$、$v=(0,0,1)$ 给 $\dot{\mathcal D}=0$ 而 $v_1\ne v_3$（Lean 证）⇒ 充分性**严格不成立**（判否）；判据接口＝回溯必然／前瞻偶然、充分判据需偶然项（`审-11`／`临-16`／材料统计，外生）；按 §9.A(五) 口径，"与 $T$ 无关"不否定必要性。本条不闭合 |
-| 15 | `D1` | 目标 | $T_\theta$ 的公式，补目标的空端子。**工作台进展**：`超导第一性研究/03_推导工作台/目标_D1_Ttheta端子.md` 给【构造】定义 $T_{\theta,n}=(\hbar/k_B)\Gamma_n=(\hbar/k_B)\gamma_n^2\sigma_v^2\tau_g$；因 $\Gamma_n$ 随 $n$ 增，$T_\theta=\min_n T_{\theta,n}=T_{\theta,1}$（最低零点控制）；"所有零点给同一 $T_\theta$"⇔阻尼统一，链内不可供给、只能来自 RH 外部假设。绝对归一含 $c$、$\sigma_v^2$、$\omega_D$（外生），保留编号与未闭合状态 |
+| 15 | `D1` | 目标 | $T_\theta$ 的公式，补目标的空端子。**工作台进展**：`超导第一性研究/03_推导工作台/目标_D1_Ttheta端子.md` 给构造定义 $T_{\theta,n}=(\hbar/k_B)\Gamma_n=(\hbar/k_B)\gamma_n^2\sigma_v^2\tau_g$；因 $\Gamma_n$ 随 $n$ 增，$T_\theta=\min_n T_{\theta,n}=T_{\theta,1}$（最低零点控制）；"所有零点给同一 $T_\theta$"⇔阻尼统一，链内不可供给、只能来自 RH 外部假设。绝对归一含 $c$、$\sigma_v^2$、$\omega_D$（外生），保留编号与未闭合状态 |
 | 16 | `临-1` | 环 7 | 若找不到 $\varepsilon(t)$ 的驱动源，扩大无时间尺度；$\mathbf E$ 经 $\chi E$ 是目前唯一候选，$\chi$ 的第一性来源待给。**工作台进展**：`超导第一性研究/03_推导工作台/环07_临1_亏角驱动源.md` 判定 $\varepsilon$ 是 Regge 边长的导出量，$\dot\varepsilon=\sum_e\chi^{(v)}_e\dot\ell_e$；电场驱动时 $\chi$＝几何因子×材料压电 $d_e$（外生）。均匀缩放不改亏角，须非均匀驱动；符号核对通过。$d_e$ 与 $\dot\ell_e$ 材料方程仍缺，本条不闭合 |
 | 17 | `临-9` | 环 21 | 引理 A 的前提（零点虚部比的无理性）无一般证明。**表述纠正**：原写"无穷理性"过强，引理 A 正文只需"一对无理比"。**工作台进展**：前提再弱化到既约分母无界（$q_n\mid k$ ⇒ 无界 ⇒ $k=0$，Lean `denom_unbounded_zero`）；分母有界 ⇒ 格点容量线性与 $N(T)$ 超线性矛盾（条件于每格点零点数有界）；数值交叉 $T\approx6.75\times10^4$。LI 与重数有界仍属外部数论，本条不闭合 |
 | 18 | `临-18` | 环 3 | 压强 → $\varepsilon$ 的映射系数 $\partial\varepsilon/\partial P$ 无第一性来源；二维褶皱使 (3.4) 的"平面"前提在有限 $P$ 下失效。**工作台进展**：`超导第一性研究/03_推导工作台/环03_临18_压强映射与褶皱条件.md` 由相似不变性证明均匀仿射形变不改 $\varepsilon$ ⇒ (3.4) 的"整体移位"修正为"不变"；$\partial\varepsilon/\partial P=\sum_e\chi_e\partial\ell_e/\partial P$，均匀 $K$ 给零（论断 1 得几何推导）、非均匀生方差；褶皱须边界约束、阈值外生。材料弹性模量与褶皱阈值仍缺，本条不闭合 |
@@ -1647,7 +1649,7 @@ python "10 探索/cqm_tc_two_branch.py"
 | 28 | `临-25` | 环 6／17／19 | 扩大项的 $\mathcal D_{\rm new}$ 与 $\dot M_t$ 无独立动力学，三项平衡的符号不可算；不补它，环 19 危机的 $\mathcal B\ge0$ 只能停在形式。**工作台进展**：协方差读法、尖锐界 $\mathcal B^2\le4\mathcal DW$、三点反例与扩大抵消判据已给；因链内无独立动力学，按停止条件登记为**不可判定（当前链内）**，须新增带动力学的公设才能升级，不闭合。**第 93 轮补（R-102）**：准静态热扫描下 $\mathcal D_{new}/\mathcal D=1/3$、扩大项符号 $=-\operatorname{sgn}(\dot T)$（加热负、冷却正），精确 $n_B$ 比值 0.351 稳健；时间依赖仍外生、饱和区失效 ⇒ 仍不闭合 |
 | 29 | `临-26` | 环 13.A／13／15 | 配对算符化／概率化到节点质数化的实现次序未证；2 配对基准密度的物理归一未证；参考节点扩大化／距离关联与危机动力学的接口未写；DFT 四项分解不是已证等式；不补它，"相变等效"不能从判据层走到节点侧机制。**工作台进展（`环13A_临26_A4权电荷.md`）**：A4 根电荷在紧致 $U(1)\subset SU(5)$ 整余特征下为整数，与 G19 的 $s\in\frac12\mathbb Z$ 合并给 $s\in\mathbb Z$，半整分支须主丛自旋提升（链内无）；基础余特征第一层只给 $0,\pm1$。选档与其余子项仍不闭合 |
 | 30 | `G19` | 环 6 | 比值传递与和乐的定量关系。**工作台进展**：已拆为量纲（\(\xi_{\rm coher}\to N=\xi/a\)）、周期（保真度 \(\cos W\)，"容差"＝BKT 穿越）、热项（非相干 \(\Theta(T)\)）三件事；\(\alpha\) 由 Regge 和乐＋表示权定 \(\theta=s\ell\)、\(\alpha_{\rm lin}=-4\pi s\)；`环06_G19表示权量子化.md` 进一步由单值性 $\rho(R(2\pi))=e^{i2\pi s}$ 给 **$2s\in\mathbb Z$**（玻色整权／旋量半整数），$\alpha_{\rm lin}=-2\pi(2s)\in2\pi\mathbb Z$，原候选 $0,\frac12,1$ 是前三档、排除非半整数。选档仍须 A4 权（`临-26`）与 \(A(\varepsilon)\)、\(N\) 的第一性归一未给，本条不闭合 |
-| 31 | `M6` | 环 10 | 键刚度 $J_{ij}$ 的几何第一性。**工作台进展**：拆为形状＋能标，形状 \(J/J_0=(1-\rho)\cos(s\ell)\) 可导（\(\rho\) 为零点差方差关联），能标 $J_0$ 外生（Z2）；**饱和定理**判定任意衰减关联下 \(1-\rho\to1\)、$J$ 不衰减，故全对求和发散、物理 $J$ 必为键局域。形状部分已推进为【条件严格】，绝对能标原则上不可闭合 |
+| 31 | `M6` | 环 10 | 键刚度 $J_{ij}$ 的几何第一性。**工作台进展**：拆为形状＋能标，形状 \(J/J_0=(1-\rho)\cos(s\ell)\) 可导（\(\rho\) 为零点差方差关联），能标 $J_0$ 外生（Z2）；**饱和定理**判定任意衰减关联下 \(1-\rho\to1\)、$J$ 不衰减，故全对求和发散、物理 $J$ 必为键局域。形状部分已推进为条件严格，绝对能标原则上不可闭合 |
 | 32 | `临-8` | 环 26 | 物理 $K$ 与 $\zeta$ 显式公式的焊接。**有限模读出（第 50 轮）**：恒等 no-go 保持，但 (26.A4) 高频不可读 ⇒ 低阶截断读出＋有界误差 $\vert R_{N_*}\vert \le\sum_{n>N_*}\vert W_n\vert /\vert \rho_n\vert $；正结果由定性升级为定量。**工作台进展**：判定为**不可焊接（当前链内，强 no-go）**——物理逐模率 $\alpha+\gamma_n^2\sigma_v^2\tau_g$ 依 $n$ 变，(26.2) 率 $1/2$ 模无关，两模同时对齐须 $(\gamma_n^2-\gamma_m^2)\sigma_v^2\tau_g=0$，与 $\sigma_v^2\tau_g>0$ 矛盾；即使无涨落仍须 $\alpha=1/2$（规范归一）。辅证：正定型核需 $K(0)\ge0$ 而 $K_\zeta(0)=-1<0$；全对 $\mathcal H_{ij}=0$ 属同步规范（`临-16`）。正结果：滤波器 $W_n=e^{-(\alpha+\Gamma_n-1/2)t}$，$\zeta$ 形式是规范截面 $W_n\equiv1$ 上的读出。**工作台进展（`环26_临8_有限模读出定理.md`）**：no-go 的"全模逐模对齐"前提过强——(26.A4) 已声明高频模不可读，真实对象是低阶可读子集上的**截断读出**；$K_{\rm phys}=-\sum_{n\le N_*}\frac{e^{i\gamma_n t}}{\rho_n}W_n+R_{N_*}$，误差 $\vert R_{N_*}\vert \le\sum_{n>N_*}\vert W_n\vert /\vert \rho_n\vert $ 有界（$\vert \rho_n\vert \ge\gamma_n$、$\Gamma_n\propto\gamma_n^2$ 高阶指数衰减）；数值尾部误差 $N=1\to6$ 时 $10^{-2}\to10^{-7}$、窗口定 $N_*$。**不推翻恒等 no-go**（`nogo_two_modes` 保持），只把正结果从定性代表元升级为定量截断读出＋误差界。$\sigma_v^2\tau_g$／$N_*$ 外生，保留编号与未闭合状态 |
 | 33 | `审-1` | 环 6→8 | $\mathcal H_{ij}\to C_{ij}$ 的映射（`M5`）。**工作台进展**：局域 $f(\mathcal H)$ 已判强 no-go；矩阵分支由 06 BCC 三环 $\prod r=0.177/0.707/0.500\ne1$ ⇒ $\sum\lambda\ne0$ **几何强制**（和乐规范不变）；**第 82 轮更正**：该三值为有限样品凸包边界读数（体内 $\varepsilon\equiv0$），"几何强制"依据失效、矩阵分支退回候选（见环 8 缺口行）；中心对称近邻壳层下任意奇 $f$ 自动给 $d^*B=0$、`C1=1` 无需显式 $f$，且 $f=x$ 与 $x^3$ 都满足 ⇒ $f$ 不由 `C1=1` 唯一确定。结构问题已清，$f$ 显式与累积层 $f^{-1}$ 仍在（`G19` 亦未闭合），本条不闭合。**第 83 轮**：矩阵分支的一阶环流身份改判为"零均值、只在 RMS 意义"的涨落（见环 8 缺口行；完整 $\sum_C\lambda$ 另有确定二阶负偏移），不是几何常数、也不是候选逃生路线；$f$ 显式仍在。**第 91 轮补（R-100）**：Hessian 二分重证矩阵分支；锚邻域局部 $f^{-1}$ 闭合（$u$／$u^3$ 系数精确抵消、$O(u^5)$，一阶 $\lambda=v_\tau^2(C-I)+O(u^3)$），不改梯度扇区 no-go；$d$ 与全局可逆外生，仍不闭合 |
 | 34 | `M5` | 环 8 | 奇函数 $f$ 的显式。**工作台进展**：`C1=1` 齐次线性化为 $D\mathbf f=0$，$D_{i\alpha}=n_{i,\alpha}-n_{i,-\alpha}$ 由几何决定；$f\equiv0$ 总是解（$C=I$），解集为线性子空间（缩放／加法保解保奇），故 $f$ 永不唯一。三档：$\dim\ker D=0$ 仅零解、$=1$ 形状唯一而尺度自由、$\ge2$ 形状也不唯一；尺度与外生 $\kappa_f$ 不可分（审-2）。BCC 逐边亏角未给，其 $\dim\ker$ 不可算，本条不闭合。**第 76 轮**：追查该挂账得环 5 三断言三者不相容——① $v_{\tau,i}$ 逐点单值且 $\mathcal H_{ij}=\tau_i-\tau_j$ 上闭链（§7.1 表格、§0.3 T1）；② (5.2) $v_{\tau,j}=v_{\tau,i}r_{ij}$ 为等式；③ (5.3) BCC 三环 $\prod_Cr\ne1$。由望远镜恒等式，①＋② 给 $\prod_Cr\equiv1$，与 ③ 冲突。判定撤销 ② 的等式地位：$r_{ij}$ 归和乐侧（边量）、$v_{\tau,i}$ 归固有时侧（节点标量），二者只在 $O(\ell)$ 阶近似；`C1=1` 的自动性在 BCC 亏角量级下失效（残差相对破坏 $18.8\%$–$54.8\%$），待办变为"3 个环乘积定 9 个逐边亏角、欠定 6 维"。**第 77 轮**：BCC 的 Delaunay 三角化（菱形四面体）二面角为精确 $\pi/2$／$2\pi/3$，绕边 $4$／$3$ 个，均闭合到 $2\pi$，故每条内部边 $\varepsilon_e=0$、$\prod_Cr=1$；06 三环乘积需常曲率 $\varepsilon_0=4.30$ rad，三条来源全排除，判为来源未登记（新登记 `审-18`）。**第 78 轮**：$f$ 不由 `C1=1` 定（中心对称下对任意奇 $f$ 自动满足），而由 DM.4 一阶等式＋(5.2) 定出斜率 $f'(0)=-4\pi\kappa_f=-1/v_\tau^2$（$\varepsilon\to0$ 时 $-1$），该斜率与索引层无关；高阶三次项相对影响 $\le3.2\times10^{-4}$ 不可见（新登记 `审-19`）。`M5` 重写为"斜率固定、只剩高阶、不阻塞下游"（`超导第一性研究/03_推导工作台/环08_M5斜率由DM4定标.md`）。**第 79 轮**：DM.4／DM.5 的右边为两分量 $\delta\ell_{ij}=\beta_u(\delta\varepsilon_i-\delta\varepsilon_j)+\alpha_u\delta b_{ij}$（Keating VFF 的键角弯曲＋键伸缩），节点差是 $\alpha_u\to0$ 端点、三环乘积是 $\alpha_u$ 主导端点；环流比 $r_{\rm circ}\sim(\beta/\alpha)^{1/4}$（**第 80 轮更正**：环 79 轮误用 $\sigma^2\propto1/k$，正确为谐振子 $\langle x^2\rangle=\hbar/(2\sqrt{km})$ 给 $\sigma\propto k^{-1/4}$），五元素 $r_{\rm circ}=0.4495$–$0.6570$、$\prod_Cr=0.4688$–$0.5730$；$c_{12}>0\Rightarrow\beta/\alpha<1$，故当 $\alpha_u\le\beta_u$ 时 $r_{\rm circ}<1$、$\prod_Cr>0.354$；但 $\alpha_u/\beta_u$ 自由，更正后 $0.177$ 只需该比值 $3.37$（Nb）至 $4.83$（Pb），**不再是\"差两个数量级\"**；矩阵分支与节点分量**同量级**（$r_{\rm circ}\sim0.6$），不是微扰（`超导第一性研究/03_推导工作台/环08_两分量分解与环流比.md`、`环08_幂次更正与耦合比.md`）；新登记 `审-20`（`超导第一性研究/03_推导工作台/环05_审1_比值传递与和乐边量的分层.md`）。**第 81 轮**：第 79／80 轮的 (8B.3)／(8B.9) 是**金刚石（4 配位）Keating 式**（键角平衡 $\cos\theta=-1/3$），误用于 BCC（8 配位，平衡角 $70.53^\circ/109.47^\circ/180^\circ$）——BCC 不在其极小流形上，属映射错误；Si 自校验 $c_{44}=79.2$ vs $79.6$ GPa 证明式子本身无误。BCC 两参数 VFF 精确给 $c_{11}=(16\alpha/9+128\beta/3)/a^3$、$c_{12}=(16\alpha/9-64\beta/3)/a^3$、$c_{44}=16(\alpha+4\beta)/(9a^3)$，恒等式 $9c_{44}=4c_{11}+5c_{12}$ 对 Nb／V／Ta／Mo／W 预测偏大 $2.16$–$6.40$ 倍且 Cauchy 压反号，故两参数 VFF 不是 BCC 金属有效弹性模型、$\beta_u$ 只能唯象；第 79／80 轮的 $\beta/\alpha$ 表与 $r_{\rm circ}=0.4495$–$0.6570$、$\prod_Cr=0.4688$–$0.5730$ **作废**，三口径并集 $r_{\rm circ}\in[0.35,0.88]$、$\prod_Cr\in[0.39,0.64]$，只保留"$r_{\rm circ}$ 是 $O(1)$、$\prod_Cr$ 明显偏离 1"；$f'(0)=-4\pi\kappa_f/\beta_u$，$\beta_u=1$ 归一后恢复 $-1/v_\tau^2$（`超导第一性研究/03_推导工作台/环08_Keating映射错配与BCC_VFF.md`）。**第 82 轮**：三环乘积 $0.177/0.707/0.500$ 的来源查明为 $n=1$ 有限样品凸包边界边（$\varepsilon=\pi/3\pi/2$，体内 $\varepsilon\equiv0$），属读数层；静态平直体内 $C=\mathbf 1$，差异编码只能来自环 4 零点涨落，环形流若存在须由涨落环量承担（`超导第一性研究/03_推导工作台/环08_三环乘积边界分层口径.md`）。**第 83 轮**：涨落环量已算——$\Phi_C$ 只由余确切分量承担，$\mathbb E[\Phi_C]=0$、$\mathrm{Var}(\Phi_C)=\sigma^2[n+2\sum\rho]$；$\langle\ln\prod_Cr\rangle=-n\sigma^2/(16\pi^2)+O(\sigma^4)$（速率无自由参数）；$\langle\prod_Cr\rangle$ 的符号由关联强弱定；相干长度 $n_*\sim2/(s^2\sigma^2)$。$f$ 的显式与累积层仍缺，本条不闭合（`03_推导工作台/环08_涨落环量与闭环乘积.md`） |
@@ -1661,7 +1663,7 @@ python "10 探索/cqm_tc_two_branch.py"
 | 42 | `审-13` | 环 23 | 最小环生成的亏格修正。**工作台进展**：面边界子空间在环空间中的余维 $=2g+b$（闭曲面 $2g$）；最小环只在 $g=0,b=0$（闭球面）张成全部环路，带孔/有限样品缺 $2g+b$ 个绕数标签，缺失标签与和乐同源（W-3′ 核模、`临-8` monodromy）。回改初稿 $2g+b-1$ 的算术错误；3D 挠系数与材料拓扑未给，本条不闭合 |
 | 43 | `G19` | 环 6 | 表示权 $s$ 的量子化。**工作台进展**：单值性 $\rho(R(2\pi))=e^{i2\pi s}$ 给 $s\in\mathbb Z$（玻色）或 $\mathbb Z+\frac12$（旋量双覆盖）⇒ $2s\in\mathbb Z$；$\alpha_{\rm lin}=-4\pi s=-2\pi(2s)\in2\pi\mathbb Z$。原候选 $0,\frac12,1$ 是前三档，排除 $s=1/3$；绕铰链相位按 $\pi$ 跳变。选档仍须 A4 权（`临-26`），本条不闭合 |
 | 44 | `临-26` | 环 13.A | A4 权子项。**工作台进展**：$A_4$ 根 $\alpha_{ij}=e_i-e_j$，紧致 $U(1)\subset SU(5)$ 由整余特征生成 ⇒ $q_{ij}\in\mathbb Z$；与 G19 的 $s\in\frac12\mathbb Z$ 合并 ⇒ $s\in\mathbb Z$，半整分支需主丛自旋提升（链内无）。基础余特征第一层只给 $0,\pm1$，最小非平凡 $s=1$ 与 (6G.14) 一致；选档与其余子项仍不闭合 |
-| 45 | `D1` | 目标 | $T_\theta$ 端子。**工作台进展**：【构造】定义 $T_{\theta,n}=(\hbar/k_B)\Gamma_n=(\hbar/k_B)\gamma_n^2\sigma_v^2\tau_g$；$\Gamma_n\propto\gamma_n^2$ 随 $n$ 增 ⇒ $T_\theta=\min_n T_{\theta,n}=T_{\theta,1}$（最低零点控制）；同一性⇔阻尼统一（`临-22` 判不可供给，只能来自 RH 外部）。绝对归一含 $c$、$\sigma_v^2$、$\omega_D$（外生），保留编号与未闭合状态 |
+| 45 | `D1` | 目标 | $T_\theta$ 端子。**工作台进展**：构造定义 $T_{\theta,n}=(\hbar/k_B)\Gamma_n=(\hbar/k_B)\gamma_n^2\sigma_v^2\tau_g$；$\Gamma_n\propto\gamma_n^2$ 随 $n$ 增 ⇒ $T_\theta=\min_n T_{\theta,n}=T_{\theta,1}$（最低零点控制）；同一性⇔阻尼统一（`临-22` 判不可供给，只能来自 RH 外部）。绝对归一含 $c$、$\sigma_v^2$、$\omega_D$（外生），保留编号与未闭合状态 |
 | 46 | `临-19` | 目标 | $\Upsilon(B)$ 与 $B_{c2}$。**工作台进展**：链内 $n\in2\mathbb Z$ 给 $q=2e$，单值性给 $\Phi_0=h/(2e)$；外部 GL 给 $B_{c2}=h/(4\pi e\xi^2)$（$\xi$ 外生）；$f$ 低场 $1-a x+O(x^2)$、$a>0$ 外生，归一化初斜率 $-a$；$\Delta$ 脏极限映射挂账。保留编号与未闭合状态 |
 | 47 | `临-24` | 环 26 | 全对归一接口。**工作台进展**：$R_n=\frac1{M(t)}\vert \sum_{\mathcal P_t^{\rm act}}e^{i\Phi}\vert \in[0,1]$；总键数归一只给 $M/N$ 稀释（混淆层 C 与 A）⇒ 活跃键数是唯一自洽分母，$\mu_t$ 支集＝活跃键集；随机相位 $R\sim M^{-1/2}$（数值斜率 $-0.5101$），与 `临-11` 同量级但对象不同。谱形与数值仍缺，保留编号与未闭合状态 |
 | 48 | `临-11` | 环 13 | 自平均标度。**工作台进展**：$\operatorname{Var}(\hat\mu)=(n\sigma^2+C)/n^2$，独立 ⇒ 标准误 $\sigma/\sqrt{\vert D_i\vert }$（链内标度来源）；相关 $\bar c>0$ ⇒ 方差平台 $\to\bar c$、自平均失效；成立条件 $\bar c=o(1/n)$，`审-4` 共点协方差 $p^3(1-p)>0$ 是相关源；与 `临-24` 同指数但对象不同。材料 $\bar c$ 未给，保留编号与未闭合状态 |

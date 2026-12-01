@@ -41,7 +41,7 @@ $$\underbrace{A_\tau\ (\text{零亏角边约束})}_{\text{锚（相变体现）}
 | 节点固有时 | $\tau_i(t)=\int_0^t v_{\tau,i}\,dt'$ | 06 §0.4 |
 | 历史总和（本体） | $\mathsf H(t)=(\mathcal H_{ij}(t))_{i,j\in V_t}$，分量 $\mathcal H_{ij}(t)=\int_0^t(v_{\tau,i}-v_{\tau,j})dt'=\tau_i-\tau_j$；投影 $\mathcal D=\frac{2}{N-1}\sum_i(\tau_i-\bar\tau)^2$（06 §0.3/§0.6） | 06 §0.4/§0.6 |
 | 漂移定理 T1 | $\Phi_{n,i}=\gamma_n\tau_i$，$\Phi_{n,i}-\Phi_{n,j}=\gamma_n\mathcal H_{ij}$ | 06 §0.4 |
-| 记忆核（超导态质数形式） | $K(t)=e^{-t/2}\bigl(\psi(e^t)-e^t\bigr)$，$\psi(x)=\sum_{p^m\le x}\ln p$；正常态 $K$ 为非质数涨落关联 | 06 §0.0/§0.6（【构造】） |
+| 记忆核（超导态质数形式） | $K(t)=e^{-t/2}\bigl(\psi(e^t)-e^t\bigr)$，$\psi(x)=\sum_{p^m\le x}\ln p$；正常态 $K$ 为非质数涨落关联 | 06 §0.0/§0.6（构造） |
 | 谱侧（显式公式） | $K(t)=-\sum_\rho e^{(\rho-1/2)t}/\rho+O(e^{-t/2})$ | 06 §0.6 DM.20（严格数论） |
 | 相变锚核 | $A_\tau$＝零亏角边极大连通子图；判据"相位差冻结（等速）"；相变锚见 06 §7.3 | 06 §7.3/§0.3 |
 | 记忆平台 | $K^{\rm SC}$（$T<T_c$ 稳定平台）；$A_\tau\to K^{\rm SC}$ 占据–读出 | 06 §0.7 |
@@ -86,7 +86,7 @@ $$\psi(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\ln2\pi-\tfrac12\ln(1-x^{-2}).$$
 
 取 $x=e^t$ 并乘 $e^{-t/2}$（此为超导态 $K$ 的质数形式；正常态 $K$ 非质数形式）：
 
-$$K(t)=e^{-t/2}(\psi(e^t)-e^t)=-\sum_\rho\frac{e^{(\rho-1/2)t}}{\rho}+O(e^{-t/2}).\tag{DM.20}$$
+$$K(t)=e^{-t/2}(\psi(e^t)-e^t)=-\sum_\rho\frac{e^{(\rho-1/2)t}}{\rho}+O(e^{-t/2}).\qquad(\text{DM.20})$$
 
 RH 下 $\rho=\tfrac12+i\gamma_n$，$e^{(\rho-1/2)t}=e^{i\gamma_n t}$，权重为留数 $1/\rho_n$，$|1/\rho_n|\sim\gamma_n^{-1}$（von Koch 1901：$K=O(t^2)$）。
 
@@ -100,7 +100,7 @@ $$K(\tau_i)=-\sum_n\frac{e^{i\Phi_{n,i}}}{\rho_n}+O(e^{-\tau_i/2}).$$
 
 **即 $K$ 的第 $n$ 模是节点相位 $e^{i\Phi_{n,i}}$ 的留数 $1/\rho_n$ 加权和。** 对节点对 $(i,j)$ 作差，用 $\Phi_{n,i}-\Phi_{n,j}=\gamma_n\mathcal H_{ij}$：
 
-$$\boxed{\;K(\tau_i)-K(\tau_j)=-\sum_n\frac{e^{i\Phi_{n,j}}\bigl(e^{i\gamma_n\mathcal H_{ij}}-1\bigr)}{\rho_n}+O(e^{-\tau/2}).\;}\tag{DM.25}$$
+$$\boxed{\;K(\tau_i)-K(\tau_j)=-\sum_n\frac{e^{i\Phi_{n,j}}\bigl(e^{i\gamma_n\mathcal H_{ij}}-1\bigr)}{\rho_n}+O(e^{-\tau/2}).\;}\qquad(\text{DM.25})$$
 
 解释：$\mathcal H_{ij}$ 作为相位差 $\gamma_n\mathcal H_{ij}$ 直接生成 $K$ 的模差 $(e^{i\gamma_n\mathcal H_{ij}}-1)$；当 $\mathcal H_{ij}=0$，模差为零，$K(\tau_i)=K(\tau_j)$。权重 $1/\rho_n$ 由 $K$ 的定义自带，**不是节点几何新造的自由参数**。这是 $\mathcal H_{ij}$ 与 $K$ 的严格结构对应（谱位置／代数层）。
 
@@ -111,7 +111,7 @@ DM.25 是**一对节点的差**，不能把全局 $K$ 归给单对。记 $\mathc
 $$\hat\mu_t(\gamma_n)=\frac{1}{|V_t|(|V_t|-1)}\sum_{i\ne j}e^{i\gamma_n\mathcal H_{ij}(t)}=\frac{1}{M_t}\sum_{(i,j)\in\mathcal P_t}\cos\bigl(\gamma_n\mathcal H_{ij}(t)\bigr)\in\mathbb R,\qquad$$
 R_n^2(t)=\left|\frac1{|V_t|}\sum_{i\in V_t}e^{i\gamma_n\tau_i(t)}\right|^2=\frac1{|V_t|}+\frac{|V_t|-1}{|V_t|}\hat\mu_t(\gamma_n).$$
 
-$N=2$ 时 $R_n^2=\cos^2(\gamma_n\mathcal H_{12}/2)$，即 DM.25 的单对写法正是两节点截断；一般 $N$ 下每对权重只有 $2/N^2$。若要全局标量，候选为节点平均 $K_{\rm glob}=\frac1N\sum_iK(\tau_i)=-\sum_n\frac{1}{\rho_n}\bigl(\frac1N\sum_ie^{i\gamma_n\tau_i}\bigr)+O(e^{-\tau/2})$，第 $n$ 模幅由 $R_n/|\rho_n|$ 读出（【构造】，不是已证）。$\mathcal D$ 的三项平衡与全对冻结判据见 06 §0.6、推导链环 6。
+$N=2$ 时 $R_n^2=\cos^2(\gamma_n\mathcal H_{12}/2)$，即 DM.25 的单对写法正是两节点截断；一般 $N$ 下每对权重只有 $2/N^2$。若要全局标量，候选为节点平均 $K_{\rm glob}=\frac1N\sum_iK(\tau_i)=-\sum_n\frac{1}{\rho_n}\bigl(\frac1N\sum_ie^{i\gamma_n\tau_i}\bigr)+O(e^{-\tau/2})$，第 $n$ 模幅由 $R_n/|\rho_n|$ 读出（构造，不是已证）。$\mathcal D$ 的三项平衡与全对冻结判据见 06 §0.6、推导链环 6。
 
 ---
 

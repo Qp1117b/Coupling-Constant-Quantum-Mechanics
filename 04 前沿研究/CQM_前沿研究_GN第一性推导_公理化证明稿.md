@@ -309,7 +309,7 @@ $$\sigma(M) = \{9^{(1)}, 4^{(4)}, 1^{(5)}\}$$
 由迹条件：
 $$\lambda_1 + 4\lambda_4 + 5\lambda_5 = \text{Tr}(M) = 30$$
 $$9 + 4\lambda_4 + 5\lambda_5 = 30$$
-$$4\lambda_4 + 5\lambda_5 = 21 \tag{1}$$
+$$4\lambda_4 + 5\lambda_5 = 21 \qquad(\text{1})$$
 
 还需要第二个条件。计算 $\text{Tr}(M^2)$：
 
@@ -323,7 +323,7 @@ $$\text{Tr}(M^2) = \text{Tr}((E E^T)^2) = \sum_{f,f'} (E E^T)_{ff'}^2 = 10 \time
 
 代入 $\text{Tr}(M^2) = \lambda_1^2 + 4\lambda_4^2 + 5\lambda_5^2$ 与 $\lambda_1 = 9$：
 
-$$4\lambda_4^2 + 5\lambda_5^2 = 150 - 81 = 69 \tag{2}$$
+$$4\lambda_4^2 + 5\lambda_5^2 = 150 - 81 = 69 \qquad(\text{2})$$
 
 **(v) 求解本征值**。联立 (1)(2)：由 (1) 得 $\lambda_4 = (21 - 5\lambda_5)/4$，代入 (2) 化简得 $3\lambda_5^2 - 14\lambda_5 + 11 = 0$，解得 $\lambda_5 \in \{1,\, 11/3\}$，对应 $\lambda_4 \in \{4,\, 2/3\}$。
 

@@ -67,7 +67,7 @@ svg text.num{font-variant-numeric:tabular-nums}
 <table id="t2"><thead><tr><th>模块</th><th>文件</th><th>theorem/lemma</th><th>def</th><th>axiom</th><th>structure</th><th>合计</th></tr></thead><tbody></tbody></table>
 </div>
 <script>
-const D={"mapping": [], "modules": [], "n_decl": 0, "kind_hist": {}, "axiom_decls": [], "mapped_concepts": []};
+const D={"mapping": [], "modules": [{"module": "CQMFormal", "file": "CQMFormal.lean", "theorem_like": 0, "def_like": 0, "axiom": 0, "structure": 0, "inductive": 0, "instance": 0, "total_decl": 0}, {"module": "CQMFormal.FGfromSR", "file": "CQMFormal/FGfromSR.lean", "theorem_like": 10, "def_like": 3, "axiom": 0, "structure": 0, "inductive": 0, "instance": 0, "total_decl": 13}], "n_decl": 13, "kind_hist": {"def": 3, "theorem": 10}, "axiom_decls": [], "mapped_concepts": []};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gapSplit=s=>s?s.split(';').filter(Boolean):[];
 const KC={theorem:'var(--k-theorem)',lemma:'var(--k-lemma)',def:'var(--k-def)',structure:'var(--k-structure)',

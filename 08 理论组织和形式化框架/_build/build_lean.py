@@ -104,7 +104,8 @@ def main():
         json.dump(decls, f, ensure_ascii=False, indent=1)
     with open(os.path.join(S04, "Lean结构提取", "模块清单.csv"), "w", encoding="utf-8-sig", newline="") as f:
         # 08 已无 Lean 库时 modules 为空，必须给表头而不是取 modules[0]
-        w = csv.DictWriter(f, fieldnames=["module", "file", "theorem_like", "def_like", "axiom", "total_decl"])
+        w = csv.DictWriter(f, fieldnames=["module", "file", "theorem_like", "def_like", "axiom",
+                                          "structure", "inductive", "instance", "total_decl"])
         w.writeheader()
         w.writerows(modules)
     with open(os.path.join(S04, "Lean结构提取", "导入依赖.csv"), "w", encoding="utf-8-sig", newline="") as f:

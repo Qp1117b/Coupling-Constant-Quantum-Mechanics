@@ -1995,12 +1995,12 @@ cqm:C024 a cqm:FiberBundleConcept,
 cqm:C027 a cqm:GeometryConcept,
         owl:NamedIndividual ;
     rdfs:label "固有时流速"^^xsd:string ;
-    cqm:definition "$v_\\tau=\\sqrt{1-\\varepsilon/(2\\pi)}$ 固有时流速 FG接口 铰链亏角口径"^^xsd:string ;
+    cqm:definition "$v_\\tau=\\sqrt{-g_{00}}$ 固有时流速；$\\varepsilon$ 是曲率记录（$\\varepsilon=\\frac{\\kappa_\\varepsilon}{2\\pi}L(1-v_\\tau^2)$），长波反解 $\\sqrt{1-\\varepsilon/(2\\pi)}$ 非因果式 方向见 02§2.9"^^xsd:string ;
     cqm:derivedFrom cqm:EV_C027 ;
     cqm:sourceDoc "D015"^^xsd:string ;
     cqm:sourceLoc "§三"^^xsd:string ;
     skos:altLabel "固有时流速 $v_\\tau=\\sqrt{1-\\beta\\delta_v}$"@zh ;
-    skos:definition "$v_\\tau=\\sqrt{1-\\varepsilon/(2\\pi)}$ 固有时流速 FG接口 铰链亏角口径"@zh ;
+    skos:definition "$v_\\tau=\\sqrt{-g_{00}}$ 固有时流速；$\\varepsilon$ 是曲率记录（$\\varepsilon=\\frac{\\kappa_\\varepsilon}{2\\pi}L(1-v_\\tau^2)$），长波反解 $\\sqrt{1-\\varepsilon/(2\\pi)}$ 非因果式 方向见 02§2.9"@zh ;
     skos:prefLabel "固有时流速"@zh ;
     prov:wasDerivedFrom cqm:EV_C027 .
 
@@ -2139,64 +2139,64 @@ cqm:EV_A001 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A001"^^xsd:string ;
-    cqm:evidenceConfidence "7.698"^^xsd:string ;
+    cqm:evidenceConfidence "7.702"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "前时空 ｜ 精细引力 FG ｜ 经典引力 GR"^^xsd:string ;
-    cqm:evidenceSpan "9744-9785"^^xsd:string ;
+    cqm:evidenceSpan "9713-9754"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "9744-9785" ;
+    prov:atLocation "9713-9754" ;
     prov:value "前时空 ｜ 精细引力 FG ｜ 经典引力 GR"@zh .
 
 cqm:EV_A002 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A002"^^xsd:string ;
-    cqm:evidenceConfidence "8.805"^^xsd:string ;
+    cqm:evidenceConfidence "8.817"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "GR 比 FG 更基础。"^^xsd:string ;
-    cqm:evidenceSpan "9137-9149"^^xsd:string ;
+    cqm:evidenceSpan "9106-9118"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "9137-9149" ;
+    prov:atLocation "9106-9118" ;
     prov:value "GR 比 FG 更基础。"@zh .
 
 cqm:EV_A003 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A003"^^xsd:string ;
-    cqm:evidenceConfidence "8.24"^^xsd:string ;
+    cqm:evidenceConfidence "8.249"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "在超导机制中，FG 的角色是："^^xsd:string ;
-    cqm:evidenceSpan "50440-50455"^^xsd:string ;
+    cqm:evidenceSpan "50662-50677"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "50440-50455" ;
+    prov:atLocation "50662-50677" ;
     prov:value "在超导机制中，FG 的角色是："@zh .
 
 cqm:EV_A004 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A004"^^xsd:string ;
-    cqm:evidenceConfidence "3.382"^^xsd:string ;
+    cqm:evidenceConfidence "3.383"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/low"^^xsd:string,
         "doc/low" ;
     cqm:evidenceQuote "$$\\text{离散自由度（因果集事件）} \\xrightarrow{\\text{前核子自组织 + 粗粒化}} \\text{禁闭边界组合结构（4-单纯形）} \\xrightarrow{\\text{边-面关联}} M = E^T E \\xrightarrow{\\text{本征值分析}} \\{9,4,1\\} \\xrightarrow{S_5 \\text{表示论}} \\text{SU(5) 规范群结构}$$"^^xsd:string ;
-    cqm:evidenceSpan "17514-17716"^^xsd:string ;
+    cqm:evidenceSpan "17510-17712"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "17514-17716" ;
+    prov:atLocation "17510-17712" ;
     prov:value "$$\\text{离散自由度（因果集事件）} \\xrightarrow{\\text{前核子自组织 + 粗粒化}} \\text{禁闭边界组合结构（4-单纯形）} \\xrightarrow{\\text{边-面关联}} M = E^T E \\xrightarrow{\\text{本征值分析}} \\{9,4,1\\} \\xrightarrow{S_5 \\text{表示论}} \\text{SU(5) 规范群结构}$$"@zh .
 
 cqm:EV_A005 a cqm:Evidence,
@@ -2208,18 +2208,18 @@ cqm:EV_A005 a cqm:Evidence,
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "渗流只给连通域，M8）；$T_c$ 的高低由两阶段判据给出，$U(1)//\\mathbb{Z}_n$ 商结构决定磁通量子化单位（核心 §5.6 两阶段读法注）。"^^xsd:string ;
-    cqm:evidenceSpan "3175-3255"^^xsd:string ;
+    cqm:evidenceSpan "3137-3217"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D023"^^xsd:string,
         "D023" ;
-    prov:atLocation "3175-3255" ;
+    prov:atLocation "3137-3217" ;
     prov:value "渗流只给连通域，M8）；$T_c$ 的高低由两阶段判据给出，$U(1)//\\mathbb{Z}_n$ 商结构决定磁通量子化单位（核心 §5.6 两阶段读法注）。"@zh .
 
 cqm:EV_A006 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A006"^^xsd:string ;
-    cqm:evidenceConfidence "4.836"^^xsd:string ;
+    cqm:evidenceConfidence "4.842"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2235,7 +2235,7 @@ cqm:EV_A007 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A007"^^xsd:string ;
-    cqm:evidenceConfidence "9.455"^^xsd:string ;
+    cqm:evidenceConfidence "9.452"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -2251,7 +2251,7 @@ cqm:EV_A008 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A008"^^xsd:string ;
-    cqm:evidenceConfidence "4.487"^^xsd:string ;
+    cqm:evidenceConfidence "4.488"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2267,7 +2267,7 @@ cqm:EV_A009 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A009"^^xsd:string ;
-    cqm:evidenceConfidence "3.574"^^xsd:string ;
+    cqm:evidenceConfidence "3.58"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2283,7 +2283,7 @@ cqm:EV_A010 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A010"^^xsd:string ;
-    cqm:evidenceConfidence "4.521"^^xsd:string ;
+    cqm:evidenceConfidence "4.523"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2315,7 +2315,7 @@ cqm:EV_A012 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A012"^^xsd:string ;
-    cqm:evidenceConfidence "5.974"^^xsd:string ;
+    cqm:evidenceConfidence "5.976"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2331,7 +2331,7 @@ cqm:EV_A013 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A013"^^xsd:string ;
-    cqm:evidenceConfidence "4.073"^^xsd:string ;
+    cqm:evidenceConfidence "4.074"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2363,7 +2363,7 @@ cqm:EV_A015 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A015"^^xsd:string ;
-    cqm:evidenceConfidence "9.541"^^xsd:string ;
+    cqm:evidenceConfidence "9.544"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -2379,7 +2379,7 @@ cqm:EV_A016 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A016"^^xsd:string ;
-    cqm:evidenceConfidence "14.417"^^xsd:string ;
+    cqm:evidenceConfidence "14.418"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -2395,7 +2395,7 @@ cqm:EV_A017 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A017"^^xsd:string ;
-    cqm:evidenceConfidence "6.953"^^xsd:string ;
+    cqm:evidenceConfidence "6.955"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2411,7 +2411,7 @@ cqm:EV_A018 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A018"^^xsd:string ;
-    cqm:evidenceConfidence "11.664"^^xsd:string ;
+    cqm:evidenceConfidence "11.661"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -2427,7 +2427,7 @@ cqm:EV_A019 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A019"^^xsd:string ;
-    cqm:evidenceConfidence "9.564"^^xsd:string ;
+    cqm:evidenceConfidence "9.566"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -2443,7 +2443,7 @@ cqm:EV_A020 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A020"^^xsd:string ;
-    cqm:evidenceConfidence "6.315"^^xsd:string ;
+    cqm:evidenceConfidence "6.313"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2459,7 +2459,7 @@ cqm:EV_A021 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A021"^^xsd:string ;
-    cqm:evidenceConfidence "9.62"^^xsd:string ;
+    cqm:evidenceConfidence "9.623"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -2475,7 +2475,7 @@ cqm:EV_A022 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A022"^^xsd:string ;
-    cqm:evidenceConfidence "16.501"^^xsd:string ;
+    cqm:evidenceConfidence "16.504"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -2491,16 +2491,16 @@ cqm:EV_A023 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A023"^^xsd:string ;
-    cqm:evidenceConfidence "9.834"^^xsd:string ;
+    cqm:evidenceConfidence "9.836"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "结构群 $G$（如 $GL(5)$／$SU(5)$）经重组实现为本征群 $R$（如 $U(1)\\times SU(2)\\times SU(3)$、壳层本征群 $SU(2)_{k}$），等价地重组为群算符 $\\hat{H}$；"^^xsd:string ;
-    cqm:evidenceSpan "24656-24774"^^xsd:string ;
+    cqm:evidenceSpan "24564-24682"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D010"^^xsd:string,
         "D010" ;
-    prov:atLocation "24656-24774" ;
+    prov:atLocation "24564-24682" ;
     prov:value "结构群 $G$（如 $GL(5)$／$SU(5)$）经重组实现为本征群 $R$（如 $U(1)\\times SU(2)\\times SU(3)$、壳层本征群 $SU(2)_{k}$），等价地重组为群算符 $\\hat{H}$；"@zh .
 
 cqm:EV_A024 a cqm:Evidence,
@@ -2512,11 +2512,11 @@ cqm:EV_A024 a cqm:Evidence,
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "单纯的时间平移 $\\mathbb{R}$（$t\\mapsto t+a$）属仿射层（§3.3），含于庞加莱。"^^xsd:string ;
-    cqm:evidenceSpan "13328-13381"^^xsd:string ;
+    cqm:evidenceSpan "13248-13301"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D010"^^xsd:string,
         "D010" ;
-    prov:atLocation "13328-13381" ;
+    prov:atLocation "13248-13301" ;
     prov:value "单纯的时间平移 $\\mathbb{R}$（$t\\mapsto t+a$）属仿射层（§3.3），含于庞加莱。"@zh .
 
 cqm:EV_A025 a cqm:Evidence,
@@ -2539,23 +2539,23 @@ cqm:EV_A026 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A026"^^xsd:string ;
-    cqm:evidenceConfidence "6.963"^^xsd:string ;
+    cqm:evidenceConfidence "6.965"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "超导的组织学定位（因果网络同步）见 11.6 与 CQM_核心_因果网络同步理论.md（CNST）。"^^xsd:string ;
-    cqm:evidenceSpan "36563-36615"^^xsd:string ;
+    cqm:evidenceSpan "36565-36617"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "36569-36621" ;
+    prov:atLocation "36565-36617" ;
     prov:value "超导的组织学定位（因果网络同步）见 11.6 与 CQM_核心_因果网络同步理论.md（CNST）。"@zh .
 
 cqm:EV_A027 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A027"^^xsd:string ;
-    cqm:evidenceConfidence "2.448"^^xsd:string ;
+    cqm:evidenceConfidence "2.449"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/low"^^xsd:string,
         "doc/low" ;
@@ -2571,48 +2571,48 @@ cqm:EV_A028 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A028"^^xsd:string ;
-    cqm:evidenceConfidence "6.042"^^xsd:string ;
+    cqm:evidenceConfidence "6.043"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "特征常数的性质——跨量纲特征常数：每个量纲转换有一个跨量纲特征常数（如长度层的 $K_L$、质量层的 $K_M$、电荷层的 $K_Q$）。"^^xsd:string ;
-    cqm:evidenceSpan "16517-16594"^^xsd:string ;
+    cqm:evidenceSpan "16499-16576"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "16517-16594" ;
+    prov:atLocation "16499-16576" ;
     prov:value "特征常数的性质——跨量纲特征常数：每个量纲转换有一个跨量纲特征常数（如长度层的 $K_L$、质量层的 $K_M$、电荷层的 $K_Q$）。"@zh .
 
 cqm:EV_A029 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A029"^^xsd:string ;
-    cqm:evidenceConfidence "6.928"^^xsd:string ;
+    cqm:evidenceConfidence "6.929"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "构造 9.1（第一耦级的精确等同）。"^^xsd:string ;
-    cqm:evidenceSpan "22877-22899"^^xsd:string ;
+    cqm:evidenceSpan "22895-22917"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D019"^^xsd:string,
         "D019" ;
-    prov:atLocation "22877-22899" ;
+    prov:atLocation "22895-22917" ;
     prov:value "构造 9.1（第一耦级的精确等同）。"@zh .
 
 cqm:EV_A030 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A030"^^xsd:string ;
-    cqm:evidenceConfidence "7.937"^^xsd:string ;
+    cqm:evidenceConfidence "7.938"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "$$\\boxed{\\text{完整同步谱} \\iff \\text{RH} \\land \\text{GRH(GL(4))} \\land \\text{GRH(GL(5))}}$$"^^xsd:string ;
-    cqm:evidenceSpan "15485-15572"^^xsd:string ;
+    cqm:evidenceSpan "15467-15554"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D028"^^xsd:string,
         "D028" ;
-    prov:atLocation "15485-15572" ;
+    prov:atLocation "15467-15554" ;
     prov:value "$$\\boxed{\\text{完整同步谱} \\iff \\text{RH} \\land \\text{GRH(GL(4))} \\land \\text{GRH(GL(5))}}$$"@zh .
 
 cqm:EV_A031 a cqm:Evidence,
@@ -2624,50 +2624,50 @@ cqm:EV_A031 a cqm:Evidence,
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "§3.2/§3.3（自守关联、$f_L,f_T\\in\\pi_p$） ｜ 本汇总新增（对应发生学分层：自守形式 → L 函数 → 朗兰兹；见 01 核心理论/CQM_核心_朗兰兹分层共振与相变量子.md）"^^xsd:string ;
-    cqm:evidenceSpan "11993-12100"^^xsd:string ;
+    cqm:evidenceSpan "11989-12096"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D020"^^xsd:string,
         "D020" ;
-    prov:atLocation "11993-12100" ;
+    prov:atLocation "11989-12096" ;
     prov:value "§3.2/§3.3（自守关联、$f_L,f_T\\in\\pi_p$） ｜ 本汇总新增（对应发生学分层：自守形式 → L 函数 → 朗兰兹；见 01 核心理论/CQM_核心_朗兰兹分层共振与相变量子.md）"@zh .
 
 cqm:EV_A032 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A032"^^xsd:string ;
-    cqm:evidenceConfidence "4.19"^^xsd:string ;
+    cqm:evidenceConfidence "4.191"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "超导紧化算符形式："^^xsd:string ;
-    cqm:evidenceSpan "84308-84317"^^xsd:string ;
+    cqm:evidenceSpan "84607-84616"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "84308-84317" ;
+    prov:atLocation "84607-84616" ;
     prov:value "超导紧化算符形式："@zh .
 
 cqm:EV_A033 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A033"^^xsd:string ;
-    cqm:evidenceConfidence "8.101"^^xsd:string ;
+    cqm:evidenceConfidence "8.102"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "第三步：临界温度 = 丛作用量交叉。"^^xsd:string ;
-    cqm:evidenceSpan "74082-74102"^^xsd:string ;
+    cqm:evidenceSpan "74381-74401"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "74082-74102" ;
+    prov:atLocation "74381-74401" ;
     prov:value "第三步：临界温度 = 丛作用量交叉。"@zh .
 
 cqm:EV_A034 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A034"^^xsd:string ;
-    cqm:evidenceConfidence "2.878"^^xsd:string ;
+    cqm:evidenceConfidence "2.874"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/low"^^xsd:string,
         "doc/low" ;
@@ -2683,39 +2683,39 @@ cqm:EV_A035 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A035"^^xsd:string ;
-    cqm:evidenceConfidence "9.983"^^xsd:string ;
+    cqm:evidenceConfidence "9.982"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "资格条件筛出候选群族后，候选群族张成 Hilbert 空间，紧化算符 = 此空间上结构群叠加态的谱算符。"^^xsd:string ;
-    cqm:evidenceSpan "83817-83869"^^xsd:string ;
+    cqm:evidenceSpan "84116-84168"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "83817-83869" ;
+    prov:atLocation "84116-84168" ;
     prov:value "资格条件筛出候选群族后，候选群族张成 Hilbert 空间，紧化算符 = 此空间上结构群叠加态的谱算符。"@zh .
 
 cqm:EV_A036 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A036"^^xsd:string ;
-    cqm:evidenceConfidence "11.265"^^xsd:string ;
+    cqm:evidenceConfidence "11.262"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "路径积分在候选群族上选择主导群："^^xsd:string ;
-    cqm:evidenceSpan "72868-72884"^^xsd:string ;
+    cqm:evidenceSpan "73167-73183"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "72868-72884" ;
+    prov:atLocation "73167-73183" ;
     prov:value "路径积分在候选群族上选择主导群："@zh .
 
 cqm:EV_A037 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A037"^^xsd:string ;
-    cqm:evidenceConfidence "7.669"^^xsd:string ;
+    cqm:evidenceConfidence "7.67"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2731,23 +2731,23 @@ cqm:EV_A038 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A038"^^xsd:string ;
-    cqm:evidenceConfidence "6.167"^^xsd:string ;
+    cqm:evidenceConfidence "6.123"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
-    cqm:evidenceQuote "）顶点处的面角和之亏另记为顶点角亏 $\\delta_v^{\\rm vert}=2\\pi-\\sum_{\\Delta\\ni v}\\theta_v^{(\\Delta)}$，与固有时流速无关，二者换算属【待推 E6】。"^^xsd:string ;
-    cqm:evidenceSpan "5629-5734"^^xsd:string ;
+    cqm:evidenceQuote "）顶点处的面角和之亏另记为顶点角亏 $\\delta_v^{\\rm vert}=2\\pi-\\sum_{\\Delta\\ni v}\\theta_v^{(\\Delta)}$，与固有时流速无关，二者换算属待推 E6。"^^xsd:string ;
+    cqm:evidenceSpan "5637-5740"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "5629-5734" ;
-    prov:value "）顶点处的面角和之亏另记为顶点角亏 $\\delta_v^{\\rm vert}=2\\pi-\\sum_{\\Delta\\ni v}\\theta_v^{(\\Delta)}$，与固有时流速无关，二者换算属【待推 E6】。"@zh .
+    prov:atLocation "5637-5740" ;
+    prov:value "）顶点处的面角和之亏另记为顶点角亏 $\\delta_v^{\\rm vert}=2\\pi-\\sum_{\\Delta\\ni v}\\theta_v^{(\\Delta)}$，与固有时流速无关，二者换算属待推 E6。"@zh .
 
 cqm:EV_A039 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A039"^^xsd:string ;
-    cqm:evidenceConfidence "9.126"^^xsd:string ;
+    cqm:evidenceConfidence "9.125"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -2763,7 +2763,7 @@ cqm:EV_A040 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A040"^^xsd:string ;
-    cqm:evidenceConfidence "5.494"^^xsd:string ;
+    cqm:evidenceConfidence "5.496"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2779,23 +2779,23 @@ cqm:EV_A041 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A041"^^xsd:string ;
-    cqm:evidenceConfidence "5.683"^^xsd:string ;
+    cqm:evidenceConfidence "5.685"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "该链不改变本文的规范重组主链，只为其提供时间域与几何上游的补充读法。"^^xsd:string ;
-    cqm:evidenceSpan "7960-7994"^^xsd:string ;
+    cqm:evidenceSpan "7858-7892"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D023"^^xsd:string,
         "D023" ;
-    prov:atLocation "7960-7994" ;
+    prov:atLocation "7858-7892" ;
     prov:value "该链不改变本文的规范重组主链，只为其提供时间域与几何上游的补充读法。"@zh .
 
 cqm:EV_A042 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A042"^^xsd:string ;
-    cqm:evidenceConfidence "7.622"^^xsd:string ;
+    cqm:evidenceConfidence "7.624"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -2811,32 +2811,32 @@ cqm:EV_A044 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A044"^^xsd:string ;
-    cqm:evidenceConfidence "5.451"^^xsd:string ;
+    cqm:evidenceConfidence "5.452"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "物质要展开就必须自我限制。"^^xsd:string ;
-    cqm:evidenceSpan "2428-2441"^^xsd:string ;
+    cqm:evidenceSpan "2430-2443"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D007"^^xsd:string,
         "D007" ;
-    prov:atLocation "2428-2441" ;
+    prov:atLocation "2430-2443" ;
     prov:value "物质要展开就必须自我限制。"@zh .
 
 cqm:EV_A045 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A045"^^xsd:string ;
-    cqm:evidenceConfidence "7.152"^^xsd:string ;
+    cqm:evidenceConfidence "7.151"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "自守形式的差异层级决定了量纲转换的性质："^^xsd:string ;
-    cqm:evidenceSpan "15573-15593"^^xsd:string ;
+    cqm:evidenceSpan "15555-15575"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "15573-15593" ;
+    prov:atLocation "15555-15575" ;
     prov:value "自守形式的差异层级决定了量纲转换的性质："@zh .
 
 cqm:EV_A046 a cqm:Evidence,
@@ -2859,7 +2859,7 @@ cqm:EV_A047 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A047"^^xsd:string ;
-    cqm:evidenceConfidence "9.839"^^xsd:string ;
+    cqm:evidenceConfidence "9.841"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -2875,103 +2875,103 @@ cqm:EV_A048 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A048"^^xsd:string ;
-    cqm:evidenceConfidence "7.817"^^xsd:string ;
+    cqm:evidenceConfidence "7.819"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "关键区分：坐标时 $T$ 是量纲发生学中的基本时间量纲，长度由 $K_L$ 从无量纲耦合坐标直接生成（大差异），不经过时间。"^^xsd:string ;
-    cqm:evidenceSpan "15148-15214"^^xsd:string ;
+    cqm:evidenceSpan "15130-15196"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "15148-15214" ;
+    prov:atLocation "15130-15196" ;
     prov:value "关键区分：坐标时 $T$ 是量纲发生学中的基本时间量纲，长度由 $K_L$ 从无量纲耦合坐标直接生成（大差异），不经过时间。"@zh .
 
 cqm:EV_A049 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A049"^^xsd:string ;
-    cqm:evidenceConfidence "7.428"^^xsd:string ;
+    cqm:evidenceConfidence "7.431"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "物理侧：时间量纲 $T$，固有时，可测量；"^^xsd:string ;
-    cqm:evidenceSpan "54195-54218"^^xsd:string ;
+    cqm:evidenceSpan "53975-53998"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "54195-54218" ;
+    prov:atLocation "53975-53998" ;
     prov:value "物理侧：时间量纲 $T$，固有时，可测量；"@zh .
 
 cqm:EV_A050 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A050"^^xsd:string ;
-    cqm:evidenceConfidence "7.428"^^xsd:string ;
+    cqm:evidenceConfidence "7.431"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "物理侧：时间量纲 $T$，固有时，可测量；"^^xsd:string ;
-    cqm:evidenceSpan "54195-54218"^^xsd:string ;
+    cqm:evidenceSpan "53975-53998"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "54195-54218" ;
+    prov:atLocation "53975-53998" ;
     prov:value "物理侧：时间量纲 $T$，固有时，可测量；"@zh .
 
 cqm:EV_A051 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A051"^^xsd:string ;
-    cqm:evidenceConfidence "7.428"^^xsd:string ;
+    cqm:evidenceConfidence "7.431"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "物理侧：时间量纲 $T$，固有时，可测量；"^^xsd:string ;
-    cqm:evidenceSpan "54195-54218"^^xsd:string ;
+    cqm:evidenceSpan "53975-53998"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "54195-54218" ;
+    prov:atLocation "53975-53998" ;
     prov:value "物理侧：时间量纲 $T$，固有时，可测量；"@zh .
 
 cqm:EV_A052 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A052"^^xsd:string ;
-    cqm:evidenceConfidence "7.428"^^xsd:string ;
+    cqm:evidenceConfidence "7.431"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "物理侧：时间量纲 $T$，固有时，可测量；"^^xsd:string ;
-    cqm:evidenceSpan "54195-54218"^^xsd:string ;
+    cqm:evidenceSpan "53975-53998"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "54195-54218" ;
+    prov:atLocation "53975-53998" ;
     prov:value "物理侧：时间量纲 $T$，固有时，可测量；"@zh .
 
 cqm:EV_A053 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "A053"^^xsd:string ;
-    cqm:evidenceConfidence "7.428"^^xsd:string ;
+    cqm:evidenceConfidence "7.431"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "物理侧：时间量纲 $T$，固有时，可测量；"^^xsd:string ;
-    cqm:evidenceSpan "54195-54218"^^xsd:string ;
+    cqm:evidenceSpan "53975-53998"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "54195-54218" ;
+    prov:atLocation "53975-53998" ;
     prov:value "物理侧：时间量纲 $T$，固有时，可测量；"@zh .
 
 cqm:EV_C001 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C001"^^xsd:string ;
-    cqm:evidenceConfidence "7.413"^^xsd:string ;
+    cqm:evidenceConfidence "7.415"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -2987,71 +2987,71 @@ cqm:EV_C002 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C002"^^xsd:string ;
-    cqm:evidenceConfidence "6.47"^^xsd:string ;
+    cqm:evidenceConfidence "6.471"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "理论主线：（1）物质先在，存在先于过程——质子/中子作为有限本体先于再生产闭环，再生产 $\\mu^2=\\mu$ 是维持而非生成；"^^xsd:string ;
-    cqm:evidenceSpan "1217-1285"^^xsd:string ;
+    cqm:evidenceSpan "1219-1287"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "1217-1285" ;
+    prov:atLocation "1219-1287" ;
     prov:value "理论主线：（1）物质先在，存在先于过程——质子/中子作为有限本体先于再生产闭环，再生产 $\\mu^2=\\mu$ 是维持而非生成；"@zh .
 
 cqm:EV_C003 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C003"^^xsd:string ;
-    cqm:evidenceConfidence "4.544"^^xsd:string ;
+    cqm:evidenceConfidence "4.545"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/medium"^^xsd:string,
         "name/medium" ;
     cqm:evidenceQuote "再生产是有限本体（质子/中子）维持自身存在的操作，而非创造自身的操作。"^^xsd:string ;
-    cqm:evidenceSpan "4084-4123"^^xsd:string ;
+    cqm:evidenceSpan "4086-4125"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "4084-4123" ;
+    prov:atLocation "4086-4125" ;
     prov:value "再生产是有限本体（质子/中子）维持自身存在的操作，而非创造自身的操作。"@zh .
 
 cqm:EV_C004 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C004"^^xsd:string ;
-    cqm:evidenceConfidence "3.697"^^xsd:string ;
+    cqm:evidenceConfidence "3.698"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/medium"^^xsd:string,
         "name/medium" ;
     cqm:evidenceQuote "CQM 直接建立在因果集（Causal Set）、关系量子力学（RQM）与圈量子引力（LQG）三大理论基础之上，但进行了根本性的本体论重构：量子化的对象是耦合常数本身。"^^xsd:string ;
-    cqm:evidenceSpan "668-756"^^xsd:string ;
+    cqm:evidenceSpan "670-758"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "668-756" ;
+    prov:atLocation "670-758" ;
     prov:value "CQM 直接建立在因果集（Causal Set）、关系量子力学（RQM）与圈量子引力（LQG）三大理论基础之上，但进行了根本性的本体论重构：量子化的对象是耦合常数本身。"@zh .
 
 cqm:EV_C005 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C005"^^xsd:string ;
-    cqm:evidenceConfidence "6.97"^^xsd:string ;
+    cqm:evidenceConfidence "6.973"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "$$\\text{离散自由度（因果集事件）} \\xrightarrow{\\text{前核子自组织 + 粗粒化}} \\text{禁闭边界组合结构（4-单纯形）} \\xrightarrow{\\text{边-面关联}} M = E^T E \\xrightarrow{\\text{本征值分析}} \\{9,4,1\\} \\xrightarrow{S_5 \\text{表示论}} \\text{SU(5) 规范群结构}$$"^^xsd:string ;
-    cqm:evidenceSpan "17514-17716"^^xsd:string ;
+    cqm:evidenceSpan "17510-17712"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "17514-17716" ;
+    prov:atLocation "17510-17712" ;
     prov:value "$$\\text{离散自由度（因果集事件）} \\xrightarrow{\\text{前核子自组织 + 粗粒化}} \\text{禁闭边界组合结构（4-单纯形）} \\xrightarrow{\\text{边-面关联}} M = E^T E \\xrightarrow{\\text{本征值分析}} \\{9,4,1\\} \\xrightarrow{S_5 \\text{表示论}} \\text{SU(5) 规范群结构}$$"@zh .
 
 cqm:EV_C006 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C006"^^xsd:string ;
-    cqm:evidenceConfidence "5.839"^^xsd:string ;
+    cqm:evidenceConfidence "5.84"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -3067,23 +3067,23 @@ cqm:EV_C007 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C007"^^xsd:string ;
-    cqm:evidenceConfidence "5.014"^^xsd:string ;
+    cqm:evidenceConfidence "5.015"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "CQM（耦合常数量子力学）提出了一个更激进的立场：数学结构本身是物质自组织的化石。"^^xsd:string ;
-    cqm:evidenceSpan "1894-1939"^^xsd:string ;
+    cqm:evidenceSpan "1896-1941"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D007"^^xsd:string,
         "D007" ;
-    prov:atLocation "1894-1939" ;
+    prov:atLocation "1896-1941" ;
     prov:value "CQM（耦合常数量子力学）提出了一个更激进的立场：数学结构本身是物质自组织的化石。"@zh .
 
 cqm:EV_C008 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C008"^^xsd:string ;
-    cqm:evidenceConfidence "3.871"^^xsd:string ;
+    cqm:evidenceConfidence "3.872"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/medium"^^xsd:string,
         "name/medium" ;
@@ -3099,16 +3099,16 @@ cqm:EV_C009 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C009"^^xsd:string ;
-    cqm:evidenceConfidence "13.761"^^xsd:string ;
+    cqm:evidenceConfidence "13.765"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "因果网络同步理论（CNST）是耦合常数量子力学（CQM）的存在论基底，是一个因果动力学理论——描述引力如何使具体的因果结构/关系成为可能。"^^xsd:string ;
-    cqm:evidenceSpan "964-1037"^^xsd:string ;
+    cqm:evidenceSpan "966-1039"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D007"^^xsd:string,
         "D007" ;
-    prov:atLocation "964-1037" ;
+    prov:atLocation "966-1039" ;
     prov:value "因果网络同步理论（CNST）是耦合常数量子力学（CQM）的存在论基底，是一个因果动力学理论——描述引力如何使具体的因果结构/关系成为可能。"@zh .
 
 cqm:EV_C011 a cqm:Evidence,
@@ -3120,11 +3120,11 @@ cqm:EV_C011 a cqm:Evidence,
     cqm:evidenceMethod "section/low"^^xsd:string,
         "section/low" ;
     cqm:evidenceQuote "承担零点谱的谱算符 $\\hat{H}_{\\text{HP}}$（固定层级谱实现）在谱论类型上即波利亚算符，其物理铸造是 CQM 独有主张。"^^xsd:string ;
-    cqm:evidenceSpan "21853-21926"^^xsd:string ;
+    cqm:evidenceSpan "21741-21814"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D007"^^xsd:string,
         "D007" ;
-    prov:atLocation "21853-21926" ;
+    prov:atLocation "21741-21814" ;
     prov:value "承担零点谱的谱算符 $\\hat{H}_{\\text{HP}}$（固定层级谱实现）在谱论类型上即波利亚算符，其物理铸造是 CQM 独有主张。"@zh .
 
 cqm:EV_C012 a cqm:Evidence,
@@ -3147,7 +3147,7 @@ cqm:EV_C013 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C013"^^xsd:string ;
-    cqm:evidenceConfidence "5.166"^^xsd:string ;
+    cqm:evidenceConfidence "5.168"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/medium"^^xsd:string,
         "section/medium" ;
@@ -3163,7 +3163,7 @@ cqm:EV_C014 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C014"^^xsd:string ;
-    cqm:evidenceConfidence "5.663"^^xsd:string ;
+    cqm:evidenceConfidence "5.744"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/medium"^^xsd:string,
         "section/medium" ;
@@ -3179,39 +3179,39 @@ cqm:EV_C015 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C015"^^xsd:string ;
-    cqm:evidenceConfidence "6.049"^^xsd:string ;
+    cqm:evidenceConfidence "6.05"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "来源：SU(5) 重组实现 ⇒ $U(1)$ 电磁群 → $\\alpha$。"^^xsd:string ;
-    cqm:evidenceSpan "20109-20151"^^xsd:string ;
+    cqm:evidenceSpan "20111-20153"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "20115-20157" ;
+    prov:atLocation "20111-20153" ;
     prov:value "来源：SU(5) 重组实现 ⇒ $U(1)$ 电磁群 → $\\alpha$。"@zh .
 
 cqm:EV_C016 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C016"^^xsd:string ;
-    cqm:evidenceConfidence "5.577"^^xsd:string ;
+    cqm:evidenceConfidence "5.579"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "前沿论点：SU(5) 的五重态是四维时空坐标 + 内禀时间动力学坐标；内禀时间是自维持（再生产）——固有时，每一步都是扬弃；"^^xsd:string ;
-    cqm:evidenceSpan "11341-11407"^^xsd:string ;
+    cqm:evidenceSpan "11171-11237"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D023"^^xsd:string,
         "D023" ;
-    prov:atLocation "11341-11407" ;
+    prov:atLocation "11171-11237" ;
     prov:value "前沿论点：SU(5) 的五重态是四维时空坐标 + 内禀时间动力学坐标；内禀时间是自维持（再生产）——固有时，每一步都是扬弃；"@zh .
 
 cqm:EV_C017 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C017"^^xsd:string ;
-    cqm:evidenceConfidence "7.921"^^xsd:string ;
+    cqm:evidenceConfidence "7.925"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -3243,7 +3243,7 @@ cqm:EV_C019 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C019"^^xsd:string ;
-    cqm:evidenceConfidence "6.095"^^xsd:string ;
+    cqm:evidenceConfidence "6.096"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -3291,7 +3291,7 @@ cqm:EV_C022 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C022"^^xsd:string ;
-    cqm:evidenceConfidence "4.501"^^xsd:string ;
+    cqm:evidenceConfidence "4.502"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/medium"^^xsd:string,
         "name/medium" ;
@@ -3307,16 +3307,16 @@ cqm:EV_C023 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C023"^^xsd:string ;
-    cqm:evidenceConfidence "4.052"^^xsd:string ;
+    cqm:evidenceConfidence "4.05"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/medium"^^xsd:string,
         "name/medium" ;
     cqm:evidenceQuote "曲率载体口径：$v_\\tau$ 的载体是 LQG 标准亏角 $\\varepsilon=2\\pi-\\sum\\theta$，与 LQG 语义一致；"^^xsd:string ;
-    cqm:evidenceSpan "7265-7340"^^xsd:string ;
+    cqm:evidenceSpan "7247-7322"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D028"^^xsd:string,
         "D028" ;
-    prov:atLocation "7265-7340" ;
+    prov:atLocation "7247-7322" ;
     prov:value "曲率载体口径：$v_\\tau$ 的载体是 LQG 标准亏角 $\\varepsilon=2\\pi-\\sum\\theta$，与 LQG 语义一致；"@zh .
 
 cqm:EV_C024 a cqm:Evidence,
@@ -3339,42 +3339,42 @@ cqm:EV_C025 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C025"^^xsd:string ;
-    cqm:evidenceConfidence "5.908"^^xsd:string ;
+    cqm:evidenceConfidence "5.916"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "数学结构：Regge剖分，嘉当矩阵，Regge亏角 $\\varepsilon$ + 伴丛曲率 $F = dA + A\\wedge A$。"^^xsd:string ;
-    cqm:evidenceSpan "6336-6408"^^xsd:string ;
+    cqm:evidenceSpan "6338-6410"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D011"^^xsd:string,
         "D011" ;
-    prov:atLocation "6336-6408" ;
+    prov:atLocation "6338-6410" ;
     prov:value "数学结构：Regge剖分，嘉当矩阵，Regge亏角 $\\varepsilon$ + 伴丛曲率 $F = dA + A\\wedge A$。"@zh .
 
 cqm:EV_C026 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C026"^^xsd:string ;
-    cqm:evidenceConfidence "8.679"^^xsd:string ;
+    cqm:evidenceConfidence "8.676"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
-    cqm:evidenceQuote "固有时流速的曲率源头就是亏角 $\\varepsilon$ 本身，不是顶点角亏（顶点面角和之亏 $\\delta_v^{\\rm vert}$ 与固有时流速无关，见 07 精细引力（FG）/FG_核心理论.md §3.1）。"^^xsd:string ;
-    cqm:evidenceSpan "6329-6444"^^xsd:string ;
+    cqm:evidenceQuote "固有时流速的曲率记录就是亏角 $\\varepsilon$ 本身，不是顶点角亏（顶点面角和之亏 $\\delta_v^{\\rm vert}$ 与固有时流速无关，见 07 精细引力（FG）/FG_核心理论.md §3.1）。"^^xsd:string ;
+    cqm:evidenceSpan "6333-6448"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "6329-6444" ;
-    prov:value "固有时流速的曲率源头就是亏角 $\\varepsilon$ 本身，不是顶点角亏（顶点面角和之亏 $\\delta_v^{\\rm vert}$ 与固有时流速无关，见 07 精细引力（FG）/FG_核心理论.md §3.1）。"@zh .
+    prov:atLocation "6333-6448" ;
+    prov:value "固有时流速的曲率记录就是亏角 $\\varepsilon$ 本身，不是顶点角亏（顶点面角和之亏 $\\delta_v^{\\rm vert}$ 与固有时流速无关，见 07 精细引力（FG）/FG_核心理论.md §3.1）。"@zh .
 
 cqm:EV_C027 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C027"^^xsd:string ;
-    cqm:evidenceConfidence "4.653"^^xsd:string ;
+    cqm:evidenceConfidence "5.29"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
-    cqm:evidenceMethod "name/medium"^^xsd:string,
-        "name/medium" ;
+    cqm:evidenceMethod "name/high"^^xsd:string,
+        "name/high" ;
     cqm:evidenceQuote "退相干理论所讨论的“因果截断”，正是这一限制场在具体质子集体（原子、分子、探测器）上的关系性实现：一个质子集体的引力因果限制结构，通过其固有时流速差异，对非本体粒子的可能性空间施加筛选。"^^xsd:string ;
     cqm:evidenceSpan "3621-3718"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
@@ -3387,16 +3387,16 @@ cqm:EV_C028 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C028"^^xsd:string ;
-    cqm:evidenceConfidence "4.895"^^xsd:string ;
+    cqm:evidenceConfidence "4.898"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/medium"^^xsd:string,
         "section/medium" ;
     cqm:evidenceQuote "Regge 铰链需求：缺陷必须在末端，以提供开放面。"^^xsd:string ;
-    cqm:evidenceSpan "14064-14096"^^xsd:string ;
+    cqm:evidenceSpan "14041-14073"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "14064-14096" ;
+    prov:atLocation "14041-14073" ;
     prov:value "Regge 铰链需求：缺陷必须在末端，以提供开放面。"@zh .
 
 cqm:EV_C029 a cqm:Evidence,
@@ -3408,27 +3408,27 @@ cqm:EV_C029 a cqm:Evidence,
     cqm:evidenceMethod "exact/high"^^xsd:string,
         "exact/high" ;
     cqm:evidenceQuote "$D(\\delta)$"^^xsd:string ;
-    cqm:evidenceSpan "15019-15030"^^xsd:string ;
+    cqm:evidenceSpan "14996-15007"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "15019-15030" ;
+    prov:atLocation "14996-15007" ;
     prov:value "$D(\\delta)$"@zh .
 
 cqm:EV_C030 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C030"^^xsd:string ;
-    cqm:evidenceConfidence "10.118"^^xsd:string ;
+    cqm:evidenceConfidence "10.12"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "元素嘉当矩阵："^^xsd:string ;
-    cqm:evidenceSpan "35760-35767"^^xsd:string ;
+    cqm:evidenceSpan "35762-35769"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "35766-35773" ;
+    prov:atLocation "35762-35769" ;
     prov:value "元素嘉当矩阵："@zh .
 
 cqm:EV_C031 a cqm:Evidence,
@@ -3451,64 +3451,64 @@ cqm:EV_C032 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C032"^^xsd:string ;
-    cqm:evidenceConfidence "5.71"^^xsd:string ;
+    cqm:evidenceConfidence "5.712"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "无量纲→时间 ｜ 时间 $T$ ｜ $K_T$ ｜ 事件计数→时间量纲的实现关系（锚点，§6.0.2）"^^xsd:string ;
-    cqm:evidenceSpan "11662-11729"^^xsd:string ;
+    cqm:evidenceSpan "11644-11711"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "11662-11729" ;
+    prov:atLocation "11644-11711" ;
     prov:value "无量纲→时间 ｜ 时间 $T$ ｜ $K_T$ ｜ 事件计数→时间量纲的实现关系（锚点，§6.0.2）"@zh .
 
 cqm:EV_C033 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C033"^^xsd:string ;
-    cqm:evidenceConfidence "6.162"^^xsd:string ;
+    cqm:evidenceConfidence "6.164"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "故自守侧若输出一个“带长度量纲的数”，应读作 $K_L$ 而非 $c$。"^^xsd:string ;
-    cqm:evidenceSpan "60254-60290"^^xsd:string ;
+    cqm:evidenceSpan "60002-60038"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "60254-60290" ;
+    prov:atLocation "60002-60038" ;
     prov:value "故自守侧若输出一个“带长度量纲的数”，应读作 $K_L$ 而非 $c$。"@zh .
 
 cqm:EV_C034 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C034"^^xsd:string ;
-    cqm:evidenceConfidence "5.742"^^xsd:string ;
+    cqm:evidenceConfidence "5.74"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "$c^2$（$E=mc^2$）是质量↔能量的特征常数，但 $[c^2]$ 不含 $M$，不消除质量量纲，故不是量纲特征常数。"^^xsd:string ;
-    cqm:evidenceSpan "73458-73520"^^xsd:string ;
+    cqm:evidenceSpan "73108-73170"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "73458-73520" ;
+    prov:atLocation "73108-73170" ;
     prov:value "$c^2$（$E=mc^2$）是质量↔能量的特征常数，但 $[c^2]$ 不含 $M$，不消除质量量纲，故不是量纲特征常数。"@zh .
 
 cqm:EV_C035 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C035"^^xsd:string ;
-    cqm:evidenceConfidence "5.604"^^xsd:string ;
+    cqm:evidenceConfidence "5.605"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "电荷量纲 $Q$ 不是预先存在的，而是由真正的特征常数从力学量纲中生成。"^^xsd:string ;
-    cqm:evidenceSpan "4200-4240"^^xsd:string ;
+    cqm:evidenceSpan "4194-4234"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "4200-4240" ;
+    prov:atLocation "4194-4234" ;
     prov:value "电荷量纲 $Q$ 不是预先存在的，而是由真正的特征常数从力学量纲中生成。"@zh .
 
 cqm:EV_C036 a cqm:Evidence,
@@ -3520,59 +3520,59 @@ cqm:EV_C036 a cqm:Evidence,
     cqm:evidenceMethod "exact/medium"^^xsd:string,
         "exact/medium" ;
     cqm:evidenceQuote "$\\Theta$"^^xsd:string ;
-    cqm:evidenceSpan "5511-5519"^^xsd:string ;
+    cqm:evidenceSpan "5505-5513"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "5511-5519" ;
+    prov:atLocation "5505-5513" ;
     prov:value "$\\Theta$"@zh .
 
 cqm:EV_C037 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C037"^^xsd:string ;
-    cqm:evidenceConfidence "3.231"^^xsd:string ;
+    cqm:evidenceConfidence "3.232"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/low"^^xsd:string,
         "section/low" ;
     cqm:evidenceQuote "无量纲→物质的量 ｜ 摩尔 $N$ ｜ $K_N$ ｜ 无量纲计数→物质的量的实现关系"^^xsd:string ;
-    cqm:evidenceSpan "11970-12029"^^xsd:string ;
+    cqm:evidenceSpan "11952-12011"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "11970-12029" ;
+    prov:atLocation "11952-12011" ;
     prov:value "无量纲→物质的量 ｜ 摩尔 $N$ ｜ $K_N$ ｜ 无量纲计数→物质的量的实现关系"@zh .
 
 cqm:EV_C038 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C038"^^xsd:string ;
-    cqm:evidenceConfidence "4.742"^^xsd:string ;
+    cqm:evidenceConfidence "4.743"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/medium"^^xsd:string,
         "section/medium" ;
     cqm:evidenceQuote "功率→发光强度 ｜ 坎德拉 $J$ ｜ $K_J$ ｜ 功率→发光强度的实现关系"^^xsd:string ;
-    cqm:evidenceSpan "12030-12089"^^xsd:string ;
+    cqm:evidenceSpan "12012-12071"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "12030-12089" ;
+    prov:atLocation "12012-12071" ;
     prov:value "功率→发光强度 ｜ 坎德拉 $J$ ｜ $K_J$ ｜ 功率→发光强度的实现关系"@zh .
 
 cqm:EV_C039 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C039"^^xsd:string ;
-    cqm:evidenceConfidence "4.386"^^xsd:string ;
+    cqm:evidenceConfidence "4.387"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/medium"^^xsd:string,
         "section/medium" ;
     cqm:evidenceQuote "$c$：时空同步前沿速度（信息传播前沿速率），$[c]=L/T$，不承担量纲转换。"^^xsd:string ;
-    cqm:evidenceSpan "18220-18267"^^xsd:string ;
+    cqm:evidenceSpan "18202-18249"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "18220-18267" ;
+    prov:atLocation "18202-18249" ;
     prov:value "$c$：时空同步前沿速度（信息传播前沿速率），$[c]=L/T$，不承担量纲转换。"@zh .
 
 cqm:EV_C040 a cqm:Evidence,
@@ -3584,27 +3584,27 @@ cqm:EV_C040 a cqm:Evidence,
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "传统表述把相变读作时序序列：先有局部共形对称性，再「传播」到全局，最后「显现」为自守形式。"^^xsd:string ;
-    cqm:evidenceSpan "2283-2328"^^xsd:string ;
+    cqm:evidenceSpan "2229-2274"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D024"^^xsd:string,
         "D024" ;
-    prov:atLocation "2283-2328" ;
+    prov:atLocation "2229-2274" ;
     prov:value "传统表述把相变读作时序序列：先有局部共形对称性，再「传播」到全局，最后「显现」为自守形式。"@zh .
 
 cqm:EV_C041 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C041"^^xsd:string ;
-    cqm:evidenceConfidence "4.743"^^xsd:string ;
+    cqm:evidenceConfidence "4.744"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/medium"^^xsd:string,
         "name/medium" ;
     cqm:evidenceQuote "② ｜ 各形式（实现）各带具体值（数值 $\\times$ 量纲） ｜ 表面层——表面值不一定一样；“原形式 → 新形式”由自守因子联系 $f(\\gamma x)=j(\\gamma,x)f(x)$（$j\\not\\equiv1$ 时二者不等）"^^xsd:string ;
-    cqm:evidenceSpan "22909-23044"^^xsd:string ;
+    cqm:evidenceSpan "22883-23018"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "22909-23044" ;
+    prov:atLocation "22883-23018" ;
     prov:value "② ｜ 各形式（实现）各带具体值（数值 $\\times$ 量纲） ｜ 表面层——表面值不一定一样；“原形式 → 新形式”由自守因子联系 $f(\\gamma x)=j(\\gamma,x)f(x)$（$j\\not\\equiv1$ 时二者不等）"@zh .
 
 cqm:EV_C042 a cqm:Evidence,
@@ -3616,11 +3616,11 @@ cqm:EV_C042 a cqm:Evidence,
     cqm:evidenceMethod "exact/high"^^xsd:string,
         "exact/high" ;
     cqm:evidenceQuote "$G_{\\max}(f)$"^^xsd:string ;
-    cqm:evidenceSpan "6644-6657"^^xsd:string ;
+    cqm:evidenceSpan "6632-6645"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "6644-6657" ;
+    prov:atLocation "6632-6645" ;
     prov:value "$G_{\\max}(f)$"@zh .
 
 cqm:EV_C043 a cqm:Evidence,
@@ -3675,32 +3675,32 @@ cqm:EV_C046 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C046"^^xsd:string ;
-    cqm:evidenceConfidence "8.821"^^xsd:string ;
+    cqm:evidenceConfidence "8.823"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "第一耦级 ｜ $\\mathfrak c_1$ ｜ $200.04045483$ ｜ $1/4+\\gamma_1^2$（严格）"^^xsd:string ;
-    cqm:evidenceSpan "10484-10550"^^xsd:string ;
+    cqm:evidenceSpan "10471-10537"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D001"^^xsd:string,
         "D001" ;
-    prov:atLocation "10484-10550" ;
+    prov:atLocation "10471-10537" ;
     prov:value "第一耦级 ｜ $\\mathfrak c_1$ ｜ $200.04045483$ ｜ $1/4+\\gamma_1^2$（严格）"@zh .
 
 cqm:EV_C047 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C047"^^xsd:string ;
-    cqm:evidenceConfidence "11.322"^^xsd:string ;
+    cqm:evidenceConfidence "11.324"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "第一耦级 ｜ $\\mathfrak c_1$ ｜ $200.04045483$ ｜ $1/4+\\gamma_1^2$（严格）"^^xsd:string ;
-    cqm:evidenceSpan "10484-10550"^^xsd:string ;
+    cqm:evidenceSpan "10471-10537"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D001"^^xsd:string,
         "D001" ;
-    prov:atLocation "10484-10550" ;
+    prov:atLocation "10471-10537" ;
     prov:value "第一耦级 ｜ $\\mathfrak c_1$ ｜ $200.04045483$ ｜ $1/4+\\gamma_1^2$（严格）"@zh .
 
 cqm:EV_C048 a cqm:Evidence,
@@ -3723,7 +3723,7 @@ cqm:EV_C049 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C049"^^xsd:string ;
-    cqm:evidenceConfidence "6.609"^^xsd:string ;
+    cqm:evidenceConfidence "6.61"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -3744,11 +3744,11 @@ cqm:EV_C050 a cqm:Evidence,
     cqm:evidenceMethod "exact/high"^^xsd:string,
         "exact/high" ;
     cqm:evidenceQuote "Sierra-CQM"^^xsd:string ;
-    cqm:evidenceSpan "16734-16744"^^xsd:string ;
+    cqm:evidenceSpan "16752-16762"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D019"^^xsd:string,
         "D019" ;
-    prov:atLocation "16734-16744" ;
+    prov:atLocation "16752-16762" ;
     prov:value "Sierra-CQM"@zh .
 
 cqm:EV_C051 a cqm:Evidence,
@@ -3776,43 +3776,43 @@ cqm:EV_C052 a cqm:Evidence,
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "FG的完整数学对象是朗兰兹纲领的GL(n)各层+广义黎曼猜想（GRH）。"^^xsd:string ;
-    cqm:evidenceSpan "10743-10783"^^xsd:string ;
+    cqm:evidenceSpan "10725-10765"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D028"^^xsd:string,
         "D028" ;
-    prov:atLocation "10743-10783" ;
+    prov:atLocation "10725-10765" ;
     prov:value "FG的完整数学对象是朗兰兹纲领的GL(n)各层+广义黎曼猜想（GRH）。"@zh .
 
 cqm:EV_C053 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C053"^^xsd:string ;
-    cqm:evidenceConfidence "4.099"^^xsd:string ;
+    cqm:evidenceConfidence "4.1"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/medium"^^xsd:string,
         "name/medium" ;
     cqm:evidenceQuote "$$\\text{离散自由度（因果集事件）} \\xrightarrow{\\text{前核子自组织 + 粗粒化}} \\text{禁闭边界组合结构（4-单纯形）} \\xrightarrow{\\text{边-面关联}} M = E^T E \\xrightarrow{\\text{本征值分析}} \\{9,4,1\\} \\xrightarrow{S_5 \\text{表示论}} \\text{SU(5) 规范群结构}$$"^^xsd:string ;
-    cqm:evidenceSpan "17514-17716"^^xsd:string ;
+    cqm:evidenceSpan "17510-17712"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "17514-17716" ;
+    prov:atLocation "17510-17712" ;
     prov:value "$$\\text{离散自由度（因果集事件）} \\xrightarrow{\\text{前核子自组织 + 粗粒化}} \\text{禁闭边界组合结构（4-单纯形）} \\xrightarrow{\\text{边-面关联}} M = E^T E \\xrightarrow{\\text{本征值分析}} \\{9,4,1\\} \\xrightarrow{S_5 \\text{表示论}} \\text{SU(5) 规范群结构}$$"@zh .
 
 cqm:EV_C054 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C054"^^xsd:string ;
-    cqm:evidenceConfidence "2.803"^^xsd:string ;
+    cqm:evidenceConfidence "2.801"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/low"^^xsd:string,
         "section/low" ;
     cqm:evidenceQuote "一证七联框架：4-单纯形/SU(5) 结构是“一证七联”框架的核心对象——核心定理（未证明）：前核子自组织的稳态是正四单纯形，即前核子本体几何为 $A_4 = \\text{Cartan}(\\text{SU}(5))$（先于强力与禁闭边界）。"^^xsd:string ;
-    cqm:evidenceSpan "18084-18214"^^xsd:string ;
+    cqm:evidenceSpan "18080-18210"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "18084-18214" ;
+    prov:atLocation "18080-18210" ;
     prov:value "一证七联框架：4-单纯形/SU(5) 结构是“一证七联”框架的核心对象——核心定理（未证明）：前核子自组织的稳态是正四单纯形，即前核子本体几何为 $A_4 = \\text{Cartan}(\\text{SU}(5))$（先于强力与禁闭边界）。"@zh .
 
 cqm:EV_C055 a cqm:Evidence,
@@ -3824,11 +3824,11 @@ cqm:EV_C055 a cqm:Evidence,
     cqm:evidenceMethod "section/low"^^xsd:string,
         "section/low" ;
     cqm:evidenceQuote "$$\\text{离散自由度（因果集事件）} \\xrightarrow{\\text{前核子自组织 + 粗粒化}} \\text{禁闭边界组合结构（4-单纯形）} \\xrightarrow{\\text{边-面关联}} M = E^T E \\xrightarrow{\\text{本征值分析}} \\{9,4,1\\} \\xrightarrow{S_5 \\text{表示论}} \\text{SU(5) 规范群结构}$$"^^xsd:string ;
-    cqm:evidenceSpan "17514-17716"^^xsd:string ;
+    cqm:evidenceSpan "17510-17712"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "17514-17716" ;
+    prov:atLocation "17510-17712" ;
     prov:value "$$\\text{离散自由度（因果集事件）} \\xrightarrow{\\text{前核子自组织 + 粗粒化}} \\text{禁闭边界组合结构（4-单纯形）} \\xrightarrow{\\text{边-面关联}} M = E^T E \\xrightarrow{\\text{本征值分析}} \\{9,4,1\\} \\xrightarrow{S_5 \\text{表示论}} \\text{SU(5) 规范群结构}$$"@zh .
 
 cqm:EV_C056 a cqm:Evidence,
@@ -3856,59 +3856,59 @@ cqm:EV_C057 a cqm:Evidence,
     cqm:evidenceMethod "section/low"^^xsd:string,
         "section/low" ;
     cqm:evidenceQuote "步骤 4 中 $L_n = 2\\pi n / \\gamma_n$ 的选择是构造性的——它被设计为使 $k_n \\approx \\gamma_n$。"^^xsd:string ;
-    cqm:evidenceSpan "19897-19976"^^xsd:string ;
+    cqm:evidenceSpan "19915-19994"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D019"^^xsd:string,
         "D019" ;
-    prov:atLocation "19897-19976" ;
+    prov:atLocation "19915-19994" ;
     prov:value "步骤 4 中 $L_n = 2\\pi n / \\gamma_n$ 的选择是构造性的——它被设计为使 $k_n \\approx \\gamma_n$。"@zh .
 
 cqm:EV_C058 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C058"^^xsd:string ;
-    cqm:evidenceConfidence "7.209"^^xsd:string ;
+    cqm:evidenceConfidence "7.198"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "谱修正 ｜ $\\kappa$ ｜ $(31+☯)/30$ ｜ 4-单纯形/Adele 周期（构造）"^^xsd:string ;
-    cqm:evidenceSpan "10664-10717"^^xsd:string ;
+    cqm:evidenceSpan "10651-10704"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D001"^^xsd:string,
         "D001" ;
-    prov:atLocation "10664-10717" ;
+    prov:atLocation "10651-10704" ;
     prov:value "谱修正 ｜ $\\kappa$ ｜ $(31+☯)/30$ ｜ 4-单纯形/Adele 周期（构造）"@zh .
 
 cqm:EV_C059 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C059"^^xsd:string ;
-    cqm:evidenceConfidence "5.035"^^xsd:string ;
+    cqm:evidenceConfidence "5.036"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/medium"^^xsd:string,
         "section/medium" ;
     cqm:evidenceQuote "关键：$S_5$ 是 SU(5) 的 Weyl 群。"^^xsd:string ;
-    cqm:evidenceSpan "19078-19108"^^xsd:string ;
+    cqm:evidenceSpan "19074-19104"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "19078-19108" ;
+    prov:atLocation "19074-19104" ;
     prov:value "关键：$S_5$ 是 SU(5) 的 Weyl 群。"@zh .
 
 cqm:EV_C060 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C060"^^xsd:string ;
-    cqm:evidenceConfidence "5.906"^^xsd:string ;
+    cqm:evidenceConfidence "5.907"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "关键：这是因果集 Sprinkling 在耦合坐标下的严格几何效应。"^^xsd:string ;
-    cqm:evidenceSpan "10492-10530"^^xsd:string ;
+    cqm:evidenceSpan "10494-10532"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "10492-10530" ;
+    prov:atLocation "10494-10532" ;
     prov:value "关键：这是因果集 Sprinkling 在耦合坐标下的严格几何效应。"@zh .
 
 cqm:EV_C061 a cqm:Evidence,
@@ -3931,16 +3931,16 @@ cqm:EV_C062 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C062"^^xsd:string ;
-    cqm:evidenceConfidence "7.705"^^xsd:string ;
+    cqm:evidenceConfidence "7.706"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "4.2 与标准海森堡代数的严格同构"^^xsd:string ;
-    cqm:evidenceSpan "10532-10553"^^xsd:string ;
+    cqm:evidenceSpan "10534-10555"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "10532-10553" ;
+    prov:atLocation "10534-10555" ;
     prov:value "4.2 与标准海森堡代数的严格同构"@zh .
 
 cqm:EV_C063 a cqm:Evidence,
@@ -3952,11 +3952,11 @@ cqm:EV_C063 a cqm:Evidence,
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "§1–§9 承接旧框架的本体论、核子层、两条链、Regge 几何、FG 主丛、声子、固有时流速、耦合空间不确定性与跃迁耦级谱；"^^xsd:string ;
-    cqm:evidenceSpan "41237-41300"^^xsd:string ;
+    cqm:evidenceSpan "41470-41533"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "41237-41300" ;
+    prov:atLocation "41470-41533" ;
     prov:value "§1–§9 承接旧框架的本体论、核子层、两条链、Regge 几何、FG 主丛、声子、固有时流速、耦合空间不确定性与跃迁耦级谱；"@zh .
 
 cqm:EV_C064 a cqm:Evidence,
@@ -3968,11 +3968,11 @@ cqm:EV_C064 a cqm:Evidence,
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "因此“配对”的本质不是制造电子，而是同一批电子在亏角涨落满足资格条件后自组织为 $n$ 体束缚态。"^^xsd:string ;
-    cqm:evidenceSpan "50023-50072"^^xsd:string ;
+    cqm:evidenceSpan "50250-50299"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "50023-50072" ;
+    prov:atLocation "50250-50299" ;
     prov:value "因此“配对”的本质不是制造电子，而是同一批电子在亏角涨落满足资格条件后自组织为 $n$ 体束缚态。"@zh .
 
 cqm:EV_C065 a cqm:Evidence,
@@ -3984,27 +3984,27 @@ cqm:EV_C065 a cqm:Evidence,
     cqm:evidenceMethod "exact/high"^^xsd:string,
         "exact/high" ;
     cqm:evidenceQuote "$|\\Psi\\rangle$"^^xsd:string ;
-    cqm:evidenceSpan "80688-80702"^^xsd:string ;
+    cqm:evidenceSpan "80987-81001"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "80688-80702" ;
+    prov:atLocation "80987-81001" ;
     prov:value "$|\\Psi\\rangle$"@zh .
 
 cqm:EV_C066 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C066"^^xsd:string ;
-    cqm:evidenceConfidence "5.377"^^xsd:string ;
+    cqm:evidenceConfidence "5.376"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "超导侧的框架基础同样完整：超导核心理论 §5.6 给出 $U(1) \\xRightarrow{\\mathbb{Z}_n \\text{商}} U(1)//\\mathbb{Z}_n \\Rightarrow E_n$ 与候选群族 $\\mathcal{G}=\\{U(1)//\\mathbb{Z}_n \\mid n \\text{偶}\\}$（n 为偶数由泡利统计选择定则决定，§9.1；"^^xsd:string ;
-    cqm:evidenceSpan "2625-2816"^^xsd:string ;
+    cqm:evidenceSpan "2587-2778"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D023"^^xsd:string,
         "D023" ;
-    prov:atLocation "2625-2816" ;
+    prov:atLocation "2587-2778" ;
     prov:value "超导侧的框架基础同样完整：超导核心理论 §5.6 给出 $U(1) \\xRightarrow{\\mathbb{Z}_n \\text{商}} U(1)//\\mathbb{Z}_n \\Rightarrow E_n$ 与候选群族 $\\mathcal{G}=\\{U(1)//\\mathbb{Z}_n \\mid n \\text{偶}\\}$（n 为偶数由泡利统计选择定则决定，§9.1；"@zh .
 
 cqm:EV_C067 a cqm:Evidence,
@@ -4016,11 +4016,11 @@ cqm:EV_C067 a cqm:Evidence,
     cqm:evidenceMethod "name/medium"^^xsd:string,
         "name/medium" ;
     cqm:evidenceQuote "主导伴丛由丛作用量最小决定；跃迁条件（两个伴丛作用量相等）给出 $T_c$；离散子群保留（如 $U(1)//\\mathbb Z_2$）决定磁通量子化。"^^xsd:string ;
-    cqm:evidenceSpan "56862-56937"^^xsd:string ;
+    cqm:evidenceSpan "57084-57159"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "56862-56937" ;
+    prov:atLocation "57084-57159" ;
     prov:value "主导伴丛由丛作用量最小决定；跃迁条件（两个伴丛作用量相等）给出 $T_c$；离散子群保留（如 $U(1)//\\mathbb Z_2$）决定磁通量子化。"@zh .
 
 cqm:EV_C068 a cqm:Evidence,
@@ -4032,91 +4032,91 @@ cqm:EV_C068 a cqm:Evidence,
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "路径积分自动选出主导群："^^xsd:string ;
-    cqm:evidenceSpan "57147-57159"^^xsd:string ;
+    cqm:evidenceSpan "57369-57381"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "57147-57159" ;
+    prov:atLocation "57369-57381" ;
     prov:value "路径积分自动选出主导群："@zh .
 
 cqm:EV_C069 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C069"^^xsd:string ;
-    cqm:evidenceConfidence "7.192"^^xsd:string ;
+    cqm:evidenceConfidence "7.186"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/high"^^xsd:string,
         "section/high" ;
     cqm:evidenceQuote "$$\\hat{\\mathcal{S}}_{\\text{super}}(T) = \\hat{\\mathcal{S}}_0 + \\hat{V}_{\\text{热}}(T)$$"^^xsd:string ;
-    cqm:evidenceSpan "81738-81823"^^xsd:string ;
+    cqm:evidenceSpan "82037-82122"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "81738-81823" ;
+    prov:atLocation "82037-82122" ;
     prov:value "$$\\hat{\\mathcal{S}}_{\\text{super}}(T) = \\hat{\\mathcal{S}}_0 + \\hat{V}_{\\text{热}}(T)$$"@zh .
 
 cqm:EV_C070 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C070"^^xsd:string ;
-    cqm:evidenceConfidence "6.757"^^xsd:string ;
+    cqm:evidenceConfidence "6.758"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "渗流的正确角色（定义域/乘子，不是独立 $T_c$）：DM.12 只给连通条件，跨阈说明出现无限配对簇，其跨阈温度与刚度临界温度未必重合，不能独立定义 $T_c$（M8）。"^^xsd:string ;
-    cqm:evidenceSpan "19021-19111"^^xsd:string ;
+    cqm:evidenceSpan "19265-19355"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "19021-19111" ;
+    prov:atLocation "19265-19355" ;
     prov:value "渗流的正确角色（定义域/乘子，不是独立 $T_c$）：DM.12 只给连通条件，跨阈说明出现无限配对簇，其跨阈温度与刚度临界温度未必重合，不能独立定义 $T_c$（M8）。"@zh .
 
 cqm:EV_C071 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C071"^^xsd:string ;
-    cqm:evidenceConfidence "9.831"^^xsd:string ;
+    cqm:evidenceConfidence "9.832"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "声子是CQM的核心量子媒介，贯穿前时空、GR、FG 三个层级。"^^xsd:string ;
-    cqm:evidenceSpan "51-82"^^xsd:string ;
+    cqm:evidenceSpan "53-84"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D011"^^xsd:string,
         "D011" ;
-    prov:atLocation "51-82" ;
+    prov:atLocation "53-84" ;
     prov:value "声子是CQM的核心量子媒介，贯穿前时空、GR、FG 三个层级。"@zh .
 
 cqm:EV_C072 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C072"^^xsd:string ;
-    cqm:evidenceConfidence "11.221"^^xsd:string ;
+    cqm:evidenceConfidence "11.224"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "赝能隙是“锚点的预形成”。"^^xsd:string ;
-    cqm:evidenceSpan "32777-32790"^^xsd:string ;
+    cqm:evidenceSpan "33024-33037"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "32777-32790" ;
+    prov:atLocation "33024-33037" ;
     prov:value "赝能隙是“锚点的预形成”。"@zh .
 
 cqm:EV_C073 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C073"^^xsd:string ;
-    cqm:evidenceConfidence "7.133"^^xsd:string ;
+    cqm:evidenceConfidence "7.139"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "section/high"^^xsd:string,
         "section/high" ;
     cqm:evidenceQuote "FG在不同物质组织层级有不同实现，每层由纤维丛四元组 $(M_\\ell, P_\\ell, \\mathcal{A}_\\ell, \\hat{\\mathcal{S}}_\\ell)$ 刻画："^^xsd:string ;
-    cqm:evidenceSpan "16562-16653"^^xsd:string ;
+    cqm:evidenceSpan "16544-16635"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D028"^^xsd:string,
         "D028" ;
-    prov:atLocation "16562-16653" ;
+    prov:atLocation "16544-16635" ;
     prov:value "FG在不同物质组织层级有不同实现，每层由纤维丛四元组 $(M_\\ell, P_\\ell, \\mathcal{A}_\\ell, \\hat{\\mathcal{S}}_\\ell)$ 刻画："@zh .
 
 cqm:EV_C074 a cqm:Evidence,
@@ -4139,7 +4139,7 @@ cqm:EV_C075 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C075"^^xsd:string ;
-    cqm:evidenceConfidence "7.278"^^xsd:string ;
+    cqm:evidenceConfidence "7.279"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -4155,7 +4155,7 @@ cqm:EV_C076 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C076"^^xsd:string ;
-    cqm:evidenceConfidence "6.108"^^xsd:string ;
+    cqm:evidenceConfidence "6.109"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -4187,7 +4187,7 @@ cqm:EV_C078 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C078"^^xsd:string ;
-    cqm:evidenceConfidence "5.149"^^xsd:string ;
+    cqm:evidenceConfidence "5.15"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -4203,7 +4203,7 @@ cqm:EV_C079 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C079"^^xsd:string ;
-    cqm:evidenceConfidence "6.639"^^xsd:string ;
+    cqm:evidenceConfidence "6.64"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -4219,7 +4219,7 @@ cqm:EV_C080 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C080"^^xsd:string ;
-    cqm:evidenceConfidence "7.437"^^xsd:string ;
+    cqm:evidenceConfidence "7.438"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
@@ -4251,64 +4251,64 @@ cqm:EV_C082 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C082"^^xsd:string ;
-    cqm:evidenceConfidence "6.279"^^xsd:string ;
+    cqm:evidenceConfidence "6.28"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "→ GN 可能公式、GN 第一性推导公理化证明稿、Wyler 常数"^^xsd:string ;
-    cqm:evidenceSpan "11329-11465"^^xsd:string ;
+    cqm:evidenceSpan "11316-11452"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D001"^^xsd:string,
         "D001" ;
-    prov:atLocation "11329-11465" ;
+    prov:atLocation "11316-11452" ;
     prov:value "→ GN 可能公式、GN 第一性推导公理化证明稿、Wyler 常数"@zh .
 
 cqm:EV_C083 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C083"^^xsd:string ;
-    cqm:evidenceConfidence "10.634"^^xsd:string ;
+    cqm:evidenceConfidence "10.636"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "环节⑧：记忆核积分——全对历史测度的记忆侧读数（M10）。"^^xsd:string ;
-    cqm:evidenceSpan "25487-25520"^^xsd:string ;
+    cqm:evidenceSpan "25732-25765"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "25487-25520" ;
+    prov:atLocation "25732-25765" ;
     prov:value "环节⑧：记忆核积分——全对历史测度的记忆侧读数（M10）。"@zh .
 
 cqm:EV_C084 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "C084"^^xsd:string ;
-    cqm:evidenceConfidence "12.207"^^xsd:string ;
+    cqm:evidenceConfidence "12.21"^^xsd:string ;
     cqm:evidenceKind "概念"^^xsd:string ;
     cqm:evidenceMethod "name/high"^^xsd:string,
         "name/high" ;
     cqm:evidenceQuote "记号边界（先钉死）：本小节以下 $\\mathcal H_{ij}$ 只指环节④的固有时流速差异历史总和，不是 §0.5 的 $U(1)$ 和乐元素；"^^xsd:string ;
-    cqm:evidenceSpan "25328-25412"^^xsd:string ;
+    cqm:evidenceSpan "25573-25657"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "25328-25412" ;
+    prov:atLocation "25573-25657" ;
     prov:value "记号边界（先钉死）：本小节以下 $\\mathcal H_{ij}$ 只指环节④的固有时流速差异历史总和，不是 §0.5 的 $U(1)$ 和乐元素；"@zh .
 
 cqm:EV_G001 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G001"^^xsd:string ;
-    cqm:evidenceConfidence "11.476"^^xsd:string ;
+    cqm:evidenceConfidence "11.477"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "缺口 C（未闭合）：前核子本体的几何为何恰好是 $A_4$。"^^xsd:string ;
-    cqm:evidenceSpan "18346-18376"^^xsd:string ;
+    cqm:evidenceSpan "18342-18372"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "18346-18376" ;
+    prov:atLocation "18342-18372" ;
     prov:value "缺口 C（未闭合）：前核子本体的几何为何恰好是 $A_4$。"@zh .
 
 cqm:EV_G002 a cqm:Evidence,
@@ -4331,7 +4331,7 @@ cqm:EV_G003 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G003"^^xsd:string ;
-    cqm:evidenceConfidence "1.148"^^xsd:string ;
+    cqm:evidenceConfidence "1.149"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/low"^^xsd:string,
         "doc/low" ;
@@ -4347,7 +4347,7 @@ cqm:EV_G004 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G004"^^xsd:string ;
-    cqm:evidenceConfidence "1.92"^^xsd:string ;
+    cqm:evidenceConfidence "1.921"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/low"^^xsd:string,
         "doc/low" ;
@@ -4363,80 +4363,80 @@ cqm:EV_G005 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G005"^^xsd:string ;
-    cqm:evidenceConfidence "3.251"^^xsd:string ;
+    cqm:evidenceConfidence "3.252"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/low"^^xsd:string,
         "doc/low" ;
     cqm:evidenceQuote "步骤 5：映射回 $L^2(e^{-u}du)$ 的边界条件。"^^xsd:string ;
-    cqm:evidenceSpan "25931-25966"^^xsd:string ;
+    cqm:evidenceSpan "25933-25968"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "25937-25972" ;
+    prov:atLocation "25933-25968" ;
     prov:value "步骤 5：映射回 $L^2(e^{-u}du)$ 的边界条件。"@zh .
 
 cqm:EV_G006 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G006"^^xsd:string ;
-    cqm:evidenceConfidence "2.748"^^xsd:string ;
+    cqm:evidenceConfidence "2.749"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/low"^^xsd:string,
         "doc/low" ;
     cqm:evidenceQuote "其显式推导为未决缺口）。"^^xsd:string ;
-    cqm:evidenceSpan "34718-34730"^^xsd:string ;
+    cqm:evidenceSpan "34720-34732"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "34724-34736" ;
+    prov:atLocation "34720-34732" ;
     prov:value "其显式推导为未决缺口）。"@zh .
 
 cqm:EV_G007 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G007"^^xsd:string ;
-    cqm:evidenceConfidence "3.89"^^xsd:string ;
+    cqm:evidenceConfidence "3.892"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "每一部分标注严格性状态；关键缺口（如中子缺陷 $\\delta$、几何耦合 $\\beta$ 的第一性来源）在结论中审计。"^^xsd:string ;
-    cqm:evidenceSpan "2148-2207"^^xsd:string ;
+    cqm:evidenceSpan "2150-2209"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "2148-2207" ;
+    prov:atLocation "2150-2209" ;
     prov:value "每一部分标注严格性状态；关键缺口（如中子缺陷 $\\delta$、几何耦合 $\\beta$ 的第一性来源）在结论中审计。"@zh .
 
 cqm:EV_G008 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G008"^^xsd:string ;
-    cqm:evidenceConfidence "5.163"^^xsd:string ;
+    cqm:evidenceConfidence "5.165"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "未严格建立（关键缺口，本章局部编号 A–E，不与 G2–G8 混用）："^^xsd:string ;
-    cqm:evidenceSpan "55535-55570"^^xsd:string ;
+    cqm:evidenceSpan "55537-55572"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "55541-55576" ;
+    prov:atLocation "55537-55572" ;
     prov:value "未严格建立（关键缺口，本章局部编号 A–E，不与 G2–G8 混用）："@zh .
 
 cqm:EV_G009 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G009"^^xsd:string ;
-    cqm:evidenceConfidence "12.385"^^xsd:string ;
+    cqm:evidenceConfidence "12.386"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "G9 ｜ 曲率截断共振窗口 $\\sigma$ 的来源与标定 ｜ 未闭合"^^xsd:string ;
-    cqm:evidenceSpan "106186-106229"^^xsd:string ;
+    cqm:evidenceSpan "106357-106400"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "106186-106229" ;
+    prov:atLocation "106357-106400" ;
     prov:value "G9 ｜ 曲率截断共振窗口 $\\sigma$ 的来源与标定 ｜ 未闭合"@zh .
 
 cqm:EV_G010 a cqm:Evidence,
@@ -4448,59 +4448,59 @@ cqm:EV_G010 a cqm:Evidence,
     cqm:evidenceMethod "exact/high"^^xsd:string,
         "exact/high" ;
     cqm:evidenceQuote "闭环条件函数的动力学形式"^^xsd:string ;
-    cqm:evidenceSpan "106242-106254"^^xsd:string ;
+    cqm:evidenceSpan "106413-106425"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "106242-106254" ;
+    prov:atLocation "106413-106425" ;
     prov:value "闭环条件函数的动力学形式"@zh .
 
 cqm:EV_G011 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G011"^^xsd:string ;
-    cqm:evidenceConfidence "11.384"^^xsd:string ;
+    cqm:evidenceConfidence "11.387"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "G11 ｜ $\\mathcal{D}_{\\text{lattice}}$ 从正四单纯形组合构型到声子谱的具体推导 ｜ 未闭合"^^xsd:string ;
-    cqm:evidenceSpan "106326-106396"^^xsd:string ;
+    cqm:evidenceSpan "106497-106567"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "106326-106396" ;
+    prov:atLocation "106497-106567" ;
     prov:value "G11 ｜ $\\mathcal{D}_{\\text{lattice}}$ 从正四单纯形组合构型到声子谱的具体推导 ｜ 未闭合"@zh .
 
 cqm:EV_G012 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G012"^^xsd:string ;
-    cqm:evidenceConfidence "12.479"^^xsd:string ;
+    cqm:evidenceConfidence "12.466"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "G12 ｜ 引力拓扑因子 $\\mathcal{T}_{\\text{grav}}$ 的完整度规依赖形式 ｜ 未闭合"^^xsd:string ;
-    cqm:evidenceSpan "106397-106461"^^xsd:string ;
+    cqm:evidenceSpan "106568-106632"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "106397-106461" ;
+    prov:atLocation "106568-106632" ;
     prov:value "G12 ｜ 引力拓扑因子 $\\mathcal{T}_{\\text{grav}}$ 的完整度规依赖形式 ｜ 未闭合"@zh .
 
 cqm:EV_G013 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G013"^^xsd:string ;
-    cqm:evidenceConfidence "11.585"^^xsd:string ;
+    cqm:evidenceConfidence "11.588"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "G13 ｜ BCS 积分方程 $\\tanh\\to$ 对数渐近（“积分→$T_c$”） ｜ 闭合（bcsTcFromIntegral_solved）"^^xsd:string ;
-    cqm:evidenceSpan "106462-106545"^^xsd:string ;
+    cqm:evidenceSpan "106633-106716"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "106462-106545" ;
+    prov:atLocation "106633-106716" ;
     prov:value "G13 ｜ BCS 积分方程 $\\tanh\\to$ 对数渐近（“积分→$T_c$”） ｜ 闭合（bcsTcFromIntegral_solved）"@zh .
 
 cqm:EV_G014 a cqm:Evidence,
@@ -4512,11 +4512,11 @@ cqm:EV_G014 a cqm:Evidence,
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "SPAF ｜ §2.5 晶胞路线 ｜ 元素嘉当矩阵、因果耦合 $t_{ij}$、Regge 边长、中子缺陷谱判据"^^xsd:string ;
-    cqm:evidenceSpan "110998-111060"^^xsd:string ;
+    cqm:evidenceSpan "111167-111229"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "110998-111060" ;
+    prov:atLocation "111167-111229" ;
     prov:value "SPAF ｜ §2.5 晶胞路线 ｜ 元素嘉当矩阵、因果耦合 $t_{ij}$、Regge 边长、中子缺陷谱判据"@zh .
 
 cqm:EV_G015 a cqm:Evidence,
@@ -4528,91 +4528,91 @@ cqm:EV_G015 a cqm:Evidence,
     cqm:evidenceMethod "exact/high"^^xsd:string,
         "exact/high" ;
     cqm:evidenceQuote "主次结构谱间隙差→同位素效应映射"^^xsd:string ;
-    cqm:evidenceSpan "106969-106985"^^xsd:string ;
+    cqm:evidenceSpan "107140-107156"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "106969-106985" ;
+    prov:atLocation "107140-107156" ;
     prov:value "主次结构谱间隙差→同位素效应映射"@zh .
 
 cqm:EV_G016 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G016"^^xsd:string ;
-    cqm:evidenceConfidence "14.307"^^xsd:string ;
+    cqm:evidenceConfidence "14.303"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "G16 ｜ 因果分辨率的形式化（Regge 亏角密度→Ricci 标量） ｜ 未闭合"^^xsd:string ;
-    cqm:evidenceSpan "107165-107215"^^xsd:string ;
+    cqm:evidenceSpan "107336-107386"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "107165-107215" ;
+    prov:atLocation "107336-107386" ;
     prov:value "G16 ｜ 因果分辨率的形式化（Regge 亏角密度→Ricci 标量） ｜ 未闭合"@zh .
 
 cqm:EV_G017 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G017"^^xsd:string ;
-    cqm:evidenceConfidence "7.582"^^xsd:string ;
+    cqm:evidenceConfidence "7.586"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "耦合参数第一性化缺口仍开放（G18 本体，待推 W-3）。"^^xsd:string ;
-    cqm:evidenceSpan "108539-108568"^^xsd:string ;
+    cqm:evidenceSpan "108710-108739"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "108539-108568" ;
+    prov:atLocation "108710-108739" ;
     prov:value "耦合参数第一性化缺口仍开放（G18 本体，待推 W-3）。"@zh .
 
 cqm:EV_G018 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G018"^^xsd:string ;
-    cqm:evidenceConfidence "7.643"^^xsd:string ;
+    cqm:evidenceConfidence "7.645"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "和乐 $\\mathcal H$（复数相位）与流速的实数乘积不是同一对象，二者关系未建立（G19 容差标定未闭合）；"^^xsd:string ;
-    cqm:evidenceSpan "65167-65224"^^xsd:string ;
+    cqm:evidenceSpan "65421-65478"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "65167-65224" ;
+    prov:atLocation "65421-65478" ;
     prov:value "和乐 $\\mathcal H$（复数相位）与流速的实数乘积不是同一对象，二者关系未建立（G19 容差标定未闭合）；"@zh .
 
 cqm:EV_G019 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G019"^^xsd:string ;
-    cqm:evidenceConfidence "9.316"^^xsd:string ;
+    cqm:evidenceConfidence "9.318"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "G21（赝能隙→ARPES/STM 谱函数）、G22（旧 $T_c$ 丛作用量交叉的物理基座）；"^^xsd:string ;
-    cqm:evidenceSpan "121618-121668"^^xsd:string ;
+    cqm:evidenceSpan "121769-121819"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "121618-121668" ;
+    prov:atLocation "121769-121819" ;
     prov:value "G21（赝能隙→ARPES/STM 谱函数）、G22（旧 $T_c$ 丛作用量交叉的物理基座）；"@zh .
 
 cqm:EV_G020 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G020"^^xsd:string ;
-    cqm:evidenceConfidence "4.974"^^xsd:string ;
+    cqm:evidenceConfidence "4.976"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "第三步：临界温度 = 丛作用量交叉。"^^xsd:string ;
-    cqm:evidenceSpan "74082-74102"^^xsd:string ;
+    cqm:evidenceSpan "74381-74401"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "74082-74102" ;
+    prov:atLocation "74381-74401" ;
     prov:value "第三步：临界温度 = 丛作用量交叉。"@zh .
 
 cqm:EV_G021 a cqm:Evidence,
@@ -4624,59 +4624,59 @@ cqm:EV_G021 a cqm:Evidence,
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "质量-谱映射的严格第一性推导仍开放（缺口 N1）。"^^xsd:string ;
-    cqm:evidenceSpan "14969-14994"^^xsd:string ;
+    cqm:evidenceSpan "14946-14971"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "14969-14994" ;
+    prov:atLocation "14946-14971" ;
     prov:value "质量-谱映射的严格第一性推导仍开放（缺口 N1）。"@zh .
 
 cqm:EV_G022 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G022"^^xsd:string ;
-    cqm:evidenceConfidence "7.305"^^xsd:string ;
+    cqm:evidenceConfidence "7.312"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "$$\\boxed{\\delta \\to \\text{Regge 亏角 } \\epsilon(\\delta) \\quad (\\text{缺口 N2：显式几何公式未写})}$$"^^xsd:string ;
-    cqm:evidenceSpan "16865-16951"^^xsd:string ;
+    cqm:evidenceSpan "16842-16928"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "16865-16951" ;
+    prov:atLocation "16842-16928" ;
     prov:value "$$\\boxed{\\delta \\to \\text{Regge 亏角 } \\epsilon(\\delta) \\quad (\\text{缺口 N2：显式几何公式未写})}$$"@zh .
 
 cqm:EV_G023 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G023"^^xsd:string ;
-    cqm:evidenceConfidence "6.594"^^xsd:string ;
+    cqm:evidenceConfidence "6.595"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "核心缺口是：质量-谱映射（N1）、亏角-δ 显式公式（N2）、β 衰变动力学条件（N3）、氘核结合能（N4）；"^^xsd:string ;
-    cqm:evidenceSpan "19113-19170"^^xsd:string ;
+    cqm:evidenceSpan "19105-19162"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "19113-19170" ;
+    prov:atLocation "19105-19162" ;
     prov:value "核心缺口是：质量-谱映射（N1）、亏角-δ 显式公式（N2）、β 衰变动力学条件（N3）、氘核结合能（N4）；"@zh .
 
 cqm:EV_G024 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G024"^^xsd:string ;
-    cqm:evidenceConfidence "9.416"^^xsd:string ;
+    cqm:evidenceConfidence "9.418"^^xsd:string ;
     cqm:evidenceKind "缺口"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "N4 ｜ 氘核结合能未精确推导 ｜ 只有数量级估计 ｜ 暂无对应形式化"^^xsd:string ;
-    cqm:evidenceSpan "15824-15867"^^xsd:string ;
+    cqm:evidenceSpan "15801-15844"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "15824-15867" ;
+    prov:atLocation "15801-15844" ;
     prov:value "N4 ｜ 氘核结合能未精确推导 ｜ 只有数量级估计 ｜ 暂无对应形式化"@zh .
 
 cqm:EV_G028 a cqm:Evidence,
@@ -4699,32 +4699,32 @@ cqm:EV_G029 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G029"^^xsd:string ;
-    cqm:evidenceConfidence "7.526"^^xsd:string ;
+    cqm:evidenceConfidence "7.527"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "定义 3.1（Mathieu 算符）。"^^xsd:string ;
-    cqm:evidenceSpan "12613-12636"^^xsd:string ;
+    cqm:evidenceSpan "12631-12654"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D019"^^xsd:string,
         "D019" ;
-    prov:atLocation "12613-12636" ;
+    prov:atLocation "12631-12654" ;
     prov:value "定义 3.1（Mathieu 算符）。"@zh .
 
 cqm:EV_G030 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "G030"^^xsd:string ;
-    cqm:evidenceConfidence "2.207"^^xsd:string ;
+    cqm:evidenceConfidence "2.218"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/low"^^xsd:string,
         "doc/low" ;
     cqm:evidenceQuote "紧化投影 ｜ 构造性假设"^^xsd:string ;
-    cqm:evidenceSpan "22100-22116"^^xsd:string ;
+    cqm:evidenceSpan "21988-22004"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D007"^^xsd:string,
         "D007" ;
-    prov:atLocation "22100-22116" ;
+    prov:atLocation "21988-22004" ;
     prov:value "紧化投影 ｜ 构造性假设"@zh .
 
 cqm:EV_G031 a cqm:Evidence,
@@ -4763,87 +4763,87 @@ cqm:EV_H001 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H001"^^xsd:string ;
-    cqm:evidenceConfidence "7.449"^^xsd:string ;
+    cqm:evidenceConfidence "7.45"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "是物质自组织的基态规范骨架，不可还原。"^^xsd:string ;
-    cqm:evidenceSpan "49575-49594"^^xsd:string ;
+    cqm:evidenceSpan "49577-49596"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "49581-49600" ;
+    prov:atLocation "49577-49596" ;
     prov:value "是物质自组织的基态规范骨架，不可还原。"@zh .
 
 cqm:EV_H002 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H002"^^xsd:string ;
-    cqm:evidenceConfidence "7.321"^^xsd:string ;
+    cqm:evidenceConfidence "7.322"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "GL(5) ｜ 基态伽罗瓦表示；ζ(s) 欧拉乘积属 GL(1) 电磁因子层（破缺后残留），在该层下直接使用 ｜ $L(s,\\Pi)$ ｜ 基态零点/黎曼零点 $\\gamma_n$ ｜ 广义黎曼猜想（黎曼猜想为其 GL(1) 特例） ｜ $\\hat{\\mathcal{S}}_0$ ｜ $SU(5)$ 统一 ⇒ 重组实现 ｜ $☯ = 0.02309570897$"^^xsd:string ;
-    cqm:evidenceSpan "22958-23144"^^xsd:string ;
+    cqm:evidenceSpan "22846-23032"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D007"^^xsd:string,
         "D007" ;
-    prov:atLocation "22958-23144" ;
+    prov:atLocation "22846-23032" ;
     prov:value "GL(5) ｜ 基态伽罗瓦表示；ζ(s) 欧拉乘积属 GL(1) 电磁因子层（破缺后残留），在该层下直接使用 ｜ $L(s,\\Pi)$ ｜ 基态零点/黎曼零点 $\\gamma_n$ ｜ 广义黎曼猜想（黎曼猜想为其 GL(1) 特例） ｜ $\\hat{\\mathcal{S}}_0$ ｜ $SU(5)$ 统一 ⇒ 重组实现 ｜ $☯ = 0.02309570897$"@zh .
 
 cqm:EV_H003 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H003"^^xsd:string ;
-    cqm:evidenceConfidence "8.567"^^xsd:string ;
+    cqm:evidenceConfidence "8.57"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "具体地，$M$ 本征值 $\\{9,4,1\\}$ 通过 $S_5$ 表示论与 SU(5) 规范群结构锁定组合不变量："^^xsd:string ;
-    cqm:evidenceSpan "20151-20208"^^xsd:string ;
+    cqm:evidenceSpan "20153-20210"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "20157-20214" ;
+    prov:atLocation "20153-20210" ;
     prov:value "具体地，$M$ 本征值 $\\{9,4,1\\}$ 通过 $S_5$ 表示论与 SU(5) 规范群结构锁定组合不变量："@zh .
 
 cqm:EV_H004 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H004"^^xsd:string ;
-    cqm:evidenceConfidence "8.417"^^xsd:string ;
+    cqm:evidenceConfidence "8.418"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "A ｜ 二阶层方程在禁闭边界（前核子自组织关键实现区）严格退相干为一阶层"^^xsd:string ;
-    cqm:evidenceSpan "55596-55636"^^xsd:string ;
+    cqm:evidenceSpan "55598-55638"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "55602-55642" ;
+    prov:atLocation "55598-55638" ;
     prov:value "A ｜ 二阶层方程在禁闭边界（前核子自组织关键实现区）严格退相干为一阶层"@zh .
 
 cqm:EV_H005 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H005"^^xsd:string ;
-    cqm:evidenceConfidence "8.644"^^xsd:string ;
+    cqm:evidenceConfidence "8.646"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "FG ｜ 中子-质子对提供 $A_4$ 末端缺陷，形成 Regge 铰链（质子-质子对也能形成铰链，但一般较难）"^^xsd:string ;
-    cqm:evidenceSpan "16616-16676"^^xsd:string ;
+    cqm:evidenceSpan "16593-16653"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "16616-16676" ;
+    prov:atLocation "16593-16653" ;
     prov:value "FG ｜ 中子-质子对提供 $A_4$ 末端缺陷，形成 Regge 铰链（质子-质子对也能形成铰链，但一般较难）"@zh .
 
 cqm:EV_H006 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H006"^^xsd:string ;
-    cqm:evidenceConfidence "9.709"^^xsd:string ;
+    cqm:evidenceConfidence "9.703"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -4859,16 +4859,16 @@ cqm:EV_H007 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H007"^^xsd:string ;
-    cqm:evidenceConfidence "4.846"^^xsd:string ;
+    cqm:evidenceConfidence "4.847"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "$D(\\delta)$ 仍然是有限型广义嘉当矩阵，不是仿射型或双曲型。"^^xsd:string ;
-    cqm:evidenceSpan "21045-21084"^^xsd:string ;
+    cqm:evidenceSpan "21037-21076"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D006"^^xsd:string,
         "D006" ;
-    prov:atLocation "21045-21084" ;
+    prov:atLocation "21037-21076" ;
     prov:value "$D(\\delta)$ 仍然是有限型广义嘉当矩阵，不是仿射型或双曲型。"@zh .
 
 cqm:EV_H008 a cqm:Evidence,
@@ -4880,27 +4880,27 @@ cqm:EV_H008 a cqm:Evidence,
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "晶胞量子振荡导致底空间曲率（亏角）涨落："^^xsd:string ;
-    cqm:evidenceSpan "967-987"^^xsd:string ;
+    cqm:evidenceSpan "969-989"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D011"^^xsd:string,
         "D011" ;
-    prov:atLocation "967-987" ;
+    prov:atLocation "969-989" ;
     prov:value "晶胞量子振荡导致底空间曲率（亏角）涨落："@zh .
 
 cqm:EV_H009 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H009"^^xsd:string ;
-    cqm:evidenceConfidence "10.284"^^xsd:string ;
+    cqm:evidenceConfidence "10.286"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "超导扇区为 $U(1)_{\\rm em}$，涨落 $u_{U(1)}$，跃迁耦级谱 $2\\ln n$（$n=2,4,6,\\ldots$），资格条件 $\\Delta\\varepsilon_0\\ge\\pi\\,☯\\sqrt{1-\\varepsilon/(2\\pi)}/\\ln n$。"^^xsd:string ;
-    cqm:evidenceSpan "54468-54606"^^xsd:string ;
+    cqm:evidenceSpan "54690-54828"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "54468-54606" ;
+    prov:atLocation "54690-54828" ;
     prov:value "超导扇区为 $U(1)_{\\rm em}$，涨落 $u_{U(1)}$，跃迁耦级谱 $2\\ln n$（$n=2,4,6,\\ldots$），资格条件 $\\Delta\\varepsilon_0\\ge\\pi\\,☯\\sqrt{1-\\varepsilon/(2\\pi)}/\\ln n$。"@zh .
 
 cqm:EV_H010 a cqm:Evidence,
@@ -4912,18 +4912,18 @@ cqm:EV_H010 a cqm:Evidence,
     cqm:evidenceMethod "exact/high"^^xsd:string,
         "exact/high" ;
     cqm:evidenceQuote "$\\lambda_2(T_c)=\\lambda_1(T_c)$"^^xsd:string ;
-    cqm:evidenceSpan "64824-64855"^^xsd:string ;
+    cqm:evidenceSpan "65093-65124"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "64824-64855" ;
+    prov:atLocation "65093-65124" ;
     prov:value "$\\lambda_2(T_c)=\\lambda_1(T_c)$"@zh .
 
 cqm:EV_H011 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H011"^^xsd:string ;
-    cqm:evidenceConfidence "9.476"^^xsd:string ;
+    cqm:evidenceConfidence "9.484"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -4939,7 +4939,7 @@ cqm:EV_H012 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H012"^^xsd:string ;
-    cqm:evidenceConfidence "13.384"^^xsd:string ;
+    cqm:evidenceConfidence "13.388"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -4955,39 +4955,39 @@ cqm:EV_H013 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H013"^^xsd:string ;
-    cqm:evidenceConfidence "10.988"^^xsd:string ;
+    cqm:evidenceConfidence "10.989"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "$$\\boxed{\\text{自守形式在共形场论中的显现，是相变弧线上局部共形对称性与全局模对称性同步实现的数学结晶。}}"^^xsd:string ;
-    cqm:evidenceSpan "585-646"^^xsd:string ;
+    cqm:evidenceSpan "551-612"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D024"^^xsd:string,
         "D024" ;
-    prov:atLocation "585-646" ;
+    prov:atLocation "551-612" ;
     prov:value "$$\\boxed{\\text{自守形式在共形场论中的显现，是相变弧线上局部共形对称性与全局模对称性同步实现的数学结晶。}}"@zh .
 
 cqm:EV_H014 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H014"^^xsd:string ;
-    cqm:evidenceConfidence "4.011"^^xsd:string ;
+    cqm:evidenceConfidence "4.012"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "自守形式 ｜ 社会必要劳动时间"^^xsd:string ;
-    cqm:evidenceSpan "70261-70280"^^xsd:string ;
+    cqm:evidenceSpan "69911-69930"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "70261-70280" ;
+    prov:atLocation "69911-69930" ;
     prov:value "自守形式 ｜ 社会必要劳动时间"@zh .
 
 cqm:EV_H015 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H015"^^xsd:string ;
-    cqm:evidenceConfidence "12.053"^^xsd:string ;
+    cqm:evidenceConfidence "12.059"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5003,23 +5003,23 @@ cqm:EV_H016 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H016"^^xsd:string ;
-    cqm:evidenceConfidence "8.318"^^xsd:string ;
+    cqm:evidenceConfidence "8.31"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "$$G_N = \\frac{\\hbar c}{m_p^2} \\cdot I \\cdot \\lambda_c \\cdot ☯^2 \\cdot \\mathfrak{c}_1 \\cdot \\exp\\left(-\\frac{2}{☯}\\right) \\cdot (1 + \\kappa ☯)$$"^^xsd:string ;
-    cqm:evidenceSpan "23647-23790"^^xsd:string ;
+    cqm:evidenceSpan "23665-23808"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D019"^^xsd:string,
         "D019" ;
-    prov:atLocation "23647-23790" ;
+    prov:atLocation "23665-23808" ;
     prov:value "$$G_N = \\frac{\\hbar c}{m_p^2} \\cdot I \\cdot \\lambda_c \\cdot ☯^2 \\cdot \\mathfrak{c}_1 \\cdot \\exp\\left(-\\frac{2}{☯}\\right) \\cdot (1 + \\kappa ☯)$$"@zh .
 
 cqm:EV_H017 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "H017"^^xsd:string ;
-    cqm:evidenceConfidence "7.491"^^xsd:string ;
+    cqm:evidenceConfidence "7.493"^^xsd:string ;
     cqm:evidenceKind "论证"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -5035,23 +5035,23 @@ cqm:EV_P001 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P001"^^xsd:string ;
-    cqm:evidenceConfidence "11.484"^^xsd:string ;
+    cqm:evidenceConfidence "11.583"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "时空与标准模型都是耦合常数量子力学在禁闭边界上涌现。"^^xsd:string ;
-    cqm:evidenceSpan "7276-7305"^^xsd:string ;
+    cqm:evidenceSpan "7278-7307"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D005"^^xsd:string,
         "D005" ;
-    prov:atLocation "7276-7305" ;
+    prov:atLocation "7278-7307" ;
     prov:value "时空与标准模型都是耦合常数量子力学在禁闭边界上涌现。"@zh .
 
 cqm:EV_P002 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P002"^^xsd:string ;
-    cqm:evidenceConfidence "10.059"^^xsd:string ;
+    cqm:evidenceConfidence "10.068"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5067,23 +5067,23 @@ cqm:EV_P003 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P003"^^xsd:string ;
-    cqm:evidenceConfidence "7.984"^^xsd:string ;
+    cqm:evidenceConfidence "7.988"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "CNST 的核心命题是：物质先在，物理实在不是先验地存在于时空之中，而是通过物质的自组织（表现为退相干）同步展开为时空。"^^xsd:string ;
-    cqm:evidenceSpan "1037-1097"^^xsd:string ;
+    cqm:evidenceSpan "1039-1099"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D007"^^xsd:string,
         "D007" ;
-    prov:atLocation "1037-1097" ;
+    prov:atLocation "1039-1099" ;
     prov:value "CNST 的核心命题是：物质先在，物理实在不是先验地存在于时空之中，而是通过物质的自组织（表现为退相干）同步展开为时空。"@zh .
 
 cqm:EV_P004 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P004"^^xsd:string ;
-    cqm:evidenceConfidence "14.733"^^xsd:string ;
+    cqm:evidenceConfidence "14.737"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5099,71 +5099,71 @@ cqm:EV_P005 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P005"^^xsd:string ;
-    cqm:evidenceConfidence "10.371"^^xsd:string ;
+    cqm:evidenceConfidence "10.374"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "量纲发生学 ｜ 量纲类别；“每压掉一个量纲就冒出一个特征常数 $K$” ｜ 定性（哪些常数有量纲、$K$ 是什么） ｜ §6.1、§6.4.1"^^xsd:string ;
-    cqm:evidenceSpan "55416-55499"^^xsd:string ;
+    cqm:evidenceSpan "55196-55279"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D009"^^xsd:string,
         "D009" ;
-    prov:atLocation "55416-55499" ;
+    prov:atLocation "55196-55279" ;
     prov:value "量纲发生学 ｜ 量纲类别；“每压掉一个量纲就冒出一个特征常数 $K$” ｜ 定性（哪些常数有量纲、$K$ 是什么） ｜ §6.1、§6.4.1"@zh .
 
 cqm:EV_P006 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P006"^^xsd:string ;
-    cqm:evidenceConfidence "5.11"^^xsd:string ;
+    cqm:evidenceConfidence "5.112"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "只看结论：§2.1（群约束性定义）＋ §3.1（四条基约束性）＋ §6.1（不变性）；"^^xsd:string ;
-    cqm:evidenceSpan "4184-4235"^^xsd:string ;
+    cqm:evidenceSpan "4122-4173"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D010"^^xsd:string,
         "D010" ;
-    prov:atLocation "4184-4235" ;
+    prov:atLocation "4122-4173" ;
     prov:value "只看结论：§2.1（群约束性定义）＋ §3.1（四条基约束性）＋ §6.1（不变性）；"@zh .
 
 cqm:EV_P007 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P007"^^xsd:string ;
-    cqm:evidenceConfidence "13.656"^^xsd:string ;
+    cqm:evidenceConfidence "13.667"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "声子是CQM的核心量子媒介，贯穿前时空、GR、FG 三个层级。"^^xsd:string ;
-    cqm:evidenceSpan "51-82"^^xsd:string ;
+    cqm:evidenceSpan "53-84"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D011"^^xsd:string,
         "D011" ;
-    prov:atLocation "51-82" ;
+    prov:atLocation "53-84" ;
     prov:value "声子是CQM的核心量子媒介，贯穿前时空、GR、FG 三个层级。"@zh .
 
 cqm:EV_P008 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P008"^^xsd:string ;
-    cqm:evidenceConfidence "15.9"^^xsd:string ;
+    cqm:evidenceConfidence "15.906"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "CFT描述了临界自组织态扩大的机制，同时也是同步的过程机制。"^^xsd:string ;
-    cqm:evidenceSpan "15711-15743"^^xsd:string ;
+    cqm:evidenceSpan "15705-15737"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D012"^^xsd:string,
         "D012" ;
-    prov:atLocation "15711-15743" ;
+    prov:atLocation "15705-15737" ;
     prov:value "CFT描述了临界自组织态扩大的机制，同时也是同步的过程机制。"@zh .
 
 cqm:EV_P009 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P009"^^xsd:string ;
-    cqm:evidenceConfidence "9.996"^^xsd:string ;
+    cqm:evidenceConfidence "10.003"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5179,7 +5179,7 @@ cqm:EV_P010 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P010"^^xsd:string ;
-    cqm:evidenceConfidence "9.193"^^xsd:string ;
+    cqm:evidenceConfidence "9.187"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5195,7 +5195,7 @@ cqm:EV_P011 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P011"^^xsd:string ;
-    cqm:evidenceConfidence "10.203"^^xsd:string ;
+    cqm:evidenceConfidence "10.205"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5211,7 +5211,7 @@ cqm:EV_P012 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P012"^^xsd:string ;
-    cqm:evidenceConfidence "13.568"^^xsd:string ;
+    cqm:evidenceConfidence "13.571"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5227,7 +5227,7 @@ cqm:EV_P013 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P013"^^xsd:string ;
-    cqm:evidenceConfidence "9.957"^^xsd:string ;
+    cqm:evidenceConfidence "9.964"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5243,7 +5243,7 @@ cqm:EV_P014 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P014"^^xsd:string ;
-    cqm:evidenceConfidence "9.221"^^xsd:string ;
+    cqm:evidenceConfidence "9.223"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5259,7 +5259,7 @@ cqm:EV_P015 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P015"^^xsd:string ;
-    cqm:evidenceConfidence "8.268"^^xsd:string ;
+    cqm:evidenceConfidence "8.267"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -5275,23 +5275,23 @@ cqm:EV_P016 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P016"^^xsd:string ;
-    cqm:evidenceConfidence "10.273"^^xsd:string ;
+    cqm:evidenceConfidence "10.276"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "\\text{其他粒子是 } \\pi_p \\text{ 的朗兰兹函子性分化。}"^^xsd:string ;
-    cqm:evidenceSpan "11329-11367"^^xsd:string ;
+    cqm:evidenceSpan "11325-11363"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D020"^^xsd:string,
         "D020" ;
-    prov:atLocation "11329-11367" ;
+    prov:atLocation "11325-11363" ;
     prov:value "\\text{其他粒子是 } \\pi_p \\text{ 的朗兰兹函子性分化。}"@zh .
 
 cqm:EV_P017 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P017"^^xsd:string ;
-    cqm:evidenceConfidence "9.34"^^xsd:string ;
+    cqm:evidenceConfidence "9.343"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5307,32 +5307,32 @@ cqm:EV_P018 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P018"^^xsd:string ;
-    cqm:evidenceConfidence "11.422"^^xsd:string ;
+    cqm:evidenceConfidence "11.424"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "贝里曲率与 Regge 曲率的关联是结构性的——共享 §4.1 的数学骨架（联络—曲率—和乐、曲率测度→拓扑不变量），这是范畴级严格事实；"^^xsd:string ;
-    cqm:evidenceSpan "10930-11005"^^xsd:string ;
+    cqm:evidenceSpan "10698-10773"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D022"^^xsd:string,
         "D022" ;
-    prov:atLocation "10930-11005" ;
+    prov:atLocation "10698-10773" ;
     prov:value "贝里曲率与 Regge 曲率的关联是结构性的——共享 §4.1 的数学骨架（联络—曲率—和乐、曲率测度→拓扑不变量），这是范畴级严格事实；"@zh .
 
 cqm:EV_P019 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P019"^^xsd:string ;
-    cqm:evidenceConfidence "7.527"^^xsd:string ;
+    cqm:evidenceConfidence "7.529"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "规范对称性重组（埃利泽定理与后续）"^^xsd:string ;
-    cqm:evidenceSpan "23712-23733"^^xsd:string ;
+    cqm:evidenceSpan "23222-23243"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D023"^^xsd:string,
         "D023" ;
-    prov:atLocation "23712-23733" ;
+    prov:atLocation "23222-23243" ;
     prov:value "规范对称性重组（埃利泽定理与后续）"@zh .
 
 cqm:EV_P020 a cqm:Evidence,
@@ -5344,34 +5344,34 @@ cqm:EV_P020 a cqm:Evidence,
     cqm:evidenceMethod "exact/high"^^xsd:string,
         "exact/high" ;
     cqm:evidenceQuote "局部共形对称性与全局模对称性同步"^^xsd:string ;
-    cqm:evidenceSpan "620-636"^^xsd:string ;
+    cqm:evidenceSpan "586-602"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D024"^^xsd:string,
         "D024" ;
-    prov:atLocation "620-636" ;
+    prov:atLocation "586-602" ;
     prov:value "局部共形对称性与全局模对称性同步"@zh .
 
 cqm:EV_P021 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P021"^^xsd:string ;
-    cqm:evidenceConfidence "7.34"^^xsd:string ;
+    cqm:evidenceConfidence "7.343"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "物理意义：式(8) 是论文的核心结果——持续置乱时间 $t_s$ 的普适下界，其结构为最外层 $c\\beta/\\pi$、外层对数与内层对数三层嵌套。"^^xsd:string ;
-    cqm:evidenceSpan "9325-9403"^^xsd:string ;
+    cqm:evidenceSpan "9177-9255"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D025"^^xsd:string,
         "D025" ;
-    prov:atLocation "9325-9403" ;
+    prov:atLocation "9177-9255" ;
     prov:value "物理意义：式(8) 是论文的核心结果——持续置乱时间 $t_s$ 的普适下界，其结构为最外层 $c\\beta/\\pi$、外层对数与内层对数三层嵌套。"@zh .
 
 cqm:EV_P022 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P022"^^xsd:string ;
-    cqm:evidenceConfidence "11.142"^^xsd:string ;
+    cqm:evidenceConfidence "11.147"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5387,23 +5387,23 @@ cqm:EV_P023 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P023"^^xsd:string ;
-    cqm:evidenceConfidence "6.538"^^xsd:string ;
+    cqm:evidenceConfidence "6.566"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "CQM 作为新层级涌现论，是这个否定之否定的合题。"^^xsd:string ;
-    cqm:evidenceSpan "14439-14475"^^xsd:string ;
+    cqm:evidenceSpan "14433-14469"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D027"^^xsd:string,
         "D027" ;
-    prov:atLocation "14439-14475" ;
+    prov:atLocation "14433-14469" ;
     prov:value "CQM 作为新层级涌现论，是这个否定之否定的合题。"@zh .
 
 cqm:EV_P024 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P024"^^xsd:string ;
-    cqm:evidenceConfidence "11.584"^^xsd:string ;
+    cqm:evidenceConfidence "11.594"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
@@ -5419,7 +5419,7 @@ cqm:EV_P025 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P025"^^xsd:string ;
-    cqm:evidenceConfidence "8.683"^^xsd:string ;
+    cqm:evidenceConfidence "8.835"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -5435,39 +5435,39 @@ cqm:EV_P026 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P026"^^xsd:string ;
-    cqm:evidenceConfidence "11.496"^^xsd:string ;
+    cqm:evidenceConfidence "11.505"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/high"^^xsd:string,
         "doc/high" ;
     cqm:evidenceQuote "$T_c$ ｜ 单一 $T_c$ ｜ 两阶段：$T^*$（局域配对）与 $T_c$（全局相位刚度，$\\min\\{T^*,T_{\\rm BKT},T_\\theta\\}$）；外参泛函的拐点只把 $K$ 提升为质数／RH 形式，不直接给 $T_c$"^^xsd:string ;
-    cqm:evidenceSpan "120882-121007"^^xsd:string ;
+    cqm:evidenceSpan "121041-121166"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "120882-121007" ;
+    prov:atLocation "121041-121166" ;
     prov:value "$T_c$ ｜ 单一 $T_c$ ｜ 两阶段：$T^*$（局域配对）与 $T_c$（全局相位刚度，$\\min\\{T^*,T_{\\rm BKT},T_\\theta\\}$）；外参泛函的拐点只把 $K$ 提升为质数／RH 形式，不直接给 $T_c$"@zh .
 
 cqm:EV_P027 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P027"^^xsd:string ;
-    cqm:evidenceConfidence "6.512"^^xsd:string ;
+    cqm:evidenceConfidence "6.539"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
     cqm:evidenceQuote "框架中 G9–G22 环节的闭合状态一览："^^xsd:string ;
-    cqm:evidenceSpan "106128-106149"^^xsd:string ;
+    cqm:evidenceSpan "106299-106320"^^xsd:string ;
     cqm:humanVerified "False"^^xsd:string ;
     cqm:sourceDoc "D030"^^xsd:string,
         "D030" ;
-    prov:atLocation "106128-106149" ;
+    prov:atLocation "106299-106320" ;
     prov:value "框架中 G9–G22 环节的闭合状态一览："@zh .
 
 cqm:EV_P028 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P028"^^xsd:string ;
-    cqm:evidenceConfidence "4.947"^^xsd:string ;
+    cqm:evidenceConfidence "4.948"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -5483,7 +5483,7 @@ cqm:EV_P029 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P029"^^xsd:string ;
-    cqm:evidenceConfidence "3.043"^^xsd:string ;
+    cqm:evidenceConfidence "3.047"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/low"^^xsd:string,
         "doc/low" ;
@@ -5499,7 +5499,7 @@ cqm:EV_P030 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P030"^^xsd:string ;
-    cqm:evidenceConfidence "8.046"^^xsd:string ;
+    cqm:evidenceConfidence "7.971"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -5515,7 +5515,7 @@ cqm:EV_P031 a cqm:Evidence,
         owl:NamedIndividual,
         prov:Entity ;
     rdfs:label "P031"^^xsd:string ;
-    cqm:evidenceConfidence "8.377"^^xsd:string ;
+    cqm:evidenceConfidence "8.333"^^xsd:string ;
     cqm:evidenceKind "命题"^^xsd:string ;
     cqm:evidenceMethod "doc/medium"^^xsd:string,
         "doc/medium" ;
@@ -5867,11 +5867,11 @@ cqm:Hyperedge a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass cqm:Concept ;
-            owl:onProperty cqm:hasConclusion ],
+            owl:onProperty cqm:hasPremise ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass cqm:Concept ;
-            owl:onProperty cqm:hasPremise ],
+            owl:onProperty cqm:hasConclusion ],
         owl:Thing .
 
 cqm:Statement a owl:Class ;

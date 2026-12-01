@@ -22,3 +22,25 @@
 - 研究侧口径：`10 探索/超导第一性研究/PROGRESS.md`、`DISCARD.md`、`00_当前有效口径表.md`
 - 缺口台账：`08 理论组织和形式化框架/附录/缺口台账.md`
 - 本层说明：`04_Lean对接/README.md`
+
+## 形式化主位置（2026-12-02 起）
+
+形式化写在**本目录** `CQMFormal/`，不再放 `10 探索`。当前模块：
+
+| 文件 | 内容 | 定理 |
+|:---|:---|:---|
+| `CQMFormal/FGfromSR.lean` | FG 关系的候选分叉与一阶响应筛选（对应 `02 量子引力/CQM_引力_SR机制与FG链路.md` §2.3） | `vA_one`、`vB_pos`、`vB_fails_endpoint`、`vC_one`、`vA_slope_lt`、`vC_slope_bound`、`C2_filter`、`selection_chain` |
+| `CQMFormal.lean` | 根模块，导入上述文件 | — |
+
+**编译方式**（本目录 `lake-manifest.json` 未含依赖，`lake build` 需先 `lake update` 联网解析 mathlib；离线用单文件校验）：
+
+```bash
+BASE="$PWD"
+LP="$BASE/.lake/build/lib/lean"
+for p in mathlib batteries aesop Qq proofwidgets importGraph LeanSearchClient plausible Cli MD4Lean UnicodeBasic; do
+  LP="$LP;$BASE/.lake/packages/$p/.lake/build/lib/lean"
+done
+cd CQMFormal && LEAN_PATH="$LP" lean FGfromSR.lean
+```
+
+无输出、退出码 0 即通过；不使用 `sorry`／`axiom`／`native_decide`／`unsafe`。

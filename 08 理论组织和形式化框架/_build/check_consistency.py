@@ -118,9 +118,9 @@ def main():
     mods = rd(os.path.join(ROOT, "04_Lean对接", "Lean结构提取", "模块清单.csv"))
     # 2026-11-21（v1.9.247）：Ring 23/27 补基数与非负性引理，声明 116→118、定理 54→56。
     # 2026-11-21（v1.9.248）：RH/Goldbach 以显式外部假设接入，声明 118→124、定理 56→60。
-    # 2026-11-27：08 移除 SuperconductivityChain 库（形式化权威转 10 探索/超导第一性研究/05_Lean验证），
-    # 抽取结果为空集，故此处基线改为 0 声明 / 0 模块。
-    check("Lean 声明 0 / 模块 0（08 已无库）", (len(decls), len(mods)) == (0, 0),
+    # 2026-12-02：CQMFormal 新库（CQMFormal/FGfromSR.lean）进入 08 Lean 对接，
+    # 抽取结果为 13 声明 / 2 模块；此前的 0/0 基线随新库入库更新。
+    check("Lean 声明 13 / 模块 2（CQMFormal）", (len(decls), len(mods)) == (13, 2),
           f"{len(decls)}/{len(mods)}")
     lmap = rd(os.path.join(ROOT, "04_Lean对接", "Lean↔概念映射.csv"))
     bad = []
@@ -233,8 +233,8 @@ def main():
     # 证据句重匹配后 claim 级边 335→332（实体 146、dir 50 / hyper 19 未变）。
     # 2026-11-29：A_4 归属回正为「前核子本体的几何」（先于强力与禁闭边界），相关证据句重匹配，
     # claim 级边 332→330（实体 146、dir 50 / hyper 19 未变）。
-    check("知识图谱 146 实体 / 330 边",
-          (len(kgj["nodes"]), len(kgj["edges"])) == (146, 330),
+    check("知识图谱 146 实体 / 328 边",
+          (len(kgj["nodes"]), len(kgj["edges"])) == (146, 328),
           f"{len(kgj['nodes'])}/{len(kgj['edges'])}")
     ttl = open(os.path.join(ROOT, "03_超图与理论图", "知识图谱.ttl"), encoding="utf-8").read()
     check("RDF 导出 > 5000 行", ttl.count("\n") > 5000, f"{ttl.count(chr(10))} 行")

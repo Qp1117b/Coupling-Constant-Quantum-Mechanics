@@ -7,12 +7,17 @@ project:
   toolchain: "leanprover/lean4:v4.29.1"
   build_command: lake build
   libraries:
+    - name: CQMFormal
   modules:
+    - {module: "CQMFormal", file: "CQMFormal.lean", theorem_like: 0, def_like: 0, axiom: 0, total_decl: 0}
+    - {module: "CQMFormal.FGfromSR", file: "CQMFormal/FGfromSR.lean", theorem_like: 10, def_like: 3, axiom: 0, total_decl: 13}
   declaration_histogram:
+    theorem: 10
+    def: 3
   totals:
-    modules: 0
-    declarations: 0
-    theorem_like: 0
+    modules: 2
+    declarations: 13
+    theorem_like: 10
     axioms: 0
   authoritative_status:
     note: "08 不再保留 Lean 库（原 SuperconductivityChain 12 模块已移除）；形式化权威在 10 探索/超导第一性研究/05_Lean验证：Ring15Spec v46 + 46 个证明模块，由 a_gate.ps1 编译、#print axioms 与 #check 校验。"

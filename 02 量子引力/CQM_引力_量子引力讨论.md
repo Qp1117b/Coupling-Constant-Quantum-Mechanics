@@ -81,4 +81,4 @@ $$\boxed{\begin{aligned}&\text{物质的质是作为其潜在而存在的，不�
 &\text{CQM 不另立“量子引力”层：FG 就是 FG；}\\&\text{候选一在固有时流速、层级性、事实依据三处均不成立；}\\&\text{候选二把无量纲不确定性关系归还 FG，保留层级性与时空同步；}\\&\text{引力仍由质子／中子这一有限本体提供，}A_4\text{ 描述禁闭边界而非夸克；}\\
 &\text{通常归给量子引力的内容由 FG 承担，“量子引力”不设为独立的层。}\end{aligned}}$$
 
-> **标注**：【CQM 框架基础】（FG 因果条件 $v_{\tau}^{(k)}=\sqrt{1-\varepsilon^{(k)}/(2\pi)}$、$\Delta u\cdot\Delta v_{\tau}\geq ☯/2$、SU(5) 由物质自组织锁定、框架不采用全息原理）＋【标准数学／文献】（$A_4=\mathrm{Cartan}(\mathrm{SU}(5))$、$[\hat u,\hat p_u]=i$、$d\tau/dt=\sqrt{g_{00}}$）＋【CQM 构造假设】（两候选的取舍与其后果）。
+> **标注**：（FG 因果条件 $v_{\tau}^{(k)}=\sqrt{1-\varepsilon^{(k)}/(2\pi)}$、$\Delta u\cdot\Delta v_{\tau}\geq ☯/2$、SU(5) 由物质自组织锁定、框架不采用全息原理）＋标准数学／文献（$A_4=\mathrm{Cartan}(\mathrm{SU}(5))$、$[\hat u,\hat p_u]=i$、$d\tau/dt=\sqrt{g_{00}}$）＋构造假设（两候选的取舍与其后果）。

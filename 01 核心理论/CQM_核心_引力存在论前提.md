@@ -125,13 +125,13 @@ $$\text{FG} = \text{GR 基态（平庸因果网络）的非平庸激发态（层
 - **三维空间关联**：U(1)×SU(2)×SU(3) 三个规范丛在 FG 底空间上的展开与三维空间相关。这三个丛是先在的基态结构，在物质晶胞构成的非平庸底空间上展开；物质自组织可在此基础上进一步展开额外结构。
 - **源**：物质晶胞分布的内禀不均匀性，由 Regge 亏角 $\varepsilon$ 几何度量。亏角是物质组织形态的缺陷度量。源的位置是**内禀的：源即底空间自身的结构**。
 - **联络**：$\mathcal{A}_{\text{FG}}$，由 Regge 晶胞分步生成——物质晶胞分布的不均匀性直接构成亏角 $\varepsilon$，Regge 晶胞据此逐步构造联络。
-- **双曲率**：**Regge 曲率**（亏角 $\varepsilon$，底空间几何缺陷）与**伴丛曲率** $F = d\mathcal{A} + \mathcal{A}\wedge\mathcal{A}$（和乐 $W_v = \exp(i\varepsilon \hat{T})$）。联络 $\mathcal{A}_{\text{FG}}$ 由 Regge 曲率生成，但伴丛曲率按规范场规则独立定义。**二者共用一个联络，但遵循不同的数学规则**：Regge 曲率参与不确定性关系（$\varepsilon \to \Delta v_\tau \to \Delta r/\langle r\rangle$，§3.4），伴丛曲率参与伴丛运动方程（$D*F=*J_\Phi$）。
+- **双曲率**：**Regge 曲率**（亏角 $\varepsilon$，底空间几何缺陷）与**伴丛曲率** $F = d\mathcal{A} + \mathcal{A}\wedge\mathcal{A}$（和乐 $W_v = \exp(i\varepsilon \hat{T})$）。联络 $\mathcal{A}_{\text{FG}}$ 由 Regge 曲率生成，但伴丛曲率按规范场规则独立定义。**二者共用一个联络，但遵循不同的数学规则**：钟场涨落参与不确定性关系（$\Delta v_\tau \to \Delta r/\langle r\rangle$，亏角把它记录为 $\Delta\varepsilon$，§3.4），伴丛曲率参与伴丛运动方程（$D*F=*J_\Phi$）。
 
 LQG 亏角（固有时流速的曲率载体）：
 
 $$\boxed{\varepsilon = 2\pi - \sum_{\sigma\supset h}\theta_{\sigma,h}}$$
 
-（绕铰链 $h$ 的二面角和之亏，挂铰链共维 2，取值 $[0,2\pi)$，与 LQG 一致。）顶点处的面角和之亏另记为顶点角亏 $\delta_v^{\rm vert}=2\pi-\sum_{\Delta\ni v}\theta_v^{(\Delta)}$，与固有时流速无关，二者换算属【待推 E6】。
+（绕铰链 $h$ 的二面角和之亏，挂铰链共维 2，取值 $[0,2\pi)$，与 LQG 一致。）顶点处的面角和之亏另记为顶点角亏 $\delta_v^{\rm vert}=2\pi-\sum_{\Delta\ni v}\theta_v^{(\Delta)}$，与固有时流速无关，二者换算属待推 E6。
 
 这是底空间（Regge 晶胞分布）的几何缺陷，度量物质晶胞分布的内禀不均匀性，**不受 $G_N$ 限制**，量级可达 $O(1)$。
 
@@ -141,17 +141,18 @@ FG 的曲率作用是**自组织**：物质通过亏角—联络—曲率机制*
 
 固有时流速效应是 Regge 曲率进入不确定性关系的通道。固有时 = 再生产周期 = 因果时的几何化身。
 
-在弯曲的耦合空间中，固有时流速（固有时与坐标时之比，平直极限为 1）由 **LQG 标准亏角**调制：
+在弯曲的耦合空间中，固有时流速（固有时与坐标时之比，平直极限为 1）由 **LQG 标准亏角**读出：
 
-$$\boxed{\frac{d\tau}{dt} = \sqrt{1 - \frac{\varepsilon}{2\pi}}} \quad \textbf{(FG 因果假设)}$$
+$$\boxed{\frac{d\tau}{dt} = \sqrt{1 - \frac{\varepsilon}{2\pi}}} \quad \textbf{(长波形式)}$$
 
-其中 $\varepsilon=2\pi-\sum_{\sigma\supset h}\theta_{\sigma,h}\in[0,2\pi)$ 是标准 Regge/LQG 的**亏角（铰链亏角、骨亏）**——绕铰链的二面角和之亏，挂在铰链（共维 2），符号与语义均与 LQG 一致。固有时流速的曲率源头就是亏角 $\varepsilon$ 本身，**不是顶点角亏**（顶点面角和之亏 $\delta_v^{\rm vert}$ 与固有时流速无关，见 `07 精细引力（FG）/FG_核心理论.md` §3.1）。归一化分母 $2\pi$ 把亏角映射到 $[0,1)$，根号内恒正、定义域恒实；平直极限 $\varepsilon=0\Rightarrow d\tau/dt=1$，尖点极限 $\varepsilon\to2\pi\Rightarrow d\tau/dt\to0$（黑洞冻结-like）。此公式是 FG 核心机制的核心**假设**。由同一接口，记忆核的空间不均匀性可写为局域弛豫时标 $\tau_{\text{relax}} \propto (d\tau/dt)^{-1} = (1-\varepsilon/2\pi)^{-1/2}$；系数来源属【待推】，见 `04 前沿研究/CQM_前沿研究_分布式不对易关系与非马尔可夫性.md` §6.6。
+
+其中 $\varepsilon=2\pi-\sum_{\sigma\supset h}\theta_{\sigma,h}\in[0,2\pi)$ 是标准 Regge/LQG 的**亏角（铰链亏角、骨亏）**——绕铰链的二面角和之亏，挂在铰链（共维 2），符号与语义均与 LQG 一致。固有时流速的曲率记录就是亏角 $\varepsilon$ 本身，**不是顶点角亏**（顶点面角和之亏 $\delta_v^{\rm vert}$ 与固有时流速无关，见 `07 精细引力（FG）/FG_核心理论.md` §3.1）。归一化分母 $2\pi$ 把亏角映射到 $[0,1)$，根号内恒正、定义域恒实；平直极限 $\varepsilon=0\Rightarrow d\tau/dt=1$，尖点极限 $\varepsilon\to2\pi\Rightarrow d\tau/dt\to0$（黑洞冻结-like）。此式是 $v_\tau$ 定 $\varepsilon$ 的长波反解：亏角不是源，是固有时流速的曲率记录。由同一接口，记忆核的空间不均匀性可写为局域弛豫时标 $\tau_{\text{relax}} \propto (d\tau/dt)^{-1} = (1-\varepsilon/2\pi)^{-1/2}$；系数来源属待推，见 `04 前沿研究/CQM_前沿研究_分布式不对易关系与非马尔可夫性.md` §6.6。
 
 这与 GR 中固有时由引力势决定的公式结构完全对应（弱场极限）：
 
 $$\frac{d\tau}{dt} = \sqrt{-g_{00}} \approx 1 + \frac{\Phi}{c^2}$$
 
-Regge 曲率由此进入不确定性关系：$\varepsilon \to \Delta v_\tau \to \Delta r/\langle r\rangle$——亏角涨落经固有时流速涨落 $\Delta v_\tau$，强制总耦合强度 $r$ 产生相对涨落 $\Delta r/\langle r\rangle \simeq \Delta u$（$u = \ln r$）。曲率涨落通过固有时流速涨落锁定耦合常数的量子涨落；定量不确定关系的具体耦合系数属【待推 W-3】。**不确定性关系 $\Delta u \cdot \Delta v_\tau \geq ☯/2$（$\Delta u \simeq \Delta r/\langle r\rangle$，$u = \ln r$），$☯$ 为相变量子**。这是双曲率结构的第一通道；第二通道——伴丛曲率 $F = d\mathcal{A}+\mathcal{A}\wedge\mathcal{A}$ 参与伴丛运动方程 $D*F=*J_\Phi$——与第一通道共用联络 $\mathcal{A}_{\text{FG}}$，但遵循规范场规则（§3.3）。
+钟场由此进入不确定性关系：$\Delta v_\tau$ 经 $u=\ln r$ 锁定耦合的相对涨落 $\Delta r/\langle r\rangle \simeq \Delta u$。亏角不驱动这一步，它把同一涨落记录为 $\Delta\varepsilon$；曲率涨落与耦合涨落因此是同一件事的两侧。定量不确定关系的具体耦合系数属待推。**不确定性关系 $\Delta u \cdot \Delta v_\tau \geq ☯/2$（$\Delta u \simeq \Delta r/\langle r\rangle$，$u = \ln r$），$☯$ 为相变量子**。这是双曲率结构的第一通道；第二通道——伴丛曲率 $F = d\mathcal{A}+\mathcal{A}\wedge\mathcal{A}$ 参与伴丛运动方程 $D*F=*J_\Phi$——与第一通道共用联络 $\mathcal{A}_{\text{FG}}$，但遵循规范场规则（§3.3）。
 
 > 注意：CQM 的精细引力**不表现为几何吸引**，也**不表现为时空测地线限制**——它是 FG 纤维丛上的因果限制/退相干场强度，由 Regge 亏角直接给出。经典牛顿引力极限（$G_N$ 项）仍按 GR 保留，二者不同层、同源。
 
@@ -216,7 +217,7 @@ $$\boxed{\text{前时空（物质自组织）} \xrightarrow{\text{退相干}} \t
 | **底空间** | 前时空（尚未分化）。不存在连续底空间、维度或流形。 | **物质晶胞分布**（实际物质布局）→ **Regge 晶胞分布**（离散几何抽象）→ FG 底空间。**底空间是物质自组织的空间形态本身。** | 时空流形（平滑化的物质分布抽象）——伪黎曼流形。 |
 | **规范/纤维结构** | 前结构（尚未层级化）。U(1)×SU(2)×SU(3) 处于潜在/未分化状态，等待退相干后的涌现。 | **先在的 U(1)×SU(2)×SU(3) × 物质自组织展开（无限/未定）。** 这三个规范丛不是 FG 创造的，而是物质自组织在内部层级上内禀的基态结构；在此基础之上，物质可进一步自组织出更复杂的内部层级（如 $A_4$ 根空间、SU(4) 内部对称性等），展开方向无限、未定。 | U(1)×SU(2)×SU(3) 在平庸底空间上的平滑展开。**U(1)×SU(2)×SU(3) 与三维空间相关**，切空间是三维空间的线性化、同质化表现。 |
 | **源** | 前源（尚未显现）。能动张量、亏角、电荷等概念尚未分化。 | **物质晶胞分布的内禀不均匀性**，由 Regge 亏角 $\varepsilon$ 几何度量。亏角是物质组织形态的缺陷度量。 | 能动张量 $T_{\mu\nu}$。 |
-| **源的位置** | —（尚未分化，无内外之分）。 | **内禀：源即底空间自身的结构。** 物质晶胞分布的不均匀性直接构成 Regge 亏角 $\varepsilon$；Regge 晶胞分步生成联络 $\mathcal{A}_{\text{FG}}$；联络 $\mathcal{A}_{\text{FG}}$ 按规范场规则生成伴丛曲率 $F=d\mathcal{A}+\mathcal{A}\wedge\mathcal{A}$；Regge 曲率参与不确定性关系（$\varepsilon \to \Delta v_\tau \to \Delta r/\langle r\rangle$），伴丛曲率参与伴丛运动方程（$D*F=*J_\Phi$）。二者共用一个联络，但遵循不同的数学规则。 | **外部：源作为内容作用于先验背景（表现）。** GR 实际上并无独立于物质的先验背景。 |
+| **源的位置** | —（尚未分化，无内外之分）。 | **内禀：源即底空间自身的结构。** 物质晶胞分布的不均匀性直接构成 Regge 亏角 $\varepsilon$；Regge 晶胞分步生成联络 $\mathcal{A}_{\text{FG}}$；联络 $\mathcal{A}_{\text{FG}}$ 按规范场规则生成伴丛曲率 $F=d\mathcal{A}+\mathcal{A}\wedge\mathcal{A}$；钟场涨落参与不确定性关系（$\Delta v_\tau \to \Delta r/\langle r\rangle$，亏角把它记录为 $\Delta\varepsilon$），伴丛曲率参与伴丛运动方程（$D*F=*J_\Phi$）。二者共用一个联络，但遵循不同的数学规则。 | **外部：源作为内容作用于先验背景（表现）。** GR 实际上并无独立于物质的先验背景。 |
 | **曲率结构** | 谱经 GL(5) 紧化投影与黎曼零点 $\gamma_n$ 有关（前时空层）。决定物质能否以有限本体形式自组织出来。 | **Regge 曲率**：亏角 $\varepsilon$（底空间几何缺陷）；**伴丛曲率**：$F = d\mathcal{A} + \mathcal{A}\wedge\mathcal{A}$，和乐 $W_v = \exp(i\varepsilon \hat{T})$。联络 $\mathcal{A}$ 由 Regge 曲率生成，但伴丛曲率按规范场规则独立定义。 | 黎曼曲率 $R^\rho_{\sigma\mu\nu}$。 |
 | **曲率作用** | 前组织条件（自组织的最原始形式）。黎曼零点谱作为“资格审查”的原始形态，决定物质有限化是否可能。 | **自组织。** 物质通过亏角-联络-曲率机制**自我展开**：晶胞量子振荡改变亏角，亏角改变联络，联络限定耦合常数，耦合常数跃迁生成库珀对——曲率是物质自组织过程的内禀因果条件。 | 测地线限制。决定已有经典实体在平庸背景中的运动轨迹，不参与新层级的创生。 |
 | **关系网络性质** | 前展开：物质对无限“质”的自组织。 | **自我展开：** 物质同时是网络构成者（晶胞构造底空间）又是曲率源（亏角生成联络），在此网络中持续涌现新层级（电子、库珀对）。 | **前时空退相干后的表现：** 物质被统计为能量密度，在背景中被动运动，失去了作为网络构成者的主体性。 |
@@ -350,8 +351,8 @@ $$\boxed{\text{FG 不受 } G_N \text{ 限制，与 GR 同源但不同层}}$$
 | FG 联络 | $\mathcal{A}_{\text{FG}}$（由 $\varepsilon$ 分步生成） | 框架定义（未形式化） |
 | FG 伴丛曲率 | $F = d\mathcal{A}+\mathcal{A}\wedge\mathcal{A}$，$W_v=\exp(i\varepsilon\hat T)$ | 框架定义（未形式化） |
 | FG 伴丛运动方程 | $D*F=*J_\Phi$ | 框架性（机制待展开） |
-| FG 固有时流速 | $d\tau/dt = \sqrt{1-\varepsilon/(2\pi)}$ | **假设**（FG 核心机制） |
-| 超导条件 | $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$），资格条件（含 $\beta$ 分母的重建属【待推 W-3】） | 见超导文档 §9 |
+| FG 固有时流速 | $d\tau/dt = \sqrt{1-\varepsilon/(2\pi)}$ | 长波形式（$\varepsilon$ 由 $v_\tau$ 的曲率读出） |
+| 超导条件 | $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$），资格条件（含 $\beta$ 分母的重建属待推） | 见超导文档 §9 |
 
 ---
 

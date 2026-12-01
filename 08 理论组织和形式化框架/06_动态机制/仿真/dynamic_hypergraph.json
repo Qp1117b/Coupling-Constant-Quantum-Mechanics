@@ -303,7 +303,7 @@
       "id": "C027",
       "label": "固有时流速",
       "type": "几何",
-      "definition": "$v_\\tau=\\sqrt{1-\\varepsilon/(2\\pi)}$ 固有时流速 FG接口 铰链亏角口径",
+      "definition": "$v_\\tau=\\sqrt{-g_{00}}$ 固有时流速；$\\varepsilon$ 是曲率记录（$\\varepsilon=\\frac{\\kappa_\\varepsilon}{2\\pi}L(1-v_\\tau^2)$），长波反解 $\\sqrt{1-\\varepsilon/(2\\pi)}$ 非因果式 方向见 02§2.9",
       "source_doc": "D015",
       "source_loc": "§三",
       "synonyms": [],
