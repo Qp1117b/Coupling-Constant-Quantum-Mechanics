@@ -350,6 +350,130 @@ $$
 
 因此 \(10/3\) 不是矩形形状的巧合：它来自 \(\alpha=5\) 与 \(\sigma_\omega^2=\lambda^2/3\)；响应形状只影响 \(O(x^4)\) 项。
 
+#### 5.2.2 高阶项与 Zeno 边界
+
+一般中心对称响应的四阶展开是
+
+$$
+\Gamma_{\rm meas}
+=\Gamma_n+\frac12\Gamma''_n\sigma_\omega^2
++\frac{1}{24}\Gamma^{(4)}_n\mu_4
++O(\mu_6),
+$$
+
+其中
+
+$$
+\mu_4=\int d\omega\,f(\omega)(\omega-\omega_n)^4.
+$$
+
+对 \(\Gamma=g^2\omega^\alpha\)：
+
+$$
+\Gamma^{(4)}_n
+=\frac{\alpha(\alpha-1)(\alpha-2)(\alpha-3)}{\omega_n^4}\Gamma_n.
+$$
+
+所以
+
+$$
+\boxed{
+\kappa=
+\frac{\alpha(\alpha-1)}{2}\frac{\sigma_\omega^2}{\omega_n^2}
++\frac{\alpha(\alpha-1)(\alpha-2)(\alpha-3)}{24}
+\frac{\mu_4}{\omega_n^4}
++O\left(\frac{\mu_6}{\omega_n^6}\right)
+}.
+$$
+
+\(\alpha=5\) 给
+
+$$
+\kappa=10\frac{\sigma_\omega^2}{\omega_n^2}
++5\frac{\mu_4}{\omega_n^4}+\cdots.
+$$
+
+矩形响应 \(\sigma_\omega^2=\lambda^2/3\)、\(\mu_4=\lambda^4/5\)，代入得
+
+$$
+\kappa=\frac{10}{3}x^2+x^4+\cdots,
+$$
+
+与 §5.2 的精确展开一致。这说明 \(x^4\) 的系数 \(1\) 来自四阶矩；同方差的 Gaussian 响应会给不同的 \(x^4\)，但领头项相同。
+
+**Zeno 边界**：
+
+- \(\alpha>1\)：\(\Gamma''>0\)，\(\kappa>0\)，**逆 Zeno**，衰变加快；中子 \(\alpha=5\) 属于这一类。
+- \(0<\alpha<1\)：\(\Gamma''<0\)，\(\kappa<0\)，**直接 Zeno**，衰变减慢。
+- \(\alpha=1\)：二阶项为零，符号由四阶项或精确积分决定，不能只看二阶矩。
+
+**有效范围**：
+
+- 展开要求 \(\sigma_\omega\ll\omega_n\)；当 \(\sigma_\omega\sim\omega_n\) 时必须用精确积分，不能截断到二阶。
+- 矩形响应的精确积分在 \(0<x<1\) 内有效；但 \(\omega^\alpha\) 幂律在端点附近会失效，真实 β 谱在端点处截断。
+- 矩展开是渐近展开，高阶矩增长；最优截断在 \(\sigma_\omega/\omega_n\) 足够小时。
+
+#### 5.2.3 Gaussian 与 Lorentzian 响应
+
+**Gaussian**：
+
+$$
+f_G(\omega)=\frac{1}{\sqrt{2\pi}\sigma}
+e^{-(\omega-\omega_n)^2/(2\sigma^2)}.
+$$
+
+对 \(\alpha=5\)，五阶矩精确为
+
+$$
+\langle\omega^5\rangle
+=\omega_n^5+10\omega_n^3\sigma^2+15\omega_n\sigma^4,
+$$
+
+所以
+
+$$
+\boxed{
+\kappa_G
+=10\frac{\sigma^2}{\omega_n^2}
++15\frac{\sigma^4}{\omega_n^4}
+}.
+$$
+
+若与矩形响应匹配方差 \(\sigma^2=\lambda^2/3\)，则
+
+$$
+\kappa_G=\frac{10}{3}x^2+\frac{5}{3}x^4.
+$$
+
+四阶项比矩形响应的 \(x^4\) 大 \(5/3\) 倍；领头项相同。
+
+**Lorentzian**：
+
+$$
+f_L(\omega)=\frac{1}{\pi}\frac{\gamma}{(\omega-\omega_n)^2+\gamma^2}.
+$$
+
+它的二阶矩已经发散，五阶矩更强发散。对 \(\alpha=5\)，
+
+$$
+\int \omega^5 f_L(\omega)d\omega
+$$
+
+在 \(\omega\to\pm\infty\) 按 \(\omega^3\) 发散；因此纯 Lorentzian 响应没有有限的 \(\kappa\)。若加硬截断 \(|\omega-\omega_n|\le\Lambda\)，则
+
+$$
+\Gamma_{\rm meas}
+=\frac{g^2}{\pi}\left[
+2\omega_n^5\arctan\frac{\Lambda}{\gamma}
++20\omega_n^3\left(\Lambda-\gamma\arctan\frac{\Lambda}{\gamma}\right)
++10\gamma\omega_n\left(\frac{\Lambda^3}{3}-\gamma^2\Lambda+\gamma^3\arctan\frac{\Lambda}{\gamma}\right)
+\right].
+$$
+
+当 \(\Lambda\to\infty\)，\(\kappa\) 按 \(\Lambda^3\) 发散（系数含 \(\gamma/\omega_n^4\)），结果依赖截断。物理上必须用 β 衰变端点截断；此时 \(\Lambda/\omega_n\sim O(1)\)，矩展开失效，必须用精确积分。
+
+**结论**：二阶矩给普适领头项；四阶矩给形状修正；Lorentzian 因重尾使四阶及以上矩发散，不能作为 \(\alpha=5\) 的有限响应模型。响应必须是有限矩分布，或有物理截断。
+
 ### 5.3 κ 公式
 
 闭链的衰变率增强：
@@ -365,7 +489,7 @@ $$
 
 ### 5.4 模型地位
 
-矩形响应是外部有效模型，不是 CQM 第一性结论。$\alpha=5$ 来自中子衰变的谱函数，是文献结果；本文用它，不声称从 CQM 推出。IZE 的作用是提供“闭链测量→衰变率修正”的定量桥梁。领头系数只依赖响应方差，不依赖矩形形状；形状差异进入 $O(x^4)$。
+矩形响应是外部有效模型，不是 CQM 第一性结论。$\alpha=5$ 来自中子衰变的谱函数，是文献结果；本文用它，不声称从 CQM 推出。IZE 的作用是提供“闭链测量→衰变率修正”的定量桥梁。领头系数只依赖响应方差，不依赖矩形形状；形状差异进入 $O(x^4)$。Gaussian 响应的四阶项是 $5/3\,x^4$（同方差匹配），矩形是 $x^4$；Lorentzian 因重尾使四阶矩发散，没有有限 $\kappa$，必须加物理截断。
 
 ---
 
@@ -599,13 +723,13 @@ $$
 \Gamma^{\rm measured}
 =\frac{g^2\omega_n^6}{12\lambda}
 \left(12x+40x^3+12x^5\right)
-=\Gamma_n\left(1+\frac{10}{3}x^2+x^4\right).
+=\Gamma_n\left(1+\frac{10}{3}x^2+x^4+O(x^6)\right).
 $$
 
 所以
 
 $$
-\kappa=\frac{10}{3}x^2+O(x^4).
+\kappa=\frac{10}{3}x^2+x^4+O(x^6).
 $$
 
 ---
