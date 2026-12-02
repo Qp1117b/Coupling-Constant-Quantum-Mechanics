@@ -233,8 +233,10 @@ def main():
     # 证据句重匹配后 claim 级边 335→332（实体 146、dir 50 / hyper 19 未变）。
     # 2026-11-29：A_4 归属回正为「前核子本体的几何」（先于强力与禁闭边界），相关证据句重匹配，
     # claim 级边 332→330（实体 146、dir 50 / hyper 19 未变）。
-    check("知识图谱 146 实体 / 328 边",
-          (len(kgj["nodes"]), len(kgj["edges"])) == (146, 328),
+    # 2026-12-02（v1.9.268）：撤除 A4 嘉当谱与中子缺陷谱桥后重建，证据句重匹配使
+    # claim 级边 328→330（实体 146、dir 50 / hyper 19 未变）。
+    check("知识图谱 146 实体 / 330 边",
+          (len(kgj["nodes"]), len(kgj["edges"])) == (146, 330),
           f"{len(kgj['nodes'])}/{len(kgj['edges'])}")
     ttl = open(os.path.join(ROOT, "03_超图与理论图", "知识图谱.ttl"), encoding="utf-8").read()
     check("RDF 导出 > 5000 行", ttl.count("\n") > 5000, f"{ttl.count(chr(10))} 行")

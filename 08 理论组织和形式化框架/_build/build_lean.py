@@ -155,13 +155,13 @@ def main():
     yaml.append(f"    theorem_like: {kinds_total['theorem'] + kinds_total['lemma'] + kinds_total['example']}")
     yaml.append(f"    axioms: {kinds_total['axiom']}")
     yaml.append("  authoritative_status:")
-    yaml.append('    note: "08 不再保留 Lean 库（原 SuperconductivityChain 12 模块已移除）；形式化权威在 10 探索/超导第一性研究/05_Lean验证：Ring15Spec v46 + 46 个证明模块，由 a_gate.ps1 编译、#print axioms 与 #check 校验。"')
+    yaml.append('    note: "08 不再保留 Lean 库（原 SuperconductivityChain 12 模块已移除）；当前形式化载体见 04_Lean对接/Lean源码/CQMFormal（FGfromSR.lean）；原研究侧工作台路径不再保留。"')
     with open(os.path.join(S04, "lean代码路径.yaml"), "w", encoding="utf-8") as f:
         f.write("\n".join(yaml) + "\n")
 
     # ---- Lean↔概念映射（08 已无 Lean 库，此处留空） ----
     # 原映射（Basic/Gaps/Stage1–Stage9）随 SuperconductivityChain 一起移除；
-    # 当前形式化在 10 探索/超导第一性研究/05_Lean验证，映射若需要请从研究侧 A 闸产物补。
+    # 当前形式化载体见 04_Lean对接/Lean源码/CQMFormal；原研究侧工作台路径不再保留。
     MAPPING = []
     with open(os.path.join(S04, "Lean↔概念映射.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)

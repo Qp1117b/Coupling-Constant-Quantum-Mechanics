@@ -97,11 +97,9 @@ $$V_0(u) = \sum_{p<\Lambda_Z}\frac{\ln p}{\sqrt{p}}\delta(u-\ln p) \quad \text{�
 
 $$L_{\text{orbital}} = \sum_{l=0}^{h-2} l \cdot \Pi_l(u) \quad \text{（轨道角动量算符, 给出 } l \text{ 分裂）}$$
 
-其中 $\Pi_l(u) = \sum_{m=-l}^{l} |Y_l^m(u)|^2$ 是 $SO(3)$ 第 $l$ 表示的投影算符，$Y_l^m$ 是从 $SU(4) \to SO(3)$ 涌现的球谐函数。在框架 $V_{\text{el}} = \sum_l \lambda_l \cdot \varphi_l$ 中：
+其中 $\Pi_l(u) = \sum_{m=-l}^{l} |Y_l^m(u)|^2$ 是 $SO(3)$ 第 $l$ 表示的投影算符，$Y_l^m$ 是从 $SU(4) \to SO(3)$ 涌现的球谐函数。原以 $A_4$ 嘉当谱 $\lambda_l$ 定义 $\varphi_l$ 并令 $\lambda_l$ 抵消的做法已撤除（不存在可作为中子缺陷桥的 A4 嘉当谱；4-单纯形边-面谱 $\{9,4,1\}$ 保留）。壳层势的群论构造待重新给出；以下只保留 $L_{\text{orbital}}$ 的表示论形式与 Madelung 规则的现象学陈述，不作为谱推导。
 
-$$\varphi_l(u) = \frac{l}{\lambda_l} \cdot \Pi_l(u), \qquad \lambda_l = 2 - 2\cos\frac{(l+1)\pi}{5}$$
-
-$\lambda_l$ 在 $\varphi_l$ 中被 $l/\lambda_l$ 抵消：$V_{\text{el}} = \sum_l \lambda_l \cdot \frac{l}{\lambda_l} \cdot \Pi_l = \sum_l l \cdot \Pi_l = L_{\text{orbital}}$。本征值 $L_{\text{orbital}}|n,l,m\rangle = l|n,l,m\rangle$，给出 **Madelung规则** $E(n,l) = N(\gamma_n) + l = n + l$。$\lambda_l$ 单调递增（$0.382, 1.382, 2.618, 3.618$）给出壳层稳定性排序 $s < p < d < f$（同步成本递增）。
+本征值 $L_{\text{orbital}}|n,l,m\rangle = l|n,l,m\rangle$，给出 **Madelung规则** $E(n,l) = N(\gamma_n) + l = n + l$（暂作现象学陈述）。壳层稳定性排序 $s < p < d < f$ 原由 $\lambda_l$ 单调性给出；该谱论证已撤除，排序待用表示论重新推导。
 
 **饱和电子数 = 本征态占据数**，周期长度 = 饱和数累加。
 
@@ -204,23 +202,11 @@ $$\boxed{E(n, l) \;\sim\; N(\gamma_n) + l \;=\; n + l}$$
 
 紧化算符本征值 $\gamma_n$ 给出“同步成本”，谱序号 $n = N(\gamma_n)$ 给出“层级”，轨道角动量 $l$ 给出“轨道复杂度”。总能量 $\sim$ 层级 + 轨道复杂度 $= n + l$。电子先填 $n+l$ 小的壳层（最低同步成本 + 最低轨道复杂度 = 最稳定）——**这正是 Madelung 规则**：按 $n+l$ 排序，同 $n+l$ 按 $n$ 排序。
 
-#### A_4 和 D(δ) 的谱分析
+#### A_4 与 D(δ)：谱分析已撤除
 
-**$A_4$ 特征值**（精确公式）：
+不存在可作为中子缺陷桥的“A4 嘉当谱”；4-单纯形边-面谱 $\{9,4,1\}$ 是另一对象，保留。$A_4$ 的代数结构由嘉当矩阵、根系统与表示论给出。原 $A_4$ 嘉当谱表、$D(\delta)$ 一阶谱移位 $\delta\lambda_k$ 与 $\det D(\delta)$ 作为物理桥的表述均已撤除。
 
-$$\lambda_k = 2 - 2\cos\frac{k\pi}{5}, \quad k = 1, 2, 3, 4$$
-
-$$\lambda_1 = \frac{3-\sqrt{5}}{2} \approx 0.382, \quad \lambda_2 \approx 1.382, \quad \lambda_3 \approx 2.618, \quad \lambda_4 \approx 3.618$$
-
-$A_4$ 的4个特征值全部非简并。$\det A_4 = 5$。
-
-**$D(\delta)$ 微扰分析**：
-
-$$D(\delta) = A_4 + (1-\delta) \cdot \Delta, \quad \Delta = \text{仅在 }(3,4)/(4,3)\text{ 位置}$$
-
-一阶微扰：$\delta\lambda_k = \langle v_k | \Delta | v_k \rangle \cdot (1-\delta)$，一阶系数 $= 1/\sqrt{5} \approx 0.447$。$\det D(\delta) = 8 - 3\delta^2$，正定条件 $|\delta| < \sqrt{8/3} \approx 1.633$。
-
-**元素嘉当矩阵谱**：纯 $A_4$ 极限（$\delta = 1$）下，$\mathcal{C}_{\text{element}}$ 有4个不同特征值（$A_4$ 的4个根），每个简并度 $= Z + N$（直和块数）。谱维度 $= 4(Z+N)$（核子自由度）——**谱简并度给出核子信息，不直接给出电子壳层**。电子壳层从 $A_4$ 的代数结构（表示论）导出，不是从谱简并度直接读出。
+$D(\delta)$ 仍作为中子末端缺陷的代数描述保留；其物理亏角 $\varepsilon(\delta)$ 属缺口 N2，须从末端开放面的 Regge 几何写，不能从谱移位反推。元素嘉当矩阵的直和块结构保留；原“谱简并度给出核子信息”的论证已撤除。
 
 #### 已确定与待完成
 
@@ -240,7 +226,7 @@ $$D(\delta) = A_4 + (1-\delta) \cdot \Delta, \quad \Delta = \text{仅在 }(3,4)/
 12. **$\delta(Z,N)$ 的函数形式**（§11.8）：$\delta(Z,N) = 1 - \varepsilon_0 \cdot N/(Z+N)$，$\varepsilon_0 = 0.0012$（中子比例模型，满足纯质子极限、自由中子锚点、同位素效应、正定性全部条件）；
 13. **同位素效应定量预测**（§11.8）：$T_c \propto M^{-\alpha}$，$\alpha \approx 0.0006$（来自 $\delta$，非声子）；
 14. **周期表推导框架内闭合（待第三方独立复现）**：从 $SU(5)$ + $SU(2)$ + 黎曼式紧化算符导出全部壳层结构，不依赖 $\delta(Z,N)$ 精确值；
-15. **$V_{\text{element}}$ 显式构造**（§11.7）：$V_{\text{element}} = V_0 + L_{\text{orbital}}$，其中 $V_0$ 是质数势（给出 $n$ 能级），$L_{\text{orbital}} = \sum_l l \cdot \Pi_l$ 是轨道角动量算符（给出 $l$ 分裂）。$\varphi_l = (l/\lambda_l) \cdot \Pi_l$，$Y_l^m$ 从 $SU(4) \to SO(3)$ 涌现。Madelung规则 $E(n,l) = n + l$ 从 $\hat{\mathcal{S}}_{\text{element}}$ 之后**逐步导出**（「$\mathcal{C}_{\text{element}}$ 的谱 → $V_{\text{element}}$」一环在本节**无式子**，待推），填充顺序与周期表一致。
+15. **$V_{\text{element}}$ 显式构造**（§11.7）：$V_{\text{element}} = V_0 + L_{\text{orbital}}$，其中 $V_0$ 是质数势（给出 $n$ 能级），$L_{\text{orbital}} = \sum_l l \cdot \Pi_l$ 是轨道角动量算符（给出 $l$ 分裂）。原 $\varphi_l = (l/\lambda_l) \cdot \Pi_l$ 的嘉当谱构造已撤除；$Y_l^m$ 从 $SU(4) \to SO(3)$ 涌现，壳层排序待用表示论重新推导。Madelung规则 $E(n,l) = n + l$ 从 $\hat{\mathcal{S}}_{\text{element}}$ 之后**逐步导出**（「$\mathcal{C}_{\text{element}}$ 的谱 → $V_{\text{element}}$」一环在本节**无式子**，待推），填充顺序与周期表一致。
 
 从 $SU(5)$ 到周期表的完整推导链（含 $V_{\text{element}}$ 显式构造、洪特规则定量推导、$\delta(Z,N)$ 求解）属框架内构造性推导，严格第一性证明待第三方独立复现。
 
