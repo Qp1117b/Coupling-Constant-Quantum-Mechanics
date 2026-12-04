@@ -20,9 +20,9 @@ C063,C064,未定,→,pattern,D005,27,跃迁耦级谱 $2\ln n$→资格条件,Tru
 C023,C003,未定|等价,→,pattern,D005,546,曲率）→ 固有时流速减慢（$d\tau/dt < 1$）→ 再生产,False,False,,False
 C027,C003,未定|等价,→,pattern,D005,546,固有时流速减慢（$d\tau/dt < 1$）→ 再生产,False,False,,False
 C017,C018,未定|映射,→,pattern,D005,548,GR 连续极限→Poisson 方程路径——FG,True,True,演化,False
-C072,C051,未定,→,pattern,D005,659,赝能隙=锚点预形成；记忆核四阶段；层级：必要条件 L1–L3 → 相变 → 锚（空间侧体现）→ 共享 $K$→RH,False,False,,False
-C062,C063,映射,给出,pattern,D005,666,海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱,False,False,,False
-C015,C008,映射|未定,给出,pattern,D005,961,重组实现给出标准模型因子（结构群叠加退相干,False,True,,False
+C072,C051,未定,→,pattern,D005,663,赝能隙=锚点预形成；记忆核四阶段；层级：必要条件 L1–L3 → 相变 → 锚（空间侧体现）→ 共享 $K$→RH,False,False,,False
+C062,C063,映射,给出,pattern,D005,670,海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱,False,False,,False
+C015,C008,映射|未定,给出,pattern,D005,965,重组实现给出标准模型因子（结构群叠加退相干,False,True,,False
 C001,C007,映射|未定,对应,pattern,D006,23,前时空对应**物质自组织,False,False,,False
 C045,C001,映射|未定,给出,pattern,D006,26,黎曼零点谱是 GL(5) 固定层级经紧化投影 $\hat{\mathcal{S}}_0$ 给出的谱（前时空,False,False,,False
 C027,C026,等价,就是,pattern,D006,126,固有时流速的曲率记录就是亏角 $\varepsilon$ 本身，**不是顶点角亏,False,True,,False
@@ -237,37 +237,37 @@ C024,C022,未定,,cooccur,D005,573,和乐 $W_v = \exp(i\varepsilon \hat{T})$。�
 C024,C021,未定,,cooccur,D005,573,和乐 $W_v = \exp(i\varepsilon \hat{T})$。联络 $\mathcal{A}$ 由 Regge 曲率生成，但伴丛,False,False,,False
 C023,C007,未定,,cooccur,D005,574,曲率作用** | 前组织条件（自组织的最原始形式）。GL(5) 自守零点谱作为“资格审查”的原始形态，决定物质有限化是否可能 | **自组织。** 物质通过亏角-联络-曲率机制**自我展开**：晶胞量子振荡改变亏角，亏角改变联络，联络限定耦合常数，耦合常数跃迁生成库珀对——曲率是物质自组织,False,False,,False
 C022,C007,未定,,cooccur,D005,574,联络-曲率机制**自我展开**：晶胞量子振荡改变亏角，亏角改变联络，联络限定耦合常数，耦合常数跃迁生成库珀对——曲率是物质自组织,False,False,,False
-C023,C062,未定,,cooccur,D005,666,曲率驱动固有时流速涨落，流速涨落通过海森堡代数,False,False,,False
-C023,C066,未定,,cooccur,D005,666,"曲率驱动固有时流速涨落，流速涨落通过海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族",False,False,,False
-C023,C068,未定,,cooccur,D005,666,"曲率驱动固有时流速涨落，流速涨落通过海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族在路径积分中通过自由能竞争选出主导群",False,False,,False
-C027,C066,未定,,cooccur,D005,666,"固有时流速涨落，流速涨落通过海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族",False,False,,False
-C027,C068,未定,,cooccur,D005,666,"固有时流速涨落，流速涨落通过海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族在路径积分中通过自由能竞争选出主导群",False,False,,False
-C062,C064,未定,,cooccur,D005,666,"海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件",False,False,,False
-C062,C066,未定,,cooccur,D005,666,"海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族",False,False,,False
-C062,C068,未定,,cooccur,D005,666,"海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族在路径积分中通过自由能竞争选出主导群",False,False,,False
-C063,C066,未定,,cooccur,D005,666,"跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族",False,False,,False
-C063,C068,未定,,cooccur,D005,666,"跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族在路径积分中通过自由能竞争选出主导群",False,False,,False
-C064,C068,未定,,cooccur,D005,666,资格条件，候选群族在路径积分中通过自由能竞争选出主导群,False,False,,False
-C001,C048,未定,,cooccur,D005,672,前时空与两种引力（GR/FG，FG}\neq\text{GR）} + \text{相变量子,False,False,,False
-C017,C048,未定,,cooccur,D005,672,GR/FG，FG}\neq\text{GR）} + \text{相变量子,False,False,,False
-C018,C048,未定,,cooccur,D005,672,FG，FG}\neq\text{GR）} + \text{相变量子,False,False,,False
-C072,C024,未定,,cooccur,D005,753,赝能隙的本质**：和乐,False,False,,False
-C003,C071,未定,,cooccur,D005,785,再生产（晶胞量子振荡的维持）是自组织的一个环节，声子,False,False,,False
-C009,C018,未定,,cooccur,D005,796,因果网络同步理论.md`（CNST）：超导相变是 FG,False,False,,False
-C072,C065,未定,,cooccur,D005,800,赝能隙 | 局域条件满足，全局相位同步未完成 | 高曲率区局域条件满足，全局跃迁尚未发生，系统处于结构群叠加态,False,False,,False
-C071,C027,未定,,cooccur,D005,802,声子 = 曲率量子）是量子振荡体，固有时流速,False,False,,False
-C027,C022,未定,,cooccur,D005,802,固有时流速 $\frac{d\tau}{dt}=\sqrt{1-\varepsilon/(2\pi)}$ 是局域节律，FG 纤维丛联络,False,False,,False
-C027,C024,未定,,cooccur,D005,802,固有时流速 $\frac{d\tau}{dt}=\sqrt{1-\varepsilon/(2\pi)}$ 是局域节律，FG 纤维丛联络与和乐,False,False,,False
-C065,C001,未定,,cooccur,D005,804,结构群叠加态 = 前时空,False,False,,False
-C065,C015,未定,,cooccur,D005,804,结构群叠加态 = 前时空基态紧化结构（GL(5)/SU(5)）重组实现,False,False,,False
-C046,C064,未定,,cooccur,D005,879,"耦级 $2\ln n$（$n=2,4,6,\ldots$），资格条件",False,False,,False
-C062,C018,未定,,cooccur,D005,880,海森堡代数直接量子化，而是经 Casimir 阶梯 $g_k=\alpha^{-1}\exp(-(n_k-n_1)/n_1)$ 从 $U(1)$ 锚导出（重整化群跑动形式，见 `07 精细引力（FG,False,False,,False
-C027,C021,未定,,cooccur,D005,908,固有时流速、耦合空间涨落，展开出具体层级的伴丛,False,False,,False
-C065,C008,未定,,cooccur,D005,955,结构群叠加态的退相干,False,False,,False
-C021,C008,未定,,cooccur,D005,976,伴丛叠加} \to \text{退相干,False,False,,False
-C052,C015,未定,,cooccur,D005,990,GRH）}} SU(5)\text{ 基态锁定} \xRightarrow{\text{重组实现,False,False,,False
-C052,C065,未定,,cooccur,D005,990,GRH）}} SU(5)\text{ 基态锁定} \xRightarrow{\text{重组实现}} U(1)\times SU(2)\times SU(3)\text{ 规范群} \xrightarrow{\text{有限化}} \text{质子/中子 } A_4 \xrightarrow{\text{表示论}} \text{先在规范群 } U(1)\times SU(2)\times SU(3,False,False,,False
-C015,C065,未定,,cooccur,D005,990,重组实现}} U(1)\times SU(2)\times SU(3)\text{ 规范群} \xrightarrow{\text{有限化}} \text{质子/中子 } A_4 \xrightarrow{\text{表示论}} \text{先在规范群 } U(1)\times SU(2)\times SU(3) \xrightarrow{\text{亏角涨落}} \text{结构群叠加态,False,False,,False
+C023,C062,未定,,cooccur,D005,670,曲率驱动固有时流速涨落，流速涨落通过海森堡代数,False,False,,False
+C023,C066,未定,,cooccur,D005,670,"曲率驱动固有时流速涨落，流速涨落通过海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族",False,False,,False
+C023,C068,未定,,cooccur,D005,670,"曲率驱动固有时流速涨落，流速涨落通过海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族在路径积分中通过自由能竞争选出主导群",False,False,,False
+C027,C066,未定,,cooccur,D005,670,"固有时流速涨落，流速涨落通过海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族",False,False,,False
+C027,C068,未定,,cooccur,D005,670,"固有时流速涨落，流速涨落通过海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族在路径积分中通过自由能竞争选出主导群",False,False,,False
+C062,C064,未定,,cooccur,D005,670,"海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件",False,False,,False
+C062,C066,未定,,cooccur,D005,670,"海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族",False,False,,False
+C062,C068,未定,,cooccur,D005,670,"海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族在路径积分中通过自由能竞争选出主导群",False,False,,False
+C063,C066,未定,,cooccur,D005,670,"跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族",False,False,,False
+C063,C068,未定,,cooccur,D005,670,"跃迁耦级谱 $\Delta u_n = 2\ln n$（$n=2,4,6,\ldots$）的资格条件，候选群族在路径积分中通过自由能竞争选出主导群",False,False,,False
+C064,C068,未定,,cooccur,D005,670,资格条件，候选群族在路径积分中通过自由能竞争选出主导群,False,False,,False
+C001,C048,未定,,cooccur,D005,676,前时空与两种引力（GR/FG，FG}\neq\text{GR）} + \text{相变量子,False,False,,False
+C017,C048,未定,,cooccur,D005,676,GR/FG，FG}\neq\text{GR）} + \text{相变量子,False,False,,False
+C018,C048,未定,,cooccur,D005,676,FG，FG}\neq\text{GR）} + \text{相变量子,False,False,,False
+C072,C024,未定,,cooccur,D005,757,赝能隙的本质**：和乐,False,False,,False
+C003,C071,未定,,cooccur,D005,789,再生产（晶胞量子振荡的维持）是自组织的一个环节，声子,False,False,,False
+C009,C018,未定,,cooccur,D005,800,因果网络同步理论.md`（CNST）：超导相变是 FG,False,False,,False
+C072,C065,未定,,cooccur,D005,804,赝能隙 | 局域条件满足，全局相位同步未完成 | 高曲率区局域条件满足，全局跃迁尚未发生，系统处于结构群叠加态,False,False,,False
+C071,C027,未定,,cooccur,D005,806,声子 = 曲率量子）是量子振荡体，固有时流速,False,False,,False
+C027,C022,未定,,cooccur,D005,806,固有时流速 $\frac{d\tau}{dt}=\sqrt{1-\varepsilon/(2\pi)}$ 是局域节律，FG 纤维丛联络,False,False,,False
+C027,C024,未定,,cooccur,D005,806,固有时流速 $\frac{d\tau}{dt}=\sqrt{1-\varepsilon/(2\pi)}$ 是局域节律，FG 纤维丛联络与和乐,False,False,,False
+C065,C001,未定,,cooccur,D005,808,结构群叠加态 = 前时空,False,False,,False
+C065,C015,未定,,cooccur,D005,808,结构群叠加态 = 前时空基态紧化结构（GL(5)/SU(5)）重组实现,False,False,,False
+C046,C064,未定,,cooccur,D005,883,"耦级 $2\ln n$（$n=2,4,6,\ldots$），资格条件",False,False,,False
+C062,C018,未定,,cooccur,D005,884,海森堡代数直接量子化，而是经 Casimir 阶梯 $g_k=\alpha^{-1}\exp(-(n_k-n_1)/n_1)$ 从 $U(1)$ 锚导出（重整化群跑动形式，见 `07 精细引力（FG,False,False,,False
+C027,C021,未定,,cooccur,D005,912,固有时流速、耦合空间涨落，展开出具体层级的伴丛,False,False,,False
+C065,C008,未定,,cooccur,D005,959,结构群叠加态的退相干,False,False,,False
+C021,C008,未定,,cooccur,D005,980,伴丛叠加} \to \text{退相干,False,False,,False
+C052,C015,未定,,cooccur,D005,994,GRH）}} SU(5)\text{ 基态锁定} \xRightarrow{\text{重组实现,False,False,,False
+C052,C065,未定,,cooccur,D005,994,GRH）}} SU(5)\text{ 基态锁定} \xRightarrow{\text{重组实现}} U(1)\times SU(2)\times SU(3)\text{ 规范群} \xrightarrow{\text{有限化}} \text{质子/中子 } A_4 \xrightarrow{\text{表示论}} \text{先在规范群 } U(1)\times SU(2)\times SU(3,False,False,,False
+C015,C065,未定,,cooccur,D005,994,重组实现}} U(1)\times SU(2)\times SU(3)\text{ 规范群} \xrightarrow{\text{有限化}} \text{质子/中子 } A_4 \xrightarrow{\text{表示论}} \text{先在规范群 } U(1)\times SU(2)\times SU(3) \xrightarrow{\text{亏角涨落}} \text{结构群叠加态,False,False,,False
 C081,C029,未定,,cooccur,D006,5,$G_N$ 谱公式）与 `08 理论组织和形式化框架/04_Lean对接/Lean源码/Superconductivity`：`SPAF`（中子缺陷矩阵,False,False,,False
 C001,C006,未定,,cooccur,D006,18,前时空层的物理实在不在普朗克尺度的“时空泡沫”中，也不在质子／中子的禁闭内部,False,False,,False
 C045,C007,未定,,cooccur,D006,25,黎曼零点 } \gamma_n \quad \Longleftrightarrow \quad \text{物质自组织,False,False,,False
@@ -572,9 +572,9 @@ C053,C026,未定,,cooccur,D055,10,4-单纯形边长、顶点角亏,False,False,,
 C053,C018,未定,,cooccur,D055,36,4-单纯形）$\bar\delta^{\rm vert}=0$，中子 $D(\delta)$ 的 $\bar\delta^{\rm vert}\neq0$（`FG,False,False,,False
 C026,C053,未定,,cooccur,D055,89,角亏是绕顶点的面角和；在单 4-单纯形,False,False,,False
 C071,C053,未定,,cooccur,D055,111,声子链；4-单纯形,False,False,,False
-C045,C059,未定,,cooccur,D057,656,黎曼零点虚部（$\hat{\mathcal{S}}_{\text{super}}$ 的本征值），$n$ 由Weyl群,False,False,,False
-C002,C001,未定,,cooccur,D057,890,物质先在} \to \text{质数自组织} \to \text{前时空,False,False,,False
-C002,C018,未定,,cooccur,D057,890,物质先在} \to \text{质数自组织} \to \text{前时空/FG,False,False,,False
-C002,C017,未定,,cooccur,D057,890,物质先在} \to \text{质数自组织} \to \text{前时空/FG(与朗兰兹相关)} \to \text{GR,False,False,,False
-C002,C015,未定,,cooccur,D057,890,物质先在} \to \text{质数自组织} \to \text{前时空/FG(与朗兰兹相关)} \to \text{GR(不确定)} \to \text{SU(5)重组实现,False,False,,False
-C026,C023,未定,,cooccur,D057,982,角亏的定量 $T_c$ 自由能推导（含 $K_{\text{eff}}$、结构因子 $G$、凝聚能口径）随曲率,False,False,,False
+C045,C059,未定,,cooccur,D057,661,黎曼零点虚部（$\hat{\mathcal{S}}_{\text{super}}$ 的本征值），$n$ 由Weyl群,False,False,,False
+C002,C001,未定,,cooccur,D057,895,物质先在} \to \text{质数自组织} \to \text{前时空,False,False,,False
+C002,C018,未定,,cooccur,D057,895,物质先在} \to \text{质数自组织} \to \text{前时空/FG,False,False,,False
+C002,C017,未定,,cooccur,D057,895,物质先在} \to \text{质数自组织} \to \text{前时空/FG(与朗兰兹相关)} \to \text{GR,False,False,,False
+C002,C015,未定,,cooccur,D057,895,物质先在} \to \text{质数自组织} \to \text{前时空/FG(与朗兰兹相关)} \to \text{GR(不确定)} \to \text{SU(5)重组实现,False,False,,False
+C026,C023,未定,,cooccur,D057,987,角亏的定量 $T_c$ 自由能推导（含 $K_{\text{eff}}$、结构因子 $G$、凝聚能口径）随曲率,False,False,,False

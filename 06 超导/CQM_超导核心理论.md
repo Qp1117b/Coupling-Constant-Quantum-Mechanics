@@ -613,7 +613,7 @@ $$D(\delta)=\begin{pmatrix}2&-1&0&0\\-1&2&-1&0\\0&-1&2&-\delta\\0&0&-\delta&2\en
 
 | 扇区 | 结构 | 角色 |
 |:---|:---|:---|
-| **质子扇区（主结构）** | $\bigoplus^ZA_4$；原嘉当谱间隙表述已撤除 | 主结构 |
+| **质子扇区（主结构）** | $\bigoplus^ZA_4$；原嘉当谱反推表述已撤除；嘉当矩阵保留 | 主结构 |
 | **中子扇区（次结构）** | $\bigoplus^ND(\delta)$，缺陷 $A_4$ 非对角元 | 次结构 |
 
 $$\mathcal C_{\rm element}=\left(\bigoplus_{i=1}^ZA_4\right)\oplus\left(\bigoplus_{j=1}^ND(\delta_j)\right).$$
