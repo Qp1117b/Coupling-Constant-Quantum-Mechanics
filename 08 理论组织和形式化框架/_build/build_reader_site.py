@@ -42,7 +42,7 @@ REF_YAML = os.path.join(ROOT08, "00_外部引用", "引用清单.yaml")
 TEX_SVG = os.path.join(ROOT08, "10_展示可视化", "阅读站VitePress", ".vitepress", "dist", "tex-svg.js")
 
 INCLUDE_DIRS = [
-    "01 核心理论", "02 量子引力", "03 引力与退相干", "04 前沿研究",
+    "00 第一性研究", "01 核心理论", "02 量子引力", "03 引力与退相干", "04 前沿研究",
     "05 方法论与批判", "06 超导", "07 精细引力（FG）",
                  "08 理论组织和形式化框架/附录",
 ]
@@ -87,6 +87,8 @@ def collect():
             rel = os.path.relpath(p, ROOT).replace("\\", "/")
             if "/godot_project/" in rel:
                 continue  # Godot 工程文档（AI 代理规则/插件说明），非理论文本
+            if os.path.basename(rel) == "AGENTS.md":
+                continue  # 目录级规范（协作规则），非理论语料（与 08／10 探索层 AGENTS.md 同处理）
             paths.append(rel)
     return paths
 

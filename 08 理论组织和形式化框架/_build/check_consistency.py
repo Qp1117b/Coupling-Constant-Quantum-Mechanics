@@ -235,8 +235,11 @@ def main():
     # claim 级边 332→330（实体 146、dir 50 / hyper 19 未变）。
     # 2026-12-02（v1.9.268）：撤除 A4 嘉当谱与中子缺陷谱桥后重建，证据句重匹配使
     # claim 级边 328→330（实体 146、dir 50 / hyper 19 未变）。
-    check("知识图谱 146 实体 / 330 边",
-          (len(kgj["nodes"]), len(kgj["edges"])) == (146, 330),
+    # 2026-12-04（v1.9.273）：新增 `00 第一性研究/05_量子引力发生学次序.md` 入语料（D058）、
+    # 撤销不在工作树的 D018、命题 P014 由 D018 改挂 D017 后，证据句重排使 claim 级边 330→329
+    # （实体 146、dir 50 / hyper 19 未变）；语料编号冲突 D057 拆为 D057／D059。
+    check("知识图谱 146 实体 / 329 边",
+          (len(kgj["nodes"]), len(kgj["edges"])) == (146, 329),
           f"{len(kgj['nodes'])}/{len(kgj['edges'])}")
     ttl = open(os.path.join(ROOT, "03_超图与理论图", "知识图谱.ttl"), encoding="utf-8").read()
     check("RDF 导出 > 5000 行", ttl.count("\n") > 5000, f"{ttl.count(chr(10))} 行")

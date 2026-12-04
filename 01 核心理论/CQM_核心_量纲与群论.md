@@ -474,7 +474,7 @@ $$\boxed{[\text{旧}]\cdot K = [\text{新}]}$$
 |---|---|---|---|
 | $r_{\text{conf}}$ | $\sqrt{I\lambda_c}$ | $1.481$ | 无量纲耦合空间禁闭壳 |
 | $r_{\text{GUT}}$ | $\sqrt{4\pi\,☯\,\lambda_c}$ | $0.6180$ | GUT 标度（无量纲） |
-| $g_s^{IR}$ | $\sqrt{I\cdot\lambda_c}$ | $1.481$ | 红外强耦合冻结值（归档定理 10.4，见 `04 前沿研究/CQM_前沿研究_待推1边界条件的五重联系.md` §6.5，相变点 $\lambda_c=(g_s^{IR})^2/I$） |
+| $g_s^{IR}$ | $\sqrt{I\cdot\lambda_c}$ | $1.481$ | 红外强耦合冻结值（归档定理 10.4，见 `归档/归档 CNT/09 前期探索/01-元RG与博弈框架/01-CNT 元RG与数学化纲领.md` 定理 10.4，相变点 $\lambda_c=(g_s^{IR})^2/I$） |
 | $\Lambda_{\text{QCD}}$ | $m_p c^2/(☯\cdot\mathfrak{c}_1)$ | $203$ MeV | QCD 能标先验公式（归档定理 10.2） |
 | $\lambda_{\text{QCD}}$ | $\hbar c/\Lambda_{\text{QCD}}$ | $0.9716$ fm（第一性）/$1.005$ fm（标定） | QCD 特征长度 |
 
