@@ -54,7 +54,7 @@ $$G=\kappa\frac{c^3l^2}{\hbar},\qquad \kappa=\frac{\ell_{Pl}^2}{l^2}$$
 
 $$G=\frac{\kappa c^3l^2}{\hbar},\quad T_{\rm cyc}=\frac{l}{c},\quad m_{A4}=\frac{\hbar}{cl},\quad m_{A4}T_{\rm cyc}=\frac{\hbar}{c^2},\quad \ell_{Pl}^2=\frac{\hbar G}{c^3},\quad m_{Pl}=\sqrt{\frac{\hbar c}{G}}$$
 
-**本层当前的量纲内容为空**：$G$ 是唯一锚点，$l$、$m_{A4}$、$T_{\rm cyc}$ 皆为标定导出。
+**本层当前的量纲内容为空**：$G$ 是唯一锚点，$l$、$m_{A4}$、$T_{\rm cyc}$ 皆为标定导出（其 SI 值随 $\kappa$ 待重推）。
 
 ### 1.4 量级误用诊断（标定现在就能给的）
 
@@ -175,4 +175,4 @@ python "08 理论组织和形式化框架/_build/check_consistency.py"
 
 - 文档一致性：按 `.trae/skills/cqm-doc-review` 与 `cqm-symbol-typesetting` 复核（禁用词、术语变体、公式分隔符成对、缺口标注完整性）。
 - 第一性可追溯性：每条结论须能追到公设 01–04 加标准数学／物理，否则标"构造"。
-- **数值巧合**：凡无机制连接的数值接近，须显式标为巧合，不得作推导（本目录已有 $20.169$ vs $20$ 先例）。
+- **数值巧合**：凡无机制连接的数值接近，须显式标为巧合，不得作推导（本目录已有把接近整数的无量纲比值误当结构的先例）。
