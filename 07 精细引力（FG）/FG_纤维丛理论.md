@@ -392,7 +392,7 @@ FG的完整数学对象是**朗兰兹纲领GL(n)各层+广义黎曼猜想（GRH�
 
 $$\boxed{\hat{\mathcal{S}}_{\text{atom}} = \bigoplus_{k=1}^{4} \hat{\mathcal{S}}_k^{\text{(full)}}}$$
 
-物质自组织基态锁定是SU(5)（GL(5)自守谱），重组实现后各因子层GL(n)谱是残留：
+物质自组织的未分化层锁定是SU(5)（GL(5)自守谱），重组实现后各因子层GL(n)谱是残留：
 
 | 朗兰兹层 | L函数 | 猜想 | FG中的角色 |
 |:---|:---|:---|:---|
@@ -400,7 +400,7 @@ $$\boxed{\hat{\mathcal{S}}_{\text{atom}} = \bigoplus_{k=1}^{4} \hat{\mathcal{S}}
 | GL(2) | $L(s, f)$ | — | $SU(2)$ 弱因子（模形式谱） |
 | GL(3) | $L(s, \pi)$ | GRH(GL(3)) | $SU(3)$ 色因子（高阶自守谱） |
 | GL(4) | $L(s, \pi)$ | GRH(GL(4)) | $SO(5)$ 旋量表示（GL(5)的$K$-type） |
-| GL(5) | $L(s, \pi)$ | GRH(GL(5)) | 基态锁定（单层自守表示） |
+| GL(5) | $L(s, \pi)$ | GRH(GL(5)) | 未分化层锁定（单层自守表示） |
 
 ### 5.2 群谱的前提
 
@@ -701,7 +701,7 @@ $$\boxed{D\psi = 0 \;\xrightarrow{\text{零模}}\; \hat{L}_{n>0}\phi = 0 \;\xrig
 
 | 层次 | 文档 | 定义 | 物理意义 |
 |:---|:---|:---|:---|
-| **单形内部时间和空间组织层**（基态定义） | 因果网络同步理论（CNST，`01 核心理论/CQM_核心_因果网络同步理论.md`）§4 | $\hat{\mathcal{S}}_0: \mathcal{H}_{\text{auto}}(\mathrm{GL}(5)) \to \mathcal{H}_{\text{phys}}(\text{SU}(5))$ | 紧化投影：GL(5)自守形式 → SU(5)物理表示 |
+| **单形内部时间和空间组织层**（未分化层定义） | 因果网络同步理论（CNST，`01 核心理论/CQM_核心_因果网络同步理论.md`）§4 | $\hat{\mathcal{S}}_0: \mathcal{H}_{\text{auto}}(\mathrm{GL}(5)) \to \mathcal{H}_{\text{phys}}(\text{SU}(5))$ | 紧化投影：GL(5)自守形式 → SU(5)物理表示 |
 | **FG纤维丛层**（截面实现） | §4 | $\hat{\mathcal{S}}_\ell$ = 紧化算符在层级截面空间 $\Gamma(P_\ell)$ 的实现 | 谱算符：给出群谱 $G_k$ |
 | **FG核心层**（因子再现） | FG核心 §4.4 | $\hat{\mathcal{S}}_{\text{FG}}$ = 单形内部时间和空间组织紧化结构在GL(5)固定层级的再现 | 物理可观测的耦合常数 $g_k$ |
 

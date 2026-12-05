@@ -277,7 +277,7 @@ $$
 | **介子** | 对称平方 | $\mathrm{Sym}^2(\pi_p)$ | 已证仅限 GL(2) 输入（Gelbart–Jacquet 1978）；对 GL(5) 输入 $\pi_p$ 未证 |
 | **中子** | 基变换（base change） | $\mathrm{BC}_{E/F}(\pi_p)$ | 已证（Langlands） |
 | **电子** | 自守诱导的对偶 | $\mathrm{Ind}_H^G(\sigma)^\vee$ | 需构造 |
-| **激发态** | 对称幂 | $\mathrm{Sym}^n(\pi_p)$ | $n \leq 4$ 已证仅限 GL(2) 输入；对 GL(5) 输入 $\pi_p$ 未证 |
+| **高阶粒子** | 对称幂 | $\mathrm{Sym}^n(\pi_p)$ | $n \leq 4$ 已证仅限 GL(2) 输入；对 GL(5) 输入 $\pi_p$ 未证 |
 
 **不适用的操作**（三条，各附理由）：
 

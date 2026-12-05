@@ -85,7 +85,7 @@ C049,C045,映射|未定,对应,pattern,D025,272,谱算符 $\hat H_{\rm HP}$（�
 C008,C017,映射|未定,给出,pattern,D025,315,退相干给出经典引力（GR,False,False,,False
 C020,C081,映射|未定,给出,pattern,D028,8,主丛上的因果限制／退相干场强度**，由底空间 Regge 亏角直接给出，不受 $G_N$,False,False,,False
 C008,C081,映射|未定,给出,pattern,D028,8,退相干场强度**，由底空间 Regge 亏角直接给出，不受 $G_N$,False,False,,False
-C052,C007,未定,→,pattern,D028,235,GRH(GL(5))**：基态锁定稳定性 → 物质自组织,False,False,,False
+C052,C007,未定,→,pattern,D028,235,GRH(GL(5))**：未分化层锁定稳定性 → 物质自组织,False,False,,False
 C018,C022,映射|未定,对应,pattern,D029,2,FG_核心理论.md` 的分工（专论对应）**：本卷是 **FG 丛几何层**的专论——纤维丛四元组、运动学/动力学双框架、联络,False,False,,False
 C020,C015,等价|未定,等价,pattern,D029,137,主丛是从结构群到本征群（等价地到群算符）的重组实现,False,False,,False
 C027,C061,未定,→,pattern,D029,255,固有时流速 $v_\tau^{(k)} = \sqrt{1-\varepsilon^{(k)}/(2\pi)}$ → 耦合动量,False,False,,False
@@ -105,8 +105,8 @@ C020,C021,等价|未定,即,pattern,D030,1090,主丛几何-动力学过程**，�
 C021,C020,等价|未定,即,pattern,D030,1090,伴丛同步（§1.5）：晶胞量子振荡是各顶点的局域因果过程，超导态作为晶胞量子振荡全局相干模式涌现（§12.2），即 主丛,True,True,依赖,False
 C070,C064,映射|未定,对应,pattern,D030,1094,临界温度 $T_c$ 对应 $\Delta\varepsilon$ 的统计分布使资格条件,False,False,,False
 C020,C024,等价|未定,即,pattern,D030,1096,主丛纤维上 A4 根指标的相位必须闭合——即和乐,False,False,,False
-C065,C018,重组实现|未定,重组实现,pattern,D030,1179,结构群叠加态的谱算符 = 单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现后子结构经 FG,False,False,,False
-C049,C018,重组实现|未定,重组实现,pattern,D030,1179,谱算符 = 单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现后子结构经 FG,False,False,,False
+C065,C018,重组实现|未定,重组实现,pattern,D030,1179,结构群叠加态的谱算符 = 单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现后子结构经 FG,False,False,,False
+C049,C018,重组实现|未定,重组实现,pattern,D030,1179,谱算符 = 单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现后子结构经 FG,False,False,,False
 C065,C049,等价|未定,就是,pattern,D030,1255,结构群叠加态的选择机制——**它就是结构群叠加态自身的谱算符,False,False,,False
 C045,C046,映射|未定,给出,pattern,D030,1262,黎曼零点谱的候选实现（其本征值给出耦级,True,True,映射,True
 C018,C001,等价|未定,就是,pattern,D030,1283,FG 本来就是使单形内部时间和空间组织,False,False,,False
@@ -223,7 +223,7 @@ C081,C005,未定,,cooccur,D005,439,$G_N$：$m_p$ 是量纲锚点而非“引力�
 C081,C053,未定,,cooccur,D005,439,$G_N$：$m_p$ 是量纲锚点而非“引力源质量”，质子和中子共享相同的禁闭边界（4-单纯形,False,False,,False
 C007,C018,未定,,cooccur,D005,492,物质自组织）} \xrightarrow{\text{深度方向自组织}} \text{FG,False,False,,False
 C007,C017,未定,,cooccur,D005,492,物质自组织）} \xrightarrow{\text{深度方向自组织}} \text{FG（非平庸因果网络 = 纤维丛）} \xrightarrow{\text{连续极限 ＋ 涨落平均}} \text{GR,False,False,,False
-C001,C040,未定,,cooccur,D005,503,单形内部时间和空间组织的基态锁定是 SU(5)（来自 GL(5) 自守形式,False,False,,False
+C001,C040,未定,,cooccur,D005,503,单形内部时间和空间组织的未分化层锁定是 SU(5)（来自 GL(5) 自守形式,False,False,,False
 C026,C027,未定,,cooccur,D005,551,角亏（顶点面角和之亏与固有时流速,True,True,映射,False
 C008,C018,未定,,cooccur,D005,565,退相干事件**（紧化条件与 FG,False,False,,False
 C018,C007,未定,,cooccur,D005,576,FG 底空间。**底空间是物质自组织,False,False,,False
@@ -232,7 +232,7 @@ C022,C017,未定,,cooccur,D005,579,联络 $\mathcal{A}_{\text{FG}}$；联络按�
 C018,C021,未定,,cooccur,D005,579,FG}}$；联络按规范场规则生成伴丛,False,False,,False
 C021,C017,未定,,cooccur,D005,579,伴丛曲率 | **外部：源作为内容作用于先验背景（表现）。** GR,False,False,,False
 C023,C017,未定,,cooccur,D005,579,曲率 | **外部：源作为内容作用于先验背景（表现）。** GR,False,False,,False
-C023,C001,未定,,cooccur,D005,580,曲率结构** | GL(5) 自守零点谱（基态，SU(5) 同步）；ζ 零点谱 $\gamma_n$ 经紧化投影 $\hat{\mathcal{S}}_0$ 从 GL(5) 固定层级投影后与之有关（单形内部时间和空间组织,False,False,,False
+C023,C001,未定,,cooccur,D005,580,曲率结构** | GL(5) 自守零点谱（未分化层，SU(5) 同步）；ζ 零点谱 $\gamma_n$ 经紧化投影 $\hat{\mathcal{S}}_0$ 从 GL(5) 固定层级投影后与之有关（单形内部时间和空间组织,False,False,,False
 C001,C023,未定,,cooccur,D005,580,单形内部时间和空间组织层）。决定物质能否以有限本体形式自组织出来 | **Regge 曲率,False,False,,False
 C001,C021,未定,,cooccur,D005,580,单形内部时间和空间组织层）。决定物质能否以有限本体形式自组织出来 | **Regge 曲率**：离散亏角 $\varepsilon$（底空间几何缺陷）；**伴丛,False,False,,False
 C001,C024,未定,,cooccur,D005,580,单形内部时间和空间组织层）。决定物质能否以有限本体形式自组织出来 | **Regge 曲率**：离散亏角 $\varepsilon$（底空间几何缺陷）；**伴丛曲率**：$F = d\mathcal{A} + \mathcal{A}\wedge\mathcal{A}$，和乐,False,False,,False
@@ -262,12 +262,12 @@ C072,C065,未定,,cooccur,D005,812,赝能隙 | 局域条件满足，全局相位
 C027,C022,未定,,cooccur,D005,814,固有时流速 $\frac{d\tau}{dt}=\sqrt{1-\varepsilon/(2\pi)}$ 是局域节律，FG 纤维丛联络,False,False,,False
 C027,C024,未定,,cooccur,D005,814,固有时流速 $\frac{d\tau}{dt}=\sqrt{1-\varepsilon/(2\pi)}$ 是局域节律，FG 纤维丛联络与和乐,False,False,,False
 C065,C001,未定,,cooccur,D005,816,结构群叠加态 = 单形内部时间和空间组织,False,False,,False
-C065,C015,未定,,cooccur,D005,816,结构群叠加态 = 单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现,False,False,,False
+C065,C015,未定,,cooccur,D005,816,结构群叠加态 = 单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现,False,False,,False
 C046,C064,未定,,cooccur,D005,891,"耦级 $2\ln n$（$n=2,4,6,\ldots$），资格条件",False,False,,False
 C062,C018,未定,,cooccur,D005,892,海森堡代数直接量子化，而是经 Casimir 阶梯 $g_k=\alpha^{-1}\exp(-(n_k-n_1)/n_1)$ 从 $U(1)$ 锚导出（重整化群跑动形式，见 `07 精细引力（FG,False,False,,False
 C065,C008,未定,,cooccur,D005,969,结构群叠加态的退相干,False,False,,False
 C021,C008,未定,,cooccur,D005,990,伴丛叠加} \to \text{退相干,False,False,,False
-C052,C015,未定,,cooccur,D005,1004,GRH）}} SU(5)\text{ 基态锁定} \xRightarrow{\text{重组实现,False,False,,False
+C052,C015,未定,,cooccur,D005,1004,GRH）}} SU(5)\text{ 未分化层锁定} \xRightarrow{\text{重组实现,False,False,,False
 C015,C065,未定,,cooccur,D005,1004,重组实现}} U(1)\times SU(2)\times SU(3)\text{ 规范群} \xrightarrow{\text{有限化}} \text{质子/中子 } A_4 \xrightarrow{\text{表示论}} \text{先在规范群 } U(1)\times SU(2)\times SU(3) \xrightarrow{\text{亏角涨落}} \text{结构群叠加态,False,False,,False
 C081,C029,未定,,cooccur,D006,5,$G_N$ 谱公式）与 `08 理论组织和形式化框架/04_Lean对接/Lean源码/Superconductivity`：`SPAF`（中子缺陷矩阵,False,False,,False
 C001,C006,未定,,cooccur,D006,18,单形内部时间和空间组织层的物理实在不在普朗克尺度的“时空泡沫”中，也不在质子／中子的禁闭内部,False,False,,False
@@ -430,7 +430,7 @@ C003,C027,未定,,cooccur,D025,212,再生产周期（$v_\tau\equiv d\tau/dt$ 为
 C015,C053,未定,,cooccur,D025,296,重组实现分化为 U(1)×SU(2)×SU(3)，这一过程由 $S_5$ 外尔群的表示论结构严格约束（4-单纯形,False,False,,False
 C008,C048,未定,,cooccur,D025,312,退相干、置乱速率与相变量子,False,False,,False
 C003,C009,未定,,cooccur,D025,327,再生产周期（因果网络同步理论,False,False,,False
-C009,C003,未定,,cooccur,D025,405,因果网络同步理论.md` — 紧化算符、基态锁定、最短再生产,False,False,,False
+C009,C003,未定,,cooccur,D025,405,因果网络同步理论.md` — 紧化算符、未分化层锁定、最短再生产,False,False,,False
 C002,C045,未定,,cooccur,D026,10,物质先在”公理出发，将黎曼零点,False,False,,False
 C002,C006,未定,,cooccur,D026,10,物质先在”公理出发，将黎曼零点重新定位为质子禁闭内部,False,False,,False
 C045,C006,未定,,cooccur,D026,10,黎曼零点重新定位为质子禁闭内部,False,False,,False
@@ -496,10 +496,10 @@ C024,C072,未定,,cooccur,D030,1114,和乐平庸化 / 全局同步未完成”�
 C067,C065,未定,,cooccur,D030,1179,丛作用量竞争本身不是最根本的选择机制——**超导紧化算符 = 结构群叠加态,False,False,,False
 C067,C049,未定,,cooccur,D030,1179,丛作用量竞争本身不是最根本的选择机制——**超导紧化算符 = 结构群叠加态的谱算符,False,False,,False
 C067,C001,未定,,cooccur,D030,1179,丛作用量竞争本身不是最根本的选择机制——**超导紧化算符 = 结构群叠加态的谱算符 = 单形内部时间和空间组织,False,False,,False
-C067,C018,未定,,cooccur,D030,1179,丛作用量竞争本身不是最根本的选择机制——**超导紧化算符 = 结构群叠加态的谱算符 = 单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现后子结构经 FG,False,False,,False
-C067,C045,未定,,cooccur,D030,1179,丛作用量竞争本身不是最根本的选择机制——**超导紧化算符 = 结构群叠加态的谱算符 = 单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现后子结构经 FG 激活后的再现**，其本征态就是结构群基矢 $|U(1)//\mathbb{Z}_n\rangle$，本征值为相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点,False,False,,False
+C067,C018,未定,,cooccur,D030,1179,丛作用量竞争本身不是最根本的选择机制——**超导紧化算符 = 结构群叠加态的谱算符 = 单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现后子结构经 FG,False,False,,False
+C067,C045,未定,,cooccur,D030,1179,丛作用量竞争本身不是最根本的选择机制——**超导紧化算符 = 结构群叠加态的谱算符 = 单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现后子结构经 FG 激活后的再现**，其本征态就是结构群基矢 $|U(1)//\mathbb{Z}_n\rangle$，本征值为相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点,False,False,,False
 C049,C001,未定,,cooccur,D030,1179,谱算符 = 单形内部时间和空间组织,False,False,,False
-C049,C015,未定,,cooccur,D030,1179,谱算符 = 单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现,False,False,,False
+C049,C015,未定,,cooccur,D030,1179,谱算符 = 单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现,False,False,,False
 C015,C045,未定,,cooccur,D030,1179,重组实现后子结构经 FG 激活后的再现**，其本征态就是结构群基矢 $|U(1)//\mathbb{Z}_n\rangle$，本征值为相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点,False,False,,False
 C008,C067,未定,,cooccur,D030,1180,退相干到本征值最低的分量，丛作用量,False,False,,False
 C021,C071,未定,,cooccur,D030,1195,伴丛同步的**去同步因素**（§1.5）——**通过晶胞量子振荡声子,False,False,,False
@@ -530,11 +530,11 @@ C020,C064,未定,,cooccur,D030,1735,主丛曲率机制 | 亏角→固有时流�
 C027,C067,未定,,cooccur,D030,1735,固有时流速→耦合动量 $p_u$→不确定性 $\Delta u\cdot\Delta\varepsilon$→跃迁耦级谱 $2\ln n$ 与资格条件→丛作用量,False,False,,False
 C061,C064,未定,,cooccur,D030,1735,耦合动量 $p_u$→不确定性 $\Delta u\cdot\Delta\varepsilon$→跃迁耦级谱 $2\ln n$ 与资格条件,False,False,,False
 C061,C067,未定,,cooccur,D030,1735,耦合动量 $p_u$→不确定性 $\Delta u\cdot\Delta\varepsilon$→跃迁耦级谱 $2\ln n$ 与资格条件→丛作用量,False,False,,False
-C065,C046,未定,,cooccur,D030,1752,结构群叠加态 = 单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级,False,False,,False
-C001,C046,未定,,cooccur,D030,1752,单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级,False,False,,False
-C001,C065,未定,,cooccur,D030,1752,单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级 $1/4+\gamma_n^2$），H,False,False,,False
-C001,C049,未定,,cooccur,D030,1752,单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级 $1/4+\gamma_n^2$），H,False,False,,False
-C001,C067,未定,,cooccur,D030,1752,单形内部时间和空间组织基态紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级 $1/4+\gamma_n^2$），H,False,False,,False
+C065,C046,未定,,cooccur,D030,1752,结构群叠加态 = 单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级,False,False,,False
+C001,C046,未定,,cooccur,D030,1752,单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级,False,False,,False
+C001,C065,未定,,cooccur,D030,1752,单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级 $1/4+\gamma_n^2$）,False,False,,False
+C001,C049,未定,,cooccur,D030,1752,单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级 $1/4+\gamma_n^2$）,False,False,,False
+C001,C067,未定,,cooccur,D030,1752,单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级 $1/4+\gamma_n^2$）,False,False,,False
 C015,C046,未定,,cooccur,D030,1752,重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级,False,False,,False
 C015,C049,未定,,cooccur,D030,1752,重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级 $1/4+\gamma_n^2$），Hilbert–Pólya 算符 $\hat{H}_{\tex,False,False,,False
 C015,C067,未定,,cooccur,D030,1752,重组实现后子结构的再现**：紧化算符 $\hat{\mathcal{S}}$ 的本征态 = 结构群基矢 $\lvert U(1)//\mathbb{Z}_n\rangle$，本征值 = 相变有效谱 $\lambda_n(T)$（零温无亏角极限退化为黎曼零点虚部 $\gamma_n$，同步成本，非耦级 $1/4+\gamma_n^2$），Hilbert–Pólya 算符 $\hat{H}_{\tex,False,False,,False
