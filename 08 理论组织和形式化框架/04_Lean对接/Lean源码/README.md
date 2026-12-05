@@ -21,7 +21,7 @@
 
 | 文件 | 内容 | 定理 |
 |:---|:---|:---|
-| `CQMFormal/FGfromSR.lean` | FG 关系的候选分叉与一阶响应筛选（对应 `02 量子引力/CQM_引力_SR机制与FG链路.md` §2.3） | `vA_one`、`vB_pos`、`vB_fails_endpoint`、`vC_one`、`vA_slope_lt`、`vC_slope_bound`、`C2_filter`、`selection_chain` |
+| `CQMFormal/FGfromSR.lean` | FG 关系的候选分叉与一阶响应筛选（对应 `02 量子引力/CQM_引力_SR机制与FG链路.md` §1.4） | `vA_one`、`vB_pos`、`vB_fails_endpoint`、`vC_one`、`vA_slope_lt`、`vC_slope_bound`、`C2_filter`、`selection_chain` |
 | `CQMFormal.lean` | 根模块，导入上述文件 | — |
 
 **编译方式**（本目录 `lake-manifest.json` 未含依赖，`lake build` 需先 `lake update` 联网解析 mathlib；离线用单文件校验）：

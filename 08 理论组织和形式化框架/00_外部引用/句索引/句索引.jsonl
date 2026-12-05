@@ -1675,7 +1675,7 @@
 {"doc_id": "D058", "sid": 61, "start": 3047, "end": 3248, "kind": "table", "text": "| ③ | 正四单纯形、$\\mathrm{SU}(5)$、前重子、固有时—再生产周期（因果序的循环）、内部时间—空间组织 | 公设 01、公设 02；$A_4=\\mathrm{Cartan}(\\mathrm{SU}(5))$ | `00 第一性研究/01_第一性公设.md`、`02_A4 声子谱.md`；集成理论 §7.1–§7.3、§10.1–§10.2 | 公设 + 构造 | C、N1、N2 |"}
 {"doc_id": "D058", "sid": 62, "start": 3249, "end": 3399, "kind": "table", "text": "| ④ | 惯性—质量（量纲论—群论—自守形式） | 量纲发生学 $K_T\\to K_L\\to K_M$；质量为自守关联的涌现结果 | 量纲与群论 §一、§六、§七；质量自守来源 §0–§2、§7；规范重组 §8.5 | 框架 + 构造 | $K_T$ 数值未知、$K_L$ 待定；质量涌现未闭合 |"}
 {"doc_id": "D058", "sid": 63, "start": 3400, "end": 3524, "kind": "table", "text": "| ⑤ | 量子引力：主动引力质量、固有时流速机制、离散 Regge 曲率 | 公设 03；FG 因果条件 | 量子引力讨论 §三、§六；集成理论 §9.4；`02_A4 声子谱.md` §二 | 公设 + 框架 + 构造 | N3、N4、G8 |"}
-{"doc_id": "D058", "sid": 64, "start": 3525, "end": 3643, "kind": "table", "text": "| ⑥ | 时空、光速、SR | 公设 04；同步相变 | `04_同步相变与光速（待严谨）.md`；声子理论 §6–§7；SR 机制 §1 | 待严谨 | 同步→素数定理；$\\rho_s$、$\\chi$ 未写；单形洛伦兹协变未构造 |"}
+{"doc_id": "D058", "sid": 64, "start": 3525, "end": 3643, "kind": "table", "text": "| ⑥ | 时空、光速、SR | 公设 04；同步相变 | `04_同步相变与光速（待严谨）.md`；声子理论 §6–§7；SR 机制 §2 | 待严谨 | 同步→素数定理；$\\rho_s$、$\\chi$ 未写；单形洛伦兹协变未构造 |"}
 {"doc_id": "D058", "sid": 65, "start": 3644, "end": 3779, "kind": "table", "text": "| ⑦ | GR：静态亏角集体平均极限与 $G_N$ | 公设 03 的集体平均极限 | `03_亏角涨落与G_N反解.md`；`04_同步相变与光速（待严谨）.md` §5.1；集成理论 §9.3 | 推出（关系式） | $G_N$ 绝对值未定（权宜期锚 $G$） |"}
 {"doc_id": "D058", "sid": 66, "start": 3780, "end": 3933, "kind": "table", "text": "| ⑧ | $\\mathrm{U}(1)$、电荷、耦合常数—固有时流速不对易、尺度分层、暴涨① | 规范重组输出 $\\mathrm{U}(1)$；海森堡代数的一维性限定 | 集成理论 §7.4、§13.1–§13.2；量纲与群论 §一 | 框架 + 构造 | $\\alpha$ 数值未收敛；暴涨①未闭合 |"}
 {"doc_id": "D058", "sid": 67, "start": 3934, "end": 4051, "kind": "table", "text": "| ⑨ | $\\mathrm{SU}(2)$、弱荷、暴涨② | 边-面谱 $V_4$；Casimir 阶梯 | 集成理论 §7.2、§13.1、§13.7；规范重组 §7.4、§8.3 | 框架 | 弱耦合数来源未定；暴涨②未闭合 |"}
@@ -1920,12 +1920,12 @@
 {"doc_id": "D058", "sid": 306, "start": 14948, "end": 14979, "kind": "list", "text": "$c_g=c_\\gamma=1$ 是\"同一相位模\"的结构恒等。"}
 {"doc_id": "D058", "sid": 307, "start": 14980, "end": 14987, "kind": "list", "text": "- **SR。"}
 {"doc_id": "D058", "sid": 308, "start": 14987, "end": 15036, "kind": "list", "text": "** SR 是平坦分支的等距群（彭加莱群），不是\"GR 在 $G_N\\to0$ 时的退化\"一句话；"}
-{"doc_id": "D058", "sid": 309, "start": 15036, "end": 15118, "kind": "list", "text": "SR 的全部内容是\"存在一个度规，其等距群为彭加莱群\"，$v_\\tau=\\sqrt{1-\\beta^2}$ 是它在惯性系之间的取值（SR 机制 §1.1–§1.2；"}
+{"doc_id": "D058", "sid": 309, "start": 15036, "end": 15118, "kind": "list", "text": "SR 的全部内容是\"存在一个度规，其等距群为彭加莱群\"，$v_\\tau=\\sqrt{1-\\beta^2}$ 是它在惯性系之间的取值（SR 机制 §2.1–§2.2；"}
 {"doc_id": "D058", "sid": 310, "start": 15118, "end": 15132, "kind": "list", "text": "固有时流速判据 §6.4）。"}
 {"doc_id": "D058", "sid": 311, "start": 15133, "end": 15149, "kind": "list", "text": "- **涌现路径：时钟先于度规。"}
 {"doc_id": "D058", "sid": 312, "start": 15149, "end": 15207, "kind": "list", "text": "** $v_{\\tau,i}=\\omega_i/\\omega_{\\rm ref}$ 只用局部刚度与质量，不涉及度规；"}
 {"doc_id": "D058", "sid": 313, "start": 15207, "end": 15232, "kind": "list", "text": "$\\sqrt{-g_{00}}$ 由定义转为定理。"}
-{"doc_id": "D058", "sid": 314, "start": 15232, "end": 15298, "kind": "list", "text": "声子谱在长波端线性 $\\omega=c_sk+O(k^3)$，等价于低能有效作用量的洛伦兹不变性（SR 机制 §1.3、§1.5）。"}
+{"doc_id": "D058", "sid": 314, "start": 15232, "end": 15298, "kind": "list", "text": "声子谱在长波端线性 $\\omega=c_sk+O(k^3)$，等价于低能有效作用量的洛伦兹不变性（SR 机制 §1.1、§2.4）。"}
 {"doc_id": "D058", "sid": 315, "start": 15299, "end": 15321, "kind": "list", "text": "- **\"还原到单形洛伦兹协变\"的库内判定。"}
 {"doc_id": "D058", "sid": 316, "start": 15321, "end": 15379, "kind": "list", "text": "** \"离散洛伦兹群\"三种读法中：有限群不含 boost（boost 是双曲元，除 $\\eta=0$ 外皆无限阶）；"}
 {"doc_id": "D058", "sid": 317, "start": 15379, "end": 15427, "kind": "list", "text": "洛伦兹格 $\\Gamma\\subset SO(1,3)$ 把转动一并离散化，需另加紫外压制机制；"}
@@ -1934,7 +1934,7 @@
 {"doc_id": "D058", "sid": 320, "start": 15476, "end": 15505, "kind": "list", "text": "因此**单形上的洛伦兹协变目前没有构造**，该子项为待推。"}
 {"doc_id": "D058", "sid": 321, "start": 15507, "end": 15525, "kind": "heading", "text": "### 8.2 第一性依据与内部出处"}
 {"doc_id": "D058", "sid": 322, "start": 15527, "end": 15590, "kind": "prose", "text": "`00 第一性研究/01_第一性公设.md` 公设 04；`00 第一性研究/04_同步相变与光速（待严谨）.md`（全文）；"}
-{"doc_id": "D058", "sid": 323, "start": 15590, "end": 15676, "kind": "prose", "text": "`01 核心理论/CQM_核心_声子理论.md` §5、§6、§7.1；`02 量子引力/CQM_引力_SR机制与FG链路.md` §1.1–§1.5、§3.1–§3.3；"}
+{"doc_id": "D058", "sid": 323, "start": 15590, "end": 15676, "kind": "prose", "text": "`01 核心理论/CQM_核心_声子理论.md` §5、§6、§7.1；`02 量子引力/CQM_引力_SR机制与FG链路.md` §2.1–§2.4、§3.1–§3.3；"}
 {"doc_id": "D058", "sid": 324, "start": 15676, "end": 15717, "kind": "prose", "text": "`04 前沿研究/CQM_前沿研究_固有时流速判据与引力发生学.md` §6.4。"}
 {"doc_id": "D058", "sid": 325, "start": 15719, "end": 15732, "kind": "heading", "text": "### 8.3 严格性状态"}
 {"doc_id": "D058", "sid": 326, "start": 15734, "end": 15792, "kind": "prose", "text": "整阶位于**待严谨层**（`04_同步相变与光速（待严谨）.md` 全文，除标\"标准\"者外均为构造、强论证或待证）。"}
@@ -2175,7 +2175,7 @@
 {"doc_id": "D058", "sid": 561, "start": 26605, "end": 26621, "kind": "table", "text": "|:---|:---|:---|"}
 {"doc_id": "D058", "sid": 562, "start": 26622, "end": 26690, "kind": "table", "text": "| 同步 → 素数的定理（锁定阈值、Arnold 舌宽度） | ⑥ | `00 第一性研究/01_第一性公设.md` §八第 7 条 |"}
 {"doc_id": "D058", "sid": 563, "start": 26691, "end": 26765, "kind": "table", "text": "| $\\rho_s$、$\\chi$ 的显式表达式；$c$ 的量纲锚 | ⑥ | `00 第一性研究/04_同步相变与光速（待严谨）.md` §八 |"}
-{"doc_id": "D058", "sid": 564, "start": 26766, "end": 26827, "kind": "table", "text": "| 单形上的洛伦兹协变（还原到单形） | ⑥ | `02 量子引力/CQM_引力_SR机制与FG链路.md` §1.4 |"}
+{"doc_id": "D058", "sid": 564, "start": 26766, "end": 26827, "kind": "table", "text": "| 单形上的洛伦兹协变（还原到单形） | ⑥ | `02 量子引力/CQM_引力_SR机制与FG链路.md` §2.3 |"}
 {"doc_id": "D058", "sid": 565, "start": 26828, "end": 26907, "kind": "table", "text": "| $\\delta\\hat G^{(p)}$ 的矩阵元；行列式影子的定量 | ⑥、⑦ | `00 第一性研究/04_同步相变与光速（待严谨）.md` §八 |"}
 {"doc_id": "D058", "sid": 566, "start": 26908, "end": 26967, "kind": "table", "text": "| 零温多体集体平均下的 $G$ 读法 | ⑦ | `00 第一性研究/03_亏角涨落与G_N反解.md` §十一 |"}
 {"doc_id": "D058", "sid": 567, "start": 26968, "end": 26992, "kind": "table", "text": "| 暴涨①②③ | ⑧、⑨、⑩ | 库内无链 |"}
@@ -17842,7 +17842,7 @@
 {"doc_id": "D042", "sid": 14, "start": 806, "end": 811, "kind": "prose", "text": "当前模块："}
 {"doc_id": "D042", "sid": 15, "start": 813, "end": 829, "kind": "table", "text": "| 文件 | 内容 | 定理 |"}
 {"doc_id": "D042", "sid": 16, "start": 830, "end": 846, "kind": "table", "text": "|:---|:---|:---|"}
-{"doc_id": "D042", "sid": 17, "start": 847, "end": 1045, "kind": "table", "text": "| `CQMFormal/FGfromSR.lean` | FG 关系的候选分叉与一阶响应筛选（对应 `02 量子引力/CQM_引力_SR机制与FG链路.md` §2.3） | `vA_one`、`vB_pos`、`vB_fails_endpoint`、`vC_one`、`vA_slope_lt`、`vC_slope_bound`、`C2_filter`、`selection_chain` |"}
+{"doc_id": "D042", "sid": 17, "start": 847, "end": 1045, "kind": "table", "text": "| `CQMFormal/FGfromSR.lean` | FG 关系的候选分叉与一阶响应筛选（对应 `02 量子引力/CQM_引力_SR机制与FG链路.md` §1.4） | `vA_one`、`vB_pos`、`vB_fails_endpoint`、`vC_one`、`vA_slope_lt`、`vC_slope_bound`、`C2_filter`、`selection_chain` |"}
 {"doc_id": "D042", "sid": 18, "start": 1046, "end": 1083, "kind": "table", "text": "| `CQMFormal.lean` | 根模块，导入上述文件 | — |"}
 {"doc_id": "D042", "sid": 19, "start": 1085, "end": 1167, "kind": "prose", "text": "**编译方式**（本目录 `lake-manifest.json` 未含依赖，`lake build` 需先 `lake update` 联网解析 mathlib；"}
 {"doc_id": "D042", "sid": 20, "start": 1167, "end": 1177, "kind": "prose", "text": "离线用单文件校验）："}
@@ -17872,7 +17872,7 @@
 {"doc_id": "D043", "sid": 14, "start": 806, "end": 811, "kind": "prose", "text": "当前模块："}
 {"doc_id": "D043", "sid": 15, "start": 813, "end": 829, "kind": "table", "text": "| 文件 | 内容 | 定理 |"}
 {"doc_id": "D043", "sid": 16, "start": 830, "end": 846, "kind": "table", "text": "|:---|:---|:---|"}
-{"doc_id": "D043", "sid": 17, "start": 847, "end": 1045, "kind": "table", "text": "| `CQMFormal/FGfromSR.lean` | FG 关系的候选分叉与一阶响应筛选（对应 `02 量子引力/CQM_引力_SR机制与FG链路.md` §2.3） | `vA_one`、`vB_pos`、`vB_fails_endpoint`、`vC_one`、`vA_slope_lt`、`vC_slope_bound`、`C2_filter`、`selection_chain` |"}
+{"doc_id": "D043", "sid": 17, "start": 847, "end": 1045, "kind": "table", "text": "| `CQMFormal/FGfromSR.lean` | FG 关系的候选分叉与一阶响应筛选（对应 `02 量子引力/CQM_引力_SR机制与FG链路.md` §1.4） | `vA_one`、`vB_pos`、`vB_fails_endpoint`、`vC_one`、`vA_slope_lt`、`vC_slope_bound`、`C2_filter`、`selection_chain` |"}
 {"doc_id": "D043", "sid": 18, "start": 1046, "end": 1083, "kind": "table", "text": "| `CQMFormal.lean` | 根模块，导入上述文件 | — |"}
 {"doc_id": "D043", "sid": 19, "start": 1085, "end": 1167, "kind": "prose", "text": "**编译方式**（本目录 `lake-manifest.json` 未含依赖，`lake build` 需先 `lake update` 联网解析 mathlib；"}
 {"doc_id": "D043", "sid": 20, "start": 1167, "end": 1177, "kind": "prose", "text": "离线用单文件校验）："}
