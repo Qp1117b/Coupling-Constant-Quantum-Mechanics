@@ -18,7 +18,7 @@
   "nodes": [
     {
       "id": "C001",
-      "label": "前时空",
+      "label": "单形内部时间和空间组织",
       "type": "本体论",
       "definition": "物质存在之前的因果结构基底",
       "source_doc": "D006",
@@ -191,7 +191,7 @@
       "id": "C017",
       "label": "GR",
       "type": "引力层级",
-      "definition": "广度前提 平庸因果网络=时空 基态",
+      "definition": "广度前提 FG经连续极限与平均后的平庸因果网络=时空",
       "source_doc": "D006",
       "source_loc": "§二",
       "synonyms": [],
@@ -202,7 +202,7 @@
       "id": "C018",
       "label": "FG",
       "type": "引力层级",
-      "definition": "深度前提 GR基态的非平庸激发",
+      "definition": "深度前提 深度方向的因果条件 发生学上先于GR 非平庸因果网络",
       "source_doc": "D006",
       "source_loc": "§二",
       "synonyms": [
@@ -1347,7 +1347,7 @@
       "id": "A001",
       "source": "C001",
       "target": "C017",
-      "source_label": "前时空",
+      "source_label": "单形内部时间和空间组织",
       "target_label": "GR",
       "type": "演化",
       "source_doc": "D006",
@@ -1355,13 +1355,13 @@
     },
     {
       "id": "A002",
-      "source": "C017",
-      "target": "C018",
-      "source_label": "GR基态",
-      "target_label": "FG",
+      "source": "C018",
+      "target": "C017",
+      "source_label": "FG",
+      "target_label": "GR",
       "type": "演化",
       "source_doc": "D006",
-      "source_concept": "C017→C018"
+      "source_concept": "C018→C017"
     },
     {
       "id": "A003",

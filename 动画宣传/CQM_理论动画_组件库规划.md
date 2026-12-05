@@ -98,7 +98,7 @@ claimIds: [C05]
 | `NodeGraph` | 节点—连线网络、生长、同步态 | `nodes`、`edges`、`growth`、`lockState`、`highlight` | SVG／R3F／Blender | P0 |
 | `PhaseRing` | 相位环、锁定、脉冲 | `phase`、`locked`、`frequency`、`pulse` | SVG／R3F／Blender | P0 |
 | `Simplex4D` | 4-单纯形晶格、变形、角亏 | `vertices`、`edges`、`faces`、`delta`、`deform` | Blender（主）／R3F（预演） | P0 |
-| `LayerStack` | 前时空／FG／GR 层级片 | `layers`、`active`、`opacity`、`transition` | SVG／R3F／Blender | P0 |
+| `LayerStack` | 单形内部时间和空间组织／FG／GR 层级片 | `layers`、`active`、`opacity`、`transition` | SVG／R3F／Blender | P0 |
 | `StatusBadge` | 状态徽章与图例 | `status`、`label`、`position` | SVG／HTML | P0 |
 | `FormulaCard` | LaTeX 公式浮层 | `latex`、`reveal`、`position` | SVG／Manim／HTML | P0 |
 | `CameraRig` | 连续变焦、推拉、转场 | `keyframes`、`easing`、`target` | R3F／Blender | P0 |
@@ -217,7 +217,7 @@ P1／P2 在分镜锁定后再做，避免过度工程。原 v0.2 第六幕依赖
 | 参考 | 可借鉴 | 边界 |
 |:---|:---|:---|
 | Quanta Magazine 解释片 | 一个隐喻讲一个机制；2D／3D 混合；克制配色 | 不把理论压成新闻式快剪 |
-| AEI／Einstein-Online 自旋网络动画 | 面片颜色表示面积／自旋；“空间只在被激发处出现”；穿行镜头 | 不把自旋网络等同于 CQM 前时空 |
+| AEI／Einstein-Online 自旋网络动画 | 面片颜色表示面积／自旋；“空间只在被激发处出现”；穿行镜头 | 不把自旋网络等同于 CQM 单形内部时间和空间组织 |
 | Regge calculus 可视化 | 4-单纯形 5 顶点、10 边、10 三角形、5 四面体；分片平坦 | 不把 Regge 骨架说成已严格由 LQG 导出 |
 | Kuramoto 同步可视化 | 相位色轮、序参量 $r$、锁定瞬间 | 不把 CQM 同步简化成 Kuramoto 方程 |
 | Manim／3Blue1Brown | 公式逐行出现、几何直觉 | 公式只进深度层 |

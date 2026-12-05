@@ -60,7 +60,7 @@ java -jar target/cqm-station-1.0.0.jar --server.port=8080
 - 检索为内存线性打分（389 条文档规模），未接专用检索引擎；规模增长后再评估。
 - SPARQL 为内存模型，重启后回到文件状态；不做持久化写。
 - 站点的"服务已连接"徽标为**软探测**：服务缺席时静默降级，不报错。
-- VitePress 站的**交互增强已移植完成**（2026-10-13）：术语/缺口悬浮卡（233 张，含语义近邻）、四层深度滑杆、
+- VitePress 站的**交互增强已移植完成**（2026-10-13）：术语/缺口悬浮卡（232 张，含语义近邻）、四层深度滑杆、
   结构化高级检索、服务探测徽标。由 `public/cqm-enhance-vp.js`（VitePress 适配版）与
   `.vitepress/theme/index.js`（`enhanceApp` 内 `router.onAfterRouteChanged` 重跑增强并重排公式）提供。
   - 与 Material 版的差异：正文容器 `.vp-doc`（原 `article.md-content__inner`）、导航挂 `.VPNavBar`、

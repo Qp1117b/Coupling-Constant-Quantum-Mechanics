@@ -26,7 +26,7 @@ digraph CQM {
   // ================= 引力层级 =================
   subgraph cluster_grav {
     label="引力层级"; color="#c8bcd8";
-    "前时空"; "GR"; "FG"; "禁闭边界"; "A4" [label="4-单纯形 A₄"];
+    "单形内部时间和空间组织"; "GR"; "FG"; "禁闭边界"; "A4" [label="4-单纯形 A₄"];
     "角亏" [label="Regge 角亏 δ_v"]; "vtau" [label="固有时流速 v_τ"];
     "前核子自组织" [shape=ellipse, fillcolor="#f7f7f7"];
   }
@@ -79,7 +79,7 @@ digraph CQM {
   "SU5" -> "A4" [label="→映射"];
   "A4" -> "spec941" [label="→映射"];
   "spec941" -> "SU5" [label="→映射"];
-  "前时空" -> "GR" [label="→演化"];
+  "单形内部时间和空间组织" -> "GR" [label="→演化"];
   "GR" -> "FG" [label="→演化"];
   "FG" -> "超导" [label="→演化"];
   "角亏" -> "vtau" [label="→映射"];

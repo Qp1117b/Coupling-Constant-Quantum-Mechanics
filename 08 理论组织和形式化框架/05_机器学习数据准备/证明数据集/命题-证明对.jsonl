@@ -1,10 +1,10 @@
 {"prop_id": "P001", "statement": "量子化耦合常数本身 时空与标准模型在禁闭边界涌现（十三部分总纲）", "type": "定理", "status": "已陈述", "source_doc": "D005", "depends_on": ["D001", "D007"], "lean_witness": null}
-{"prop_id": "P002", "statement": "引力=物质自组织的因果条件 分化为GR（广度）与FG（深度） 前时空前置", "type": "命题", "status": "已陈述", "source_doc": "D006", "depends_on": ["D005", "D030", "D042", "D028"], "lean_witness": null}
+{"prop_id": "P002", "statement": "引力=物质自组织的因果条件 分化为GR（广度）与FG（深度） 单形内部时间和空间组织前置", "type": "命题", "status": "已陈述", "source_doc": "D006", "depends_on": ["D005", "D030", "D042", "D028"], "lean_witness": null}
 {"prop_id": "P003", "statement": "物质先在 物理实在经自组织同步展开 引力是因果同步的必要前提", "type": "命题", "status": "已陈述", "source_doc": "D007", "depends_on": ["D005", "D006", "D030", "D012"], "lean_witness": null}
 {"prop_id": "P004", "statement": "质数是源 $GL(5)$ 是谐振腔 GRH是实谱条件 同步算符是换能器", "type": "命题", "status": "已陈述", "source_doc": "D008", "depends_on": ["D007", "D005"], "lean_witness": null}
 {"prop_id": "P005", "statement": "量纲发生学 每压掉一个量纲冒出特征常数 K下标转换常数族", "type": "命题", "status": "已陈述", "source_doc": "D009", "depends_on": ["D010", "D007", "D014"], "lean_witness": null}
 {"prop_id": "P006", "statement": "群是物质自组织的组织约束体现 约束性=不变性", "type": "命题", "status": "已陈述", "source_doc": "D010", "depends_on": ["D009", "D028", "D005"], "lean_witness": null}
-{"prop_id": "P007", "statement": "声子是贯穿前时空/GR/FG三层的核心量子媒介（曲率量子）", "type": "命题", "status": "已陈述", "source_doc": "D011", "depends_on": ["D007", "D012", "D028", "D006"], "lean_witness": null}
+{"prop_id": "P007", "statement": "声子是贯穿单形内部时间和空间组织/GR/FG三层的核心量子媒介（曲率量子）", "type": "命题", "status": "已陈述", "source_doc": "D011", "depends_on": ["D007", "D012", "D028", "D006"], "lean_witness": null}
 {"prop_id": "P008", "statement": "CFT描述临界自组织态扩大的机制 同时是同步的过程机制", "type": "命题", "status": "已陈述", "source_doc": "D012", "depends_on": ["D007", "D008", "D028"], "lean_witness": null}
 {"prop_id": "P009", "statement": "不另立量子引力层 FG就是FG 体系采用假设二（禁闭内部=QCD）", "type": "假设", "status": "已陈述", "source_doc": "D013", "depends_on": ["D028", "D007", "D008"], "lean_witness": null}
 {"prop_id": "P010", "statement": "$G_N=\\hbar c/(m_p^2)\\cdot I\\cdot\\lambda_c\\cdot☯^2\\cdot\\mathfrak c_1\\cdot\\exp(-2/☯)\\cdot(1+\\kappa☯)$ 偏差约-3ppm", "type": "构造", "status": "构造后验数字校验待独立复现", "source_doc": "D014", "depends_on": ["D008", "D050", "D019"], "lean_witness": null}
@@ -21,7 +21,7 @@
 {"prop_id": "P021", "statement": "置乱时间普适下界 GRH=实谱条件 置乱与退相干同一原理两面向", "type": "命题", "status": "已陈述", "source_doc": "D025", "depends_on": ["D010", "D005", "D008", "D007"], "lean_witness": null}
 {"prop_id": "P022", "statement": "扬弃Hilbert-Pólya 保留内核超越为物理过程铸造算符", "type": "命题", "status": "已陈述", "source_doc": "D026", "depends_on": ["D007", "D017", "D005"], "lean_witness": null}
 {"prop_id": "P023", "statement": "三重危机同一辩证病根 CQM为合题（新层级涌现论）", "type": "命题", "status": "已陈述", "source_doc": "D027", "depends_on": ["D015"], "lean_witness": null}
-{"prop_id": "P024", "statement": "FG=GR基态非平庸激发 底空间主丛上的联络 完整同步谱 $\\iff$ RH $\\wedge$ GRH", "type": "定理", "status": "已陈述", "source_doc": "D028", "depends_on": ["D008", "D005", "D030", "D007"], "lean_witness": null}
+{"prop_id": "P024", "statement": "FG=深度方向的因果条件（非平庸因果网络），发生学上先于GR；底空间主丛上的联络；完整同步谱 $\\iff$ RH $\\wedge$ GRH", "type": "定理", "status": "已陈述", "source_doc": "D028", "depends_on": ["D008", "D005", "D030", "D007"], "lean_witness": null}
 {"prop_id": "P025", "statement": "纤维丛数学 $\\leftrightarrow$ CFT结构严格定量映射 同一数学两种诠释", "type": "定理", "status": "已陈述", "source_doc": "D029", "depends_on": ["D028", "D011", "D012", "D007"], "lean_witness": null}
 {"prop_id": "P026", "statement": "超导=两阶段事件（局域配对$T^*$+全局相位刚度$T_c=\\min\\{T^*,T_{\\rm BKT},T_\\theta\\}$） 赝能隙=锚点预形成", "type": "命题", "status": "已陈述", "source_doc": "D030", "depends_on": ["D006", "D007", "D011", "D005", "D028"], "lean_witness": null}
 {"prop_id": "P027", "statement": "元素周期表可导出 $T_c$ 自由能框架 缺口G9-G22权威表", "type": "命题", "status": "已陈述", "source_doc": "D030", "depends_on": ["D030", "D032", "D008", "D007"], "lean_witness": null}
