@@ -276,7 +276,7 @@ $$C_B(\tau)=\Bigl(\sum_ic_i\Bigr)^2\langle X(\tau)X(0)\rangle .$$
 
 ### 6.2 同步事件性与截面分辨率
 
-框架：“紧化方程是条件本征值问题，不是动力学方程。同步是退相干事件……不是时间演化过程”（`01 核心理论/CQM_核心_引力存在论前提.md` §3.7）；“时间不是先验参数，是组织过程的持续节拍”（`01 核心理论/CQM_核心_因果网络同步理论.md` §2.3）。
+框架：“紧化方程是条件本征值问题，不是动力学方程。同步是退相干事件……不是时间演化过程”（`01 核心理论/CQM_核心_引力存在论前提.md` §2.7）；“时间不是先验参数，是组织过程的持续节拍”（`01 核心理论/CQM_核心_因果网络同步理论.md` §2.3）。
 
 构造假设：由此，$\mathcal S_\ell$ 的 $\ell$ 不是外加的截断，而是**层级分辨率**：在无优先共时切片的框架里，“取一个截面”本身就是层级操作，其分辨率与因果截断不等式
 
@@ -310,7 +310,7 @@ $$\Bigl[\hat u_G,\ \sum_i v_\tau^{(i)}\Bigr]=\mathrm i\,☯,\qquad \Delta u_G\cd
 2. **定义域**：每节点耦合空间仍为一维阿贝尔，非阿贝尔扇区一律经 Casimir 阶梯；
 3. **逐点严格下界为 $☯/(2N)$**，按 $1/N$ 减弱；总和形式的 $☯/2$ 与 §3.1 的 $1/\sqrt N$ 松界额外依赖附加假设（算术和共轭、节点对角、独立等涨落）。
 
-构造假设：经亏角—固有时流速接口 $v_\tau=\sqrt{1-\varepsilon/(2\pi)}$（$\beta$ 为 FG 几何耦合参数，$\varepsilon$ 为局域亏角；`01 核心理论/CQM_核心_引力存在论前提.md` §3.4），逐点不等式落成
+构造假设：经亏角—固有时流速接口 $v_\tau=\sqrt{1-\varepsilon/(2\pi)}$（$\beta$ 为 FG 几何耦合参数，$\varepsilon$ 为局域亏角；`01 核心理论/CQM_核心_引力存在论前提.md` §2.4），逐点不等式落成
 
 $$\Delta u_G\cdot\Delta\sqrt{1-\varepsilon/(2\pi)^{(j)}}\ \ge\ \frac{☯}{2N},$$
 
@@ -356,7 +356,7 @@ $$K(t)=\bigl\langle \mathrm e^{-\mathrm i\omega(v)t}\bigr\rangle_{P(\varepsilon)
 
 $$\frac{\mathrm d\tau}{\mathrm dt}=\sqrt{1-\varepsilon/(2\pi)},$$
 
-其中 $\beta$ 为 FG 几何耦合参数（不同于网络刚度 $\beta_{\text{sync}}$），$\varepsilon$ 为局域亏角；$\varepsilon>0$ 使固有时流速减慢（`01 核心理论/CQM_核心_引力存在论前提.md` §3.4；形式化见 `CouplingSpace.properTimeFlow`）。
+其中 $\beta$ 为 FG 几何耦合参数（不同于网络刚度 $\beta_{\text{sync}}$），$\varepsilon$ 为局域亏角；$\varepsilon>0$ 使固有时流速减慢（`01 核心理论/CQM_核心_引力存在论前提.md` §2.4；形式化见 `CouplingSpace.properTimeFlow`）。
 
 构造假设：**局部命题 N1**：记忆核的空间不均匀性可写为局域弛豫时标
 

@@ -18,16 +18,16 @@ C023,C064,未定,→,pattern,D005,27,曲率涨落→固有时流速→海森堡�
 C027,C063,未定|映射,→,pattern,D005,27,固有时流速→海森堡不确定性→跃迁耦级谱,False,False,,False
 C027,C064,未定,→,pattern,D005,27,固有时流速→海森堡不确定性→跃迁耦级谱 $2\ln n$→资格条件,False,False,,False
 C063,C064,未定,→,pattern,D005,27,跃迁耦级谱 $2\ln n$→资格条件,True,True,重组实现,False
-C017,C018,映射|未定,给出,pattern,D005,533,GR 由它的连续极限与涨落平均给出，故 FG,False,True,,False
-C023,C003,未定|等价,→,pattern,D005,553,曲率）→ 固有时流速减慢（$d\tau/dt < 1$）→ 再生产,False,False,,False
-C027,C003,未定|等价,→,pattern,D005,553,固有时流速减慢（$d\tau/dt < 1$）→ 再生产,False,False,,False
+C017,C018,映射|未定,给出,pattern,D005,517,GR 由它的连续极限与涨落平均给出，故 FG,False,True,,False
+C023,C003,未定|等价,→,pattern,D005,537,曲率）→ 固有时流速减慢（$d\tau/dt < 1$）→ 再生产,False,False,,False
+C027,C003,未定|等价,→,pattern,D005,537,固有时流速减慢（$d\tau/dt < 1$）→ 再生产,False,False,,False
 C072,C051,未定,→,pattern,D005,671,赝能隙=锚点预形成；记忆核四阶段；层级：必要条件 L1–L3 → 相变 → 锚（空间侧体现）→ 共享 $K$→RH,False,False,,False
 C062,C063,映射,给出,pattern,D005,678,海森堡代数锁定精细结构常数的量子涨落，涨落给出跃迁耦级谱,False,False,,False
 C015,C008,映射|未定,给出,pattern,D005,975,重组实现给出标准模型因子（结构群叠加退相干,False,True,,False
 C001,C007,映射|未定,对应,pattern,D006,23,单形内部时间和空间组织对应**物质自组织,False,False,,False
 C045,C001,映射|未定,给出,pattern,D006,26,黎曼零点谱是 GL(5) 固定层级经紧化投影 $\hat{\mathcal{S}}_0$ 给出的谱（单形内部时间和空间组织,False,False,,False
-C027,C026,等价,就是,pattern,D006,125,固有时流速的曲率记录就是亏角 $\varepsilon$ 本身，**不是顶点角亏,False,True,,False
-C023,C026,等价|未定,就是,pattern,D006,125,曲率记录就是亏角 $\varepsilon$ 本身，**不是顶点角亏,False,False,,False
+C027,C026,等价,就是,pattern,D006,87,固有时流速的曲率记录就是亏角 $\varepsilon$ 本身，**不是顶点角亏,False,True,,False
+C023,C026,等价|未定,就是,pattern,D006,87,曲率记录就是亏角 $\varepsilon$ 本身，**不是顶点角亏,False,False,,False
 C045,C075,未定,→,pattern,D007,221,黎曼零点（Hadamard 乘积）、OPE 同步⊗耦合→群本征态、共形自举,False,False,,False
 C001,C008,未定|映射,→,pattern,D007,271,单形内部时间和空间组织 → FG（层级展开）→ GR（连续极限与退相干,False,False,,False
 C018,C008,未定,→,pattern,D007,271,FG（层级展开）→ GR（连续极限与退相干,False,False,,False
@@ -224,8 +224,8 @@ C081,C053,未定,,cooccur,D005,439,$G_N$：$m_p$ 是量纲锚点而非“引力�
 C007,C018,未定,,cooccur,D005,492,物质自组织）} \xrightarrow{\text{深度方向自组织}} \text{FG,False,False,,False
 C007,C017,未定,,cooccur,D005,492,物质自组织）} \xrightarrow{\text{深度方向自组织}} \text{FG（非平庸因果网络 = 纤维丛）} \xrightarrow{\text{连续极限 ＋ 涨落平均}} \text{GR,False,False,,False
 C001,C040,未定,,cooccur,D005,503,单形内部时间和空间组织的未分化层锁定是 SU(5)（来自 GL(5) 自守形式,False,False,,False
-C026,C027,未定,,cooccur,D005,551,角亏（顶点面角和之亏与固有时流速,True,True,映射,False
-C008,C018,未定,,cooccur,D005,565,退相干事件**（紧化条件与 FG,False,False,,False
+C026,C027,未定,,cooccur,D005,535,角亏（顶点面角和之亏与固有时流速,True,True,映射,False
+C008,C018,未定,,cooccur,D005,549,退相干事件**（紧化条件与 FG,False,False,,False
 C018,C007,未定,,cooccur,D005,576,FG 底空间。**底空间是物质自组织,False,False,,False
 C008,C007,未定,,cooccur,D005,577,退相干后的涌现 | **先在的 U(1)×SU(2)×SU(3) × 物质自组织,False,False,,False
 C022,C017,未定,,cooccur,D005,579,联络 $\mathcal{A}_{\text{FG}}$；联络按规范场规则生成伴丛曲率 | **外部：源作为内容作用于先验背景（表现）。** GR,False,False,,False
@@ -272,15 +272,15 @@ C015,C065,未定,,cooccur,D005,1004,重组实现}} U(1)\times SU(2)\times SU(3)\
 C081,C029,未定,,cooccur,D006,5,$G_N$ 谱公式）与 `08 理论组织和形式化框架/04_Lean对接/Lean源码/Superconductivity`：`SPAF`（中子缺陷矩阵,False,False,,False
 C001,C006,未定,,cooccur,D006,18,单形内部时间和空间组织层的物理实在不在普朗克尺度的“时空泡沫”中，也不在质子／中子的禁闭内部,False,False,,False
 C045,C007,未定,,cooccur,D006,25,黎曼零点 } \gamma_n \quad \Longleftrightarrow \quad \text{物质自组织,False,False,,False
-C021,C018,未定,,cooccur,D006,136,伴丛曲率 $F = d\mathcal{A}+\mathcal{A}\wedge\mathcal{A}$ 参与伴丛运动方程 $D*F=*J_\Phi$——与第一通道共用联络 $\mathcal{A}_{\text{FG,False,False,,False
-C081,C017,未定,,cooccur,D006,138,$G_N$ 项）仍按 GR,False,False,,False
-C071,C001,未定,,cooccur,D006,141,声子的三层结构（单形内部时间和空间组织,False,False,,False
-C071,C017,未定,,cooccur,D006,141,声子的三层结构（单形内部时间和空间组织/GR,False,False,,False
-C001,C071,未定,,cooccur,D006,141,单形内部时间和空间组织/GR/FG）、与同步和时空的关系、时空同步前沿速度等详见 `01 核心理论/CQM_核心_声子,False,False,,False
-C017,C071,未定,,cooccur,D006,141,GR/FG）、与同步和时空的关系、时空同步前沿速度等详见 `01 核心理论/CQM_核心_声子,False,False,,False
-C017,C022,未定,,cooccur,D006,183,GR | 平庸因果网络（时空，FG 的连续极限与平均） | 伪黎曼流形（平滑化的物质分布抽象） | 三丛 U(1)×SU(2)×SU(3) 平滑展开（切空间为其线性化/同质化表现） | Levi-Civita 联络,False,False,,False
-C017,C023,未定,,cooccur,D006,183,GR | 平庸因果网络（时空，FG 的连续极限与平均） | 伪黎曼流形（平滑化的物质分布抽象） | 三丛 U(1)×SU(2)×SU(3) 平滑展开（切空间为其线性化/同质化表现） | Levi-Civita 联络 | 黎曼曲率,False,False,,False
-C017,C021,未定,,cooccur,D006,184,GR） | 物质晶胞分布 → Regge 晶胞分布 | 先在三丛 × 自组织展开（$A_4$ 根空间等；$u=\ln r$ 为展开方向的坐标实现） | $\mathcal{A}_{\text{FG}}$（由 Regge 亏角分步生成） | Regge 亏角 $\varepsilon$ ＋ 伴丛,False,False,,False
+C021,C018,未定,,cooccur,D006,98,伴丛曲率 $F = d\mathcal{A}+\mathcal{A}\wedge\mathcal{A}$ 参与伴丛运动方程 $D*F=*J_\Phi$——与第一通道共用联络 $\mathcal{A}_{\text{FG,False,False,,False
+C081,C017,未定,,cooccur,D006,100,$G_N$ 项）仍按 GR,False,False,,False
+C071,C001,未定,,cooccur,D006,103,声子的三层结构（单形内部时间和空间组织,False,False,,False
+C071,C017,未定,,cooccur,D006,103,声子的三层结构（单形内部时间和空间组织/GR,False,False,,False
+C001,C071,未定,,cooccur,D006,103,单形内部时间和空间组织/GR/FG）、与同步和时空的关系、时空同步前沿速度等详见 `01 核心理论/CQM_核心_声子,False,False,,False
+C017,C071,未定,,cooccur,D006,103,GR/FG）、与同步和时空的关系、时空同步前沿速度等详见 `01 核心理论/CQM_核心_声子,False,False,,False
+C017,C021,未定,,cooccur,D006,183,GR） | 物质晶胞分布 → Regge 晶胞分布 | 先在三丛 × 自组织展开（$A_4$ 根空间等；$u=\ln r$ 为展开方向的坐标实现） | $\mathcal{A}_{\text{FG}}$（由 Regge 亏角分步生成） | Regge 亏角 $\varepsilon$ ＋ 伴丛,False,False,,False
+C017,C023,未定,,cooccur,D006,183,GR） | 物质晶胞分布 → Regge 晶胞分布 | 先在三丛 × 自组织展开（$A_4$ 根空间等；$u=\ln r$ 为展开方向的坐标实现） | $\mathcal{A}_{\text{FG}}$（由 Regge 亏角分步生成） | Regge 亏角 $\varepsilon$ ＋ 伴丛曲率,False,False,,False
+C017,C022,未定,,cooccur,D006,184,GR | 平庸因果网络（时空，FG 的连续极限与平均） | 伪黎曼流形（平滑化的物质分布抽象） | 三丛 U(1)×SU(2)×SU(3) 平滑展开（切空间为其线性化/同质化表现） | Levi-Civita 联络,False,False,,False
 C023,C045,未定,,cooccur,D006,195,曲率结构** | 谱经 GL(5) 紧化投影与黎曼零点,False,False,,False
 C045,C023,未定,,cooccur,D006,195,黎曼零点 $\gamma_n$ 有关（单形内部时间和空间组织层）。决定物质能否以有限本体形式自组织出来。 | **Regge 曲率,False,False,,False
 C045,C021,未定,,cooccur,D006,195,黎曼零点 $\gamma_n$ 有关（单形内部时间和空间组织层）。决定物质能否以有限本体形式自组织出来。 | **Regge 曲率**：亏角 $\varepsilon$（底空间几何缺陷）；**伴丛,False,False,,False
@@ -570,7 +570,7 @@ C008,C027,未定,,cooccur,D058,60,"退相干给交换几何与形式逻辑；因
 C008,C009,未定,,cooccur,D058,60,"退相干给交换几何与形式逻辑；因果序 $(X,\prec)$ 是物质的属性而非本体 | 固有时流速判据 §6.2–§6.3；量子引力讨论 §三；集成理论 §1.4（公理 I）；因果网络同步理论",False,False,,False
 C027,C009,未定,,cooccur,D058,60,固有时流速判据 §6.2–§6.3；量子引力讨论 §三；集成理论 §1.4（公理 I）；因果网络同步理论,False,False,,False
 C003,C071,未定,,cooccur,D058,61,再生产周期（因果序的循环）、内部时间—空间组织 | 公设 01、公设 02；$A_4=\mathrm{Cartan}(\mathrm{SU}(5))$ | `00 第一性研究/01_第一性公设.md`、`02_A4 声子,False,False,,False
-C023,C071,未定,,cooccur,D058,63,曲率 | 公设 03；FG 因果条件 | 量子引力讨论 §三、§六；集成理论 §9.4；`02_A4 声子,False,False,,False
+C023,C071,未定,,cooccur,D058,63,曲率 | 公设 03；FG 因果条件 | 量子引力讨论 §三、§六；集成理论 §9.3；`02_A4 声子,False,False,,False
 C027,C062,未定,,cooccur,D058,66,固有时流速不对易、尺度分层、暴涨① | 规范重组输出 $\mathrm{U}(1)$；海森堡代数,False,False,,False
 C008,C006,未定,,cooccur,D058,114,退相干把禁闭内部,False,False,,False
 C004,C003,未定,,cooccur,D058,117,因果集由物质在再生产,False,False,,False

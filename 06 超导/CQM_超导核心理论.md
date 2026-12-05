@@ -535,7 +535,7 @@ $$\boxed{\text{FG}\neq\text{GR}}$$
 
 - GR 是时空曲率，受 $G_N$ 限制；$G_N$ 理论值与偏差属构造后验数字校验，待独立复现（`03 引力与退相干/CQM_引力_GN可能公式.md`）。
 - FG 是一个联络生成两种曲率——底空间 Regge 亏角 $\varepsilon$ 与伴丛曲率 $F=d\mathcal A+\mathcal A\wedge\mathcal A$——不受 $G_N$ 限制，量级 $O(1)$。
-- FG 不走 Regge→GR 连续极限→Poisson 方程路径，直接由底空间 Regge 亏角给出（`01 核心理论/CQM_核心_引力存在论前提.md` §3）。
+- FG 不走 Regge→GR 连续极限→Poisson 方程路径，直接由底空间 Regge 亏角给出（`01 核心理论/CQM_核心_引力存在论前提.md` §2）。
 
 ### 1.2 相变量子
 
@@ -692,7 +692,7 @@ $$\mathcal C_{\rm proton}=A_4\xrightarrow{\text{链B}}\mathcal C_{\rm element}\x
 
 ### 4.2 亏角不受牛顿常数限制
 
-Regge 亏角由晶格几何直接给出，不受牛顿常数 $G_N$ 限制。FG 不走 Regge→GR 连续极限→Poisson 方程路径，而直接由 Regge 亏角给出（`01 核心理论/CQM_核心_引力存在论前提.md` §3）。
+Regge 亏角由晶格几何直接给出，不受牛顿常数 $G_N$ 限制。FG 不走 Regge→GR 连续极限→Poisson 方程路径，而直接由 Regge 亏角给出（`01 核心理论/CQM_核心_引力存在论前提.md` §2）。
 
 > **与两阶段的关系**：亏角的**静态部分** $\varepsilon^{(0)}$ 进入固有时流速（式 DM.27）与资格条件（式 DM.32）；亏角的**涨落部分** $\Delta\varepsilon$ 进入差异方差（式 DM.5）。静态部分决定“在不在定义域内”（$\varepsilon/(2\pi)<1$），涨落部分决定“配对模式有多强”。
 
