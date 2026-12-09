@@ -130,29 +130,47 @@ def _changelog_sections(text):
 
 
 def _restore_missing_versions(path, old):
-    """把旧文件里、模板中缺失的版本段落补回文件顶部。
+    """把旧文件里、模板中缺失的版本段落补回，并按版本号倒序排列。
 
     变更日志的条目是人写的、模板是脚本内嵌的；若模板漏写某版本，
-    全量覆盖会静默丢掉该条目。此处取并集，保证历史条目不丢。
+    全量覆盖会静默丢掉该条目。此处取并集（模板内容优先），并按版本号
+    重排——固定插入位置会把更早的历史段落插到模板次新条目之前，把该
+    条目挤到末尾，破坏版本号倒序。
     """
     import re
     with open(path, encoding="utf-8") as fh:
         cur = fh.read()
     cur_secs = _changelog_sections(cur)
     old_secs = _changelog_sections(old)
-    missing = [v for k, v in old_secs.items() if k not in cur_secs]
-    if not missing:
+    if not old_secs:
         return
+
+    def vkey(title):
+        mm = re.match(r"^## v([0-9]+(?:[.][0-9]+)*)", title)
+        return mm.group(1) if mm else None
+
+    def skey(v):
+        return tuple(int(x) for x in v.split("."))
+
+    merged = {}
+    for title, body in old_secs.items():
+        k = vkey(title)
+        if k:
+            merged[k] = body
+    for title, body in cur_secs.items():
+        k = vkey(title)
+        if k:
+            merged[k] = body
     m = re.search(r"(?m)^## v", cur)
-    at = m.start() if m else len(cur)
-    # 缺失段落插在模板首条之后：模板首条是本次新增的最新版本条目，
-    # 旧文件中的历史版本应排在其后，保持版本号倒序。
-    first_end = len(cur)
-    if m:
-        nxt = re.search(r"(?m)^## v", cur[m.end():])
-        first_end = m.end() + (nxt.start() if nxt else len(cur) - m.end())
+    head = cur[:m.start()] if m else cur
+    parts = []
+    for k in sorted(merged, key=skey, reverse=True):
+        b = merged[k]
+        if not b.endswith(chr(10)):
+            b = b + chr(10)
+        parts.append(b)
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(cur[:first_end] + "".join(missing) + cur[first_end:])
+        fh.write(head + "".join(parts))
 
 
 def write_changelog():
@@ -165,6 +183,16 @@ def write_changelog():
         f.write("""# 元数据 · 变更日志
 
 > 记录 `08 理论组织和形式化框架/` 的建设事件。仅记结构性变更，不记临时工具与中间产物。
+
+## v1.9.290 — 库内经验证据接线：结构量不决定 $T_c$（`审-3`／`临-17`／`审-14` 补量级下界）
+
+- **修订来源**：用户口径，下一步重心取「先做证据接线」——把实测到的库内经验约束接进推导链既有缺口，不新增缺口、不升级状态。
+- **新增可复跑产物**：`10 探索/cqm_evidence_replication.py`（纯标准库，退出码 0）。以 3DSC（Nature Sci Data 2023, doi:10.1038/s41597-023-02721-y）的 `3DSC_MP.csv` 复算旧框架承接的结构—质量指纹量 `F_struct`（记号见 `06 超导/cqm_analysis/first_principles_tc.py` 与同目录 `data_raw/README.md`）与实验 $T_c$ 的关系。
+- **实测结果**：可算样本 3995 条，取 $T_c\\ge0.5$ K 后 3791 条；全样本 $\\mathrm{Spearman}(\\sqrt{F_{\\rm struct}},T_c)=+0.455$，剔除两端各 1% 后 $+0.472$（相关稳健，非长尾假象）。**类内判别**：Cuprate 类内结构量比 $2.98$ 而 $T_c$ 比 $88.6$（差 $30\\times$，秩相关 $+0.371$）；Ferrite $5.01$ 对 $89.1$（$18\\times$，$+0.065$）；Oxide $4.97$ 对 $63.0$（$13\\times$，$-0.022$）；Heavy_fermion $10.12$ 对 $32.9$（$3\\times$，$-0.307$）；Chevrel $3.91$ 对 $21.6$（$6\\times$，$-0.211$）；缺口倍数中位 $9\\times$；类内结构量动态范围 $3$–$10$ 倍可观，故类内秩相关近零或反号不是「动态范围不足」的平凡结果。**同结构判别**（按 Materials Project 结构 ID 分组，同结构不同化学掺杂）：含 $\\ge3$ 条超导记录的组 265 个，组内 $T_c$ 比值中位 $1.88\\times$、$\\ge2\\times$ 占 $47.2\%$、$\\ge3\\times$ 占 $31.7\%$、最大 $30.13\\times$；其中组内结构量变化 $\\le5\%$ 的组 198 个（占 $74.7\%$），其组内 $T_c$ 比值中位 $1.78\\times$、最大 $30.13\\times$，组内 $T_c$ 比值与组内结构量比值秩相关 $+0.028$（结构量在组内无边际解释力）；最大组 mp-1077929 记 126 条、$T_c$ $1.5$–$45.2$ K、组内结构量仅变 $3.4\%$。
+- **接线（`10 探索/超导相关/CQM_探索_推导链.md`，第 162 轮 R-171）**：`审-3`（环 9／环 10）得量级下界——结构固定则 $Q$ 与 $m_{\\rm eff}$ 固定，故同一结构内 $30\\times$ 的 $T_c$ 离散只能由剩余的 O(1) 角向因子与材料常数承担，「材料归一外生」由定性变为有量级要求；`临-17`（环 22／环 24）得展宽要求——同结构内 $T_c$ 离散不由结构量解释，故全对常数族 $c_{ij}$ 的分布展宽与平台读数分散须真实存在且足够大；`审-14`（目标补充）得「$T_c$ 非 $\\omega_D$ 单值函数」这一约束，$\\Gamma(E;\\chi)$ 的第一性来源不能只由声子能标承担。按规范同步三处：该环缺口行、§15 状态总表对应行、§16 优先级表对应行，另加 §11 链内不严谨登记表 `审-3` 行。
+- **与 W-3 的关系**：06 口径已把材料与界面卷 §11.14 闭式的定量参数整体列为待推 W-3、不构成当前定量 $T_c$；本轮结论不与 06 冲突，而是给 W-3 的待推补一条独立于该闭式的经验约束——待推不能只靠补环节，还须解释材料输入的离散量级。
+- **未动**：06 原文、01 原文、公设 01–04 与发生学；缺口编号与状态（`审-3`／`临-17`／`审-14` 状态栏原样，唯一编号仍 37、闭合数仍 0）；既有数值与零点；Lean 源码与声明；`归档/`（含归档 CNT）。按 `10 探索/AGENTS.md` §5 第 2 条，涉及 06 的承接口径先记「待与 06 对账」，未直接改 06。
+- **核查**：全链重跑 `fix_csv` → `build_base` → `build_evidence` → `build_claims` → `build_ontology` → `build_kg` → `build_ml` → `build_extract` → `build_bridge` → `build_site` → `build_search` → `build_reader_site` → `build_vitepress_site` → `build_meta`（14 步全部退出码 0）；`check_consistency` 41/41、`check_provenance` 10/10（证据覆盖 212/215）、`consistency_probe` 0 问题。
 
 ## v1.9.289 — 差异动力学补第五步：相变（四步链 → 五步链）
 

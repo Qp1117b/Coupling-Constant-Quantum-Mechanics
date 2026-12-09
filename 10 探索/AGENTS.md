@@ -65,6 +65,7 @@
 ```bash
 python "10 探索/cqm_chain_derivation_checks.py"
 python "10 探索/cqm_tc_two_branch.py"
+python "10 探索/cqm_evidence_replication.py"
 ```
 
 4. 在回复末尾列出：动了哪一环、碰了哪条缺口、状态是否变动（必须写"未变动"或说明依据）。
