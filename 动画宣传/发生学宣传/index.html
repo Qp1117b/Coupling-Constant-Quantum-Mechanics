@@ -1,0 +1,1877 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CQM · 发生学 · 十四阶</title>
+<style>
+  :root{
+    --bg:#070A12;
+    --ink:#E9EEF8;
+    --gold:#F5C542;
+    --cyan:#35E0FF;
+    --amber:#FFB020;
+    --violet:#8A7CFF;
+    --dim:#8894AB;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#03050A;color:var(--ink);overflow:hidden;height:100%}
+  body{font-family:"Microsoft YaHei UI","微软雅黑",sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#0A1020 0%,#03050A 70%)}
+  canvas{width:min(100vw,177.777vh);height:min(56.25vw,100vh);display:block;cursor:pointer;background:var(--bg)}
+  #hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none;transition:opacity .35s ease;z-index:5}
+  #hud.idle{opacity:0}
+  #hud .bar{display:flex;align-items:center;gap:6px;margin-bottom:14px;padding:6px 8px;border:1px solid rgba(233,238,248,.12);border-radius:999px;background:rgba(7,10,18,.72);backdrop-filter:blur(10px);pointer-events:auto;opacity:.72}
+  #hud .bar:hover{opacity:1}
+  #hud button{appearance:none;border:0;background:transparent;color:#CFD8E8;font:12px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.04em;padding:8px 10px;border-radius:999px;cursor:pointer}
+  #hud button:hover{background:rgba(233,238,248,.08);color:#fff}
+  #hud button.on{color:var(--gold)}
+  #hud .sep{width:1px;height:16px;background:rgba(233,238,248,.12);margin:0 4px}
+  #hud .hint{font:11px/1 "Cascadia Mono",Consolas,monospace;color:#6E7A92;padding:0 6px;letter-spacing:.03em}
+  body.clean #hud{display:none}
+  body.clean canvas{cursor:none}
+  #err{position:fixed;left:20px;top:20px;color:#FFB020;font:12px/1.5 Consolas,monospace;white-space:pre-wrap;z-index:9;display:none;max-width:80vw}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="film"></canvas></div>
+<div id="hud"><div class="bar">
+  <button id="btnPlay" title="播放 / 暂停">暂停</button>
+  <button id="btnBack" title="退 5 秒">−5s</button>
+  <button id="btnFwd" title="进 5 秒">+5s</button>
+  <div class="sep"></div>
+  <button id="btnSound" title="声音开关">声音 关</button>
+  <button id="btnExport" title="从 0 秒实时录制 WebM">导出 WebM</button>
+  <button id="btnFull" title="全屏">全屏</button>
+  <div class="sep"></div>
+  <span class="hint">空格 播放 · ← → 跳转 · M 静音</span>
+</div></div>
+<div id="err"></div>
+<script>
+(() => {
+"use strict";
+
+/* ============================================================
+   CQM · 发生学 · 十四阶
+   单文件、固定时间轴、Canvas 2D。
+   内容依据：00 第一性研究/00_发生学（公设的前提）.md
+   ============================================================ */
+
+const W = 1920, H = 1080;
+const canvas = document.getElementById('film');
+const ctx = canvas.getContext('2d', { alpha:false });
+canvas.width = W; canvas.height = H;
+
+const C = {
+  bg:'#070A12',
+  ink:'#E9EEF8',
+  dim:'#8894AB',
+  faint:'#48536A',
+  line:'#232C40',
+  gold:'#F5C542',
+  cyan:'#35E0FF',
+  magenta:'#FF4FD8',
+  violet:'#8A7CFF',
+  amber:'#FFB020',
+  white:'#F2F5FA',
+  purple:'#B98CFF'
+};
+
+const F = {
+  serif:'"华文宋体","宋体","SimSun",serif',
+  sans:'"微软雅黑 Light","Microsoft YaHei UI","微软雅黑",sans-serif',
+  sansB:'"微软雅黑","Microsoft YaHei UI",sans-serif',
+  mono:'"Cascadia Mono","Consolas",monospace',
+  math:'"Cambria Math","Cambria",serif'
+};
+
+/* ---------- 小工具 ---------- */
+const clamp = (v,a=0,b=1) => v<a?a:(v>b?b:v);
+const lerp = (a,b,t) => a + (b-a)*t;
+const smooth = t => { t=clamp(t); return t*t*(3-2*t); };
+const easeOut = t => 1-Math.pow(1-clamp(t),3);
+const easeInOut = t => { t=clamp(t); return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; };
+const hash = n => { const x=Math.sin(n*127.1+311.7)*43758.5453123; return x-Math.floor(x); };
+const TAU = Math.PI*2;
+
+function rgba(hex,a){
+  const h=hex.replace('#','');
+  const n=parseInt(h.length===3 ? h.split('').map(c=>c+c).join('') : h,16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+}
+
+function setFont(size, family, weight='400'){
+  ctx.font = `${weight} ${size}px ${family}`;
+}
+
+function measure(s, size, family, weight='400'){
+  setFont(size,family,weight);
+  return ctx.measureText(s).width;
+}
+
+function txt(s,x,y,o={}){
+  const {
+    size=24, font=F.sans, weight='400', color=C.ink, align='left',
+    alpha=1, tracking=0, shadow=0, baseline='alphabetic'
+  } = o;
+  if(alpha<=0.001) return;
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.textAlign = align;
+  ctx.textBaseline = baseline;
+  ctx.fillStyle = color;
+  setFont(size,font,weight);
+  if('letterSpacing' in ctx) ctx.letterSpacing = tracking+'px';
+  if(shadow>0){ ctx.shadowColor = color; ctx.shadowBlur = shadow; }
+  ctx.fillText(s,x,y);
+  ctx.restore();
+}
+
+function fitSize(s,maxW,base,family,weight='400',min=24){
+  let sz=base;
+  while(sz>min && measure(s,sz,family,weight)>maxW) sz-=2;
+  return sz;
+}
+
+function para(s,x,y,maxW,o={}){
+  const size=o.size||22, lh=o.lh||34;
+  const chars=[...String(s)];
+  const lines=[]; let line='';
+  for(const ch of chars){
+    if(ch==='\n'){ lines.push(line); line=''; continue; }
+    const test=line+ch;
+    if(measure(test,size,o.font||F.sans,o.weight||'400')>maxW && line.length){
+      lines.push(line); line=ch;
+    } else line=test;
+  }
+  if(line) lines.push(line);
+  lines.forEach((ln,i)=>txt(ln,x,y+i*lh,o));
+  return lines.length*lh;
+}
+
+/* ---------- 画布背景 ---------- */
+const dust = Array.from({length:96},(_,i)=>({
+  x:hash(i*3.1)*W,
+  y:hash(i*7.7)*H,
+  r:.6+hash(i*5.3)*1.6,
+  ph:hash(i*11.1)*TAU,
+  sp:.08+hash(i*13.7)*.22
+}));
+
+const noiseTile = (()=>{
+  const c=document.createElement('canvas'); c.width=256; c.height=256;
+  const g=c.getContext('2d'); const img=g.createImageData(256,256);
+  for(let i=0;i<img.data.length;i+=4){
+    const v=Math.random()*255;
+    img.data[i]=v; img.data[i+1]=v; img.data[i+2]=v;
+    img.data[i+3]=Math.random()*26;
+  }
+  g.putImageData(img,0,0); return c;
+})();
+let grainPattern=null;
+
+function drawBackground(t){
+  ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
+
+  let g=ctx.createRadialGradient(W*.78,H*.14,0,W*.78,H*.14,W*.62);
+  g.addColorStop(0,rgba('#173A56',.44)); g.addColorStop(.55,rgba('#0C1728',.16)); g.addColorStop(1,rgba('#070A12',0));
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+  g=ctx.createRadialGradient(W*.16,H*.86,0,W*.16,H*.86,W*.52);
+  g.addColorStop(0,rgba('#2B1B3E',.34)); g.addColorStop(1,rgba('#070A12',0));
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+  g=ctx.createLinearGradient(0,H*.3,0,H*.85);
+  g.addColorStop(0,rgba('#000000',0)); g.addColorStop(.6,rgba('#000000',.16)); g.addColorStop(1,rgba('#000000',.42));
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+  ctx.save();
+  for(const d of dust){
+    const x=d.x+Math.sin(t*d.sp+d.ph)*16;
+    const y=d.y+Math.cos(t*d.sp*.8+d.ph)*10;
+    const a=.06+.16*(.5+.5*Math.sin(t*.7+d.ph));
+    ctx.fillStyle=rgba(C.cyan,a*.6);
+    ctx.beginPath(); ctx.arc(x,y,d.r,0,TAU); ctx.fill();
+  }
+  ctx.restore();
+
+  // 极细的横向扫描线
+  ctx.save();
+  ctx.globalAlpha=.05;
+  ctx.strokeStyle='#000';
+  for(let y=0;y<H;y+=3){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  ctx.restore();
+
+  if(!grainPattern) grainPattern=ctx.createPattern(noiseTile,'repeat');
+  if(grainPattern){
+    ctx.save();
+    ctx.globalAlpha=.055;
+    if(grainPattern.setTransform){
+      grainPattern.setTransform(new DOMMatrix().translate((t*31)%256,(t*47)%256));
+    }
+    ctx.fillStyle=grainPattern; ctx.fillRect(0,0,W,H);
+    ctx.restore();
+  }
+
+  g=ctx.createRadialGradient(W*.5,H*.46,H*.28,W*.5,H*.5,W*.78);
+  g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.75,'rgba(0,0,0,.24)'); g.addColorStop(1,'rgba(0,0,0,.58)');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+}
+
+/* 舞台号与制图线：把空白变成版面，而不是装饰 */
+function drawStageWatermark(idx){
+  if(idx<=0 || idx>=15) return;
+  txt(String(idx).padStart(2,'0'),1832,1010,{size:330,font:F.serif,color:rgba(C.ink,.020),align:'right'});
+  txt('S T A G E',1832,690,{size:10.5,font:F.mono,color:rgba(C.ink,.055),align:'right',tracking:5});
+}
+
+function drawTechnicalRules(idx){
+  if(idx<=0) return;
+  ctx.save();
+  ctx.strokeStyle='rgba(233,238,248,.045)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(820,132); ctx.lineTo(820,952); ctx.stroke();
+  for(let y=152;y<952;y+=40){
+    const long=(y%200===152);
+    ctx.beginPath(); ctx.moveTo(820,y); ctx.lineTo(820+(long?10:5),y); ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(233,238,248,.035)';
+  ctx.beginPath(); ctx.moveTo(1838,170); ctx.lineTo(1838,930); ctx.stroke();
+  for(let y=190;y<930;y+=32){
+    ctx.beginPath(); ctx.moveTo(1838,y); ctx.lineTo(1838-6,y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---------- 状态徽章 ---------- */
+function badgeWidth(item){
+  setFont(16,F.mono,'400');
+  return 28 + ctx.measureText(item.t).width + 14;
+}
+
+function drawBadgeIcon(kind,x,y,color){
+  ctx.save();
+  ctx.strokeStyle=color; ctx.lineWidth=1.8; ctx.fillStyle='transparent';
+  ctx.beginPath();
+  if(kind==='frame'){ ctx.arc(x,y,9,0,TAU); ctx.stroke(); }
+  else if(kind==='derive'){ ctx.moveTo(x,y-9); ctx.lineTo(x+9,y+7); ctx.lineTo(x-9,y+7); ctx.closePath(); ctx.stroke(); }
+  else if(kind==='gap'){
+    ctx.arc(x,y,9,-Math.PI*.75,Math.PI*.68); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x,y,9,Math.PI*.78,Math.PI*.9); ctx.stroke();
+  }
+  else if(kind==='external'){ ctx.rect(x-8,y-8,16,16); ctx.stroke(); }
+  else if(kind==='phil'){ ctx.setLineDash([3,3]); ctx.arc(x,y,9,0,TAU); ctx.stroke(); }
+  ctx.restore();
+}
+
+const STATUS_COLOR={frame:C.gold,derive:C.cyan,gap:C.amber,external:C.white,phil:C.purple};
+
+function drawBadges(list,right=W-132,y=996){
+  if(!list||!list.length) return;
+  let x=right;
+  for(let i=list.length-1;i>=0;i--){
+    const it=list[i]; const w=badgeWidth(it);
+    x-=w;
+    const col=STATUS_COLOR[it.k]||C.dim;
+    ctx.save();
+    ctx.fillStyle='rgba(7,10,18,.35)';
+    ctx.strokeStyle='rgba(233,238,248,.07)'; ctx.lineWidth=1;
+    if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x,y-16,w,26,5); ctx.fill(); ctx.stroke(); }
+    drawBadgeIcon(it.k,x+14,y-3,col);
+    txt(it.t,x+28,y,{size:15.5,font:F.mono,color:col,alpha:.95});
+    ctx.restore();
+    x-=16;
+  }
+}
+
+/* ---------- 左侧文字 ---------- */
+function drawLeft(s,p){
+  const a=smooth(clamp(p*2.6));
+  if(a<=.001) return;
+  if(s.kicker) txt(s.kicker,140,106,{size:14.5,font:F.mono,color:C.dim,alpha:a,tracking:2.4});
+  const ts=fitSize(s.title,650,s.titleSize||54,F.sans,'300');
+  txt(s.title,140,176,{size:ts,font:F.sans,weight:'300',color:C.ink,alpha:a,tracking:1});
+  ctx.save();
+  ctx.globalAlpha*=a;
+  ctx.fillStyle=rgba(C.gold,.92);
+  ctx.fillRect(140,208,54*easeOut(clamp(p*4)),2);
+  ctx.restore();
+
+  let y=264;
+  if(s.lead){
+    y+=para(s.lead,140,y,640,{size:28,lh:41,font:F.sans,weight:'300',color:C.ink,alpha:a})+22;
+  }
+  if(s.body){
+    y+=para(s.body,140,y,640,{size:20,lh:32,font:F.sans,color:C.dim,alpha:a})+16;
+  }
+  if(s.eq){
+    const eqY=Math.max(y, 520);
+    s.eq.forEach((line,i)=>{
+      txt(line,140,eqY+i*48,{size:s.eqSize||36,font:F.math,color:s.eqColor||C.gold,alpha:a,tracking:.2});
+    });
+    y=eqY+s.eq.length*48+10;
+  }
+  if(s.note){
+    para(s.note,140,Math.max(y, 872),646,{size:s.noteSize||15.5,lh:23,font:F.sans,color:s.noteColor||C.amber,alpha:a});
+  }
+  if(s.source) txt(s.source,140,1002,{size:12.5,font:F.mono,color:C.faint,alpha:a*.95});
+  drawBadges(s.status);
+}
+
+/* ---------- 顶部 / 底部 UI ---------- */
+const ACTS = ['','I · 前提','I · 前提','II · 几何','II · 几何','II · 几何','III · 涌现','III · 涌现','III · 涌现','III · 涌现','IV · 规范','IV · 规范','IV · 规范','V · 物质','V · 物质','尾声'];
+
+function drawTop(sc,idx,t){
+  const a=clamp((t-1.2)/1.2);
+  if(a<=0) return;
+  ctx.save(); ctx.globalAlpha=a;
+  // brand mark
+  const bx=140,by=56;
+  ctx.strokeStyle=rgba(C.gold,.8); ctx.lineWidth=1;
+  const pts=[]; for(let i=0;i<5;i++){ const th=-Math.PI/2+i*TAU/5; pts.push([bx+Math.cos(th)*9,by+Math.sin(th)*9]); }
+  for(let i=0;i<5;i++){ ctx.beginPath(); ctx.moveTo(pts[i][0],pts[i][1]); ctx.lineTo(pts[(i+1)%5][0],pts[(i+1)%5][1]); ctx.stroke(); }
+  txt('CQM',bx+18,by+4,{size:12.5,font:F.mono,color:C.dim,tracking:2.6});
+  txt('发生学 · 十四阶',bx+62,by+4,{size:12.5,font:F.mono,color:C.faint,tracking:1.4});
+
+  txt(ACTS[idx]||'',W-140,60,{size:12.5,font:F.mono,color:C.dim,align:'right',tracking:2.2});
+  if(idx>0 && idx<15) txt(String(idx).padStart(2,'0')+' / 14',W-140,84,{size:11.5,font:F.mono,color:C.faint,align:'right',tracking:1.4});
+  ctx.restore();
+}
+
+function drawProgress(t,idx){
+  const a=clamp((t-1)/1.5); if(a<=0) return;
+  const x0=140,x1=W-140,y=1040;
+  ctx.save(); ctx.globalAlpha=a;
+  ctx.strokeStyle='rgba(233,238,248,.12)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+
+  const fill=(x1-x0)*clamp(t/TOTAL);
+  ctx.strokeStyle=rgba(C.gold,.7); ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x0+fill,y); ctx.stroke();
+
+  for(let i=0;i<SCENES.length;i++){
+    const x=x0+(x1-x0)*(SCENES[i].start/TOTAL);
+    const cur=i===idx;
+    ctx.fillStyle=cur?C.gold:'rgba(233,238,248,.22)';
+    ctx.fillRect(x-1,y-(cur?4:2),cur?2:1,cur?8:4);
+  }
+  ctx.restore();
+
+  txt(String(Math.min(idx,14)).padStart(2,'0')+' / 14',140,1064,{size:11.5,font:F.mono,color:C.faint,alpha:a,tracking:1.2});
+  txt(fmt(t)+'  /  '+fmt(TOTAL),W-140,1064,{size:11.5,font:F.mono,color:C.faint,align:'right',alpha:a,tracking:1.2});
+}
+
+function fmt(t){
+  t=Math.max(0,t);
+  const m=Math.floor(t/60), s=Math.floor(t%60);
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+/* ---------- 几何：正四单纯形 ---------- */
+const V4 = [
+  [ 1, 1, 1, 1],
+  [ 1,-1,-1,-1],
+  [-1, 1,-1,-1],
+  [-1,-1, 1,-1],
+  [-1,-1,-1, 1]
+];
+const EDGES=[];
+for(let i=0;i<5;i++) for(let j=i+1;j<5;j++) EDGES.push([i,j]);
+const FACES=[];
+for(let i=0;i<5;i++) for(let j=i+1;j<5;j++) for(let k=j+1;k<5;k++) FACES.push([i,j,k]);
+
+function rot2(x,y,a){ const c=Math.cos(a),s=Math.sin(a); return [x*c-y*s, x*s+y*c]; }
+
+function rot4(p,a,b,c){
+  let [x,y,z,w]=p;
+  [x,y]=rot2(x,y,a);
+  [z,w]=rot2(z,w,b);
+  [x,z]=rot2(x,z,c);
+  [y,w]=rot2(y,w,c*.63);
+  return [x,y,z,w];
+}
+
+function project4(p,ang,yaw,pitch,cx,cy,scale){
+  const q=rot4(p,ang,ang*.71,ang*.37);
+  const dist=3.45;
+  const k=dist/Math.max(.6,dist-q[3]*.55);
+  let X=q[0]*k, Y=q[1]*k, Z=q[2]*k;
+  [X,Z]=rot2(X,Z,yaw);
+  [Y,Z]=rot2(Y,Z,pitch);
+  const f=7.2;
+  const s=f/Math.max(1.5,f-Z*.72);
+  return {x:cx+X*scale*s, y:cy+Y*scale*s, z:Z};
+}
+
+function simplexPoints(ang,yaw,pitch,cx,cy,scale,defect=0){
+  const verts=V4.map(v=>v.slice());
+  if(defect>0){
+    // 中子：末端缺陷形变——顶点 4 向外拉开，边 0–4 失去端点
+    const c=[0,0,0,0];
+    for(const v of verts) for(let i=0;i<4;i++) c[i]+=v[i]/5;
+    for(let i=0;i<4;i++) verts[4][i]=lerp(verts[4][i],c[i]+(verts[4][i]-c[i])*1.58,defect);
+    for(let i=0;i<4;i++) verts[4][i]+= (i===0? .16 : 0)*defect;
+  }
+  return verts.map(v=>project4(v,ang,yaw,pitch,cx,cy,scale));
+}
+
+function drawSimplex(cx,cy,scale,ang,opt={}){
+  const {
+    yaw=ang*.5, pitch=-.22, alpha=1, edgeA=.85, faceA=.07,
+    edgeColor=C.cyan, faceColor=C.cyan, defect=0, openFace=-1,
+    highlight=[], pointA=.9
+  }=opt;
+  const P=simplexPoints(ang,yaw,pitch,cx,cy,scale,defect);
+
+  ctx.save(); ctx.globalAlpha*=alpha;
+
+  const fs=FACES.map((f,i)=>({f,i,z:(P[f[0]].z+P[f[1]].z+P[f[2]].z)/3}))
+    .sort((a,b)=>a.z-b.z);
+  for(const {f,i} of fs){
+    if(i===openFace) continue;
+    const z=(P[f[0]].z+P[f[1]].z+P[f[2]].z)/3;
+    const shade=.5+.5*clamp((z+1.2)/2.4);
+    ctx.beginPath();
+    ctx.moveTo(P[f[0]].x,P[f[0]].y);
+    ctx.lineTo(P[f[1]].x,P[f[1]].y);
+    ctx.lineTo(P[f[2]].x,P[f[2]].y);
+    ctx.closePath();
+    ctx.fillStyle=rgba(faceColor,faceA*(.35+.65*shade));
+    ctx.fill();
+  }
+
+  EDGES.forEach((e,i)=>{
+    const a=P[e[0]], b=P[e[1]];
+    const hi=highlight.includes(i);
+    const z=(a.z+b.z)/2;
+    const depth=.5+.5*clamp((z+1.1)/2.2);
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+    ctx.strokeStyle=hi?rgba(C.gold,.95):rgba(edgeColor,edgeA*(.36+.64*depth));
+    ctx.lineWidth=hi?2.6:1.25;
+    if(hi){ ctx.shadowColor=C.gold; ctx.shadowBlur=12; }
+    ctx.stroke(); ctx.shadowBlur=0;
+  });
+
+  P.forEach((v,i)=>{
+    const gold=i===0;
+    ctx.beginPath(); ctx.arc(v.x,v.y,gold?3.4:2.4,0,TAU);
+    ctx.fillStyle=gold?rgba(C.gold,pointA):rgba(C.ink,pointA*.7);
+    ctx.fill();
+  });
+
+  ctx.restore();
+  return P;
+}
+
+/* 谱线 */
+function drawSpectrum(x,y,w,values,mults,rev=1,opt={}){
+  const colors=opt.colors||[C.gold,C.cyan,C.violet];
+  const labels=opt.labels||['9','4','1'];
+  const pad=34;
+  values.forEach((v,i)=>{
+    const yy=y+i*pad;
+    const len=(v/9)*w*easeOut(clamp(rev*1.25-i*.12));
+    ctx.strokeStyle='rgba(233,238,248,.08)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x,yy); ctx.lineTo(x+w,yy); ctx.stroke();
+    if(len>1){
+      const g=ctx.createLinearGradient(x,0,x+len,0);
+      g.addColorStop(0,rgba(colors[i],.15)); g.addColorStop(1,rgba(colors[i],.9));
+      ctx.strokeStyle=g; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.moveTo(x,yy); ctx.lineTo(x+len,yy); ctx.stroke();
+      // 重数：细平行线
+      for(let m=1;m<mults[i];m++){
+        ctx.strokeStyle=rgba(colors[i],.20);
+        ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(x,yy+m*2.2); ctx.lineTo(x+len,yy+m*2.2); ctx.stroke();
+      }
+      ctx.fillStyle=rgba(colors[i],.9);
+      ctx.beginPath(); ctx.arc(x+len,yy,2.6,0,TAU); ctx.fill();
+    }
+    txt(labels[i],x-14,yy+5,{size:20,font:F.math,color:colors[i],align:'right',alpha:.95});
+    txt('×'+mults[i],x+len+12,yy+5,{size:12,font:F.mono,color:rgba(colors[i],.8)});
+  });
+}
+
+/* 10×10 矩阵示意 */
+function drawMatrix(x,y,size,rev=1){
+  const n=10, gap=size/(n-1);
+  ctx.save();
+  ctx.strokeStyle='rgba(233,238,248,.10)'; ctx.lineWidth=1;
+  ctx.strokeRect(x-10,y-10,size+20,size+20);
+  for(let i=0;i<n;i++) for(let j=0;j<n;j++){
+    const order=(i+j)/18;
+    const a=clamp((rev*2.5-order)*2.2);
+    if(a<=0) continue;
+    const cx=x+i*gap, cy=y+j*gap;
+    const diag=i===j;
+    ctx.fillStyle=diag?rgba(C.gold,.75*a):rgba(C.cyan,.28*a);
+    ctx.beginPath(); ctx.arc(cx,cy,diag?2.2:1.5,0,TAU); ctx.fill();
+  }
+  ctx.restore();
+  txt('M = EᵀE',x+size/2,y+size+32,{size:12,font:F.mono,color:C.faint,align:'center'});
+  txt('10 × 10',x+size/2,y-20,{size:11,font:F.mono,color:C.faint,align:'center'});
+}
+
+/* 因果 DAG */
+const DAG_NODES=[[-250,-120],[-70,-210],[130,-130],[280,-10],[110,150],[-90,200],[-285,70],[-40,-10],[150,60]];
+const DAG_EDGES=[[0,7],[7,1],[1,8],[8,2],[2,3],[3,8],[7,4],[4,5],[5,6],[6,7],[6,0],[3,4]];
+const DAG_CYCLE=[[0,7],[7,4],[4,5],[5,6],[6,0]];
+
+function drawDAG(cx,cy,t,p){
+  const reveal=smooth(clamp(p*2.2));
+  const pos=DAG_NODES.map(([x,y],i)=>({
+    x:cx+x*(.92+.04*Math.sin(t*.4+i)),
+    y:cy+y*(.92+.04*Math.cos(t*.36+i)),
+    i
+  }));
+  DAG_EDGES.forEach(([a,b],i)=>{
+    const ea=smooth(clamp((p-.06-i*.035)*4));
+    if(ea<=0) return;
+    const A=pos[a],B=pos[b];
+    const isCycle=DAG_CYCLE.some(([x,y])=>x===a&&y===b);
+    ctx.save();
+    ctx.globalAlpha=ea;
+    ctx.strokeStyle=isCycle?rgba(C.gold,.58):rgba(C.cyan,.42);
+    ctx.lineWidth=isCycle?1.7:1.1;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke();
+    // 箭头
+    const ang=Math.atan2(B.y-A.y,B.x-A.x);
+    const mx=lerp(A.x,B.x,.62), my=lerp(A.y,B.y,.62);
+    ctx.beginPath(); ctx.moveTo(mx,my);
+    ctx.lineTo(mx-Math.cos(ang-.4)*10,my-Math.sin(ang-.4)*10);
+    ctx.lineTo(mx-Math.cos(ang+.4)*10,my-Math.sin(ang+.4)*10);
+    ctx.closePath();
+    ctx.fillStyle=isCycle?rgba(C.gold,.8):rgba(C.cyan,.55);
+    ctx.fill();
+    ctx.restore();
+  });
+  pos.forEach((P,i)=>{
+    const na=smooth(clamp((p-.02-i*.02)*5))*reveal;
+    if(na<=0) return;
+    const gold=i===0||i===7;
+    ctx.beginPath(); ctx.arc(P.x,P.y,gold?4.5:3.2,0,TAU);
+    ctx.fillStyle=gold?rgba(C.gold,na):rgba(C.ink,.55*na);
+    ctx.fill();
+    if(gold){
+      ctx.strokeStyle=rgba(C.gold,.18*na); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(P.x,P.y,10+3*Math.sin(t*2+i),0,TAU); ctx.stroke();
+    }
+  });
+  txt('因果序  (X, ≺)',cx,cy+278,{size:14,font:F.mono,color:C.dim,align:'center',alpha:reveal});
+}
+
+/* 振荡子环 */
+function drawOscillators(cx,cy,R,t,lock){
+  const N=72;
+  const m=smooth(clamp((t-lock)/.45));
+  const before=smooth(clamp((t-1.2)/2.5));
+  const after=m;
+  ctx.save();
+  // 圆环
+  ctx.strokeStyle=rgba(C.cyan,.18*(.5+.5*after)); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,TAU); ctx.stroke();
+  if(after>.2){
+    ctx.strokeStyle=rgba(C.cyan,.10*after); ctx.lineWidth=1;
+    [.82,.64,.46].forEach((k,i)=>{
+      const rr=R*(k+((t-lock)*.13+i*.05)%1*.18);
+      ctx.beginPath(); ctx.arc(cx,cy,rr,0,TAU); ctx.stroke();
+    });
+  }
+  for(let i=0;i<N;i++){
+    const pre=hash(i*3.7)*TAU + t*(.24+.18*hash(i*5.1)) + i*.07;
+    const post=t*.62;
+    const ang=Math.atan2(
+      lerp(Math.sin(pre),Math.sin(post),m),
+      lerp(Math.cos(pre),Math.cos(post),m)
+    );
+    const x=cx+Math.cos(ang)*R, y=cy+Math.sin(ang)*R;
+    const tx=cx+Math.cos(ang)*(R+12), ty=cy+Math.sin(ang)*(R+12);
+    const a=.18+.65*before;
+    ctx.strokeStyle=rgba(C.cyan,a);
+    ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(tx,ty); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x,y,1.8,0,TAU);
+    ctx.fillStyle=rgba(m>.6?C.ink:C.cyan,.75);
+    ctx.fill();
+  }
+  if(m>.5){
+    const a0=t*.62;
+    ctx.strokeStyle=rgba(C.gold,.75*m); ctx.lineWidth=1.8;
+    ctx.shadowColor=C.gold; ctx.shadowBlur=10*m;
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a0)*54,cy+Math.sin(a0)*54);
+    ctx.lineTo(cx+Math.cos(a0)*(R+18),cy+Math.sin(a0)*(R+18));
+    ctx.stroke(); ctx.shadowBlur=0;
+  }
+  // 中心
+  ctx.beginPath(); ctx.arc(cx,cy,3,0,TAU);
+  ctx.fillStyle=rgba(C.gold,.9); ctx.fill();
+  ctx.restore();
+}
+
+/* 晶格 / 引力面 */
+function drawLattice(cx,cy,cols,rows,step,t,opt={}){
+  const {curvature=0, contour=false, alpha=1, lineColor=C.cyan, lineA=.22, wedge=false}=opt;
+  const P=[];
+  for(let j=0;j<rows;j++){
+    for(let i=0;i<cols;i++){
+      const x=(i-(cols-1)/2)*step;
+      const y=(j-(rows-1)/2)*step*.78;
+      const r2=(x*x+y*y)/(step*step*18);
+      const z=curvature/(1+r2);
+      P.push({x:cx+x*1.0, y:cy+y+z, z:z});
+    }
+  }
+  ctx.save(); ctx.globalAlpha*=alpha;
+  // 横向 / 纵向
+  ctx.strokeStyle=rgba(lineColor,lineA); ctx.lineWidth=1;
+  for(let j=0;j<rows;j++){
+    ctx.beginPath();
+    for(let i=0;i<cols;i++){
+      const p=P[j*cols+i];
+      if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+    }
+    ctx.stroke();
+  }
+  for(let i=0;i<cols;i++){
+    ctx.beginPath();
+    for(let j=0;j<rows;j++){
+      const p=P[j*cols+i];
+      if(j===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+    }
+    ctx.stroke();
+  }
+  // 斜线
+  ctx.strokeStyle=rgba(lineColor,lineA*.55);
+  for(let j=0;j<rows-1;j++) for(let i=0;i<cols-1;i++){
+    const a=P[j*cols+i], b=P[(j+1)*cols+i+1];
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  if(contour){
+    ctx.strokeStyle=rgba(C.violet,.16); ctx.lineWidth=1;
+    for(let k=1;k<=4;k++){
+      const rr=step*(2.2+k*1.35);
+      ctx.beginPath(); ctx.arc(cx,cy+curvature*.3,rr,0,TAU); ctx.stroke();
+    }
+  }
+  if(wedge){
+    // 顶点处的角亏楔形
+    const p=P[Math.floor(rows/2)*cols+Math.floor(cols/2)];
+    const r=step*.95;
+    ctx.strokeStyle=rgba(C.gold,.9); ctx.lineWidth=2;
+    const a0=-Math.PI*.95, a1=Math.PI*.55;
+    ctx.beginPath(); ctx.arc(p.x,p.y,r,a0,a1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+Math.cos(a0)*r,p.y+Math.sin(a0)*r); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+Math.cos(a1)*r,p.y+Math.sin(a1)*r); ctx.stroke();
+    txt('ε',p.x+Math.cos((a0+a1)/2)*r*1.25,p.y+Math.sin((a0+a1)/2)*r*1.25,{size:22,font:F.math,color:C.gold,align:'center'});
+  }
+  ctx.restore();
+  return P;
+}
+
+/* 时钟 */
+function drawClock(cx,cy,R,t,rate=1,label=''){
+  ctx.save();
+  ctx.strokeStyle=rgba(C.ink,.35); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,TAU); ctx.stroke();
+  for(let i=0;i<12;i++){
+    const a=i*TAU/12;
+    ctx.strokeStyle=rgba(C.ink,.16); ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*(R-5),cy+Math.sin(a)*(R-5));
+    ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);
+    ctx.stroke();
+  }
+  const a=t*rate*1.4-Math.PI/2;
+  ctx.strokeStyle=rgba(C.gold,.9); ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(a)*(R*.62),cy+Math.sin(a)*(R*.62)); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,2.4,0,TAU); ctx.fillStyle=rgba(C.gold,.9); ctx.fill();
+  if(label) txt(label,cx,cy+R+24,{size:12,font:F.mono,color:C.dim,align:'center'});
+  ctx.restore();
+}
+
+/* 规范环 */
+function drawGauge(cx,cy,R,n,t,alpha=1){
+  ctx.save(); ctx.globalAlpha*=alpha;
+  ctx.strokeStyle=rgba(C.cyan,.55); ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,TAU); ctx.stroke();
+  if(n===1){
+    const a=t*.7; ctx.beginPath(); ctx.arc(cx+Math.cos(a)*R,cy+Math.sin(a)*R,3.2,0,TAU); ctx.fillStyle=rgba(C.gold,.95); ctx.fill();
+  } else {
+    const pts=[]; for(let i=0;i<n;i++){ const th=-Math.PI/2+i*TAU/n+t*.18; pts.push([cx+Math.cos(th)*R,cy+Math.sin(th)*R]); }
+    ctx.strokeStyle=rgba(C.gold,.75); ctx.lineWidth=1.7;
+    ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke();
+    pts.forEach(p=>{ ctx.beginPath(); ctx.arc(p[0],p[1],3.2,0,TAU); ctx.fillStyle=rgba(C.gold,.95); ctx.fill(); });
+  }
+  ctx.restore();
+}
+
+/* ============================================================
+   场景 00 · 开场
+   ============================================================ */
+function sceneTitle(p,lt,sc){
+  const cx=W/2, cy=H/2;
+  const a=smooth(clamp((lt-1.0)/2.2));
+  ctx.save(); ctx.globalAlpha=.5*a;
+  drawSimplex(cx,184,54,lt*.2,{yaw:lt*.14,pitch:-.2,edgeA:.85,faceA:.03,pointA:.55});
+  ctx.restore();
+  const gl=ctx.createRadialGradient(cx,184,10,cx,184,220);
+  gl.addColorStop(0,rgba(C.cyan,.05*a)); gl.addColorStop(.5,rgba(C.gold,.02*a)); gl.addColorStop(1,rgba(C.bg,0));
+  ctx.fillStyle=gl; ctx.fillRect(0,0,W,H);
+
+  // 收敛的细线
+  ctx.save(); ctx.globalAlpha=.3*a;
+  for(let k=0;k<26;k++){
+    const th=hash(k*2.7)*TAU;
+    const rr=420+hash(k*4.1)*360;
+    const sx=cx+Math.cos(th)*rr, sy=cy+Math.sin(th)*rr*.56;
+    const tx=cx+Math.cos(th*.7)*90, ty=cy+Math.sin(th*.7)*90;
+    ctx.strokeStyle=rgba(C.gold,.045+.05*hash(k*7.1));
+    ctx.lineWidth=.8;
+    ctx.beginPath(); ctx.moveTo(sx,sy); ctx.quadraticCurveTo(cx+Math.cos(th+1.3)*rr*.35,cy+Math.sin(th+1.3)*rr*.2,tx,ty); ctx.stroke();
+  }
+  ctx.restore();
+
+  const a1=smooth(clamp((lt-1.8)/1.2));
+  txt('CQM  /  理论动画',cx,300,{size:14.5,font:F.mono,color:C.dim,align:'center',tracking:3.2,alpha:a1});
+  const a2=smooth(clamp((lt-2.4)/1.4));
+  txt('发 生 学',cx,515,{size:132,font:F.serif,weight:'400',color:C.ink,align:'center',tracking:22,alpha:a2,shadow:0});
+  txt('十四阶骨架 · 公设的前提',cx,588,{size:24,font:F.sans,weight:'300',color:C.dim,align:'center',tracking:3,alpha:a2});
+
+  ctx.save();
+  ctx.globalAlpha=a2;
+  ctx.strokeStyle=rgba(C.gold,.8); ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.moveTo(cx-130,648); ctx.lineTo(cx+130,648); ctx.stroke();
+  ctx.restore();
+
+  const a3=smooth(clamp((lt-4.2)/1.5));
+  txt('不是公设 0X。它先于编号。',cx,724,{size:20,font:F.mono,color:C.gold,align:'center',tracking:2,alpha:a3});
+  txt('发生学（前提）→ 公设 01–04（接口）→ 各环节的数学化与形式化',cx,806,{size:14.5,font:F.mono,color:C.faint,align:'center',tracking:.6,alpha:a3});
+  txt('十四阶，不是十四个结论。',cx,900,{size:16,font:F.sans,color:C.dim,align:'center',alpha:a3*.8});
+}
+
+/* ============================================================
+   01 · 终极存在
+   ============================================================ */
+function drawFlowField(cx,cy,t,conv){
+  const targets=[];
+  for(let i=0;i<5;i++){
+    const th=-Math.PI/2+i*TAU/5;
+    targets.push([cx+Math.cos(th)*96,cy+Math.sin(th)*96]);
+  }
+  const g=ctx.createRadialGradient(cx,cy,10,cx,cy,430);
+  g.addColorStop(0,rgba(C.gold,.10*conv)); g.addColorStop(.55,rgba(C.gold,.03*conv)); g.addColorStop(1,rgba(C.gold,0));
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,430,0,TAU); ctx.fill();
+
+  ctx.save();
+  for(let k=0;k<70;k++){
+    const th=hash(k*1.7)*TAU;
+    const rr=240+hash(k*3.3)*300;
+    const sx=cx+Math.cos(th+Math.sin(t*.13+k)*.06)*rr*1.28;
+    const sy=cy+Math.sin(th)*rr*.62;
+    const tg=targets[k%5];
+    const ex=lerp(sx,tg[0],conv), ey=lerp(sy,tg[1],conv);
+    const c1x=cx+Math.cos(th+1.2+t*.05)*rr*.56;
+    const c1y=cy+Math.sin(th+1.2+t*.05)*rr*.36;
+    const c2x=cx+Math.cos(th+2.1-t*.04)*rr*.33;
+    const c2y=cy+Math.sin(th+2.1-t*.04)*rr*.23;
+    ctx.strokeStyle=rgba(C.gold,.10+.16*hash(k*5.9));
+    ctx.lineWidth=.95;
+    ctx.beginPath(); ctx.moveTo(sx,sy); ctx.bezierCurveTo(c1x,c1y,c2x,c2y,ex,ey); ctx.stroke();
+  }
+  if(conv>.3){
+    ctx.globalAlpha=conv;
+    ctx.strokeStyle=rgba(C.gold,.62); ctx.lineWidth=1.4;
+    ctx.beginPath(); targets.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke();
+    targets.forEach(p=>{ ctx.beginPath(); ctx.arc(p[0],p[1],3,0,TAU); ctx.fillStyle=rgba(C.gold,.85); ctx.fill(); });
+  }
+  ctx.restore();
+  txt('无限潜在',cx-360,cy-208,{size:12.5,font:F.mono,color:C.dim,alpha:.6*conv});
+  txt('有限本体',cx,cy+182,{size:13.5,font:F.mono,color:C.gold,align:'center',alpha:conv});
+}
+
+function scene1(p,lt,sc){
+  drawLeft(sc,p);
+  const conv=smooth(clamp((p-.12)/.5));
+  drawFlowField(1290,520,lt,conv);
+
+  // 再生产闭环
+  const a=smooth(clamp((p-.55)/.35));
+  if(a>0){
+    ctx.save(); ctx.globalAlpha*=a;
+    ctx.strokeStyle=rgba(C.cyan,.22); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(1610,270,34,0,TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(1610,270,34,Math.PI*.15,Math.PI*.7); ctx.strokeStyle=rgba(C.cyan,.65); ctx.stroke();
+    txt('μ² = μ',1610,275,{size:16,font:F.math,color:C.cyan,align:'center'});
+    txt('维持自身',1610,330,{size:11,font:F.mono,color:C.faint,align:'center'});
+    ctx.restore();
+  }
+}
+
+/* ============================================================
+   02 · 前引力与因果序
+   ============================================================ */
+function scene2(p,lt,sc){
+  drawLeft(sc,p);
+  drawDAG(1290,470,lt,p);
+
+  const a=smooth(clamp((p-.3)/.35));
+  if(a>0){
+    const items=['无度规','无时钟','无亏角'];
+    items.forEach((s,i)=>{
+      const x=980+i*205, y=820;
+      ctx.save(); ctx.globalAlpha*=a;
+      ctx.setLineDash([2,4]);
+      ctx.strokeStyle='rgba(255,176,32,.30)'; ctx.lineWidth=1;
+      if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x,y-24,164,36,5); ctx.stroke(); }
+      ctx.setLineDash([]);
+      ctx.strokeStyle=rgba(C.amber,.55); ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.arc(x+18,y-6,6.5,0,TAU); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x+13.5,y-1.5); ctx.lineTo(x+22.5,y-10.5); ctx.stroke();
+      txt(s,x+34,y,{size:14,font:F.sans,color:C.amber,alpha:.9});
+      ctx.restore();
+    });
+  }
+}
+
+/* ============================================================
+   03 · 正四单纯形
+   ============================================================ */
+function scene3(p,lt,sc){
+  drawLeft(sc,p);
+  const ang=lt*.34+.4;
+  drawSimplex(1450,440,185,ang,{yaw:ang*.55,pitch:-.24,edgeA:.9,faceA:.055,edgeColor:C.cyan});
+
+  drawMatrix(840,718,128,p);
+  ctx.save(); ctx.globalAlpha*=smooth(clamp(p*2));
+  txt('Eᵀ',812,806,{size:13,font:F.math,color:C.faint});
+  ctx.restore();
+
+  // 指向谱
+  ctx.save(); ctx.globalAlpha*=smooth(clamp((p-.35)/.4));
+  ctx.strokeStyle=rgba(C.cyan,.4); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(990,782); ctx.lineTo(1064,782); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(1064,782); ctx.lineTo(1054,777); ctx.lineTo(1054,787); ctx.closePath(); ctx.fillStyle=rgba(C.cyan,.5); ctx.fill();
+  ctx.restore();
+
+  txt('谱 {9, 4, 1}',1120,760,{size:13,font:F.mono,color:C.dim,alpha:smooth(clamp(p*2))});
+  drawSpectrum(1120,796,510,[9,4,1],[1,4,5],p,{colors:[C.gold,C.cyan,C.violet]});
+  txt('重数 {1, 4, 5}',1120,904,{size:12,font:F.mono,color:C.faint,alpha:smooth(clamp((p-.4)/.4))});
+
+  txt('10 = 1 ⊕ 4 ⊕ 5',880,262,{size:25,font:F.math,color:C.gold,alpha:smooth(clamp((p-.2)/.5))});
+  txt('A₄ = Cartan(SU(5))',880,298,{size:14,font:F.mono,color:C.dim,alpha:smooth(clamp((p-.4)/.5))});
+}
+
+/* ============================================================
+   04 · 几何朗兰兹
+   ============================================================ */
+function scene4(p,lt,sc){
+  drawLeft(sc,p);
+  const a=smooth(clamp(p*2.2));
+  const cx=1120, cy=470, R=195;
+  const pts=[];
+  for(let i=0;i<5;i++){
+    const th=-Math.PI/2+i*TAU/5+lt*.06;
+    pts.push([cx+Math.cos(th)*R,cy+Math.sin(th)*R]);
+  }
+  ctx.save(); ctx.globalAlpha*=a;
+  EDGES.forEach((e,i)=>{
+    const A=pts[e[0]],B=pts[e[1]];
+    const hi=[0,3,4,7,9].includes(i);
+    ctx.strokeStyle=hi?rgba(C.gold,.48):rgba(C.cyan,.18);
+    ctx.lineWidth=hi?1.3:.9;
+    ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+  });
+  pts.forEach(P=>{
+    ctx.beginPath(); ctx.arc(P[0],P[1],3,0,TAU);
+    ctx.fillStyle=rgba(C.ink,.6); ctx.fill();
+  });
+  txt('几何侧 · 边即邻接',cx,245,{size:12.5,font:F.mono,color:C.dim,align:'center',tracking:1});
+  ctx.restore();
+
+  // 谱侧
+  const sx=1460;
+  txt('谱侧 · 本征值',sx+150,245,{size:12.5,font:F.mono,color:C.dim,align:'center',tracking:1,alpha:a});
+  drawSpectrum(sx,420,280,[9,4,1],[1,4,5],p,{colors:[C.gold,C.cyan,C.violet]});
+
+  // 桥接
+  const ba=smooth(clamp((p-.2)/.4));
+  ctx.save(); ctx.globalAlpha*=ba;
+  ctx.setLineDash([3,5]); ctx.strokeStyle=rgba(C.gold,.55); ctx.lineWidth=1.1;
+  [[pts[0],430],[pts[2],464],[pts[3],498]].forEach(([P,y])=>{
+    ctx.beginPath(); ctx.moveTo(P[0]+6,P[1]); ctx.lineTo(sx-18,y); ctx.stroke();
+  });
+  ctx.restore();
+  txt('同一组标号',(cx+sx)/2+20,700,{size:13,font:F.mono,color:C.gold,align:'center',alpha:ba});
+}
+
+/* ============================================================
+   05 · 自旋泡沫
+   ============================================================ */
+function scene5(p,lt,sc){
+  drawLeft(sc,p);
+  const cx=1300,cy=500;
+  const a=smooth(clamp(p*2));
+
+  // 十条内部方向
+  ctx.save(); ctx.globalAlpha*=a;
+  for(let k=0;k<10;k++){
+    const th=-Math.PI/2+k*TAU/10+lt*.05;
+    const group=k===0?'g':(k<5?'c':'v');
+    const col=group==='g'?C.gold:(group==='c'?C.cyan:C.violet);
+    const len=(230+26*Math.sin(lt*.7+k))*(k===0?.8:1);
+    const ex=cx+Math.cos(th)*len, ey=cy+Math.sin(th)*len;
+    ctx.strokeStyle=rgba(col,.13); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(ex,ey); ctx.stroke();
+    ctx.beginPath(); ctx.arc(ex,ey,2.2,0,TAU); ctx.fillStyle=rgba(col,.7); ctx.fill();
+  }
+  ctx.restore();
+
+  const ang=lt*.3+.9;
+  const P=drawSimplex(cx,cy,155,ang,{yaw:ang*.6,pitch:-.3,edgeA:.95,faceA:.055,edgeColor:C.cyan});
+
+  // 自旋边上的 j 标记
+  ctx.save(); ctx.globalAlpha*=smooth(clamp((p-.25)/.4));
+  EDGES.forEach((e,i)=>{
+    const A=P[e[0]],B=P[e[1]];
+    const x=(A.x+B.x)/2, y=(A.y+B.y)/2;
+    ctx.beginPath(); ctx.arc(x,y,3.3,0,TAU); ctx.fillStyle=rgba(C.gold,.55); ctx.fill();
+    if(i%2===0) txt('j',x+5,y-4,{size:10,font:F.math,color:C.gold,alpha:.6});
+  });
+  ctx.restore();
+
+  const eps=.02+.10*smooth(clamp((p-.2)/.65));
+  const vt=Math.sqrt(1-eps/(2*Math.PI));
+  drawClock(1700,790,58,lt,vt,'固有时 vτ');
+  txt(vt.toFixed(4),1700,694,{size:26,font:F.math,color:C.gold,align:'center',alpha:smooth(clamp((p-.3)/.3))});
+  ctx.save();
+  ctx.strokeStyle='rgba(255,255,255,.12)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(1600,902); ctx.lineTo(1800,902); ctx.stroke();
+  ctx.strokeStyle=rgba(C.violet,.75); ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(1600,902); ctx.lineTo(1600+200*(eps/.2),902); ctx.stroke();
+  ctx.restore();
+  txt('ε = '+eps.toFixed(3),1700,930,{size:12,font:F.mono,color:C.dim,align:'center'});
+  txt('外部时空：尚未出现',1300,800,{size:13,font:F.mono,color:C.faint,align:'center'});
+}
+
+/* ============================================================
+   06 · 惯性—质量
+   ============================================================ */
+function drawBalance(cx,cy,t,alpha){
+  ctx.save(); ctx.globalAlpha*=alpha;
+  const tilt=-.075+0.012*Math.sin(t*.45);
+  const L=200;
+  const left={x:cx-Math.cos(tilt)*L, y:cy+Math.sin(tilt)*L};
+  const right={x:cx+Math.cos(tilt)*L, y:cy-Math.sin(tilt)*L};
+  ctx.strokeStyle=rgba(C.ink,.35); ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.moveTo(cx,cy+210); ctx.lineTo(cx,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-40,cy+210); ctx.lineTo(cx+40,cy+210); ctx.stroke();
+  ctx.strokeStyle=rgba(C.gold,.6); ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(left.x,left.y); ctx.lineTo(right.x,right.y); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,3,0,TAU); ctx.fillStyle=rgba(C.gold,.9); ctx.fill();
+
+  [[left,'L³',C.cyan],[right,'G_N T²',C.violet]].forEach(([p,lab,col])=>{
+    ctx.strokeStyle=rgba(col,.28); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x,p.y+64); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(p.x,p.y+76,58,12,0,0,TAU); ctx.stroke();
+    txt(lab,p.x,p.y+118,{size:22,font:F.math,color:col,align:'center'});
+  });
+  ctx.restore();
+}
+
+function scene6(p,lt,sc){
+  drawLeft(sc,p);
+  const a=smooth(clamp(p*2));
+  txt('M_p  =  L³ / (G_N T²)',1280,258,{size:40,font:F.math,color:C.gold,align:'center',alpha:a});
+  txt('量纲关系',1280,300,{size:12,font:F.mono,color:C.dim,align:'center',tracking:2,alpha:a});
+  drawBalance(1280,560,lt,a);
+
+  const ga=smooth(clamp((p-.15)/.35));
+  ctx.save(); ctx.globalAlpha*=ga;
+  ctx.strokeStyle='rgba(255,176,32,.5)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(980,870); ctx.lineTo(1350,870); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(1430,870); ctx.lineTo(1800,870); ctx.stroke();
+  [980,1800].forEach(x=>{ ctx.beginPath(); ctx.moveTo(x,850); ctx.lineTo(x,890); ctx.stroke(); });
+  // 断口
+  ctx.setLineDash([4,5]); ctx.strokeStyle='rgba(255,176,32,.35)';
+  ctx.beginPath(); ctx.moveTo(1350,870); ctx.lineTo(1430,870); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+  txt('1.69 × 10³⁸',1390,835,{size:40,font:F.math,color:C.amber,align:'center',alpha:ga});
+  txt('量纲恒等变形  ≠  涌现推导',1390,912,{size:14.5,font:F.mono,color:C.dim,align:'center',alpha:ga});
+  txt('L、T 的独立来源：未给',1390,948,{size:12,font:F.mono,color:C.amber,align:'center',alpha:ga});
+}
+
+/* ============================================================
+   07 · 精细引力 FG
+   ============================================================ */
+function scene7(p,lt,sc){
+  drawLeft(sc,p);
+  const a=smooth(clamp(p*2));
+  ctx.save(); ctx.globalAlpha*=a;
+  drawLattice(1320,500,11,8,58,lt,{curvature:-42,contour:true,wedge:true,lineA:.22,alpha:1});
+  ctx.restore();
+
+  drawClock(980,806,38,lt,1,'');
+  drawClock(1140,806,38,lt,.42,'');
+  txt('平坦处',980,872,{size:11.5,font:F.mono,color:C.dim,align:'center',alpha:a});
+  txt('顶点旁',1140,872,{size:11.5,font:F.mono,color:C.dim,align:'center',alpha:a});
+
+  txt('FG',1780,300,{size:56,font:F.math,color:C.violet,align:'right',alpha:a});
+  txt('不是第五种力',1780,342,{size:13,font:F.mono,color:C.dim,align:'right',alpha:a});
+  txt('钟慢 · 角亏',1060,900,{size:13,font:F.mono,color:C.violet,align:'center',alpha:a});
+}
+
+/* ============================================================
+   08 · 时空 · 光速 · SR（hero）
+   ============================================================ */
+function scene8(p,lt,sc){
+  drawLeft(sc,p);
+  const cx=1320,cy=520,R=262;
+  const lock=8.0;
+  const m=smooth(clamp((lt-lock)/.45));
+  const a=smooth(clamp((p*2.6)));
+
+  // 锁定前的离散晶格
+  ctx.save(); ctx.globalAlpha*=a*(1-m)*.55;
+  drawLattice(cx,cy,9,7,62,lt,{curvature:0,lineA:.35,alpha:1});
+  ctx.restore();
+
+  // 同步后的连续平面
+  if(m>.05){
+    ctx.save(); ctx.globalAlpha*=a*m*.5;
+    const g=ctx.createRadialGradient(cx,cy,40,cx,cy,460);
+    g.addColorStop(0,rgba(C.cyan,.10)); g.addColorStop(1,rgba(C.cyan,0));
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,460,0,TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  drawOscillators(cx,cy,R,lt,lock);
+
+  // 锁定后的波前
+  if(m>.4){
+    ctx.save(); ctx.globalAlpha*=a*(m-.4)/.6;
+    for(let i=0;i<3;i++){
+      const rr=R+((lt-lock)*80+i*70)%330;
+      ctx.strokeStyle=rgba(C.cyan,.16*(1-(rr-R)/330));
+      ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(cx,cy,rr,0,TAU); ctx.stroke();
+    }
+    ctx.restore();
+    txt('同步事件',cx,cy+R+52,{size:13,font:F.mono,color:C.gold,align:'center',tracking:2,alpha:a});
+  }
+
+  // 序参量
+  const rv=.08+.9*m;
+  ctx.save(); ctx.globalAlpha*=a;
+  txt('序参量 r',1600,250,{size:12,font:F.mono,color:C.dim});
+  ctx.strokeStyle='rgba(255,255,255,.12)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(1600,266); ctx.lineTo(1800,266); ctx.stroke();
+  ctx.strokeStyle=rgba(m>.8?C.gold:C.cyan,.85); ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(1600,266); ctx.lineTo(1600+200*rv,266); ctx.stroke();
+  txt(rv.toFixed(2),1810,271,{size:14,font:F.mono,color:m>.8?C.gold:C.cyan});
+  ctx.restore();
+
+  // 相位闪光
+  const fl=Math.max(0,1-Math.abs(lt-lock)/.26);
+  if(fl>0){
+    ctx.save(); ctx.globalCompositeOperation='screen';
+    const g=ctx.createRadialGradient(cx,cy,10,cx,cy,700);
+    g.addColorStop(0,`rgba(53,224,255,${.20*fl})`); g.addColorStop(.45,`rgba(138,124,255,${.09*fl})`); g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H); ctx.restore();
+  }
+}
+
+/* ============================================================
+   09 · GR
+   ============================================================ */
+function scene9(p,lt,sc){
+  drawLeft(sc,p);
+  const a=smooth(clamp(p*2));
+  ctx.save(); ctx.globalAlpha*=a;
+  drawLattice(1360,520,15,10,46,lt,{curvature:-78,lineA:.17,alpha:1});
+  ctx.restore();
+
+  // 平均前的碎片
+  ctx.save(); ctx.globalAlpha*=a*(1-p)*.7;
+  for(let i=0;i<26;i++){
+    const x=1000+hash(i*3.3)*760, y=300+hash(i*7.1)*380;
+    const s=8+hash(i*5.9)*18;
+    ctx.strokeStyle=rgba(C.cyan,.16);
+    ctx.lineWidth=.8;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+s,y+s*.4); ctx.lineTo(x+s*.4,y+s); ctx.closePath(); ctx.stroke();
+  }
+  ctx.restore();
+
+  // 测地线
+  const gea=smooth(clamp((p-.25)/.5));
+  ctx.save(); ctx.globalAlpha*=gea;
+  ctx.strokeStyle=rgba(C.gold,.75); ctx.lineWidth=1.8;
+  ctx.beginPath(); ctx.moveTo(930,300); ctx.bezierCurveTo(1130,330,1190,760,1790,690); ctx.stroke();
+  const tt=clamp(p*1.4);
+  const mt=1-tt;
+  const px=mt*mt*mt*930+3*mt*mt*tt*1130+3*mt*tt*tt*1190+tt*tt*tt*1790;
+  const py=mt*mt*mt*300+3*mt*mt*tt*330+3*mt*tt*tt*760+tt*tt*tt*690;
+  ctx.beginPath(); ctx.arc(px,py,3.4,0,TAU); ctx.fillStyle=rgba(C.ink,.9); ctx.fill();
+  ctx.restore();
+
+  drawClock(1510,790,40,lt,.35,'');
+  txt('钟慢',1510,858,{size:11.5,font:F.mono,color:C.dim,align:'center',alpha:gea});
+  txt('G_N ?',1780,300,{size:44,font:F.math,color:C.amber,align:'right',alpha:a});
+  txt('一阶平均 → 0',1780,342,{size:12.5,font:F.mono,color:C.dim,align:'right',alpha:a});
+}
+
+/* ============================================================
+   10 · U(1)
+   ============================================================ */
+function scene10(p,lt,sc){
+  drawLeft(sc,p);
+  const cx=1300,cy=450,R=225;
+  const m=smooth(clamp((p-.22)/.45));
+  const a=smooth(clamp(p*2));
+
+  ctx.save(); ctx.globalAlpha*=a*(1-m);
+  const pts=[]; for(let i=0;i<5;i++){ const th=-Math.PI/2+i*TAU/5+lt*.08; pts.push([cx+Math.cos(th)*R,cy+Math.sin(th)*R]); }
+  ctx.strokeStyle=rgba(C.cyan,.5); ctx.lineWidth=1.3;
+  ctx.beginPath(); pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.stroke();
+  pts.forEach(q=>{ ctx.beginPath(); ctx.arc(q[0],q[1],3.4,0,TAU); ctx.fillStyle=rgba(C.gold,.85); ctx.fill(); });
+  ctx.restore();
+
+  drawGauge(cx,cy,R,1,lt,a*m);
+  txt('SU(5)',cx,210,{size:13,font:F.mono,color:C.dim,align:'center',alpha:a*(1-m)});
+  txt('U(1)',cx,210,{size:15,font:F.mono,color:C.gold,align:'center',alpha:a*m});
+
+  const num=137.2583*easeOut(clamp(p*4));
+  txt('构造值',cx,736,{size:12,font:F.mono,color:C.dim,align:'center',alpha:a});
+  txt(num.toFixed(4),cx,836,{size:84,font:F.math,color:C.gold,align:'center',alpha:a});
+
+  const ba=smooth(clamp((p-.3)/.35));
+  ctx.save(); ctx.globalAlpha*=a*ba;
+  txt('实验 137.035999',1300,902,{size:15,font:F.mono,color:C.dim,align:'center'});
+  txt('Δ ≈ 0.162%',1300,932,{size:15,font:F.mono,color:C.amber,align:'center'});
+  ctx.strokeStyle='rgba(255,255,255,.12)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(980,952); ctx.lineTo(1620,952); ctx.stroke();
+  ctx.strokeStyle=rgba(C.amber,.8); ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(980,952); ctx.lineTo(980+640*(.162/.5),952); ctx.stroke();
+  ctx.restore();
+}
+
+/* ============================================================
+   11 · SU(2)
+   ============================================================ */
+function scene11(p,lt,sc){
+  drawLeft(sc,p);
+  const a=smooth(clamp(p*2));
+  const m=smooth(clamp((p-.2)/.5));
+
+  // 谱线 4 → 弱二重态
+  ctx.save(); ctx.globalAlpha*=a;
+  ctx.strokeStyle=rgba(C.cyan,.22); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(960,442); ctx.lineTo(1780,442); ctx.stroke();
+  ctx.strokeStyle=rgba(C.gold,.85); ctx.lineWidth=2.2;
+  ctx.beginPath(); ctx.moveTo(960,442); ctx.lineTo(lerp(980,1240,easeOut(p*1.3)),442); ctx.stroke();
+  const split=smooth(clamp((p-.35)/.4));
+  if(split>0){
+    ctx.strokeStyle=rgba(C.cyan,.55); ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.moveTo(1240,442); ctx.lineTo(1390,442-22*split); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(1240,442); ctx.lineTo(1390,442+22*split); ctx.stroke();
+    ctx.beginPath(); ctx.arc(1390,442-22*split,3,0,TAU); ctx.fillStyle=rgba(C.cyan,.9); ctx.fill();
+    ctx.beginPath(); ctx.arc(1390,442+22*split,3,0,TAU); ctx.fillStyle=rgba(C.cyan,.9); ctx.fill();
+  }
+  txt('4',940,449,{size:22,font:F.math,color:C.gold,align:'right'});
+  txt('V₄',1240,405,{size:13,font:F.mono,color:C.dim,align:'center'});
+  ctx.restore();
+
+  // 两个相连的环
+  ctx.save(); ctx.globalAlpha*=a*m;
+  ctx.strokeStyle=rgba(C.cyan,.55); ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.arc(1530,442,62,0,TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(1594,442,62,0,TAU); ctx.stroke();
+  txt('SU(2)',1562,542,{size:13,font:F.mono,color:C.dim,align:'center'});
+  ctx.restore();
+
+  // Casimir 阶梯
+  ctx.save(); ctx.globalAlpha*=a*smooth(clamp((p-.28)/.4));
+  const bx=1460,by=646;
+  for(let i=0;i<5;i++){
+    const x=bx+i*66, y=by-i*26;
+    ctx.strokeStyle=rgba(i===1?C.gold:C.cyan,.65);
+    ctx.lineWidth=i===1?2:1.1;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+46,y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+46,y); ctx.lineTo(x+46,y-20); ctx.stroke();
+  }
+  txt('Casimir 阶梯',bx+130,by+40,{size:12,font:F.mono,color:C.dim,align:'center'});
+  ctx.restore();
+
+  // 希格斯层
+  ctx.save(); ctx.globalAlpha*=a*smooth(clamp((p-.42)/.4));
+  const g=ctx.createLinearGradient(1000,0,1780,0);
+  g.addColorStop(0,rgba(C.violet,0)); g.addColorStop(.5,rgba(C.violet,.12)); g.addColorStop(1,rgba(C.violet,0));
+  ctx.fillStyle=g; ctx.fillRect(1000,614,780,26);
+  ctx.strokeStyle=rgba(C.violet,.35); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(1000,614); ctx.lineTo(1780,614); ctx.stroke();
+  txt('希格斯重组',1100,604,{size:12,font:F.mono,color:C.violet});
+  ctx.restore();
+
+  txt('暴涨②：库内无链',1780,300,{size:13,font:F.mono,color:C.amber,align:'right',alpha:a});
+}
+
+/* ============================================================
+   12 · SU(3)
+   ============================================================ */
+function scene12(p,lt,sc){
+  drawLeft(sc,p);
+  const a=smooth(clamp(p*2));
+  const cx=1180,cy=440,R=178;
+  const m=smooth(clamp((p-.2)/.5));
+
+  // 五边形 → 三角形
+  ctx.save(); ctx.globalAlpha*=a;
+  const pent=[]; for(let i=0;i<5;i++){ const th=-Math.PI/2+i*TAU/5+lt*.06; pent.push([cx+Math.cos(th)*R,cy+Math.sin(th)*R]); }
+  const tri=[]; for(let i=0;i<3;i++){ const th=-Math.PI/2+i*TAU/3+lt*.06; tri.push([cx+Math.cos(th)*R,cy+Math.sin(th)*R]); }
+  ctx.strokeStyle=rgba(C.cyan,.18*(1-m)); ctx.lineWidth=1;
+  ctx.beginPath(); pent.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.stroke();
+  ctx.strokeStyle=rgba(C.gold,.7); ctx.lineWidth=1.6;
+  ctx.beginPath(); tri.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.stroke();
+  tri.forEach(q=>{ ctx.beginPath(); ctx.arc(q[0],q[1],3.4,0,TAU); ctx.fillStyle=rgba(C.gold,.9); ctx.fill(); });
+  ctx.restore();
+  txt('V₁',1180,300,{size:13,font:F.mono,color:C.dim,align:'center',alpha:a});
+
+  // 三股绳 → 禁闭管
+  const ba=smooth(clamp((p-.35)/.45));
+  ctx.save(); ctx.globalAlpha*=a*ba;
+  for(let i=0;i<3;i++){
+    const y0=tri[i][1], y1=cy+(i-1)*22;
+    ctx.strokeStyle=rgba(i===0?C.cyan:i===1?C.violet:C.gold,.8);
+    ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(tri[i][0],y0);
+    ctx.bezierCurveTo(cx+250,y0,cx+300,y1,1600,y1); ctx.stroke();
+  }
+  ctx.strokeStyle=rgba(C.ink,.55); ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(1600,cy-44); ctx.lineTo(1770,cy-44); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(1600,cy+44); ctx.lineTo(1770,cy+44); ctx.stroke();
+  ctx.beginPath(); ctx.arc(1770,cy,44,-Math.PI/2,Math.PI/2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(1600,cy,44,Math.PI/2,Math.PI*1.5); ctx.stroke();
+  ctx.strokeStyle=rgba(C.amber,.6); ctx.setLineDash([4,6]);
+  ctx.beginPath(); ctx.moveTo(1600,cy-100); ctx.lineTo(1600,cy+100); ctx.stroke(); ctx.setLineDash([]);
+  txt('禁闭阈值',1600,cy+132,{size:12,font:F.mono,color:C.amber,align:'center'});
+  ctx.restore();
+
+  txt('先有 A₄，后有强力',1300,770,{size:13,font:F.mono,color:C.dim,align:'center',alpha:a*smooth(clamp((p-.5)/.4))});
+  txt('暴涨③：库内无链',1780,300,{size:13,font:F.mono,color:C.amber,align:'right',alpha:a});
+}
+
+/* ============================================================
+   13 · 质子与中子
+   ============================================================ */
+function faceIndex(f){
+  return FACES.findIndex(x=>x[0]===f[0]&&x[1]===f[1]&&x[2]===f[2]);
+}
+
+function scene13(p,lt,sc){
+  drawLeft(sc,p);
+  const a=smooth(clamp(p*2));
+  const ang=lt*.26+.6;
+
+  drawSimplex(1000,300,108,ang,{yaw:ang*.5,pitch:-.26,edgeA:.9,faceA:.05,edgeColor:C.cyan,alpha:a});
+  drawSimplex(1430,300,108,ang+.4,{yaw:ang*.5,pitch:-.26,edgeA:.9,faceA:.05,edgeColor:C.cyan,defect:.38,openFace:faceIndex([0,1,4]),highlight:[3,6,8,9],alpha:a});
+
+  txt('质子 · 完美 A₄',1000,148,{size:14.5,font:F.mono,color:C.gold,align:'center',alpha:a});
+  txt('中子 · 缺陷 D(δ)',1430,148,{size:14.5,font:F.mono,color:C.amber,align:'center',alpha:a});
+
+  // det D(δ) 图
+  const x0=960,x1=1800,y0=912,y1=648;
+  const mx=d=>x0+(d/2.2)*(x1-x0);
+  const my=v=>y0-((v+6)/14)*(y0-y1);
+  ctx.save(); ctx.globalAlpha*=a*smooth(clamp((p-.3)/.4));
+  ctx.strokeStyle='rgba(255,255,255,.14)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0,y1); ctx.stroke();
+  // 零线
+  ctx.strokeStyle='rgba(255,255,255,.08)';
+  ctx.beginPath(); ctx.moveTo(x0,my(0)); ctx.lineTo(x1,my(0)); ctx.stroke();
+  // 曲线
+  ctx.strokeStyle=rgba(C.cyan,.8); ctx.lineWidth=2;
+  ctx.beginPath();
+  for(let i=0;i<=120;i++){
+    const d=2.2*i/120, v=8-3*d*d;
+    const x=mx(d), y=my(v);
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+  }
+  ctx.stroke();
+  // 有限型区域：曲线与 δ 轴之间
+  ctx.fillStyle=rgba(C.cyan,.05);
+  ctx.beginPath();
+  for(let i=0;i<=89;i++){
+    const d=1.633*i/89, v=8-3*d*d;
+    const x=mx(d), y=my(v);
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+  }
+  ctx.lineTo(mx(1.633),y0); ctx.lineTo(x0,y0); ctx.closePath(); ctx.fill();
+  // 临界线
+  ctx.strokeStyle=rgba(C.amber,.55); ctx.setLineDash([4,5]);
+  ctx.beginPath(); ctx.moveTo(mx(1.633),y0); ctx.lineTo(mx(1.633),y1); ctx.stroke(); ctx.setLineDash([]);
+  // 当前几何
+  const dcur=.8761, vcur=8-3*dcur*dcur;
+  ctx.beginPath(); ctx.arc(mx(dcur),my(vcur),4,0,TAU); ctx.fillStyle=rgba(C.gold,.95); ctx.fill();
+  ctx.strokeStyle=rgba(C.gold,.5); ctx.beginPath(); ctx.moveTo(mx(dcur),my(vcur)); ctx.lineTo(mx(dcur),y0); ctx.stroke();
+  ctx.restore();
+
+  const ga=smooth(clamp((p-.3)/.4));
+  txt('δ = 0.8761',mx(dcur)+12,my(vcur)-12,{size:13,font:F.mono,color:C.gold,alpha:ga});
+  txt('√(8/3) ≈ 1.633',mx(1.633)+10,my(8)+18,{size:12,font:F.mono,color:C.amber,alpha:ga});
+  txt('有限型',x0+20,y0-24,{size:11.5,font:F.mono,color:C.cyan,alpha:ga});
+  txt('不定型',mx(2.02),my(-4.2),{size:11.5,font:F.mono,color:C.dim,alpha:ga});
+  txt('δ',x1-2,y0+28,{size:15,font:F.math,color:C.dim,align:'right',alpha:ga});
+  txt('det D',x0-10,y1+12,{size:11.5,font:F.mono,color:C.dim,align:'right',alpha:ga});
+}
+
+/* ============================================================
+   14 · 标准模型与乌云
+   ============================================================ */
+function scene14(p,lt,sc){
+  drawLeft(sc,p);
+  const a=smooth(clamp(p*2));
+
+  const groups=[
+    {x:1080,n:1,label:'U(1)'},
+    {x:1300,n:2,label:'SU(2)'},
+    {x:1520,n:3,label:'SU(3)'}
+  ];
+  groups.forEach((g,i)=>{
+    drawGauge(g.x,348,64,g.n,lt+i*.4,a);
+    txt(g.label,g.x,448,{size:13,font:F.mono,color:C.dim,align:'center',alpha:a});
+  });
+  txt('重组实现的输出',1300,270,{size:13,font:F.mono,color:C.gold,align:'center',tracking:1,alpha:a});
+
+  const qa=smooth(clamp((p-.3)/.4));
+  txt('[ û , p̂ᵤ ] = i',1080,548,{size:34,font:F.math,color:C.cyan,alpha:qa});
+  txt('量子力学：只替换一对共轭量',1080,590,{size:12.5,font:F.mono,color:C.dim,alpha:qa});
+
+  const clouds=['层级问题','中微子质量','暗物质','暗能量','宇宙学常数','味结构'];
+  const ca=smooth(clamp((p-.2)/.35));
+  ctx.save(); ctx.globalAlpha*=a*ca;
+  txt('乌云 · 只登记',1000,646,{size:12.5,font:F.mono,color:C.amber,tracking:1.5});
+  clouds.forEach((s,i)=>{
+    const col=i%2, row=Math.floor(i/2);
+    const x=1000+col*400, y=690+row*58;
+    ctx.strokeStyle='rgba(255,176,32,.32)'; ctx.lineWidth=1;
+    if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x,y-24,340,36,4); ctx.stroke(); }
+    drawBadgeIcon('gap',x+16,y-6,C.amber);
+    txt(s,x+36,y,{size:15.5,font:F.sans,color:C.ink,alpha:.9});
+    txt('未闭合',x+300,y,{size:11,font:F.mono,color:C.amber,align:'right'});
+  });
+  txt('不声称闭合',1000,884,{size:13,font:F.mono,color:C.dim,alpha:.9*a*ca});
+  ctx.restore();
+}
+
+/* ============================================================
+   15 · 收束
+   ============================================================ */
+const STAGE_NAMES=['终极存在','前引力','A₄·SU(5)','边邻接','自旋泡沫','惯性·质量','FG','时空·SR','GR','U(1)','SU(2)','SU(3)','质子·中子','标准模型'];
+const STAGE_COLORS=[C.gold,C.cyan,C.gold,C.cyan,C.cyan,C.gold,C.gold,C.amber,C.amber,C.gold,C.gold,C.gold,C.gold,C.gold];
+
+function scene15(p,lt,sc){
+  const pull=1.055-.055*easeOut(p);
+  ctx.save();
+  ctx.translate(W/2,560); ctx.scale(pull,pull); ctx.translate(-W/2,-560);
+
+  const x0=210,x1=1710,y=600;
+  ctx.strokeStyle='rgba(233,238,248,.16)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+
+  for(let i=0;i<14;i++){
+    const x=x0+(x1-x0)*(i/13);
+    const col=STAGE_COLORS[i];
+    const a=smooth(clamp((p-.1-i*.018)*7));
+    ctx.save(); ctx.globalAlpha*=a;
+    ctx.strokeStyle=rgba(col,.55); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x,y-14); ctx.lineTo(x,y+14); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x,y,4.6,0,TAU);
+    ctx.fillStyle=rgba(col,.9); ctx.fill();
+    txt(String(i+1).padStart(2,'0'),x,y-28,{size:11,font:F.mono,color:col,align:'center'});
+    txt(STAGE_NAMES[i],x,y+44,{size:11.5,font:F.sans,color:C.dim,align:'center'});
+    // 缺口标记
+    if([0,1,2,3,4,5,6,7,8,9,10,11,12,13].includes(i)){
+      ctx.beginPath(); ctx.arc(x,y+26,1.6,0,TAU);
+      ctx.fillStyle=rgba(C.amber,.55); ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+
+  const a1=smooth(clamp((p-.05)/.3));
+  txt('发 生 学',W/2,306,{size:96,font:F.serif,color:C.ink,align:'center',tracking:16,alpha:a1});
+  txt('十四阶骨架 · 公设的前提',W/2,368,{size:18,font:F.sans,color:C.dim,align:'center',tracking:3,alpha:a1});
+
+  const a2=smooth(clamp((p-.3)/.35));
+  txt('发生学是前提，公设是接口。',W/2,806,{size:32,font:F.sans,weight:'300',color:C.ink,align:'center',alpha:a2});
+  txt('十四阶，不是十四个结论。',W/2,858,{size:18,font:F.sans,color:C.dim,align:'center',alpha:a2*.9});
+
+  const a3=smooth(clamp((p-.5)/.4));
+  const legend=[['frame','框架'],['derive','框架内推导'],['gap','待推 / 缺口'],['external','外部标准'],['phil','哲学诠释']];
+  let totalW=0; legend.forEach(([k,s])=>{ totalW+=28+measure(s,12,F.mono,'400')+26; });
+  let lx=W/2-totalW/2;
+  legend.forEach(([k,s])=>{
+    drawBadgeIcon(k,lx+8,972,STATUS_COLOR[k]);
+    txt(s,lx+22,977,{size:12,font:F.mono,color:STATUS_COLOR[k],alpha:.9});
+    lx+=28+measure(s,12,F.mono,'400')+26;
+  });
+  txt('CQM · 发生学 · 十四阶',W/2,1030,{size:11,font:F.mono,color:C.faint,align:'center',tracking:2,alpha:a3});
+}
+
+/* ============================================================
+   时间轴
+   ============================================================ */
+const SCENES=[
+ {id:'title',start:0,dur:11,fn:sceneTitle},
+ {id:'s1',start:11,dur:14,fn:scene1,kicker:'01 · 终极存在',title:'物质先在。',titleSize:58,
+  lead:'不是奇点，也不是时空舞台。',
+  body:'无限形式的物质，自组织为有限本体。',
+  note:'再生产闭环 μ² = μ 是幂等映射：维持，而不是生成。',
+  source:'集成理论 §1.1–§1.2、§9.2',
+  status:[{k:'frame',t:'框架'},{k:'gap',t:'缺口 C'}]},
+ {id:'s2',start:25,dur:15,fn:scene2,kicker:'02 · 前引力与因果序',title:'自我限定：A = A。',titleSize:56,
+  lead:'剩余让‘先后’成为可判定的关系。',
+  body:'因果序是物质的属性，不是物质的本体。',
+  note:'此时：无度规 · 无时钟 · 无亏角。',
+  source:'固有时流速判据 §6.2–§6.3；集成理论 §1.4',
+  status:[{k:'derive',t:'构造'},{k:'gap',t:'缺口 C'}]},
+ {id:'s3',start:40,dur:18,fn:scene3,kicker:'03 · 正四单纯形',title:'A₄ 与它的谱',titleSize:58,
+  lead:'5 顶点 · 10 边 · 10 面 · 5 胞。',
+  body:'A₄ = Cartan(SU(5))；边空间 10 = 1 ⊕ 4 ⊕ 5。',
+  note:'谱 {9, 4, 1}，重数 {1, 4, 5}：由 S₅ 表示论绑定三个规范扇区。',
+  source:'集成理论 §7.1–§7.3；02_A4 声子谱 §二–§三',
+  status:[{k:'frame',t:'公设 01–02'},{k:'gap',t:'对应待推 · 缺口 C'}]},
+ {id:'s4',start:58,dur:11,fn:scene4,kicker:'04 · 几何朗兰兹',title:'边即因果邻接',titleSize:54,
+  lead:'10 条边 = 因果序的邻接载体。',
+  body:'同一组标号，在谱侧与几何侧各写一次。',
+  note:'二面角＝曲率读数：只到读法层，定量未给。',
+  source:'FG_LQG-Regge 显式映射 §2–§3；朗兰兹分层共振 §0–§1',
+  status:[{k:'derive',t:'构造'},{k:'gap',t:'对应待推'}]},
+ {id:'s5',start:69,dur:16,fn:scene5,kicker:'05 · 自旋泡沫',title:'十维内部组织空间',titleSize:52,
+  lead:'10 条边 = 10 个自旋边。',
+  body:'10 = 1 ⊕ 4 ⊕ 5：一条法向，九条横向。',
+  eq:['vτ = √(1 − ε/2π)'],eqSize:36,eqColor:C.violet,
+  note:'内部时间—空间组织先立；外部时空尚未出现。',
+  source:'02_A4 声子谱 §二–§六；规范重组 §4、§8.1',
+  status:[{k:'derive',t:'公设 + 构造'},{k:'gap',t:'C · N1 N2 · 待严谨'}]},
+ {id:'s6',start:85,dur:14,fn:scene6,kicker:'06 · 惯性—质量',title:'质量不是输入',titleSize:56,
+  lead:'它是自守关联的涌现结果。',
+  note:'目前只是量纲恒等变形：与质子约化康普顿波长相差 1.69×10³⁸ 倍；L、T 的独立来源未给。',
+  source:'质量的量纲地位与自守来源 §0–§3、§7',
+  status:[{k:'frame',t:'框架 + 构造'},{k:'gap',t:'质量涌现未闭合'}]},
+ {id:'s7',start:99,dur:14,fn:scene7,kicker:'07 · 精细引力',title:'FG：深度方向的因果条件',titleSize:48,
+  lead:'钟慢与角亏，发生学上先于 GR。',
+  eq:['vτ = √(1 − ε/2π)'],eqSize:36,eqColor:C.violet,
+  note:'它是因果网络的非平庸结构，不是第五种力。',
+  source:'集成理论 §9.3；量子引力讨论 §三、§六',
+  status:[{k:'frame',t:'公设 03'},{k:'gap',t:'N3 N4 · G8'}]},
+ {id:'s8',start:113,dur:16,fn:scene8,kicker:'08 · 时空 · 光速 · SR',title:'同步，是一次事件',titleSize:54,
+  lead:'时空是声子传播的平凡相变。',
+  body:'锁定给出共同时钟；c 是这一相变的临界速度。',
+  eq:['c = √(ρ_s / χ)'],eqSize:34,eqColor:C.cyan,
+  note:'SR＝庞加莱群；还原到单形洛伦兹协变：待推。',
+  source:'04_同步相变与光速 §2；SR 机制 §2.1–§2.4',
+  status:[{k:'gap',t:'待严谨'},{k:'gap',t:'同步→素数未成定理'}]},
+ {id:'s9',start:129,dur:13,fn:scene9,kicker:'09 · GR',title:'集体平均，不是另一套本体',titleSize:46,
+  lead:'静态亏角 → Regge 连续极限 → 爱因斯坦张量。',
+  body:'一阶平均恒为零，G_N 只能来自二阶量。',
+  note:'G_N 与 κ 都没有第一性来源；两前重子静态亏角与均值化未给；G_N 是实测锚点。',
+  source:'04_同步相变与光速 §5.1；集成理论 §9.4',
+  status:[{k:'gap',t:'待推'},{k:'gap',t:'G8'}]},
+ {id:'s10',start:142,dur:14,fn:scene10,kicker:'10 · U(1)',title:'重组实现，不是破缺',titleSize:52,
+  lead:'SU(5) → U(1) 电磁群。',
+  body:'每个结构群只有一个耦合常数。',
+  eq:['α⁻¹ = 16384π / 375 ≈ 137.2583'],eqSize:30,eqColor:C.gold,
+  note:'与实验值 137.035999 偏差约 0.162%（一阶近似）；构造后验数字校验，待独立复现。',
+  source:'集成理论 §7.4、§13.1–§13.2',
+  status:[{k:'frame',t:'框架 + 构造'},{k:'gap',t:'α 未收敛 · 暴涨①未闭合'}]},
+ {id:'s11',start:156,dur:11,fn:scene11,kicker:'11 · SU(2)',title:'弱扇区：V₄',titleSize:56,
+  lead:'本征空间 V₄（本征值 4）→ SU(2)。',
+  body:'g₂ 经 Casimir 阶梯，从 U(1) 锚导出。',
+  note:'希格斯重组：再一次重组实现；第二暴涨库内无链。',
+  source:'集成理论 §7.2、§13.1、§13.7；规范重组 §7.4',
+  status:[{k:'frame',t:'框架'},{k:'gap',t:'弱耦合来源未定 · 暴涨②未闭合'}]},
+ {id:'s12',start:167,dur:11,fn:scene12,kicker:'12 · SU(3)',title:'色扇区：V₁',titleSize:56,
+  lead:'本征空间 V₁（本征值 9）→ SU(3)。',
+  body:'先有前核子与 A₄，后有强力。',
+  note:'禁闭是自组织的结果，不是 QCD 动力学的产物；这不是 1970 年代最小 SU(5) 质子衰变模型。',
+  source:'集成理论 §6.1、§7.2、§13.7；README §1、§3',
+  status:[{k:'frame',t:'框架'},{k:'gap',t:'禁闭阈值条件性 · 暴涨③未闭合'}]},
+ {id:'s13',start:178,dur:16,fn:scene13,kicker:'13 · 质子与中子',title:'完美 A₄，与末端缺陷',titleSize:46,
+  lead:'质子 = 完美 A₄；中子 = 末端缺陷 D(δ)。',
+  eq:['det D(δ) = 8 − 3δ²'],eqSize:34,eqColor:C.gold,
+  note:'δ < √(8/3) ≈ 1.633 为有限型；当前几何 δ = 0.8761。',
+  source:'集成理论 §10.1–§10.5；引力存在论前提 §二',
+  status:[{k:'frame',t:'公设 + 构造'},{k:'gap',t:'N1 · N2'}]},
+ {id:'s14',start:194,dur:15,fn:scene14,kicker:'14 · 标准模型与乌云',title:'输出，与未闭合清单',titleSize:46,
+  lead:'规范群是重组实现的输出。',
+  body:'QM 只替换一对共轭量。',
+  note:'层级问题 · 中微子质量 · 暗物质 · 暗能量 · 宇宙学常数 · 味结构：只登记，不声称闭合。',
+  source:'集成理论 §12、§13.15–§13.17；§16 乌云表',
+  status:[{k:'frame',t:'框架'},{k:'gap',t:'未闭合'}]},
+ {id:'coda',start:209,dur:15,fn:scene15}
+];
+const TOTAL=SCENES[SCENES.length-1].start+SCENES[SCENES.length-1].dur;
+
+function sceneIndexAt(t){
+  let idx=0;
+  for(let i=0;i<SCENES.length;i++) if(t>=SCENES[i].start) idx=i;
+  return idx;
+}
+
+function drawFrame(t){
+  const idx0=sceneIndexAt(t);
+  drawBackground(t);
+  drawStageWatermark(idx0);
+  drawTechnicalRules(idx0);
+  for(const sc of SCENES){
+    if(t>=sc.start-.6 && t<=sc.start+sc.dur+.4){
+      const aIn=smooth(clamp((t-(sc.start-.6))/.6));
+      const aOut=1-smooth(clamp((t-(sc.start+sc.dur-.2))/.6));
+      const a=aIn*aOut;
+      if(a<=.001) continue;
+      const p=clamp((t-sc.start)/sc.dur);
+      ctx.save(); ctx.globalAlpha*=a;
+      sc.fn(p,t-sc.start,sc);
+      ctx.restore();
+    }
+  }
+  const idx=sceneIndexAt(t);
+  const sc=SCENES[idx];
+  drawTop(sc,idx,t);
+  drawProgress(t,idx);
+}
+
+/* ============================================================
+   声音
+   ============================================================ */
+let ac=null, master=null, soundOn=false, noiseBuf=null, droneStarted=false;
+let recDest=null;
+
+function makeNoise(seconds=2){
+  const len=Math.floor(ac.sampleRate*seconds);
+  const buf=ac.createBuffer(1,len,ac.sampleRate);
+  const d=buf.getChannelData(0);
+  let last=0;
+  for(let i=0;i<len;i++){
+    const white=Math.random()*2-1;
+    last=(last+.02*white)/1.02;
+    d[i]=last*3.2;
+  }
+  return buf;
+}
+
+function initAudio(){
+  if(ac) return;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return;
+  ac=new AC();
+  master=ac.createGain(); master.gain.value=0; master.connect(ac.destination);
+
+  const bed=ac.createGain(); bed.gain.value=.9; bed.connect(master);
+  const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=220; lp.Q.value=.4; lp.connect(bed);
+
+  const specs=[[55,.028,'sine'],[82.5,.017,'sine'],[110,.008,'triangle']];
+  specs.forEach(([f,v,type])=>{
+    const o=ac.createOscillator(); o.type=type; o.frequency.value=f;
+    const g=ac.createGain(); g.gain.value=v;
+    o.connect(g); g.connect(lp); o.start();
+  });
+  const lfo=ac.createOscillator(); lfo.frequency.value=.055;
+  const lfoGain=ac.createGain(); lfoGain.gain.value=.006;
+  lfo.connect(lfoGain); lfoGain.connect(bed.gain); lfo.start();
+
+  noiseBuf=makeNoise(3);
+  const n=ac.createBufferSource(); n.buffer=noiseBuf; n.loop=true;
+  const nf=ac.createBiquadFilter(); nf.type='lowpass'; nf.frequency.value=420;
+  const ng=ac.createGain(); ng.gain.value=.012;
+  n.connect(nf); nf.connect(ng); ng.connect(master); n.start();
+  droneStarted=true;
+}
+
+function setSound(on){
+  initAudio();
+  if(!ac) return;
+  soundOn=on;
+  const now=ac.currentTime;
+  master.gain.cancelScheduledValues(now);
+  master.gain.setValueAtTime(master.gain.value,now);
+  master.gain.linearRampToValueAtTime(on?.85:0,now+.7);
+  if(on && ac.state==='suspended') ac.resume();
+  const b=document.getElementById('btnSound');
+  b.textContent='声音 '+(on?'开':'关');
+  b.classList.toggle('on',on);
+}
+
+function ping(freq,dur=.7,vol=.04,type='sine'){
+  if(!ac||!soundOn) return;
+  const now=ac.currentTime;
+  const o=ac.createOscillator(); o.type=type; o.frequency.value=freq;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(0,now);
+  g.gain.linearRampToValueAtTime(vol,now+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,now+dur);
+  o.connect(g); g.connect(master);
+  o.start(now); o.stop(now+dur+.05);
+}
+
+function burst(){
+  if(!ac||!soundOn||!noiseBuf) return;
+  const now=ac.currentTime;
+  const s=ac.createBufferSource(); s.buffer=noiseBuf;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(.06,now);
+  g.gain.exponentialRampToValueAtTime(.0001,now+.18);
+  const f=ac.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1600; f.Q.value=.8;
+  s.connect(f); f.connect(g); g.connect(master);
+  s.start(now); s.stop(now+.2);
+}
+
+const CUES=[
+  {t:0.5,f:110,d:2.4,v:.026},
+  {t:11.2,f:220,d:1.4,v:.032},
+  {t:25.2,f:196,d:1.6,v:.032},
+  {t:40.2,f:329.63,d:1.8,v:.038},
+  {t:58.2,f:293.66,d:1.4,v:.032},
+  {t:69.2,f:349.23,d:1.5,v:.032},
+  {t:85.2,f:261.63,d:1.6,v:.036},
+  {t:99.2,f:233.08,d:1.5,v:.032},
+  {t:113.2,f:392,d:1.4,v:.032},
+  {t:121.0,f:880,d:1.1,v:.045,type:'triangle'},
+  {t:129.2,f:196,d:1.8,v:.036},
+  {t:142.2,f:329.63,d:1.6,v:.036},
+  {t:156.2,f:293.66,d:1.4,v:.032},
+  {t:167.2,f:246.94,d:1.4,v:.032},
+  {t:178.2,f:220,d:1.6,v:.036},
+  {t:194.2,f:174.61,d:1.8,v:.036},
+  {t:209.2,f:130.81,d:3.4,v:.045},
+  {t:209.35,f:196,d:3.4,v:.032}
+];
+
+/* ============================================================
+   播放 / 交互
+   ============================================================ */
+const q=new URLSearchParams(location.search);
+let t=0;
+if(q.has('t')){
+  const v=parseFloat(q.get('t'));
+  if(!Number.isNaN(v)) t=clamp(v,0,TOTAL-.001);
+}
+let playing=q.get('paused')!=='1';
+if(q.get('clean')==='1') document.body.classList.add('clean');
+
+let last=performance.now();
+let fired=new Set();
+let exporting=false, recorder=null, exportChunks=[], restoreClean=false;
+
+function resetFired(){ fired.clear(); }
+
+function seek(v){
+  t=clamp(v,0,TOTAL-.001);
+  resetFired();
+  drawFrame(t);
+}
+
+function togglePlay(){
+  playing=!playing;
+  document.getElementById('btnPlay').textContent=playing?'暂停':'播放';
+}
+
+function step(now){
+  const dt=Math.min(.08,Math.max(0,(now-last)/1000));
+  last=now;
+  if(playing){
+    const prev=t;
+    t+=dt;
+    if(t>=TOTAL){
+      if(exporting){ finishExport(); }
+      t=0; resetFired();
+    }
+    if(soundOn){
+      for(const c of CUES){
+        if(c.t>prev && c.t<=t){
+          ping(c.f,c.d,c.v,c.type||'sine');
+          if(Math.abs(c.t-121)<.1) burst();
+        }
+      }
+    }
+  }
+  drawFrame(t);
+  requestAnimationFrame(step);
+}
+
+/* 进度条 / 点击 */
+canvas.addEventListener('pointerdown',(e)=>{
+  const r=canvas.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width;
+  const y=(e.clientY-r.top)/r.height;
+  if(y>.92){ seek(x*TOTAL); return; }
+  togglePlay();
+});
+
+window.addEventListener('keydown',(e)=>{
+  if(e.code==='Space'){ e.preventDefault(); togglePlay(); }
+  else if(e.code==='ArrowLeft'){ e.preventDefault(); seek(t-5); }
+  else if(e.code==='ArrowRight'){ e.preventDefault(); seek(t+5); }
+  else if(e.key==='m'||e.key==='M'){ setSound(!soundOn); }
+  else if(e.key==='f'||e.key==='F'){ document.getElementById('btnFull').click(); }
+});
+
+/* UI */
+const hud=document.getElementById('hud');
+let idleTimer=0;
+function poke(){
+  hud.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>{ if(playing) hud.classList.add('idle'); },2600);
+}
+window.addEventListener('mousemove',poke);
+window.addEventListener('pointerdown',poke);
+poke();
+
+document.getElementById('btnPlay').addEventListener('click',togglePlay);
+document.getElementById('btnBack').addEventListener('click',()=>seek(t-5));
+document.getElementById('btnFwd').addEventListener('click',()=>seek(t+5));
+document.getElementById('btnSound').addEventListener('click',()=>setSound(!soundOn));
+document.getElementById('btnFull').addEventListener('click',()=>{
+  const el=document.getElementById('stage');
+  if(!document.fullscreenElement) el.requestFullscreen&&el.requestFullscreen();
+  else document.exitFullscreen&&document.exitFullscreen();
+});
+
+/* WebM 导出（实时录制） */
+async function exportVideo(){
+  if(exporting) return;
+  if(!window.MediaRecorder){ alert('当前浏览器不支持 MediaRecorder。'); return; }
+  exporting=true; exportChunks=[];
+  restoreClean=document.body.classList.contains('clean');
+  document.body.classList.add('clean');
+  const wasSound=soundOn;
+  if(wasSound) initAudio();
+  seek(0); playing=true;
+  const stream=canvas.captureStream(30);
+  if(soundOn && ac){
+    recDest=ac.createMediaStreamDestination();
+    master.connect(recDest);
+    const track=recDest.stream.getAudioTracks()[0];
+    if(track) stream.addTrack(track);
+  }
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm';
+  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:10000000});
+  recorder.ondataavailable=e=>{ if(e.data && e.data.size) exportChunks.push(e.data); };
+  recorder.onstop=()=>{
+    const blob=new Blob(exportChunks,{type:'video/webm'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='CQM_发生学_十四阶.webm'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    if(recDest){ try{ master.disconnect(recDest); }catch(e){} recDest=null; }
+    exporting=false; recorder=null; exportChunks=[];
+    if(!restoreClean) document.body.classList.remove('clean');
+    playing=false; document.getElementById('btnPlay').textContent='播放';
+    poke();
+  };
+  const btn=document.getElementById('btnExport');
+  btn.textContent='录制中…';
+  const old=btn.textContent;
+  recorder.start(1000);
+  setTimeout(()=>{ btn.textContent='导出 WebM'; },500);
+}
+
+function finishExport(){
+  if(recorder && recorder.state!=='inactive') recorder.stop();
+  playing=false;
+  const b=document.getElementById('btnExport');
+  if(b) b.textContent='导出 WebM';
+}
+
+document.getElementById('btnExport').addEventListener('click',exportVideo);
+
+/* 启动 */
+function boot(){
+  drawFrame(t);
+  requestAnimationFrame(step);
+}
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(boot);
+else boot();
+
+window.addEventListener('error',(e)=>{
+  const el=document.getElementById('err');
+  el.style.display='block'; el.textContent='ERR: '+e.message;
+});
+
+/* 调试 / 离线渲染接口：按固定时间轴逐帧渲染，供无头出片使用 */
+window.__CQM = {
+  total: TOTAL,
+  canvas,
+  frame(sec){ drawFrame(clamp(sec,0,TOTAL-.001)); },
+  async renderAudioOffline(){
+    const sr=48000, len=Math.ceil(TOTAL*sr);
+    const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    if(!OAC) throw new Error('no OfflineAudioContext');
+    const off=new OAC(2,len,sr);
+    const out=off.createGain(); out.gain.value=.85; out.connect(off.destination);
+
+    const bed=off.createGain(); bed.gain.value=.9; bed.connect(out);
+    const lp=off.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=220; lp.Q.value=.4; lp.connect(bed);
+    [[55,.028,'sine'],[82.5,.017,'sine'],[110,.008,'triangle']].forEach(([f,v,type])=>{
+      const o=off.createOscillator(); o.type=type; o.frequency.value=f;
+      const g=off.createGain(); g.gain.value=v;
+      o.connect(g); g.connect(lp); o.start(0);
+    });
+    const lfo=off.createOscillator(); lfo.frequency.value=.055;
+    const lfoGain=off.createGain(); lfoGain.gain.value=.006;
+    lfo.connect(lfoGain); lfoGain.connect(bed.gain); lfo.start(0);
+
+    const nlen=Math.floor(sr*3);
+    const nbuf=off.createBuffer(1,nlen,sr); const nd=nbuf.getChannelData(0);
+    let lastN=0;
+    for(let i=0;i<nlen;i++){ const w=Math.random()*2-1; lastN=(lastN+.02*w)/1.02; nd[i]=lastN*3.2; }
+    const ns=off.createBufferSource(); ns.buffer=nbuf; ns.loop=true;
+    const nf=off.createBiquadFilter(); nf.type='lowpass'; nf.frequency.value=420;
+    const ng=off.createGain(); ng.gain.value=.012;
+    ns.connect(nf); nf.connect(ng); ng.connect(out); ns.start(0);
+
+    for(const c of CUES){
+      const o=off.createOscillator(); o.type=c.type||'sine'; o.frequency.value=c.f;
+      const g=off.createGain();
+      g.gain.setValueAtTime(0,c.t);
+      g.gain.linearRampToValueAtTime(c.v,c.t+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,c.t+c.d);
+      o.connect(g); g.connect(out);
+      o.start(c.t); o.stop(c.t+c.d+.05);
+    }
+    {
+      const s=off.createBufferSource(); s.buffer=nbuf;
+      const bp=off.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1600; bp.Q.value=.8;
+      const g=off.createGain();
+      g.gain.setValueAtTime(.06,121);
+      g.gain.exponentialRampToValueAtTime(.0001,121+.18);
+      s.connect(bp); bp.connect(g); g.connect(out);
+      s.start(121); s.stop(121+.2);
+    }
+    const rendered=await off.startRendering();
+    const ch=rendered.numberOfChannels, n=rendered.length;
+    const bytes=44+n*ch*2;
+    const ab=new ArrayBuffer(bytes), dv=new DataView(ab);
+    const wstr=(o,s)=>{ for(let i=0;i<s.length;i++) dv.setUint8(o+i,s.charCodeAt(i)); };
+    wstr(0,'RIFF'); dv.setUint32(4,bytes-8,true); wstr(8,'WAVE');
+    wstr(12,'fmt '); dv.setUint32(16,16,true); dv.setUint16(20,1,true);
+    dv.setUint16(22,ch,true); dv.setUint32(24,sr,true);
+    dv.setUint32(28,sr*ch*2,true); dv.setUint16(32,ch*2,true); dv.setUint16(34,16,true);
+    wstr(36,'data'); dv.setUint32(40,n*ch*2,true);
+    const data=[];
+    for(let c=0;c<ch;c++) data.push(rendered.getChannelData(c));
+    let p=44;
+    for(let i=0;i<n;i++) for(let c=0;c<ch;c++){
+      let v=Math.max(-1,Math.min(1,data[c][i]));
+      dv.setInt16(p, v<0 ? v*0x8000 : v*0x7FFF, true); p+=2;
+    }
+    return new Blob([ab],{type:'audio/wav'});
+  }
+};
+
+})();
+</script>
+</body>
+</html>
