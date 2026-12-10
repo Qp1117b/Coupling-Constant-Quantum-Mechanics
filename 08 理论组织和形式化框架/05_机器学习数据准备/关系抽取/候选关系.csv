@@ -1,7 +1,7 @@
 ﻿src,dst,rel_guess,pattern,layer,doc_id,sid,sentence,in_gold_pair,in_gold_unord,gold_rel,type_hit
 C027,C018,等价|未定,就是,pattern,D001,242,固有时流速涨落、亏角量子涨落与紧化算符的作用，就是 FG,False,False,,False
-C040,C051,未定,→,pattern,D001,464,自守形式与 RH** | [朗兰兹分层](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子.md) → [RH,False,False,,False
-C048,C051,未定,→,pattern,D001,464,相变量子.md) → [RH,True,True,依赖,False
+C040,C051,未定,→,pattern,D001,465,自守形式与 RH** | [朗兰兹分层](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子.md) → [RH,False,False,,False
+C048,C051,未定,→,pattern,D001,465,相变量子.md) → [RH,True,True,依赖,False
 C050,C003,映射,对应,pattern,D005,25,耦谱定理**——黎曼零点对应再生产,False,False,,False
 C050,C018,映射|未定,对应,pattern,D005,25,耦谱定理**——黎曼零点对应再生产过程的共振模式；（6）**两种引力**——FG,False,False,,False
 C050,C017,映射|未定,对应,pattern,D005,25,耦谱定理**——黎曼零点对应再生产过程的共振模式；（6）**两种引力**——FG（深度前提，深度方向的因果条件，发生学上先于 GR,False,False,,False
@@ -48,7 +48,6 @@ C001,C027,未定,→,pattern,D011,167,单形内部时间和空间组织 → FG �
 C017,C015,重组实现|未定,⇒,pattern,D011,186,GR（时空） | 伪黎曼流形 | FG 的连续极限与涨落平均（GL(5) ⇒ SU(5)重组实现,False,False,,False
 C064,C066,未定,→,pattern,D011,273,资格条件 → 候选群族,False,False,,False
 C018,C078,未定|映射,→,pattern,D012,24,FG的周期表第一性推导（Casimir→壳层容量、共形维度,False,False,,False
-C018,C071,未定,→,pattern,D012,426,FG元素第一性（Regge→嘉当→声子,False,False,,False
 C071,C023,未定|映射,→,pattern,D012,426,声子→曲率,False,False,,False
 C079,C018,映射,对应,pattern,D012,440,Dirac条件 = 共形自举方程的CQM具体化 | **框架对应（构造性假设）**，严格推导未建立（FG,False,False,,False
 C075,C018,映射,对应,pattern,D012,440,共形自举方程的CQM具体化 | **框架对应（构造性假设）**，严格推导未建立（FG,False,False,,False
@@ -138,13 +137,15 @@ C018,C017,未定|映射,→,pattern,D058,56,FG → GR,True,True,演化,False
 C018,C009,未定,→,pattern,D058,56,FG → GR → 超导） | `01 核心理论/CQM_核心_因果网络同步理论,False,False,,False
 C017,C009,未定,→,pattern,D058,56,GR → 超导） | `01 核心理论/CQM_核心_因果网络同步理论,False,False,,False
 C002,C018,未定,→,pattern,D058,57,物质先在 → 自组织 → 底空间涌现 → 丛涌现 → 重组 → 有效几何） | `07 精细引力（FG,False,False,,False
-C009,C023,映射|未定,对应,pattern,D058,102,因果网络同步理论.md` §6.3；朗兰兹分层共振 §0–§1 | 构造（几何读法） | C；几何朗兰兹对应待推；二面角—曲率,False,False,,False
-C003,C071,等价|未定,即,pattern,D058,103,再生产周期即因果序的循环 | 集成理论 §7.3 定位声明、§10.1–§10.2；`02_A4 声子,False,False,,False
-C071,C027,等价|未定,即,pattern,D058,470,"声子固有时流速涨落的有效曲率集体平均""外，$G$ 还可能与原初耦合常数涨落有关——即零点固有时流速",False,False,,False
-C023,C027,等价|未定,即,pattern,D058,470,"曲率集体平均""外，$G$ 还可能与原初耦合常数涨落有关——即零点固有时流速",False,False,,False
-C081,C027,映射,给出,pattern,D058,484,$G_N$ 与 $\kappa$ 均**无第一性来源**（待推）；静态亏角给出爱因斯坦张量一段为推出，零点固有时流速,False,False,,False
-C027,C015,映射|未定,给出,pattern,D058,512,固有时流速的不对易给出涨落，涨落在重组实现,False,False,,False
-C052,C065,未定,→,pattern,D058,632,GRH）→ $A_4$ 有限化 → 先在规范群 → 结构群叠加态,False,False,,False
+C009,C023,映射|未定,对应,pattern,D058,108,因果网络同步理论.md` §6.3；朗兰兹分层共振 §0–§1 | 构造（几何读法） | C；几何朗兰兹对应待推；二面角—曲率,False,False,,False
+C003,C027,等价|未定,即,pattern,D058,109,再生产周期即因果序的循环；基准内禀固有时流速,False,False,,False
+C018,C071,映射|未定,给出,pattern,D058,532,"FG 层声子给出谱型（周期表），不给出绝对标度；""下一步是声子",False,False,,False
+C071,C018,未定,推出,pattern,D058,564,声子谱为推出（Hessian 1 正 9 负），FG,False,False,,False
+C071,C027,等价|未定,即,pattern,D058,596,"声子固有时流速涨落的有效曲率集体平均""外，$G$ 还可能与原初耦合常数涨落有关——即零点固有时流速",False,False,,False
+C023,C027,等价|未定,即,pattern,D058,596,"曲率集体平均""外，$G$ 还可能与原初耦合常数涨落有关——即零点固有时流速",False,False,,False
+C081,C027,映射,给出,pattern,D058,611,$G_N$ 与 $\kappa$ 均**无第一性来源**（待推）；静态亏角给出爱因斯坦张量一段为推出，零点固有时流速,False,False,,False
+C027,C015,映射,给出,pattern,D058,643,固有时流速的不对易给出涨落，涨落在重组实现,False,False,,False
+C052,C065,未定,→,pattern,D058,763,GRH）→ $A_4$ 有限化 → 先在规范群 → 结构群叠加态,False,False,,False
 C004,C006,未定,,cooccur,D001,59,因果集**（Causal Sets） | 非交换几何、离散动力学、Sprinkling 测度 | 禁闭内部,False,False,,False
 C017,C053,未定,,cooccur,D001,61,GR 联系、网络理论、自旋泡沫 | 4-单纯形,False,False,,False
 C007,C001,未定,,cooccur,D001,111,物质自组织最原始的生成元 | 单形内部时间和空间组织,False,False,,False
@@ -176,25 +177,25 @@ C029,C018,未定,,cooccur,D001,352,中子缺陷矩阵与 FG,False,False,,False
 C029,C026,未定,,cooccur,D001,352,中子缺陷矩阵与 FG 角亏,False,False,,False
 C018,C026,未定,,cooccur,D001,352,FG 角亏,True,True,演化,False
 C004,C008,未定,,cooccur,D001,396,因果集提供离散因果序，RQM 提供关系性实在与引力参与的退相干,False,False,,False
-C051,C048,未定,,cooccur,D001,464,RH** | [朗兰兹分层](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子,False,True,,False
-C071,C053,未定,,cooccur,D001,473,声子谱](00%20第一性研究/02_A4%20声子谱.md) | 单 4-单纯形,False,False,,False
-C001,C029,未定,,cooccur,D001,480,单形内部时间和空间组织/GR/FG 三层、中子缺陷矩阵,False,False,,False
-C017,C029,未定,,cooccur,D001,480,GR/FG 三层、中子缺陷矩阵,False,False,,False
-C018,C029,未定,,cooccur,D001,480,FG 三层、中子缺陷矩阵,False,False,,False
-C006,C018,未定,,cooccur,D001,491,禁闭内部只是 QCD，FG,False,False,,False
-C023,C018,未定,,cooccur,D001,511,曲率与 Regge 曲率关联](04%20前沿研究/FG,False,False,,False
-C018,C040,未定,,cooccur,D001,540,FG 自守形式,False,False,,False
-C004,C040,未定,,cooccur,D001,567,因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式,False,False,,False
-C004,C027,未定,,cooccur,D001,567,因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速,False,False,,False
-C004,C005,未定,,cooccur,D001,567,因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界,False,False,,False
-C004,C048,未定,,cooccur,D001,567,因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界 · SU(5) · GL(5) · 相变量子,False,False,,False
-C040,C027,未定,,cooccur,D001,567,自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速,False,False,,False
-C040,C005,未定,,cooccur,D001,567,自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界,False,False,,False
-C027,C005,未定,,cooccur,D001,567,固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界,False,False,,False
-C027,C048,未定,,cooccur,D001,567,固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界 · SU(5) · GL(5) · 相变量子,False,False,,False
-C005,C048,未定,,cooccur,D001,567,禁闭边界 · SU(5) · GL(5) · 相变量子,False,False,,False
+C051,C048,未定,,cooccur,D001,465,RH** | [朗兰兹分层](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子,False,True,,False
+C001,C029,未定,,cooccur,D001,479,单形内部时间和空间组织/GR/FG 三层、中子缺陷矩阵,False,False,,False
+C017,C029,未定,,cooccur,D001,479,GR/FG 三层、中子缺陷矩阵,False,False,,False
+C018,C029,未定,,cooccur,D001,479,FG 三层、中子缺陷矩阵,False,False,,False
+C006,C018,未定,,cooccur,D001,490,禁闭内部只是 QCD，FG,False,False,,False
+C023,C018,未定,,cooccur,D001,510,曲率与 Regge 曲率关联](04%20前沿研究/FG,False,False,,False
+C018,C040,未定,,cooccur,D001,539,FG 自守形式,False,False,,False
+C004,C040,未定,,cooccur,D001,566,因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式,False,False,,False
+C004,C027,未定,,cooccur,D001,566,因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速,False,False,,False
+C004,C005,未定,,cooccur,D001,566,因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界,False,False,,False
+C004,C048,未定,,cooccur,D001,566,因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界 · SU(5) · GL(5) · 相变量子,False,False,,False
+C040,C027,未定,,cooccur,D001,566,自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速,False,False,,False
+C040,C005,未定,,cooccur,D001,566,自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界,False,False,,False
+C027,C005,未定,,cooccur,D001,566,固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界,False,False,,False
+C027,C048,未定,,cooccur,D001,566,固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界 · SU(5) · GL(5) · 相变量子,False,False,,False
+C005,C048,未定,,cooccur,D001,566,禁闭边界 · SU(5) · GL(5) · 相变量子,False,False,,False
 C019,C018,未定,,cooccur,D003,62,引力因果限制场（FG,True,True,层级含于,False
 C026,C018,未定,,cooccur,D004,34,角亏 | `待证明` | —— | 旧 `FG,False,True,,False
+C027,C062,未定,,cooccur,D005,18,固有时流速共轭动量，满足标准海森堡代数,False,False,,False
 C005,C045,未定,,cooccur,D005,19,禁闭边界、两种引力的同源分化、黎曼零点,False,False,,False
 C005,C063,未定,,cooccur,D005,19,禁闭边界、两种引力的同源分化、黎曼零点谱、超导的局域配对与全局相位刚度（跃迁耦级谱,False,False,,False
 C045,C063,未定,,cooccur,D005,19,黎曼零点谱、超导的局域配对与全局相位刚度（跃迁耦级谱,False,False,,False
@@ -222,6 +223,7 @@ C006,C023,未定,,cooccur,D005,429,禁闭内部为非交换几何，不提供经
 C005,C023,未定,,cooccur,D005,431,禁闭边界——“非交换 ↔ 交换”过渡的临界点，三种规范群的面元通过同一个边-面关联矩阵 $E$ 耦合，产生同一个 Cartan 曲率,False,False,,False
 C081,C005,未定,,cooccur,D005,439,$G_N$：$m_p$ 是量纲锚点而非“引力源质量”，质子和中子共享相同的禁闭边界,False,False,,False
 C081,C053,未定,,cooccur,D005,439,$G_N$：$m_p$ 是量纲锚点而非“引力源质量”，质子和中子共享相同的禁闭边界（4-单纯形,False,False,,False
+C023,C071,未定,,cooccur,D005,440,曲率算符 $\hat{\varepsilon}$ 的转换中，$\hbar$ 被声子,False,False,,False
 C007,C018,未定,,cooccur,D005,492,物质自组织）} \xrightarrow{\text{深度方向自组织}} \text{FG,False,False,,False
 C007,C017,未定,,cooccur,D005,492,物质自组织）} \xrightarrow{\text{深度方向自组织}} \text{FG（非平庸因果网络 = 纤维丛）} \xrightarrow{\text{连续极限 ＋ 涨落平均}} \text{GR,False,False,,False
 C001,C040,未定,,cooccur,D005,503,单形内部时间和空间组织的未分化层锁定是 SU(5)（来自 GL(5) 自守形式,False,False,,False
@@ -258,10 +260,10 @@ C001,C048,未定,,cooccur,D005,684,单形内部时间和空间组织与两种引
 C017,C048,未定,,cooccur,D005,684,GR/FG，FG}\neq\text{GR）} + \text{相变量子,False,False,,False
 C018,C048,未定,,cooccur,D005,684,FG，FG}\neq\text{GR）} + \text{相变量子,False,False,,False
 C072,C024,未定,,cooccur,D005,765,赝能隙的本质**：和乐,False,False,,False
+C003,C071,未定,,cooccur,D005,797,再生产（晶胞量子振荡的维持）是自组织的一个环节，声子,False,False,,False
 C009,C018,未定,,cooccur,D005,808,因果网络同步理论.md`（CNST）：超导相变是 FG,False,False,,False
 C072,C065,未定,,cooccur,D005,812,赝能隙 | 局域条件满足，全局相位同步未完成 | 高曲率区局域条件满足，全局跃迁尚未发生，系统处于结构群叠加态,False,False,,False
 C027,C022,未定,,cooccur,D005,814,固有时流速 $\frac{d\tau}{dt}=\sqrt{1-\varepsilon/(2\pi)}$ 是局域节律，FG 纤维丛联络,False,False,,False
-C027,C024,未定,,cooccur,D005,814,固有时流速 $\frac{d\tau}{dt}=\sqrt{1-\varepsilon/(2\pi)}$ 是局域节律，FG 纤维丛联络与和乐,False,False,,False
 C065,C001,未定,,cooccur,D005,816,结构群叠加态 = 单形内部时间和空间组织,False,False,,False
 C065,C015,未定,,cooccur,D005,816,结构群叠加态 = 单形内部时间和空间组织的未分化紧化结构（GL(5)/SU(5)）重组实现,False,False,,False
 C046,C064,未定,,cooccur,D005,891,"耦级 $2\ln n$（$n=2,4,6,\ldots$），资格条件",False,False,,False
@@ -278,7 +280,6 @@ C081,C017,未定,,cooccur,D006,100,$G_N$ 项）仍按 GR,False,False,,False
 C071,C001,未定,,cooccur,D006,103,声子的三层结构（单形内部时间和空间组织,False,False,,False
 C071,C017,未定,,cooccur,D006,103,声子的三层结构（单形内部时间和空间组织/GR,False,False,,False
 C001,C071,未定,,cooccur,D006,103,单形内部时间和空间组织/GR/FG）、与同步和时空的关系、时空同步前沿速度等详见 `01 核心理论/CQM_核心_声子,False,False,,False
-C017,C071,未定,,cooccur,D006,103,GR/FG）、与同步和时空的关系、时空同步前沿速度等详见 `01 核心理论/CQM_核心_声子,False,False,,False
 C017,C021,未定,,cooccur,D006,183,GR） | 物质晶胞分布 → Regge 晶胞分布 | 先在三丛 × 自组织展开（$A_4$ 根空间等；$u=\ln r$ 为展开方向的坐标实现） | $\mathcal{A}_{\text{FG}}$（由 Regge 亏角分步生成） | Regge 亏角 $\varepsilon$ ＋ 伴丛,False,False,,False
 C017,C023,未定,,cooccur,D006,183,GR） | 物质晶胞分布 → Regge 晶胞分布 | 先在三丛 × 自组织展开（$A_4$ 根空间等；$u=\ln r$ 为展开方向的坐标实现） | $\mathcal{A}_{\text{FG}}$（由 Regge 亏角分步生成） | Regge 亏角 $\varepsilon$ ＋ 伴丛曲率,False,False,,False
 C017,C022,未定,,cooccur,D006,184,GR | 平庸因果网络（时空，FG 的连续极限与平均） | 伪黎曼流形（平滑化的物质分布抽象） | 三丛 U(1)×SU(2)×SU(3) 平滑展开（切空间为其线性化/同质化表现） | Levi-Civita 联络,False,False,,False
@@ -326,7 +327,6 @@ C007,C042,未定,,cooccur,D009,529,物质自组织} \to \text{约束} \to \text{
 C015,C040,未定,,cooccur,D009,889,重组实现（见下注），稳定下来的标志是建立起自守形式,False,False,,False
 C040,C015,未定,,cooccur,D009,954,自守形式——规范对称性情形走**重组实现,False,False,,False
 C003,C040,未定,,cooccur,D009,998,再生产循环使时间获得**自守化起点**，自守形式,False,False,,False
-C040,C023,未定,,cooccur,D009,1011,自守形式的输入参数为纯数（无量纲）时，输出为纯数；当输入参数带有物理量纲（如曲率,False,False,,False
 C035,C041,未定,,cooccur,D009,1124,电荷量纲、$O/U/Sp$ 保持的结构、协变律形式、$\pi$ 定理的群论形式）＋构造假设（自守因子,False,False,,False
 C042,C041,未定,,cooccur,D009,1458,极大关系群分化属性与不变量，自守形式体现稳定性，自守因子,False,False,,False
 C007,C048,未定,,cooccur,D010,21,物质自组织到第一稳定构型时自然锁定出来的**”（`01 核心理论/CQM_核心_朗兰兹分层共振与相变量子,False,False,,False
@@ -407,6 +407,7 @@ C018,C053,未定,,cooccur,D022,284,FG）/FG_LQG-Regge显式映射.md`：它把�
 C009,C040,未定,,cooccur,D023,63,因果网络同步理论.md` §3.7（“自守形式,False,False,,False
 C078,C048,未定,,cooccur,D023,65,共形维度、算符乘积展开、相变量子,False,False,,False
 C078,C077,未定,,cooccur,D023,65,共形维度、算符乘积展开、相变量子 $☯$ 与中央荷,False,False,,False
+C053,C071,未定,,cooccur,D023,78,4-单纯形}\to\varepsilon\text{ 涨落}\to\text{声子,False,False,,False
 C053,C072,未定,,cooccur,D023,78,4-单纯形}\to\varepsilon\text{ 涨落}\to\text{声子谱}\to\text{配对场记忆核}\to T_c/\text{赝能隙,False,False,,False
 C071,C072,未定,,cooccur,D023,78,声子谱}\to\text{配对场记忆核}\to T_c/\text{赝能隙,False,False,,False
 C008,C065,未定,,cooccur,D023,118,退相干链条（结构群叠加态,False,False,,False
@@ -414,6 +415,7 @@ C016,C003,未定,,cooccur,D023,133,内禀时间动力学坐标**；内禀时间�
 C015,C009,未定,,cooccur,D023,138,重组实现**”（`01 核心理论/CQM_核心_因果网络同步理论,False,False,,False
 C015,C071,未定,,cooccur,D023,240,重组实现的直接结果（`01 核心理论/CQM_核心_声子,False,False,,False
 C053,C007,未定,,cooccur,D023,255,4-单纯形（物质自组织,False,False,,False
+C071,C009,未定,,cooccur,D023,281,声子→量子曲率→不确定关系→L 函数→自守形式→GL(5)→共形同步→多实现） | 超导核心理论 §6/§8.3/§10/§11.6/§12.2；因果网络同步理论,False,False,,False
 C023,C009,未定,,cooccur,D023,281,曲率→不确定关系→L 函数→自守形式→GL(5)→共形同步→多实现） | 超导核心理论 §6/§8.3/§10/§11.6/§12.2；因果网络同步理论,False,False,,False
 C040,C018,未定,,cooccur,D024,7,自守形式经紧化算符（紧化算符）从 $\mathrm{GL}(5)$ 投影到 $\mathrm{SU}(5)$（`01 核心理论/CQM_核心_朗兰兹分层共振与相变量子.md` §3、`07 精细引力（FG,False,False,,False
 C048,C018,未定,,cooccur,D024,7,相变量子.md` §3、`07 精细引力（FG,False,False,,False
@@ -427,7 +429,6 @@ C048,C008,未定,,cooccur,D025,3,相变量子 $☯$、固有时流速、退相�
 C027,C008,未定,,cooccur,D025,3,固有时流速、退相干,False,False,,False
 C008,C001,未定,,cooccur,D025,127,退相干的“表观非幺正性”本质上是有限温效应**——从禁闭内部（单形内部时间和空间组织,False,False,,False
 C006,C001,未定,,cooccur,D025,127,禁闭内部（单形内部时间和空间组织,False,False,,False
-C003,C027,未定,,cooccur,D025,212,再生产周期（$v_\tau\equiv d\tau/dt$ 为固有时流速,False,False,,False
 C015,C053,未定,,cooccur,D025,296,重组实现分化为 U(1)×SU(2)×SU(3)，这一过程由 $S_5$ 外尔群的表示论结构严格约束（4-单纯形,False,False,,False
 C008,C048,未定,,cooccur,D025,312,退相干、置乱速率与相变量子,False,False,,False
 C003,C009,未定,,cooccur,D025,327,再生产周期（因果网络同步理论,False,False,,False
@@ -557,6 +558,7 @@ C002,C081,未定,,cooccur,D053,3,物质先在、重子数守恒、$G_N$,False,Fa
 C053,C008,未定,,cooccur,D053,359,4-单纯形），因此 $G_N^{(p)}=G_N^{(n)}$（`03 引力与退相干,False,False,,False
 C053,C026,未定,,cooccur,D055,12,4-单纯形边长、顶点角亏,False,False,,False
 C026,C053,未定,,cooccur,D055,91,角亏是绕顶点的面角和；在单 4-单纯形,False,False,,False
+C071,C053,未定,,cooccur,D055,113,声子链；4-单纯形,False,False,,False
 C045,C059,未定,,cooccur,D057,661,黎曼零点虚部（$\hat{\mathcal{S}}_{\text{super}}$ 的本征值），$n$ 由Weyl群,False,False,,False
 C002,C001,未定,,cooccur,D057,895,物质先在} \to \text{质数自组织} \to \text{单形内部时间和空间组织,False,False,,False
 C002,C017,未定,,cooccur,D057,895,物质先在} \to \text{质数自组织} \to \text{单形内部时间和空间组织/FG(与朗兰兹相关)} \to \text{GR,False,False,,False
@@ -567,24 +569,23 @@ C048,C081,未定,,cooccur,D058,38,相变量子 $☯$、固有时流速 $v_\tau$�
 C018,C002,未定,,cooccur,D058,57,FG 层内发生学顺序（物质先在,False,False,,False
 C053,C018,未定,,cooccur,D058,63,4-单纯形 Regge 侧的显式映射 | `07 精细引力（FG,False,False,,False
 C003,C053,未定,,cooccur,D058,81,再生产周期）与空间侧的第三中介（自旋边）在**第 ⑤ 阶**合流——同一个 4-单纯形,False,False,,False
-C002,C007,未定,,cooccur,D058,85,物质先在、几何是物质自组织,True,True,重组实现,False
-C008,C027,未定,,cooccur,D058,100,"退相干给交换几何与形式逻辑；因果序 $(X,\prec)$ 是物质的属性而非本体 | 固有时流速",False,False,,False
-C008,C009,未定,,cooccur,D058,100,"退相干给交换几何与形式逻辑；因果序 $(X,\prec)$ 是物质的属性而非本体 | 固有时流速判据 §6.2–§6.3；量子引力讨论 §三；集成理论 §1.4（公理 I）；因果网络同步理论",False,False,,False
-C027,C009,未定,,cooccur,D058,100,固有时流速判据 §6.2–§6.3；量子引力讨论 §三；集成理论 §1.4（公理 I）；因果网络同步理论,False,False,,False
-C071,C009,未定,,cooccur,D058,102,声子谱.md` §二–§三；`01 核心理论/CQM_核心_因果网络同步理论,False,False,,False
-C027,C023,未定,,cooccur,D058,105,固有时流速机制、离散 Regge 曲率,False,False,,False
-C023,C071,未定,,cooccur,D058,105,曲率 | 公设 03；FG 因果条件 | 量子引力讨论 §三、§六；集成理论 §9.3；`02_A4 声子,False,False,,False
-C027,C062,未定,,cooccur,D058,108,固有时流速不对易、时空暴涨与尺度标度分层 | 规范重组输出 $\mathrm{U}(1)$；海森堡代数,False,False,,False
-C062,C015,未定,,cooccur,D058,108,海森堡代数的一维性限定；耦合常数涨落经重组实现,False,False,,False
-C008,C006,未定,,cooccur,D058,156,退相干把禁闭内部,False,False,,False
-C004,C003,未定,,cooccur,D058,159,因果集由物质在再生产,False,False,,False
-C003,C004,未定,,cooccur,D058,159,再生产中建立，没有质子就没有质子的因果集,False,False,,False
-C009,C048,未定,,cooccur,D058,268,因果网络同步理论.md` §6.3；`01 核心理论/CQM_核心_朗兰兹分层共振与相变量子,False,False,,False
-C027,C017,未定,,cooccur,D058,367,固有时流速的独立自由度，是非平庸因果网络（纤维丛）；GR,False,False,,False
-C006,C027,未定,,cooccur,D058,370,禁闭内部只是 QCD；通常归给量子引力的内容全部落在 FG——无量纲不确定性关系、固有时流速,False,False,,False
-C026,C029,未定,,cooccur,D058,397,角亏与中子缺陷矩阵,False,False,,False
-C071,C018,未定,,cooccur,D058,441,声子理论.md` §5、§6、§7.1；`02 量子引力/CQM_引力_SR机制与FG,False,False,,False
-C015,C022,未定,,cooccur,D058,546,"重组实现（规范重组 §7.4）；框架对照表写明""破缺：希格斯势外部强加真空期望值""与""重组后 $R$ 方向的联络",False,False,,False
-C006,C003,未定,,cooccur,D058,648,禁闭内部、L2 禁闭边界；核／原子、分子、宇宙尺度**未定**，但受质子再生产,False,False,,False
-C005,C003,未定,,cooccur,D058,648,禁闭边界；核／原子、分子、宇宙尺度**未定**，但受质子再生产,False,False,,False
-C053,C071,未定,,cooccur,D061,1,4-单纯形的精确 Hessian 与洛伦兹延续的形式结构；格点声子,False,False,,False
+C002,C007,未定,,cooccur,D058,90,物质先在、几何是物质自组织,True,True,重组实现,False
+C008,C027,未定,,cooccur,D058,106,"退相干给交换几何与形式逻辑；因果序 $(X,\prec)$ 是物质的属性而非本体 | 固有时流速",False,False,,False
+C008,C009,未定,,cooccur,D058,106,"退相干给交换几何与形式逻辑；因果序 $(X,\prec)$ 是物质的属性而非本体 | 固有时流速判据 §6.2–§6.3；量子引力讨论 §三；集成理论 §1.4（公理 I）；因果网络同步理论",False,False,,False
+C027,C009,未定,,cooccur,D058,106,固有时流速判据 §6.2–§6.3；量子引力讨论 §三；集成理论 §1.4（公理 I）；因果网络同步理论,False,False,,False
+C027,C024,未定,,cooccur,D058,111,固有时流速不对易：本原闭环、偶数度、和乐,False,False,,False
+C040,C023,未定,,cooccur,D058,112,自守形式；LQG—Regge 曲率,False,False,,False
+C062,C015,未定,,cooccur,D058,115,海森堡代数的一维性限定；耦合常数涨落经重组实现,False,False,,False
+C008,C006,未定,,cooccur,D058,163,退相干把禁闭内部,False,False,,False
+C004,C003,未定,,cooccur,D058,166,因果集由物质在再生产,False,False,,False
+C003,C004,未定,,cooccur,D058,166,再生产中建立，没有质子就没有质子的因果集,False,False,,False
+C009,C048,未定,,cooccur,D058,271,因果网络同步理论.md` §6.3；`01 核心理论/CQM_核心_朗兰兹分层共振与相变量子,False,False,,False
+C003,C023,未定,,cooccur,D058,394,再生产回到自身而不留下曲率,False,False,,False
+C027,C017,未定,,cooccur,D058,472,固有时流速的独立自由度，是非平庸因果网络（纤维丛）；GR,False,False,,False
+C006,C027,未定,,cooccur,D058,475,禁闭内部只是 QCD；通常归给量子引力的内容全部落在 FG——无量纲不确定性关系、固有时流速,False,False,,False
+C026,C029,未定,,cooccur,D058,509,角亏与中子缺陷矩阵,False,False,,False
+C027,C023,未定,,cooccur,D058,596,固有时流速涨落的有效曲率,False,False,,False
+C015,C022,未定,,cooccur,D058,676,"重组实现（规范重组 §7.4）；框架对照表写明""破缺：希格斯势外部强加真空期望值""与""重组后 $R$ 方向的联络",False,False,,False
+C006,C003,未定,,cooccur,D058,781,禁闭内部、L2 禁闭边界；核／原子、分子、宇宙尺度**未定**，但受质子再生产,False,False,,False
+C005,C003,未定,,cooccur,D058,781,禁闭边界；核／原子、分子、宇宙尺度**未定**，但受质子再生产,False,False,,False
+C017,C071,未定,,cooccur,D058,855,GR 当声子,False,False,,False
