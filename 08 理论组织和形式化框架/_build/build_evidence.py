@@ -560,6 +560,24 @@ def main():
     print(f"     复核合入: {review_path if os.path.exists(review_path) else '（无复核文件）'}"
           f" → 记录 {n_rev} 条 / verified=True {n_ver} 条")
 
+    # ---- 最终逐字校验：引文必须在原文区间内逐字一致 ----
+    # 个别 name/section 回排的 char_start 与 quote 起点会差几个字符（实测 2 条）；
+    # 若 quote 能在原文中逐字找到，则以找到的位置回填区间；找不到则保持原样（交核查如实报错）。
+    for rec in ev_rows + ev_json:
+        src = doc_text.get(rec["evidence_doc"])
+        if not src or not rec["quote"]:
+            continue
+        try:
+            st, en = int(rec["char_start"]), int(rec["char_end"])
+        except Exception:
+            continue
+        if 0 <= st < en <= len(src) and src[st:en] == rec["quote"]:
+            continue
+        pos = src.find(rec["quote"])
+        if pos >= 0:
+            rec["char_start"] = pos
+            rec["char_end"] = pos + len(rec["quote"])
+
     # ---- 写出 ----
     def wcsv(name, rows, cols=None):
         os.makedirs(S00, exist_ok=True)
