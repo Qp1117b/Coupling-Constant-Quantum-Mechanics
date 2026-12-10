@@ -271,357 +271,357 @@
 {"doc_id": "D001", "sid": 270, "start": 11771, "end": 11799, "kind": "prose", "text": "其二，零点固有时流速涨落的平均给出 $G$ 与能动张量。"}
 {"doc_id": "D001", "sid": 271, "start": 11799, "end": 11820, "kind": "prose", "text": "均值进 $g_{00}$，方差留在 FG。"}
 {"doc_id": "D001", "sid": 272, "start": 11820, "end": 11852, "kind": "prose", "text": "故 **GR 是 FG 的平均结果，不是 FG 的结构基底**。"}
-{"doc_id": "D001", "sid": 273, "start": 11854, "end": 11930, "kind": "prose", "text": "**CQM 不另立「量子引力」层**：无量纲不确定性关系、固有时流速涨落、亏角量子涨落与紧化算符的作用，就是 FG 的内容——**FG 就是 FG**。"}
-{"doc_id": "D001", "sid": 274, "start": 11932, "end": 11951, "kind": "prose", "text": "**状态**：框架；N1–N4 开放。"}
-{"doc_id": "D001", "sid": 275, "start": 11951, "end": 12065, "kind": "prose", "text": "→ [引力存在论前提](01%20核心理论/CQM_核心_引力存在论前提.md)、[FG 核心理论](07%20精细引力（FG）/FG_核心理论.md)、[FG 纤维丛理论](07%20精细引力（FG）/FG_纤维丛理论.md)"}
-{"doc_id": "D001", "sid": 276, "start": 12067, "end": 12094, "kind": "heading", "text": "### 4.7 常数：$\\alpha$ 与 $G_N$"}
-{"doc_id": "D001", "sid": 277, "start": 12096, "end": 12114, "kind": "prose", "text": "$G_N$ 由时空实例的锁定层给出。"}
-{"doc_id": "D001", "sid": 278, "start": 12114, "end": 12120, "kind": "prose", "text": "推导分四步："}
-{"doc_id": "D001", "sid": 279, "start": 12122, "end": 12235, "kind": "list", "text": "1. **传递取对数**：$r_{ij}=v_{\\tau,i}/v_{\\tau,j}$，$\\lambda_{ij}=-\\ln r_{ij}\\simeq(\\varepsilon_i-\\varepsilon_j)/(4\\pi)$。"}
-{"doc_id": "D001", "sid": 280, "start": 12237, "end": 12304, "kind": "list", "text": "2. **$☯$ 是模式响应的谱和**：每个声子模式按阻尼谐振子处理，响应 $1/(\\gamma_n^2+\\tfrac14)$，求和即"}
-{"doc_id": "D001", "sid": 281, "start": 12306, "end": 12308, "kind": "prose", "text": "$$"}
-{"doc_id": "D001", "sid": 282, "start": 12309, "end": 12408, "kind": "prose", "text": "☯=\\sum_{n\\ge1}\\frac{1}{\\gamma_n^2+\\tfrac14}=1+\\frac{\\gamma_E}{2}-\\frac12\\ln4\\pi=0.02309570897\\ldots"}
-{"doc_id": "D001", "sid": 283, "start": 12409, "end": 12411, "kind": "prose", "text": "$$"}
-{"doc_id": "D001", "sid": 284, "start": 12413, "end": 12435, "kind": "list", "text": "3. **双向闭路透射率**：拓扑荷为 2，"}
-{"doc_id": "D001", "sid": 285, "start": 12437, "end": 12439, "kind": "prose", "text": "$$"}
-{"doc_id": "D001", "sid": 286, "start": 12440, "end": 12470, "kind": "prose", "text": "e^{-2/☯}=2.4647\\times10^{-38}."}
-{"doc_id": "D001", "sid": 287, "start": 12471, "end": 12473, "kind": "prose", "text": "$$"}
-{"doc_id": "D001", "sid": 288, "start": 12475, "end": 12492, "kind": "list", "text": "4. **乘量纲锚点与前因子**："}
-{"doc_id": "D001", "sid": 289, "start": 12494, "end": 12496, "kind": "prose", "text": "$$"}
-{"doc_id": "D001", "sid": 290, "start": 12497, "end": 12575, "kind": "prose", "text": "G_N=\\frac{\\hbar c}{m_p^2}\\cdot I\\cdot\\lambda_c\\cdot ☯^2\\cdot\\mathfrak c_1\\cdot"}
-{"doc_id": "D001", "sid": 291, "start": 12576, "end": 12623, "kind": "prose", "text": "(1+☯)\\left(1+\\frac{☯}{30}\\right)\\cdot e^{-2/☯}."}
-{"doc_id": "D001", "sid": 292, "start": 12624, "end": 12626, "kind": "prose", "text": "$$"}
-{"doc_id": "D001", "sid": 293, "start": 12628, "end": 12688, "kind": "prose", "text": "$(1+☯)(1+\\frac{☯}{30})$ 恒等于 $1+\\kappa ☯$，$\\kappa=(31+☯)/30$。"}
-{"doc_id": "D001", "sid": 294, "start": 12688, "end": 12718, "kind": "prose", "text": "拆成两个因式，使一次修正与 $1/30$ 的次修正分别可追。"}
-{"doc_id": "D001", "sid": 295, "start": 12720, "end": 12744, "kind": "table", "text": "| 参数 | 符号 | 数值 | 来源/状态 |"}
-{"doc_id": "D001", "sid": 296, "start": 12745, "end": 12768, "kind": "table", "text": "|:---|:---:|:---:|:---|"}
-{"doc_id": "D001", "sid": 297, "start": 12769, "end": 12858, "kind": "table", "text": "| 相变量子 | $☯$ | $0.02309570897$ | $\\frac{d}{ds}\\ln\\xi(s)\\big\\vert_{s=1}$；同时是模式响应谱和（严格恒等） |"}
-{"doc_id": "D001", "sid": 298, "start": 12859, "end": 12938, "kind": "table", "text": "| 第一耦级 | $\\mathfrak c_1$ | $200.04045483$ | $1/4+\\gamma_1^2$；$n=1$ 的精确等同属构造匹配 |"}
-{"doc_id": "D001", "sid": 299, "start": 12939, "end": 13000, "kind": "table", "text": "| Mathieu 临界 | $\\lambda_c$ | $1.316022911$ | 临界方程唯一根（框架内构造） |"}
-{"doc_id": "D001", "sid": 300, "start": 13001, "end": 13051, "kind": "table", "text": "| Dynkin 指数比 | $I$ | $5/3$ | $\\mathrm{SU}(5)$ 群论 |"}
-{"doc_id": "D001", "sid": 301, "start": 13052, "end": 13110, "kind": "table", "text": "| 谱修正 | $\\kappa$ | $(31+☯)/30$ | 构造；$30$ 待由 $A_4$ 组合数据给出 |"}
-{"doc_id": "D001", "sid": 302, "start": 13111, "end": 13197, "kind": "table", "text": "| $G_N$（公式值） | | $6.708811657\\times10^{-39}\\ \\mathrm{GeV}^{-2}$ | **构造后验数字校验，待独立复现** |"}
-{"doc_id": "D001", "sid": 303, "start": 13198, "end": 13336, "kind": "table", "text": "| $G_N$（SI） | | $6.6742810\\times10^{-11}\\ \\mathrm{m^3\\,kg^{-1}\\,s^{-2}}$ | 与 CODATA 偏差 $-2.85$ ppm（实验不确定度 $22.5$ ppm）；**构造后验数字校验，待独立复现** |"}
-{"doc_id": "D001", "sid": 304, "start": 13337, "end": 13424, "kind": "table", "text": "| $\\alpha^{-1}_{\\mathrm{SU}(5)}$ | | $16384\\pi/375\\approx137.2583$ | 启发式近似，偏差约 0.162% |"}
-{"doc_id": "D001", "sid": 305, "start": 13425, "end": 13564, "kind": "table", "text": "| $\\alpha^{-1}_{\\mathrm{Wyler}}$ | | $\\frac{16}{9}\\pi^{11/4}(5!)^{1/4}\\approx137.0361$ | Wyler 常数；$A_4$ 群论不变量；0.61 ppm；**构造后验数字校验，待独立复现** |"}
-{"doc_id": "D001", "sid": 306, "start": 13566, "end": 13625, "kind": "prose", "text": "**严格性分账**：指数（37.6 个量级）来自模式响应与拓扑荷 2；$\\hbar c/m_p^2$ 是唯一量纲锚点；"}
-{"doc_id": "D001", "sid": 307, "start": 13625, "end": 13632, "kind": "prose", "text": "前因子为构造。"}
-{"doc_id": "D001", "sid": 308, "start": 13632, "end": 13657, "kind": "prose", "text": "缺口集中在响应函数、拓扑荷与乘积结构，不在数值层。"}
-{"doc_id": "D001", "sid": 309, "start": 13659, "end": 13710, "kind": "prose", "text": "**怎么读这张表**：$☯$ 与 $\\mathfrak c_1$ 是由 $\\xi$ 函数定义的数学量；"}
-{"doc_id": "D001", "sid": 310, "start": 13710, "end": 13754, "kind": "prose", "text": "$G_N$ 的 ppm 级符合是框架内构造的数值校验，不是主流学界接受的独立第一性推导。"}
-{"doc_id": "D001", "sid": 311, "start": 13754, "end": 13769, "kind": "prose", "text": "数值符合不当作理论已证的证据。"}
-{"doc_id": "D001", "sid": 312, "start": 13771, "end": 13910, "kind": "prose", "text": "→ [GN 可能公式](03%20引力与退相干/CQM_引力_GN可能公式.md)、[GN 第一性推导（时空差异动力学）](04%20前沿研究/CQM_前沿研究_GN第一性推导_公理化证明稿.md)、[Wyler 常数](04%20前沿研究/Wyler常数_A4群论分解.md)"}
-{"doc_id": "D001", "sid": 313, "start": 13911, "end": 13932, "kind": "heading", "text": "### 4.8 退相干、测量与关系性实在论"}
-{"doc_id": "D001", "sid": 314, "start": 13934, "end": 14003, "kind": "prose", "text": "**是什么**：引力因果限制场退相干理论把退相干重新定义为「质子集体引力因果限制结构对非本体粒子经典波函数的截断」，并给出因果截断不等式："}
-{"doc_id": "D001", "sid": 315, "start": 14005, "end": 14007, "kind": "prose", "text": "$$"}
-{"doc_id": "D001", "sid": 316, "start": 14008, "end": 14059, "kind": "prose", "text": "\\Delta\\tau\\ \\ge\\ \\tau_{\\rm res}=\\frac{\\hbar}{Mc^2}."}
-{"doc_id": "D001", "sid": 317, "start": 14060, "end": 14062, "kind": "prose", "text": "$$"}
-{"doc_id": "D001", "sid": 318, "start": 14064, "end": 14096, "kind": "prose", "text": "四层结构是**截断 → 相容性 → 可能性空间 → 唯一性**。"}
-{"doc_id": "D001", "sid": 319, "start": 14098, "end": 14146, "kind": "prose", "text": "**关键区分**：退相干解决**唯一性**（可能性空间压缩到唯一分支），但不解决**确定性**；"}
-{"doc_id": "D001", "sid": 320, "start": 14146, "end": 14156, "kind": "prose", "text": "确定性由再生产锁定。"}
-{"doc_id": "D001", "sid": 321, "start": 14156, "end": 14191, "kind": "prose", "text": "全局演化保持幺正，子系统边界处的局部描述非幺正（**条件性幺正**）。"}
-{"doc_id": "D001", "sid": 322, "start": 14191, "end": 14207, "kind": "prose", "text": "因此不需要坍缩，也不需要多世界。"}
-{"doc_id": "D001", "sid": 323, "start": 14209, "end": 14275, "kind": "prose", "text": "**贝尔不等式**：作为实验事实仍被违反；改变的是本体论解读——属性随附、关系显现，隐变量的位置由因果结构占据，而不是预先存在的值。"}
-{"doc_id": "D001", "sid": 324, "start": 14275, "end": 14301, "kind": "prose", "text": "CQM 不提出新的局部隐变量模型，也没有新实验预言。"}
-{"doc_id": "D001", "sid": 325, "start": 14303, "end": 14345, "kind": "prose", "text": "**状态**：框架+构造假设；唯一性难题的严格化（闭环相容子空间一维性猜想）仍开放。"}
-{"doc_id": "D001", "sid": 326, "start": 14345, "end": 14487, "kind": "prose", "text": "→ [引力因果场](03%20引力与退相干/CQM_退相干_引力因果场.md)、[跨层级深耦合与唯一性难题](03%20引力与退相干/CQM_退相干_跨层级深耦合与唯一性难题.md)、[关系性实在论与对称性重组](04%20前沿研究/CQM_前沿研究_关系性实在论与对称性重组.md)"}
-{"doc_id": "D001", "sid": 327, "start": 14489, "end": 14492, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 328, "start": 14494, "end": 14522, "kind": "heading", "text": "### 4.9 中子寿命瓶—束差异：闭链与开链的候选解释"}
-{"doc_id": "D001", "sid": 329, "start": 14524, "end": 14582, "kind": "prose", "text": "**问题**：瓶法测中子寿命约 \\(877.75\\) s，束法约 \\(888.0\\) s，差约 \\(1.1\\%\\)。"}
-{"doc_id": "D001", "sid": 330, "start": 14582, "end": 14602, "kind": "prose", "text": "同一个中子，为什么换个测量方式寿命不同？"}
-{"doc_id": "D001", "sid": 331, "start": 14604, "end": 14640, "kind": "prose", "text": "**一句话机制**：瓶是一个**闭合回路**，束是一条**开放通道**。"}
-{"doc_id": "D001", "sid": 332, "start": 14640, "end": 14678, "kind": "prose", "text": "闭链的相位必须首尾相接，流速差被“记账”锁定；开链没有闭合条件，流速差自由。"}
-{"doc_id": "D001", "sid": 333, "start": 14678, "end": 14711, "kind": "prose", "text": "差别来自**固有时流速的传递类型**，不是瓶的材料、尺寸或声子谱。"}
-{"doc_id": "D001", "sid": 334, "start": 14713, "end": 14724, "kind": "prose", "text": "**链条（三步）**："}
-{"doc_id": "D001", "sid": 335, "start": 14726, "end": 14753, "kind": "list", "text": "1. **闭链记账**：4-单纯形的边界边给出未闭合角"}
-{"doc_id": "D001", "sid": 336, "start": 14754, "end": 14759, "kind": "prose", "text": "   $$"}
-{"doc_id": "D001", "sid": 337, "start": 14760, "end": 14802, "kind": "prose", "text": "   \\mathcal H=2\\pi-3\\arccos(1/4)=2.328837."}
-{"doc_id": "D001", "sid": 338, "start": 14803, "end": 14808, "kind": "prose", "text": "   $$"}
-{"doc_id": "D001", "sid": 339, "start": 14809, "end": 14849, "kind": "prose", "text": "   每绕一圈，未闭合的相位比例是 \\(\\mathcal H/(2\\pi)\\)。"}
-{"doc_id": "D001", "sid": 340, "start": 14850, "end": 14895, "kind": "list", "text": "2. **每周期一次**：中子时钟周期是 \\(2\\pi/\\omega_n\\)，所以去相位率"}
-{"doc_id": "D001", "sid": 341, "start": 14896, "end": 14901, "kind": "prose", "text": "   $$"}
-{"doc_id": "D001", "sid": 342, "start": 14902, "end": 14964, "kind": "prose", "text": "   \\frac{\\lambda}{\\omega_n}=\\frac{\\mathcal H}{4\\pi^2}=0.05899."}
-{"doc_id": "D001", "sid": 343, "start": 14965, "end": 14970, "kind": "prose", "text": "   $$"}
-{"doc_id": "D001", "sid": 344, "start": 14971, "end": 15016, "kind": "list", "text": "3. **测量效应**：用逆量子 Zeno 的矩形响应（有效模型）把去相位率变成寿命修正："}
-{"doc_id": "D001", "sid": 345, "start": 15017, "end": 15022, "kind": "prose", "text": "   $$"}
-{"doc_id": "D001", "sid": 346, "start": 15023, "end": 15094, "kind": "prose", "text": "   \\kappa=\\frac{10}{3}\\left(\\frac{\\mathcal H}{4\\pi^2}\\right)^2=1.160\\%,"}
-{"doc_id": "D001", "sid": 347, "start": 15095, "end": 15104, "kind": "prose", "text": "   \\qquad"}
-{"doc_id": "D001", "sid": 348, "start": 15105, "end": 15177, "kind": "prose", "text": "   \\frac{\\tau_{\\rm bottle}}{\\tau_{\\rm beam}}=\\frac{1}{1+\\kappa}=0.98853."}
-{"doc_id": "D001", "sid": 349, "start": 15178, "end": 15183, "kind": "prose", "text": "   $$"}
-{"doc_id": "D001", "sid": 350, "start": 15185, "end": 15228, "kind": "prose", "text": "观测是 \\(877.75/888.0=0.98846\\)，差 \\(0.008\\%\\)。"}
-{"doc_id": "D001", "sid": 351, "start": 15230, "end": 15275, "kind": "prose", "text": "**为什么值得注意**：几何常数、运动学关系和 IZE 系数都由结构给出，没有调连续参数；"}
-{"doc_id": "D001", "sid": 352, "start": 15275, "end": 15311, "kind": "prose", "text": "一个几何常数直接落到 \\(0.008\\%\\)，至少是一个很强的候选线索。"}
-{"doc_id": "D001", "sid": 353, "start": 15313, "end": 15324, "kind": "prose", "text": "**还不能说什么**："}
-{"doc_id": "D001", "sid": 354, "start": 15326, "end": 15374, "kind": "list", "text": "- IZE 矩形响应是外部有效模型，\\(\\alpha=5\\) 是领头标度，不是严格 β 衰变谱；"}
-{"doc_id": "D001", "sid": 355, "start": 15374, "end": 15396, "kind": "list", "text": "闭链／开链映射与“零刚度＝去相位”仍是构造。"}
-{"doc_id": "D001", "sid": 356, "start": 15397, "end": 15435, "kind": "list", "text": "- \\(0.008\\%\\) 是后验匹配，不是盲预言；可能是巧合，需独立复现。"}
-{"doc_id": "D001", "sid": 357, "start": 15436, "end": 15480, "kind": "list", "text": "- 若束传输链实际是闭链，J-PARC 2024 的 \\(877.2\\) s 就不矛盾；"}
-{"doc_id": "D001", "sid": 358, "start": 15480, "end": 15498, "kind": "list", "text": "拓扑必须独立判定，不能事后都叫闭链。"}
-{"doc_id": "D001", "sid": 359, "start": 15500, "end": 15534, "kind": "prose", "text": "**状态**：候选链条，构造后验数字校验，待独立复现；不是已证结论。"}
-{"doc_id": "D001", "sid": 360, "start": 15534, "end": 15766, "kind": "prose", "text": "→ [完整论文](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/blob/main/10%20探索/中子寿命/CQM_专论一_退相干寿命比.md)、[推导与文献对照](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/blob/main/10%20探索/中子寿命/CQM_探索_中子寿命差异第一性推导.md)"}
-{"doc_id": "D001", "sid": 361, "start": 15768, "end": 15771, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 362, "start": 15773, "end": 15789, "kind": "heading", "text": "## 5 哲学基础：历史唯物主义"}
-{"doc_id": "D001", "sid": 363, "start": 15791, "end": 15812, "kind": "prose", "text": "CQM 的哲学基础是**历史唯物主义**。"}
-{"doc_id": "D001", "sid": 364, "start": 15812, "end": 15848, "kind": "prose", "text": "它不是装饰性前言，而是三条本体论承诺，直接决定理论允许什么、不允许什么："}
-{"doc_id": "D001", "sid": 365, "start": 15850, "end": 15869, "kind": "table", "text": "| 承诺 | 在 CQM 中的落点 |"}
-{"doc_id": "D001", "sid": 366, "start": 15870, "end": 15881, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 367, "start": 15882, "end": 15950, "kind": "table", "text": "| **物质先在，存在先于过程** | 质子/中子是有限本体，先于再生产闭环；再生产 $\\mu^2=\\mu$ 是**维持**而非生成 |"}
-{"doc_id": "D001", "sid": 368, "start": 15951, "end": 16022, "kind": "table", "text": "| **对称性不是先验形式** | 群被读作物质自组织中的组织约束；$\\mathrm{SU}(5)$ 不是预设，而是第一稳定构型被自然锁定 |"}
-{"doc_id": "D001", "sid": 369, "start": 16023, "end": 16086, "kind": "table", "text": "| **数学结构是物质自组织的化石** | 自守形式、黎曼零点谱、量纲，都是自组织留下的结构印记，而非独立自存的柏拉图对象 |"}
-{"doc_id": "D001", "sid": 370, "start": 16088, "end": 16109, "kind": "prose", "text": "再加一条方法论承诺：**层级不是还原**。"}
-{"doc_id": "D001", "sid": 371, "start": 16109, "end": 16157, "kind": "prose", "text": "基础层级是边界层、条件层、原料层，**不是决定层**；高层受低层物质条件限定，但不能从低层推导。"}
-{"doc_id": "D001", "sid": 372, "start": 16157, "end": 16209, "kind": "prose", "text": "这使 CQM 同时拒绝「上层可完全还原」与「上层凭空涌现」两种片面立场，而采取「条件—展开」的横向结构。"}
-{"doc_id": "D001", "sid": 373, "start": 16211, "end": 16316, "kind": "prose", "text": "历史唯物主义的「有限本体—再生产—分化—阈值—重组」语法，与差异-记忆核超导链逐环对应：再生产给出固有时，固有时给出节点间节律差异，差异给出配对通道，配对经渗流给出连通域，刚度判据界定相变，相变留下记忆核平台。"}
-{"doc_id": "D001", "sid": 374, "start": 16318, "end": 16395, "kind": "prose", "text": "**边界（必须保留）**：这是**结构同构**，不是把社会范畴还原为物理量；哲学层只提供本体论定位，**不构成物理证明**，也不改变任何缺口的严格性状态。"}
-{"doc_id": "D001", "sid": 375, "start": 16395, "end": 16423, "kind": "prose", "text": "社会与 AI 的类比只作结构类比，不构成超导机制的证据。"}
-{"doc_id": "D001", "sid": 376, "start": 16425, "end": 16536, "kind": "prose", "text": "→ [历史唯物主义与超导发生学](01%20核心理论/CQM_核心_历史唯物主义与超导发生学.md)、[资本主义、旧物理学与层级还原论批判](05%20方法论与批判/CQM_方法论_资本主义-旧物理-层级还原论批判.md)"}
-{"doc_id": "D001", "sid": 377, "start": 16538, "end": 16541, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 378, "start": 16543, "end": 16559, "kind": "heading", "text": "## 6 严格性、缺口与可检验性"}
-{"doc_id": "D001", "sid": 379, "start": 16561, "end": 16575, "kind": "heading", "text": "### 6.1 状态词的含义"}
-{"doc_id": "D001", "sid": 380, "start": 16577, "end": 16588, "kind": "table", "text": "| 标记 | 含义 |"}
-{"doc_id": "D001", "sid": 381, "start": 16589, "end": 16600, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 382, "start": 16601, "end": 16622, "kind": "table", "text": "| **严格** | 框架内已给出证明 |"}
-{"doc_id": "D001", "sid": 383, "start": 16623, "end": 16646, "kind": "table", "text": "| **条件严格** | 在明确条件下成立 |"}
-{"doc_id": "D001", "sid": 384, "start": 16647, "end": 16668, "kind": "table", "text": "| **构造** | 框架内构造，未证 |"}
-{"doc_id": "D001", "sid": 385, "start": 16669, "end": 16701, "kind": "table", "text": "| **构造假设** | 研究线的新构造，未证，登记待推编号 |"}
-{"doc_id": "D001", "sid": 386, "start": 16702, "end": 16719, "kind": "table", "text": "| **待推** | 未完成项 |"}
-{"doc_id": "D001", "sid": 387, "start": 16720, "end": 16757, "kind": "table", "text": "| **文献对照** | 外部文献结论，只作对照，不并入 CQM 口径 |"}
-{"doc_id": "D001", "sid": 388, "start": 16758, "end": 16787, "kind": "table", "text": "| **哲学诠释** | 本体论定位，非物理/数学命题 |"}
-{"doc_id": "D001", "sid": 389, "start": 16789, "end": 16801, "kind": "heading", "text": "### 6.2 核心缺口"}
-{"doc_id": "D001", "sid": 390, "start": 16803, "end": 16820, "kind": "table", "text": "| 缺口 | 内容 | 优先级 |"}
-{"doc_id": "D001", "sid": 391, "start": 16821, "end": 16838, "kind": "table", "text": "|:---|:---|:---:|"}
-{"doc_id": "D001", "sid": 392, "start": 16839, "end": 16883, "kind": "table", "text": "| **C** | 前核子本体的几何为何恰好是 $A_4$（正四单纯形）？ | 核心 |"}
-{"doc_id": "D001", "sid": 393, "start": 16884, "end": 16923, "kind": "table", "text": "| **G2** | 耦合空间 → 双曲 Laplacian 的必要性 | |"}
-{"doc_id": "D001", "sid": 394, "start": 16924, "end": 16971, "kind": "table", "text": "| **G3** | $\\hat D=-i(\\partial_u-1/2)$ 的唯一性 | |"}
-{"doc_id": "D001", "sid": 395, "start": 16972, "end": 17021, "kind": "table", "text": "| **G4** | $\\hat D\\to\\hat H=\\hat D^2+1/4$ 的涌现 | |"}
-{"doc_id": "D001", "sid": 396, "start": 17022, "end": 17064, "kind": "table", "text": "| **G5** | 退相干 → 边界条件 $\\vartheta_n$ 锁定 | |"}
-{"doc_id": "D001", "sid": 397, "start": 17065, "end": 17102, "kind": "table", "text": "| **G7** | $\\Sigma_{ij}$ 的第一性数值来源 | |"}
-{"doc_id": "D001", "sid": 398, "start": 17103, "end": 17140, "kind": "table", "text": "| **G8** | CP 破坏相位 $\\delta$ 的严格来源 | |"}
-{"doc_id": "D001", "sid": 399, "start": 17142, "end": 17279, "kind": "prose", "text": "另有 **G9–G22**（超导涌现链，权威处在 [超导核心理论](06%20超导/CQM_超导核心理论.md) §13）与 **N1–N4**（中子缺陷矩阵与 FG 角亏，权威处在 [引力存在论前提](01%20核心理论/CQM_核心_引力存在论前提.md) §二.5）。"}
-{"doc_id": "D001", "sid": 400, "start": 17279, "end": 17444, "kind": "prose", "text": "三套编号作用域不同，引用时不得混用；G6 未定义（编号保留，不得填补）；链层另有 `审-1…审-15`、`临-1…临-26`、`链外-A…F`、`M1–M10` 等约 62 项，权威处为 [推导链](10%20探索/超导相关/CQM_探索_推导链.md) 与 [缺口台账](08%20理论组织和形式化框架/附录/缺口台账.md)。"}
-{"doc_id": "D001", "sid": 401, "start": 17446, "end": 17490, "kind": "prose", "text": "**P 编号三系**（同名不同物，引用须指出出处）：渗流篇 P1–P6 是外部对照缺口；"}
-{"doc_id": "D001", "sid": 402, "start": 17490, "end": 17537, "kind": "prose", "text": "关系性实在论篇 P1–P7 是可检验候选；反物质引力篇 P1–P3 是结构层 null 预测。"}
-{"doc_id": "D001", "sid": 403, "start": 17537, "end": 17561, "kind": "prose", "text": "三系不并入 C/G/N 编号，也不升级既有缺口。"}
-{"doc_id": "D001", "sid": 404, "start": 17563, "end": 17584, "kind": "heading", "text": "### 6.3 哪些地方可以被检验、被反驳"}
-{"doc_id": "D001", "sid": 405, "start": 17586, "end": 17602, "kind": "prose", "text": "CQM 不是「什么都对」的框架。"}
-{"doc_id": "D001", "sid": 406, "start": 17602, "end": 17616, "kind": "prose", "text": "它给出三类可操作的判别接口："}
-{"doc_id": "D001", "sid": 407, "start": 17618, "end": 17710, "kind": "list", "text": "1. **反物质引力 null 预测**：$G_N$ 公式只含实谱不变量，因此结构层预测 $G_{++}=G_{--}=G_{+-}=G_N$（$+$/$-$ 分别标记物质/反物质）。"}
-{"doc_id": "D001", "sid": 408, "start": 17710, "end": 17855, "kind": "list", "text": "这与 ALPHA-g、MICROSCOPE 等实验直接对照；若观测到三组耦合不等，该 null 预测即被违反，公式或其「单一 $m_p$ 锚点」前提须修改并新增缺口（详见 [反物质引力与 GN 推导边界](04%20前沿研究/CQM_前沿研究_反物质引力与GN推导边界.md) §5.5）。"}
-{"doc_id": "D001", "sid": 409, "start": 17856, "end": 17924, "kind": "list", "text": "2. **超导的尺度判据**：$\\ell_*$（联合协方差关联长度）与 $R_{\\rm DNR}$（同切片、异协方差的响应差）是可算量；"}
-{"doc_id": "D001", "sid": 410, "start": 17924, "end": 17955, "kind": "list", "text": "赝能隙到 ARPES/STM 的映射登记为 G21，尚未闭合。"}
-{"doc_id": "D001", "sid": 411, "start": 17956, "end": 18021, "kind": "list", "text": "3. **贝尔与测量**：贝尔不等式作为实验事实仍被违反；CQM 只改本体论解读，**不提出新预言**——这是必须如实写明的边界。"}
-{"doc_id": "D001", "sid": 412, "start": 18023, "end": 18106, "kind": "prose", "text": "**没有给出的东西**：$T_c$ 的定量预测（未推、暂时未定）、$G_N$ 的独立第一性证明（构造后验）、RH 的证明（路线图）、以及任何超出标准模型的新实验信号。"}
-{"doc_id": "D001", "sid": 413, "start": 18106, "end": 18139, "kind": "prose", "text": "把这些写成「已证」会违反本仓库的三条红线：不欺骗、不绕过、不虚构。"}
-{"doc_id": "D001", "sid": 414, "start": 18141, "end": 18158, "kind": "heading", "text": "### 6.4 常见问题（FAQ）"}
-{"doc_id": "D001", "sid": 415, "start": 18160, "end": 18183, "kind": "prose", "text": "**Q：CQM 是一个已完成的「万物理论」吗？"}
-{"doc_id": "D001", "sid": 416, "start": 18183, "end": 18185, "kind": "prose", "text": "**"}
-{"doc_id": "D001", "sid": 417, "start": 18186, "end": 18189, "kind": "prose", "text": "不是。"}
-{"doc_id": "D001", "sid": 418, "start": 18189, "end": 18244, "kind": "prose", "text": "它是研究框架，主要研究物理系统的费米—强子尺度（质子/中子内部与禁闭边界）；核/原子、分子、宇宙尺度尚未定论。"}
-{"doc_id": "D001", "sid": 419, "start": 18244, "end": 18267, "kind": "prose", "text": "核心代数在框架内严格，但涌现链与关键缺口开放。"}
-{"doc_id": "D001", "sid": 420, "start": 18269, "end": 18298, "kind": "prose", "text": "**Q：它和 1970 年代的 SU(5) 大统一一样吗？"}
-{"doc_id": "D001", "sid": 421, "start": 18298, "end": 18300, "kind": "prose", "text": "**"}
-{"doc_id": "D001", "sid": 422, "start": 18301, "end": 18305, "kind": "prose", "text": "不一样。"}
-{"doc_id": "D001", "sid": 423, "start": 18305, "end": 18359, "kind": "prose", "text": "CQM 的 SU(5) 是前核子本体的未分化层锁定结构，不是把标准模型直接嵌入 SU(5) 的质子衰变模型；"}
-{"doc_id": "D001", "sid": 424, "start": 18359, "end": 18396, "kind": "prose", "text": "最小 SU(5) 大统一模型已被 Super-Kamiokande 排除。"}
-{"doc_id": "D001", "sid": 425, "start": 18396, "end": 18438, "kind": "prose", "text": "CQM 的标准模型规范群由「规范重组」输出，重子数守恒（质子不衰变）属框架构造假设。"}
-{"doc_id": "D001", "sid": 426, "start": 18440, "end": 18454, "kind": "prose", "text": "**Q：黎曼猜想被证明了吗？"}
-{"doc_id": "D001", "sid": 427, "start": 18454, "end": 18456, "kind": "prose", "text": "**"}
-{"doc_id": "D001", "sid": 428, "start": 18457, "end": 18460, "kind": "prose", "text": "没有。"}
-{"doc_id": "D001", "sid": 429, "start": 18460, "end": 18513, "kind": "prose", "text": "仓库里是**证明路线图**与循环性诊断，不是证明本身：3 个已知环节 + 2 个待推环节 + 物理存在性；"}
-{"doc_id": "D001", "sid": 430, "start": 18513, "end": 18526, "kind": "prose", "text": "待推 1 的相位半仍未解。"}
-{"doc_id": "D001", "sid": 431, "start": 18528, "end": 18548, "kind": "prose", "text": "**Q：超导的 $T_c$ 能算出来吗？"}
-{"doc_id": "D001", "sid": 432, "start": 18548, "end": 18550, "kind": "prose", "text": "**"}
-{"doc_id": "D001", "sid": 433, "start": 18551, "end": 18556, "kind": "prose", "text": "目前不能。"}
-{"doc_id": "D001", "sid": 434, "start": 18556, "end": 18634, "kind": "prose", "text": "相变条件与 $T_c$ **未推、暂时未定**；均匀、弱耦合、单带 $s$ 波极限退化为 BCS 表达式是条件命题，不是「已从 CQM 公设推出 BCS」。"}
-{"doc_id": "D001", "sid": 435, "start": 18636, "end": 18668, "kind": "prose", "text": "**Q：$G_N$ 偏差 $-3$ ppm 说明理论被验证了吗？"}
-{"doc_id": "D001", "sid": 436, "start": 18668, "end": 18670, "kind": "prose", "text": "**"}
-{"doc_id": "D001", "sid": 437, "start": 18671, "end": 18677, "kind": "prose", "text": "不能这样读。"}
-{"doc_id": "D001", "sid": 438, "start": 18677, "end": 18717, "kind": "prose", "text": "这是**构造后验数字校验，待独立复现**；标准物理中 $G_N$ 仍是实验参数。"}
-{"doc_id": "D001", "sid": 439, "start": 18717, "end": 18749, "kind": "prose", "text": "仓库明确区分「框架内自洽」与「被主流学界接受的独立第一性推导」。"}
-{"doc_id": "D001", "sid": 440, "start": 18751, "end": 18779, "kind": "prose", "text": "**Q：它和圈量子引力、因果集、关系量子力学是什么关系？"}
-{"doc_id": "D001", "sid": 441, "start": 18779, "end": 18781, "kind": "prose", "text": "**"}
-{"doc_id": "D001", "sid": 442, "start": 18782, "end": 18827, "kind": "prose", "text": "CQM 直接建立在这三者之上，但重构其本体论：量子化的对象不是场或时空，而是耦合常数本身；"}
-{"doc_id": "D001", "sid": 443, "start": 18827, "end": 18879, "kind": "prose", "text": "LQG 提供 Regge/自旋网络工具，因果集提供离散因果序，RQM 提供关系性实在与引力参与的退相干。"}
-{"doc_id": "D001", "sid": 444, "start": 18881, "end": 18901, "kind": "prose", "text": "**Q：为什么用历史唯物主义作哲学基础？"}
-{"doc_id": "D001", "sid": 445, "start": 18901, "end": 18903, "kind": "prose", "text": "**"}
-{"doc_id": "D001", "sid": 446, "start": 18904, "end": 18959, "kind": "prose", "text": "因为它提供三条本体论承诺（物质先在、对称性非先验、数学结构是自组织的化石），并使「层级不是还原」有了明确表述。"}
-{"doc_id": "D001", "sid": 447, "start": 18959, "end": 18993, "kind": "prose", "text": "这是**结构同构**与本体论定位，不构成物理证明，也不改变缺口状态。"}
-{"doc_id": "D001", "sid": 448, "start": 18995, "end": 18998, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 449, "start": 19000, "end": 19011, "kind": "heading", "text": "## 7 形式化与验证"}
-{"doc_id": "D001", "sid": 450, "start": 19013, "end": 19060, "kind": "prose", "text": "CQM 的数学结构配有 Lean 4 形式化、结构化数据、概念本体、超图与可重复构建的组织层。"}
-{"doc_id": "D001", "sid": 451, "start": 19062, "end": 19076, "kind": "heading", "text": "### 7.1 Lean 4"}
-{"doc_id": "D001", "sid": 452, "start": 19078, "end": 19094, "kind": "table", "text": "| 项目 | 位置 | 现状 |"}
-{"doc_id": "D001", "sid": 453, "start": 19095, "end": 19111, "kind": "table", "text": "|:---|:---|:---|"}
-{"doc_id": "D001", "sid": 454, "start": 19112, "end": 19356, "kind": "table", "text": "| Lean 工具链与 Mathlib 基线 | [`08 理论组织和形式化框架/04_Lean对接/Lean源码/`](08%20理论组织和形式化框架/04_Lean对接/Lean源码/) | Lean 4.29.1；`lakefile.toml` 不声明外部依赖（mathlib olean 由本地 `.lake/packages` 提供，CI 只验证工程骨架）；当前工作树不含 `SuperconductivityChain` 库（源码保留于 git 历史 `53af525`） |"}
-{"doc_id": "D001", "sid": 455, "start": 19357, "end": 19539, "kind": "table", "text": "| 形式化载体 | [`08 理论组织和形式化框架/04_Lean对接/Lean源码/CQMFormal/`](08%20理论组织和形式化框架/04_Lean对接/Lean源码/CQMFormal/) | `FGfromSR.lean` 单文件校验（`vA_one`、`vB_pos`、`vC_one` 等）；原 `10 探索/超导第一性研究/` 路径不再保留 |"}
-{"doc_id": "D001", "sid": 456, "start": 19540, "end": 19631, "kind": "table", "text": "| 编译方式 | `Lean源码/CQMFormal/` | `lake env lean FGfromSR.lean`；不使用 `sorry`／`axiom`／`unsafe` |"}
-{"doc_id": "D001", "sid": 457, "start": 19633, "end": 19666, "kind": "quote", "text": "> 形式化覆盖的是**已陈述的代数与结构命题**，不覆盖开放缺口。"}
-{"doc_id": "D001", "sid": 458, "start": 19666, "end": 19701, "kind": "quote", "text": "`axiom` 与 `sorry` 按缺口台账登记，不得读作已证结论。"}
-{"doc_id": "D001", "sid": 459, "start": 19701, "end": 19759, "kind": "quote", "text": "当前 `CQMFormal/FGfromSR.lean` 不使用 `sorry`／`axiom`／`unsafe`；"}
-{"doc_id": "D001", "sid": 460, "start": 19759, "end": 19774, "kind": "quote", "text": "原研究侧 A 闸路径不再保留。"}
-{"doc_id": "D001", "sid": 461, "start": 19776, "end": 19787, "kind": "heading", "text": "### 7.2 组织层"}
-{"doc_id": "D001", "sid": 462, "start": 19789, "end": 19859, "kind": "prose", "text": "[`08 理论组织和形式化框架/`](08%20理论组织和形式化框架/) 把自然语言理论重构为可计算、可推理、可验证的结构化系统（七维度）："}
-{"doc_id": "D001", "sid": 463, "start": 19861, "end": 19894, "kind": "list", "text": "- **结构化数据**：83 个概念、63 条命题、69 条论证；"}
-{"doc_id": "D001", "sid": 464, "start": 19895, "end": 19937, "kind": "list", "text": "- **概念本体**：OWL 本体 25 类 / 427 个体 / 16 对象属性；"}
-{"doc_id": "D001", "sid": 465, "start": 19938, "end": 19985, "kind": "list", "text": "- **超图与知识图谱**：83 节点 / 19 超边 / 50 有向边；5,425 三元组；"}
-{"doc_id": "D001", "sid": 466, "start": 19986, "end": 20019, "kind": "list", "text": "- **语料与证据**：20,239 句索引、215 条证据映射；"}
-{"doc_id": "D001", "sid": 467, "start": 20020, "end": 20054, "kind": "list", "text": "- **展示可视化**：VitePress 阅读站、检索台、驾驶舱。"}
-{"doc_id": "D001", "sid": 468, "start": 20056, "end": 20068, "kind": "heading", "text": "### 7.3 复现命令"}
-{"doc_id": "D001", "sid": 469, "start": 20070, "end": 20083, "kind": "code", "text": "```powershell"}
-{"doc_id": "D001", "sid": 470, "start": 20084, "end": 20100, "kind": "code", "text": "# 组织层一致性（在仓库根目录）"}
-{"doc_id": "D001", "sid": 471, "start": 20101, "end": 20151, "kind": "code", "text": "python \"08 理论组织和形式化框架/_build/check_consistency.py\""}
-{"doc_id": "D001", "sid": 472, "start": 20152, "end": 20201, "kind": "code", "text": "python \"08 理论组织和形式化框架/_build/check_provenance.py\""}
-{"doc_id": "D001", "sid": 473, "start": 20202, "end": 20202, "kind": "code", "text": ""}
-{"doc_id": "D001", "sid": 474, "start": 20203, "end": 20254, "kind": "code", "text": "# Lean 单文件编译（在 Lean源码/CQMFormal 目录执行，提供 Mathlib 基线）"}
-{"doc_id": "D001", "sid": 475, "start": 20255, "end": 20282, "kind": "code", "text": "lake env lean FGfromSR.lean"}
-{"doc_id": "D001", "sid": 476, "start": 20283, "end": 20286, "kind": "code", "text": "```"}
-{"doc_id": "D001", "sid": 477, "start": 20288, "end": 20291, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 478, "start": 20293, "end": 20302, "kind": "heading", "text": "## 8 仓库结构"}
-{"doc_id": "D001", "sid": 479, "start": 20304, "end": 20307, "kind": "code", "text": "```"}
-{"doc_id": "D001", "sid": 480, "start": 20308, "end": 20312, "kind": "code", "text": "CQM/"}
-{"doc_id": "D001", "sid": 481, "start": 20313, "end": 20332, "kind": "code", "text": "├── README.md ← 本文件"}
-{"doc_id": "D001", "sid": 482, "start": 20333, "end": 20363, "kind": "code", "text": "├── 专题档案.md ← 专题/论证链登记（文档体系结构）"}
-{"doc_id": "D001", "sid": 483, "start": 20364, "end": 20394, "kind": "code", "text": "├── AGENTS.md ← 项目规范（红线、同步、验证）"}
-{"doc_id": "D001", "sid": 484, "start": 20395, "end": 20396, "kind": "code", "text": "│"}
-{"doc_id": "D001", "sid": 485, "start": 20397, "end": 20440, "kind": "code", "text": "├── 00 第一性研究/ ← 量子引力发生学（公设的前提）与公设 01–04 接口层"}
-{"doc_id": "D001", "sid": 486, "start": 20441, "end": 20483, "kind": "code", "text": "│                  （十六阶骨架，含公设 01–04 的接口展开；"}
-{"doc_id": "D001", "sid": 487, "start": 20484, "end": 20531, "kind": "code", "text": "│                   01 差异动力学＝X–N–S–F 统一相变链条，构造）"}
-{"doc_id": "D001", "sid": 488, "start": 20532, "end": 20533, "kind": "code", "text": "│"}
-{"doc_id": "D001", "sid": 489, "start": 20534, "end": 20578, "kind": "code", "text": "├── 01 核心理论/ ← 理论主干（集成理论、量纲与群论、朗兰兹分层、唯物主义群论、"}
-{"doc_id": "D001", "sid": 490, "start": 20579, "end": 20625, "kind": "code", "text": "│                  共形场论与OPE、声子、引力存在论前提、历史唯物主义）"}
-{"doc_id": "D001", "sid": 491, "start": 20626, "end": 20673, "kind": "code", "text": "├── 02 量子引力/ ← 量子引力的层级归属讨论（结论：不另立量子引力层，由 FG 承担）"}
-{"doc_id": "D001", "sid": 492, "start": 20674, "end": 20710, "kind": "code", "text": "├── 03 引力与退相干/ ← G_N 公式、引力因果场、跨层级深耦合"}
-{"doc_id": "D001", "sid": 493, "start": 20711, "end": 20753, "kind": "code", "text": "├── 04 前沿研究/ ← DNR、自守形式、黎曼猜想路线、规范重组、反物质引力、"}
-{"doc_id": "D001", "sid": 494, "start": 20754, "end": 20811, "kind": "code", "text": "│                  Theta 对应、量子快置乱、渗流、Wyler 常数、Berry–Regge"}
-{"doc_id": "D001", "sid": 495, "start": 20812, "end": 20853, "kind": "code", "text": "├── 05 方法论与批判/ ← Hilbert–Pólya 批判、层级还原论批判"}
-{"doc_id": "D001", "sid": 496, "start": 20854, "end": 20900, "kind": "code", "text": "├── 06 超导/ ← 差异-记忆核超导（理论卷 + 材料与界面卷 + 数据 + 设计器）"}
-{"doc_id": "D001", "sid": 497, "start": 20901, "end": 20946, "kind": "code", "text": "├── 07 精细引力（FG）/ ← FG 核心理论、纤维丛理论、LQG–Regge 映射"}
-{"doc_id": "D001", "sid": 498, "start": 20947, "end": 20994, "kind": "code", "text": "├── 08 理论组织和形式化框架/ ← 结构化数据、OWL、超图、Lean 对接、展示可视化"}
-{"doc_id": "D001", "sid": 499, "start": 20995, "end": 21049, "kind": "code", "text": "├── 09 研究站服务/ ← 本地 Spring Boot 服务（阅读站 + SPARQL + 证据复核）"}
-{"doc_id": "D001", "sid": 500, "start": 21050, "end": 21095, "kind": "code", "text": "├── 10 探索/ ← 27 环推导链、相变锚、锚–H–K 桥梁、Lean 验证、稳定稿"}
-{"doc_id": "D001", "sid": 501, "start": 21096, "end": 21124, "kind": "code", "text": "├── 动画宣传/ ← 理论动画脚本、样片与成片交付说明"}
-{"doc_id": "D001", "sid": 502, "start": 21125, "end": 21156, "kind": "code", "text": "└── 归档/ ← 历史文档与参考文献 PDF（只读，不修改）"}
-{"doc_id": "D001", "sid": 503, "start": 21157, "end": 21160, "kind": "code", "text": "```"}
-{"doc_id": "D001", "sid": 504, "start": 21162, "end": 21165, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 505, "start": 21167, "end": 21176, "kind": "heading", "text": "## 9 阅读路径"}
-{"doc_id": "D001", "sid": 506, "start": 21178, "end": 21193, "kind": "table", "text": "| 你的目的 | 建议路径 |"}
-{"doc_id": "D001", "sid": 507, "start": 21194, "end": 21205, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 508, "start": 21206, "end": 21265, "kind": "table", "text": "| **先看全貌** | 本文件 §1–§4 → [集成理论](01%20核心理论/CQM_核心_集成理论.md) |"}
-{"doc_id": "D001", "sid": 509, "start": 21266, "end": 21413, "kind": "table", "text": "| **看发生学总次序** | [十六阶发生学次序](00%20第一性研究/00_量子引力发生学（公设的前提）.md) → [朗兰兹分层](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子.md) §0 → [集成理论](01%20核心理论/CQM_核心_集成理论.md) §13 |"}
-{"doc_id": "D001", "sid": 510, "start": 21414, "end": 21527, "kind": "table", "text": "| **理解差异动力学** | [差异动力学（统一相变链条）](00%20第一性研究/01_差异动力学（统一相变链条）.md) → 本文件 §2 → [集成理论](01%20核心理论/CQM_核心_集成理论.md) §13 |"}
-{"doc_id": "D001", "sid": 511, "start": 21528, "end": 21641, "kind": "table", "text": "| **理解「量子化耦合常数」** | [集成理论](01%20核心理论/CQM_核心_集成理论.md) §3–§4 → [DNR](04%20前沿研究/CQM_前沿研究_分布式不对易关系与非马尔可夫性.md) §3、§6 |"}
-{"doc_id": "D001", "sid": 512, "start": 21642, "end": 21778, "kind": "table", "text": "| **理解超导** | [超导核心理论](06%20超导/CQM_超导核心理论.md) §0 → [推导链](10%20探索/超导相关/CQM_探索_推导链.md) → [历史唯物主义与超导发生学](01%20核心理论/CQM_核心_历史唯物主义与超导发生学.md) |"}
-{"doc_id": "D001", "sid": 513, "start": 21779, "end": 21942, "kind": "table", "text": "| **理解量纲与常数** | [量纲与群论](01%20核心理论/CQM_核心_量纲与群论.md) §一、§六、§七 → [GN 可能公式](03%20引力与退相干/CQM_引力_GN可能公式.md) → [GN 第一性推导（时空差异动力学）](04%20前沿研究/CQM_前沿研究_GN第一性推导_公理化证明稿.md) |"}
-{"doc_id": "D001", "sid": 514, "start": 21943, "end": 22063, "kind": "table", "text": "| **理解自守形式与 RH** | [朗兰兹分层](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子.md) → [RH 路线图](04%20前沿研究/CQM_前沿研究_黎曼猜想证明思路.md) → RH 路线图 §待推 1 |"}
-{"doc_id": "D001", "sid": 515, "start": 22064, "end": 22173, "kind": "table", "text": "| **看形式化与验证** | [Lean 载体](08%20理论组织和形式化框架/04_Lean对接/Lean源码/CQMFormal/) → [组织层总览](08%20理论组织和形式化框架/README.md) |"}
-{"doc_id": "D001", "sid": 516, "start": 22174, "end": 22293, "kind": "table", "text": "| **看哲学与方法论** | [历史唯物主义与超导发生学](01%20核心理论/CQM_核心_历史唯物主义与超导发生学.md) → [层级还原论批判](05%20方法论与批判/CQM_方法论_资本主义-旧物理-层级还原论批判.md) |"}
-{"doc_id": "D001", "sid": 517, "start": 22295, "end": 22304, "kind": "prose", "text": "<details>"}
-{"doc_id": "D001", "sid": 518, "start": 22305, "end": 22337, "kind": "prose", "text": "<summary><b>完整文档索引</b></summary>"}
-{"doc_id": "D001", "sid": 519, "start": 22339, "end": 22351, "kind": "prose", "text": "**00 第一性研究**"}
-{"doc_id": "D001", "sid": 520, "start": 22353, "end": 22365, "kind": "table", "text": "| 文档 | 一句话 |"}
-{"doc_id": "D001", "sid": 521, "start": 22366, "end": 22377, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 522, "start": 22378, "end": 22476, "kind": "table", "text": "| [量子引力发生学（公设的前提）](00%20第一性研究/00_量子引力发生学（公设的前提）.md) | 十六阶发生学骨架：发生学先于公设且本身不是公设；各阶要素、中介、严格性状态与缺口登记 |"}
-{"doc_id": "D001", "sid": 523, "start": 22477, "end": 22601, "kind": "table", "text": "| [差异动力学（统一相变链条）](00%20第一性研究/01_差异动力学（统一相变链条）.md) | 动力学层（序号 01，非公设 01）：$X$–$N$–$S$–$F$ 元语言、五步链与相变侧对齐、四实例、形式化四要素 E1–E4；状态构造 |"}
-{"doc_id": "D001", "sid": 524, "start": 22603, "end": 22614, "kind": "prose", "text": "**01 核心理论**"}
-{"doc_id": "D001", "sid": 525, "start": 22616, "end": 22628, "kind": "table", "text": "| 文档 | 一句话 |"}
-{"doc_id": "D001", "sid": 526, "start": 22629, "end": 22640, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 527, "start": 22641, "end": 22744, "kind": "table", "text": "| [集成理论](01%20核心理论/CQM_核心_集成理论.md) | 十三部分总框架：本体论、耦合空间、动力学、禁闭、$\\mathrm{SU}(5)$ 谱、零点谱、两种引力、核子层级、超导、标准理论 |"}
-{"doc_id": "D001", "sid": 528, "start": 22745, "end": 22826, "kind": "table", "text": "| [引力存在论前提](01%20核心理论/CQM_核心_引力存在论前提.md) | 单形内部时间和空间组织/GR/FG 三层、中子缺陷矩阵、缺口 N1–N4 |"}
-{"doc_id": "D001", "sid": 529, "start": 22827, "end": 22903, "kind": "table", "text": "| [因果网络同步理论](01%20核心理论/CQM_核心_因果网络同步理论.md) | CNST：从黎曼结构提取同步理论；引力是因果同步的必要前提 |"}
-{"doc_id": "D001", "sid": 530, "start": 22904, "end": 23026, "kind": "table", "text": "| [朗兰兹分层共振与相变量子](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子.md) | 质数 → $\\mathrm{GL}(5)$ → $\\mathrm{SU}(5)$ → 规范群；$\\alpha$ 与 $☯$ 的统一位置 |"}
-{"doc_id": "D001", "sid": 531, "start": 23027, "end": 23116, "kind": "table", "text": "| [共形场论与 OPE](01%20核心理论/CQM_核心_共形场论与OPE.md) | CFT＝同步过程机制；共形自举＝OPE 结合律；$A_4$ 锁 $s,p,d,f$ |"}
-{"doc_id": "D001", "sid": 532, "start": 23117, "end": 23173, "kind": "table", "text": "| [声子理论](01%20核心理论/CQM_核心_声子理论.md) | 声子＝曲率量子，是同步与时空的前提 |"}
-{"doc_id": "D001", "sid": 533, "start": 23174, "end": 23249, "kind": "table", "text": "| [量纲与群论](01%20核心理论/CQM_核心_量纲与群论.md) | 量纲发生学、$K_T/K_L/K_M$、自然单位制批判、自守形式猜想 |"}
-{"doc_id": "D001", "sid": 534, "start": 23250, "end": 23355, "kind": "table", "text": "| [唯物主义群论](01%20核心理论/CQM_核心_唯物主义群论.md) | $\\mathrm{Sym}\\supset\\mathrm{Diff}\\supset GL$、群约束性、不变性、$S_n$ 谱系 |"}
-{"doc_id": "D001", "sid": 535, "start": 23356, "end": 23440, "kind": "table", "text": "| [历史唯物主义与超导发生学](01%20核心理论/CQM_核心_历史唯物主义与超导发生学.md) | 哲学专论：发生学语法的逐环对照、结构同构的边界、H1–H6 |"}
-{"doc_id": "D001", "sid": 536, "start": 23442, "end": 23463, "kind": "prose", "text": "**02–03 量子引力、引力与退相干**"}
-{"doc_id": "D001", "sid": 537, "start": 23465, "end": 23477, "kind": "table", "text": "| 文档 | 一句话 |"}
-{"doc_id": "D001", "sid": 538, "start": 23478, "end": 23489, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 539, "start": 23490, "end": 23566, "kind": "table", "text": "| [量子引力讨论](02%20量子引力/CQM_引力_量子引力讨论.md) | 两个候选；体系采用「禁闭内部只是 QCD，FG 承担量子引力内容」 |"}
-{"doc_id": "D001", "sid": 540, "start": 23567, "end": 23644, "kind": "table", "text": "| [GN 可能公式](03%20引力与退相干/CQM_引力_GN可能公式.md) | $G_N$ 的谱公式与十位数值（构造后验数字校验，待独立复现） |"}
-{"doc_id": "D001", "sid": 541, "start": 23645, "end": 23713, "kind": "table", "text": "| [引力因果场](03%20引力与退相干/CQM_退相干_引力因果场.md) | 因果截断不等式、互耦/观测/自耦退相干、四层结构 |"}
-{"doc_id": "D001", "sid": 542, "start": 23714, "end": 23799, "kind": "table", "text": "| [跨层级深耦合与唯一性难题](03%20引力与退相干/CQM_退相干_跨层级深耦合与唯一性难题.md) | 唯一性难题的层级还原论诊断；基础层是边界/条件/原料层 |"}
-{"doc_id": "D001", "sid": 543, "start": 23801, "end": 23812, "kind": "prose", "text": "**04 前沿研究**"}
-{"doc_id": "D001", "sid": 544, "start": 23814, "end": 23826, "kind": "table", "text": "| 文档 | 一句话 |"}
-{"doc_id": "D001", "sid": 545, "start": 23827, "end": 23838, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 546, "start": 23839, "end": 23949, "kind": "table", "text": "| [分布式不对易关系与非马尔可夫性](04%20前沿研究/CQM_前沿研究_分布式不对易关系与非马尔可夫性.md) | DNR 理论构造卷：约束代数、记忆核奇偶通道、$\\ell_*$ 与 $R_{\\rm DNR}$ |"}
-{"doc_id": "D001", "sid": 547, "start": 23950, "end": 24039, "kind": "table", "text": "| [关系性实在论与对称性重组](04%20前沿研究/CQM_前沿研究_关系性实在论与对称性重组.md) | 五层链：本体论→代数→群论→拓扑→解释；P1–P7、E6–E12 |"}
-{"doc_id": "D001", "sid": 548, "start": 24040, "end": 24174, "kind": "table", "text": "| [规范重组超导与 SU5 五重态内禀时间](04%20前沿研究/CQM_前沿研究_规范重组超导与SU5五重态内禀时间.md) | Elitzur/FMS/Fradkin–Shenker 支撑「重组非破缺」；$\\mathrm{SU}(5)$ 五重态与质子衰变边界 |"}
-{"doc_id": "D001", "sid": 549, "start": 24175, "end": 24273, "kind": "table", "text": "| [量子快置乱普适速率极限](04%20前沿研究/CQM_前沿研究_量子快置乱普适速率极限.md) | PRL 2026 证明链条精读；$\\mathrm{GL}(5)$ 谱形状因子与置乱交叉 |"}
-{"doc_id": "D001", "sid": 550, "start": 24274, "end": 24359, "kind": "table", "text": "| [渗流连通性与临界同步](04%20前沿研究/CQM_前沿研究_渗流连通性与临界同步.md) | 外部对照：局域随机连通 vs 局域关系→全局相位相干；P1–P6 |"}
-{"doc_id": "D001", "sid": 551, "start": 24360, "end": 24437, "kind": "table", "text": "| [相变弧线与自守形式同步](04%20前沿研究/CQM_前沿研究_相变弧线与自守形式同步.md) | 自守因子的第五重身份「紧化桥」；四层紧化框架 |"}
-{"doc_id": "D001", "sid": 552, "start": 24438, "end": 24515, "kind": "table", "text": "| [质量的量纲地位与自守来源](04%20前沿研究/CQM_前沿研究_质量的量纲地位与自守来源.md) | 质量不是基本输入，而是自守关联的涌现结果 |"}
-{"doc_id": "D001", "sid": 553, "start": 24516, "end": 24594, "kind": "table", "text": "| [黎曼猜想证明思路](04%20前沿研究/CQM_前沿研究_黎曼猜想证明思路.md) | 路线图与循环性诊断：3 已知 + 2 待推 + 物理存在性 |"}
-{"doc_id": "D001", "sid": 554, "start": 24595, "end": 24685, "kind": "table", "text": "| 待推 1 边界条件（在 [RH 路线图](04%20前沿研究/CQM_前沿研究_黎曼猜想证明思路.md) §待推 1 内） | 长度半已由 RvM 反解、相位半仍是实质缺口 |"}
-{"doc_id": "D001", "sid": 555, "start": 24686, "end": 24802, "kind": "table", "text": "| [GN 第一性推导（时空差异动力学）](04%20前沿研究/CQM_前沿研究_GN第一性推导_公理化证明稿.md) | 传递取对数→模式响应谱和给 $☯$→双向闭路透射率 $e^{-2/☯}$；指数由动力学给出，前因子为构造 |"}
-{"doc_id": "D001", "sid": 556, "start": 24803, "end": 24907, "kind": "table", "text": "| [反物质引力与 GN 推导边界](04%20前沿研究/CQM_前沿研究_反物质引力与GN推导边界.md) | 结构层 null 预测 $G_{++}=G_{--}=G_{+-}=G_N$；G8 未闭合 |"}
-{"doc_id": "D001", "sid": 557, "start": 24908, "end": 25019, "kind": "table", "text": "| [Theta 对应与 GRH 新证明对照](04%20前沿研究/CQM_前沿研究_Theta对应与GRH新证明对照.md) | 外部文献对照：Theta lift 与 322 页 GRH 证明，不并入 CQM 口径 |"}
-{"doc_id": "D001", "sid": 558, "start": 25020, "end": 25112, "kind": "table", "text": "| [Wyler 常数 A4 群论分解](04%20前沿研究/Wyler常数_A4群论分解.md) | Wyler 常数的 $A_4$ 群论不变量表达（0.61 ppm，构造后验） |"}
-{"doc_id": "D001", "sid": 559, "start": 25113, "end": 25201, "kind": "table", "text": "| [贝里曲率与 Regge 曲率关联](04%20前沿研究/FG_贝里曲率与Regge曲率的关联_研究论文.md) | 文献调研：联络—曲率—和乐的共同骨架与量子几何启示 |"}
-{"doc_id": "D001", "sid": 560, "start": 25203, "end": 25216, "kind": "prose", "text": "**05 方法论与批判**"}
-{"doc_id": "D001", "sid": 561, "start": 25218, "end": 25230, "kind": "table", "text": "| 文档 | 一句话 |"}
-{"doc_id": "D001", "sid": 562, "start": 25231, "end": 25242, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 563, "start": 25243, "end": 25332, "kind": "table", "text": "| [Hilbert–Pólya 批判](05%20方法论与批判/CQM_方法论_HilbertPolya批判.md) | 保留「自伴算符—实谱」，超越至「物理过程铸造算符」 |"}
-{"doc_id": "D001", "sid": 564, "start": 25333, "end": 25421, "kind": "table", "text": "| [资本主义、旧物理学与层级还原论批判](05%20方法论与批判/CQM_方法论_资本主义-旧物理-层级还原论批判.md) | 正题—反题—合题：CQM 作为新层级涌现论 |"}
-{"doc_id": "D001", "sid": 565, "start": 25423, "end": 25432, "kind": "prose", "text": "**06 超导**"}
-{"doc_id": "D001", "sid": 566, "start": 25434, "end": 25446, "kind": "table", "text": "| 文档 | 一句话 |"}
-{"doc_id": "D001", "sid": 567, "start": 25447, "end": 25458, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 568, "start": 25459, "end": 25540, "kind": "table", "text": "| [超导核心理论（理论卷）](06%20超导/CQM_超导核心理论.md) | 差异-记忆核理论：27 环发生学、八环节骨架、$T_c$ 未推、G9–G22 |"}
-{"doc_id": "D001", "sid": 569, "start": 25541, "end": 25632, "kind": "table", "text": "| [超导核心理论（材料与界面卷）](06%20超导/CQM_超导核心理论_材料与界面卷.md) | §11.7–§11.14、§17：元素周期表、同位素效应、材料数值、界面超导 |"}
-{"doc_id": "D001", "sid": 570, "start": 25633, "end": 25699, "kind": "table", "text": "| [超导材料设计器](06%20超导/超导材料设计器/) | 元素同位素数据库、超导判定算法、嘉当矩阵参数化、Godot 项目 |"}
-{"doc_id": "D001", "sid": 571, "start": 25700, "end": 25797, "kind": "table", "text": "| [实验数据库](06%20超导/cqm_analysis/superconductors_deduplicated.csv) | 226 条超导材料实验记录（不含 $T_c$ 预测结果） |"}
-{"doc_id": "D001", "sid": 572, "start": 25799, "end": 25814, "kind": "prose", "text": "**07 精细引力（FG）**"}
-{"doc_id": "D001", "sid": 573, "start": 25816, "end": 25828, "kind": "table", "text": "| 文档 | 一句话 |"}
-{"doc_id": "D001", "sid": 574, "start": 25829, "end": 25840, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 575, "start": 25841, "end": 25912, "kind": "table", "text": "| [FG 核心理论](07%20精细引力（FG）/FG_核心理论.md) | FG 物理机制层：本体论、发生学、紧化算符、群谱、物理常数 |"}
-{"doc_id": "D001", "sid": 576, "start": 25913, "end": 25991, "kind": "table", "text": "| [FG 纤维丛理论](07%20精细引力（FG）/FG_纤维丛理论.md) | FG 丛几何层：主丛、联络与和乐、Regge 对应、CFT 严格对应 |"}
-{"doc_id": "D001", "sid": 577, "start": 25992, "end": 26075, "kind": "table", "text": "| [LQG–Regge 显式映射](07%20精细引力（FG）/FG_LQG-Regge显式映射.md) | 自旋—面积—角—亏角的运动学词典（条件性显式映射） |"}
-{"doc_id": "D001", "sid": 578, "start": 26077, "end": 26096, "kind": "prose", "text": "**08 组织层、10 探索与归档**"}
-{"doc_id": "D001", "sid": 579, "start": 26098, "end": 26110, "kind": "table", "text": "| 文档 | 一句话 |"}
-{"doc_id": "D001", "sid": 580, "start": 26111, "end": 26122, "kind": "table", "text": "|:---|:---|"}
-{"doc_id": "D001", "sid": 581, "start": 26123, "end": 26192, "kind": "table", "text": "| [组织层总览](08%20理论组织和形式化框架/README.md) | 七维度：结构化、ML 数据准备、形式化验证、展示可视化等 |"}
-{"doc_id": "D001", "sid": 582, "start": 26193, "end": 26280, "kind": "table", "text": "| [术语表](08%20理论组织和形式化框架/附录/术语表.md) / [缺口台账](08%20理论组织和形式化框架/附录/缺口台账.md) | 术语权威口径与缺口登记 |"}
-{"doc_id": "D001", "sid": 583, "start": 26281, "end": 26342, "kind": "table", "text": "| [推导链](10%20探索/超导相关/CQM_探索_推导链.md) | 环 1–27 推导链与缺口登记（非权威源） |"}
-{"doc_id": "D001", "sid": 584, "start": 26343, "end": 26410, "kind": "table", "text": "| [相变锚与相变判据](10%20探索/超导相关/CQM_探索_相变锚与相变判据.md) | 相变锚三层定义、判据提炼（过程稿） |"}
-{"doc_id": "D001", "sid": 585, "start": 26411, "end": 26498, "kind": "table", "text": "| [锚–H–K 结构桥梁](10%20探索/超导相关/CQM_探索_锚-H-K结构桥梁推导.md) | 锚、历史总和 $\\mathsf H$、记忆核 $K$ 的结构桥梁 |"}
-{"doc_id": "D001", "sid": 586, "start": 26499, "end": 26608, "kind": "table", "text": "| [二维晶格超导全链路](10%20探索/超导相关/CQM_二维晶格超导_全链路整合.md) / [一维闭环节点链](10%20探索/超导相关/CQM_一维闭环节点链.md) | 稳定稿（非权威源，待第三方复现） |"}
-{"doc_id": "D001", "sid": 587, "start": 26609, "end": 26705, "kind": "table", "text": "| [Lean 载体](08%20理论组织和形式化框架/04_Lean对接/Lean源码/CQMFormal/) | `FGfromSR.lean` 单文件校验；原研究侧工作台路径不再保留 |"}
-{"doc_id": "D001", "sid": 588, "start": 26706, "end": 26765, "kind": "table", "text": "| [归档](归档/) | 量子引力集成、框架路线纪要、混合矩阵、质数数轴、超导旧框架承接卷、FG 自守形式条件链 |"}
-{"doc_id": "D001", "sid": 589, "start": 26767, "end": 26777, "kind": "prose", "text": "</details>"}
-{"doc_id": "D001", "sid": 590, "start": 26779, "end": 26782, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 591, "start": 26784, "end": 26795, "kind": "heading", "text": "## 10 引用与许可"}
-{"doc_id": "D001", "sid": 592, "start": 26797, "end": 26863, "kind": "prose", "text": "引用本仓库时，请注明仓库地址与所引文档的标题、章节；引用具体数值时，请一并保留该处的状态标注（如「构造后验数字校验，待独立复现」）。"}
-{"doc_id": "D001", "sid": 593, "start": 26865, "end": 26874, "kind": "code", "text": "```bibtex"}
-{"doc_id": "D001", "sid": 594, "start": 26875, "end": 26889, "kind": "code", "text": "@misc{cqm2026,"}
-{"doc_id": "D001", "sid": 595, "start": 26890, "end": 26910, "kind": "code", "text": "  author = {ruster},"}
-{"doc_id": "D001", "sid": 596, "start": 26911, "end": 26943, "kind": "code", "text": "  title  = {CQM: 耦合常数量子力学形式化框架},"}
-{"doc_id": "D001", "sid": 597, "start": 26944, "end": 26962, "kind": "code", "text": "  year   = {2026},"}
-{"doc_id": "D001", "sid": 598, "start": 26963, "end": 27039, "kind": "code", "text": "  note   = {GitHub repository: Qp1117b/Coupling-Constant-Quantum-Mechanics},"}
-{"doc_id": "D001", "sid": 599, "start": 27040, "end": 27115, "kind": "code", "text": "  url    = {https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics}"}
-{"doc_id": "D001", "sid": 600, "start": 27116, "end": 27117, "kind": "code", "text": "}"}
-{"doc_id": "D001", "sid": 601, "start": 27118, "end": 27121, "kind": "code", "text": "```"}
-{"doc_id": "D001", "sid": 602, "start": 27123, "end": 27166, "kind": "prose", "text": "外部文献 PDF 存于 [`归档/一体化研究/文献/`](归档/一体化研究/文献/)。"}
-{"doc_id": "D001", "sid": 603, "start": 27168, "end": 27204, "kind": "prose", "text": "**许可**：本仓库暂未附许可证文件；在补充许可证前，默认保留所有权利。"}
-{"doc_id": "D001", "sid": 604, "start": 27204, "end": 27218, "kind": "prose", "text": "转载、引用或合作请联系作者。"}
-{"doc_id": "D001", "sid": 605, "start": 27220, "end": 27223, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 606, "start": 27225, "end": 27236, "kind": "heading", "text": "## 11 参与与反馈"}
-{"doc_id": "D001", "sid": 607, "start": 27238, "end": 27299, "kind": "list", "text": "- **指出错误**：推导、文献出处、术语口径、相对链接、`$` 配对、缺口标注——欢迎开 Issue，附文档路径与行号。"}
-{"doc_id": "D001", "sid": 608, "start": 27300, "end": 27351, "kind": "list", "text": "- **可复现性**：若你复现（或复现失败）某个数值，请附环境、命令与输出；这正是本仓库最需要的反馈。"}
-{"doc_id": "D001", "sid": 609, "start": 27352, "end": 27413, "kind": "list", "text": "- **不接受**：绕过缺口把「构造」写成「已证」、把外部文献结论写成 CQM 既有口径、新开缺口编号或升级既有缺口状态。"}
-{"doc_id": "D001", "sid": 610, "start": 27414, "end": 27459, "kind": "list", "text": "- **提交前**：请先读 [`AGENTS.md`](AGENTS.md) 的审校规则；"}
-{"doc_id": "D001", "sid": 611, "start": 27459, "end": 27517, "kind": "list", "text": "改动理论文档须同步派生产物并跑通 `check_consistency` 与 `check_provenance`。"}
-{"doc_id": "D001", "sid": 612, "start": 27518, "end": 27534, "kind": "list", "text": "- **讨论语言**：简体中文。"}
-{"doc_id": "D001", "sid": 613, "start": 27536, "end": 27539, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 614, "start": 27541, "end": 27547, "kind": "heading", "text": "## 关键词"}
-{"doc_id": "D001", "sid": 615, "start": 27549, "end": 27736, "kind": "prose", "text": "**中文**：耦合常数量子力学 · 大统一理论 · 量子化耦合常数 · 因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界 · SU(5) · GL(5) · 相变量子"}
-{"doc_id": "D001", "sid": 616, "start": 27738, "end": 28263, "kind": "prose", "text": "**English**: Coupling Constant Quantum Mechanics · CQM · grand unified theory · quantized coupling constant · causal set · relational quantum mechanics · loop quantum gravity · dimensional genesis · automorphic forms · Langlands program · generalized Riemann hypothesis · Riemann hypothesis · fine-structure constant · Newtonian gravitational constant · proper-time flow · distributed noncommutativity · difference–memory-kernel superconductivity · fine gravity · historical materialism · confinement boundary · SU(5) · GL(5)"}
-{"doc_id": "D001", "sid": 617, "start": 28265, "end": 28268, "kind": "prose", "text": "---"}
-{"doc_id": "D001", "sid": 618, "start": 28270, "end": 28289, "kind": "heading", "text": "## English Abstract"}
-{"doc_id": "D001", "sid": 619, "start": 28291, "end": 29018, "kind": "prose", "text": "**CQM** is a research framework for a *grand-unified* description of physics built on a single substitution: quantize the coupling constant itself. Instead of the position–momentum pair, CQM takes the logarithmic coupling $\\hat u=\\ln\\hat r$ and the proper-time-flow momentum $\\hat p_u=\\hat v_\\tau/\\mathscr{C}$ as canonical conjugates, with $[\\hat u,\\hat p_u]=i$; here $\\mathscr{C}$ is the English notation for the phase quantum $☯$. The framework is constructed on causal sets, relational quantum mechanics, and loop quantum gravity, but repositions their ontology: spacetime, gauge interactions, Standard-Model parameters, and superconductivity are treated as emergent consequences of this algebra at the confinement boundary."}
-{"doc_id": "D001", "sid": 620, "start": 29020, "end": 29700, "kind": "prose", "text": "The programme is organized around five connected lines: (1) proper-time–coupling noncommutativity, $\\Delta u\\,\\Delta v_\\tau\\ge\\mathscr{C}/2$; (2) distributed noncommutativity, $[\\hat u_G,v_\\tau^{(i)}]=i\\mathscr{C}/N$, which supplies an algebraic origin for non-Markovianity; (3) a difference–memory-kernel theory of superconductivity with a 27-ring genesis chain; (4) dimensional genesis, in which time is the first dimension and $K_L$, $K_M=G_N^{-1}$ are implementation constants; and (5) automorphic/Langlands stratification, $\\mathrm{GL}(5)\\to\\mathrm{SU}(5)\\Rightarrow U(1)\\times SU(2)\\times SU(3)$, where GRH is the real-spectrum condition at the fixed $\\mathrm{GL}(5)$ level."}
-{"doc_id": "D001", "sid": 621, "start": 29702, "end": 29982, "kind": "prose", "text": "Its philosophical foundation is historical materialism: matter is primary, symmetry is an organizational constraint rather than a prior form, and mathematical structure is a fossil of material self-organization. This foundation is an ontological positioning, not a physical proof."}
-{"doc_id": "D001", "sid": 622, "start": 29984, "end": 30370, "kind": "prose", "text": "**Status**: core algebra is proved within the framework; the emergence chain and key gaps (C, G2–G8, G9–G22, N1–N4) remain open. Numerical agreements (e.g. $G_N$ at the ppm level, $\\alpha^{-1}$ via $A_4$ invariants) are **post-hoc numerical checks awaiting independent reproduction**, not accepted first-principles derivations. The Riemann-hypothesis document is a roadmap, not a proof."}
-{"doc_id": "D001", "sid": 623, "start": 30372, "end": 30602, "kind": "prose", "text": "**Keywords**: grand unified theory, quantized coupling constant, causal sets, loop quantum gravity, automorphic forms, Langlands program, Riemann hypothesis, superconductivity, dimensional analysis, Lean 4, historical materialism."}
+{"doc_id": "D001", "sid": 273, "start": 11854, "end": 11931, "kind": "prose", "text": "**CQM 不另立「量子引力」层**：无量纲不确定性关系、固有时流速涨落、亏角量子涨落与紧化算符的作用，就是 FG 的内容——**FG 就是量子引力**。"}
+{"doc_id": "D001", "sid": 274, "start": 11933, "end": 11952, "kind": "prose", "text": "**状态**：框架；N1–N4 开放。"}
+{"doc_id": "D001", "sid": 275, "start": 11952, "end": 12066, "kind": "prose", "text": "→ [引力存在论前提](01%20核心理论/CQM_核心_引力存在论前提.md)、[FG 核心理论](07%20精细引力（FG）/FG_核心理论.md)、[FG 纤维丛理论](07%20精细引力（FG）/FG_纤维丛理论.md)"}
+{"doc_id": "D001", "sid": 276, "start": 12068, "end": 12095, "kind": "heading", "text": "### 4.7 常数：$\\alpha$ 与 $G_N$"}
+{"doc_id": "D001", "sid": 277, "start": 12097, "end": 12115, "kind": "prose", "text": "$G_N$ 由时空实例的锁定层给出。"}
+{"doc_id": "D001", "sid": 278, "start": 12115, "end": 12121, "kind": "prose", "text": "推导分四步："}
+{"doc_id": "D001", "sid": 279, "start": 12123, "end": 12236, "kind": "list", "text": "1. **传递取对数**：$r_{ij}=v_{\\tau,i}/v_{\\tau,j}$，$\\lambda_{ij}=-\\ln r_{ij}\\simeq(\\varepsilon_i-\\varepsilon_j)/(4\\pi)$。"}
+{"doc_id": "D001", "sid": 280, "start": 12238, "end": 12305, "kind": "list", "text": "2. **$☯$ 是模式响应的谱和**：每个声子模式按阻尼谐振子处理，响应 $1/(\\gamma_n^2+\\tfrac14)$，求和即"}
+{"doc_id": "D001", "sid": 281, "start": 12307, "end": 12309, "kind": "prose", "text": "$$"}
+{"doc_id": "D001", "sid": 282, "start": 12310, "end": 12409, "kind": "prose", "text": "☯=\\sum_{n\\ge1}\\frac{1}{\\gamma_n^2+\\tfrac14}=1+\\frac{\\gamma_E}{2}-\\frac12\\ln4\\pi=0.02309570897\\ldots"}
+{"doc_id": "D001", "sid": 283, "start": 12410, "end": 12412, "kind": "prose", "text": "$$"}
+{"doc_id": "D001", "sid": 284, "start": 12414, "end": 12436, "kind": "list", "text": "3. **双向闭路透射率**：拓扑荷为 2，"}
+{"doc_id": "D001", "sid": 285, "start": 12438, "end": 12440, "kind": "prose", "text": "$$"}
+{"doc_id": "D001", "sid": 286, "start": 12441, "end": 12471, "kind": "prose", "text": "e^{-2/☯}=2.4647\\times10^{-38}."}
+{"doc_id": "D001", "sid": 287, "start": 12472, "end": 12474, "kind": "prose", "text": "$$"}
+{"doc_id": "D001", "sid": 288, "start": 12476, "end": 12493, "kind": "list", "text": "4. **乘量纲锚点与前因子**："}
+{"doc_id": "D001", "sid": 289, "start": 12495, "end": 12497, "kind": "prose", "text": "$$"}
+{"doc_id": "D001", "sid": 290, "start": 12498, "end": 12576, "kind": "prose", "text": "G_N=\\frac{\\hbar c}{m_p^2}\\cdot I\\cdot\\lambda_c\\cdot ☯^2\\cdot\\mathfrak c_1\\cdot"}
+{"doc_id": "D001", "sid": 291, "start": 12577, "end": 12624, "kind": "prose", "text": "(1+☯)\\left(1+\\frac{☯}{30}\\right)\\cdot e^{-2/☯}."}
+{"doc_id": "D001", "sid": 292, "start": 12625, "end": 12627, "kind": "prose", "text": "$$"}
+{"doc_id": "D001", "sid": 293, "start": 12629, "end": 12689, "kind": "prose", "text": "$(1+☯)(1+\\frac{☯}{30})$ 恒等于 $1+\\kappa ☯$，$\\kappa=(31+☯)/30$。"}
+{"doc_id": "D001", "sid": 294, "start": 12689, "end": 12719, "kind": "prose", "text": "拆成两个因式，使一次修正与 $1/30$ 的次修正分别可追。"}
+{"doc_id": "D001", "sid": 295, "start": 12721, "end": 12745, "kind": "table", "text": "| 参数 | 符号 | 数值 | 来源/状态 |"}
+{"doc_id": "D001", "sid": 296, "start": 12746, "end": 12769, "kind": "table", "text": "|:---|:---:|:---:|:---|"}
+{"doc_id": "D001", "sid": 297, "start": 12770, "end": 12859, "kind": "table", "text": "| 相变量子 | $☯$ | $0.02309570897$ | $\\frac{d}{ds}\\ln\\xi(s)\\big\\vert_{s=1}$；同时是模式响应谱和（严格恒等） |"}
+{"doc_id": "D001", "sid": 298, "start": 12860, "end": 12939, "kind": "table", "text": "| 第一耦级 | $\\mathfrak c_1$ | $200.04045483$ | $1/4+\\gamma_1^2$；$n=1$ 的精确等同属构造匹配 |"}
+{"doc_id": "D001", "sid": 299, "start": 12940, "end": 13001, "kind": "table", "text": "| Mathieu 临界 | $\\lambda_c$ | $1.316022911$ | 临界方程唯一根（框架内构造） |"}
+{"doc_id": "D001", "sid": 300, "start": 13002, "end": 13052, "kind": "table", "text": "| Dynkin 指数比 | $I$ | $5/3$ | $\\mathrm{SU}(5)$ 群论 |"}
+{"doc_id": "D001", "sid": 301, "start": 13053, "end": 13111, "kind": "table", "text": "| 谱修正 | $\\kappa$ | $(31+☯)/30$ | 构造；$30$ 待由 $A_4$ 组合数据给出 |"}
+{"doc_id": "D001", "sid": 302, "start": 13112, "end": 13198, "kind": "table", "text": "| $G_N$（公式值） | | $6.708811657\\times10^{-39}\\ \\mathrm{GeV}^{-2}$ | **构造后验数字校验，待独立复现** |"}
+{"doc_id": "D001", "sid": 303, "start": 13199, "end": 13337, "kind": "table", "text": "| $G_N$（SI） | | $6.6742810\\times10^{-11}\\ \\mathrm{m^3\\,kg^{-1}\\,s^{-2}}$ | 与 CODATA 偏差 $-2.85$ ppm（实验不确定度 $22.5$ ppm）；**构造后验数字校验，待独立复现** |"}
+{"doc_id": "D001", "sid": 304, "start": 13338, "end": 13425, "kind": "table", "text": "| $\\alpha^{-1}_{\\mathrm{SU}(5)}$ | | $16384\\pi/375\\approx137.2583$ | 启发式近似，偏差约 0.162% |"}
+{"doc_id": "D001", "sid": 305, "start": 13426, "end": 13565, "kind": "table", "text": "| $\\alpha^{-1}_{\\mathrm{Wyler}}$ | | $\\frac{16}{9}\\pi^{11/4}(5!)^{1/4}\\approx137.0361$ | Wyler 常数；$A_4$ 群论不变量；0.61 ppm；**构造后验数字校验，待独立复现** |"}
+{"doc_id": "D001", "sid": 306, "start": 13567, "end": 13626, "kind": "prose", "text": "**严格性分账**：指数（37.6 个量级）来自模式响应与拓扑荷 2；$\\hbar c/m_p^2$ 是唯一量纲锚点；"}
+{"doc_id": "D001", "sid": 307, "start": 13626, "end": 13633, "kind": "prose", "text": "前因子为构造。"}
+{"doc_id": "D001", "sid": 308, "start": 13633, "end": 13658, "kind": "prose", "text": "缺口集中在响应函数、拓扑荷与乘积结构，不在数值层。"}
+{"doc_id": "D001", "sid": 309, "start": 13660, "end": 13711, "kind": "prose", "text": "**怎么读这张表**：$☯$ 与 $\\mathfrak c_1$ 是由 $\\xi$ 函数定义的数学量；"}
+{"doc_id": "D001", "sid": 310, "start": 13711, "end": 13755, "kind": "prose", "text": "$G_N$ 的 ppm 级符合是框架内构造的数值校验，不是主流学界接受的独立第一性推导。"}
+{"doc_id": "D001", "sid": 311, "start": 13755, "end": 13770, "kind": "prose", "text": "数值符合不当作理论已证的证据。"}
+{"doc_id": "D001", "sid": 312, "start": 13772, "end": 13911, "kind": "prose", "text": "→ [GN 可能公式](03%20引力与退相干/CQM_引力_GN可能公式.md)、[GN 第一性推导（时空差异动力学）](04%20前沿研究/CQM_前沿研究_GN第一性推导_公理化证明稿.md)、[Wyler 常数](04%20前沿研究/Wyler常数_A4群论分解.md)"}
+{"doc_id": "D001", "sid": 313, "start": 13912, "end": 13933, "kind": "heading", "text": "### 4.8 退相干、测量与关系性实在论"}
+{"doc_id": "D001", "sid": 314, "start": 13935, "end": 14004, "kind": "prose", "text": "**是什么**：引力因果限制场退相干理论把退相干重新定义为「质子集体引力因果限制结构对非本体粒子经典波函数的截断」，并给出因果截断不等式："}
+{"doc_id": "D001", "sid": 315, "start": 14006, "end": 14008, "kind": "prose", "text": "$$"}
+{"doc_id": "D001", "sid": 316, "start": 14009, "end": 14060, "kind": "prose", "text": "\\Delta\\tau\\ \\ge\\ \\tau_{\\rm res}=\\frac{\\hbar}{Mc^2}."}
+{"doc_id": "D001", "sid": 317, "start": 14061, "end": 14063, "kind": "prose", "text": "$$"}
+{"doc_id": "D001", "sid": 318, "start": 14065, "end": 14097, "kind": "prose", "text": "四层结构是**截断 → 相容性 → 可能性空间 → 唯一性**。"}
+{"doc_id": "D001", "sid": 319, "start": 14099, "end": 14147, "kind": "prose", "text": "**关键区分**：退相干解决**唯一性**（可能性空间压缩到唯一分支），但不解决**确定性**；"}
+{"doc_id": "D001", "sid": 320, "start": 14147, "end": 14157, "kind": "prose", "text": "确定性由再生产锁定。"}
+{"doc_id": "D001", "sid": 321, "start": 14157, "end": 14192, "kind": "prose", "text": "全局演化保持幺正，子系统边界处的局部描述非幺正（**条件性幺正**）。"}
+{"doc_id": "D001", "sid": 322, "start": 14192, "end": 14208, "kind": "prose", "text": "因此不需要坍缩，也不需要多世界。"}
+{"doc_id": "D001", "sid": 323, "start": 14210, "end": 14276, "kind": "prose", "text": "**贝尔不等式**：作为实验事实仍被违反；改变的是本体论解读——属性随附、关系显现，隐变量的位置由因果结构占据，而不是预先存在的值。"}
+{"doc_id": "D001", "sid": 324, "start": 14276, "end": 14302, "kind": "prose", "text": "CQM 不提出新的局部隐变量模型，也没有新实验预言。"}
+{"doc_id": "D001", "sid": 325, "start": 14304, "end": 14346, "kind": "prose", "text": "**状态**：框架+构造假设；唯一性难题的严格化（闭环相容子空间一维性猜想）仍开放。"}
+{"doc_id": "D001", "sid": 326, "start": 14346, "end": 14488, "kind": "prose", "text": "→ [引力因果场](03%20引力与退相干/CQM_退相干_引力因果场.md)、[跨层级深耦合与唯一性难题](03%20引力与退相干/CQM_退相干_跨层级深耦合与唯一性难题.md)、[关系性实在论与对称性重组](04%20前沿研究/CQM_前沿研究_关系性实在论与对称性重组.md)"}
+{"doc_id": "D001", "sid": 327, "start": 14490, "end": 14493, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 328, "start": 14495, "end": 14523, "kind": "heading", "text": "### 4.9 中子寿命瓶—束差异：闭链与开链的候选解释"}
+{"doc_id": "D001", "sid": 329, "start": 14525, "end": 14583, "kind": "prose", "text": "**问题**：瓶法测中子寿命约 \\(877.75\\) s，束法约 \\(888.0\\) s，差约 \\(1.1\\%\\)。"}
+{"doc_id": "D001", "sid": 330, "start": 14583, "end": 14603, "kind": "prose", "text": "同一个中子，为什么换个测量方式寿命不同？"}
+{"doc_id": "D001", "sid": 331, "start": 14605, "end": 14641, "kind": "prose", "text": "**一句话机制**：瓶是一个**闭合回路**，束是一条**开放通道**。"}
+{"doc_id": "D001", "sid": 332, "start": 14641, "end": 14679, "kind": "prose", "text": "闭链的相位必须首尾相接，流速差被“记账”锁定；开链没有闭合条件，流速差自由。"}
+{"doc_id": "D001", "sid": 333, "start": 14679, "end": 14712, "kind": "prose", "text": "差别来自**固有时流速的传递类型**，不是瓶的材料、尺寸或声子谱。"}
+{"doc_id": "D001", "sid": 334, "start": 14714, "end": 14725, "kind": "prose", "text": "**链条（三步）**："}
+{"doc_id": "D001", "sid": 335, "start": 14727, "end": 14754, "kind": "list", "text": "1. **闭链记账**：4-单纯形的边界边给出未闭合角"}
+{"doc_id": "D001", "sid": 336, "start": 14755, "end": 14760, "kind": "prose", "text": "   $$"}
+{"doc_id": "D001", "sid": 337, "start": 14761, "end": 14803, "kind": "prose", "text": "   \\mathcal H=2\\pi-3\\arccos(1/4)=2.328837."}
+{"doc_id": "D001", "sid": 338, "start": 14804, "end": 14809, "kind": "prose", "text": "   $$"}
+{"doc_id": "D001", "sid": 339, "start": 14810, "end": 14850, "kind": "prose", "text": "   每绕一圈，未闭合的相位比例是 \\(\\mathcal H/(2\\pi)\\)。"}
+{"doc_id": "D001", "sid": 340, "start": 14851, "end": 14896, "kind": "list", "text": "2. **每周期一次**：中子时钟周期是 \\(2\\pi/\\omega_n\\)，所以去相位率"}
+{"doc_id": "D001", "sid": 341, "start": 14897, "end": 14902, "kind": "prose", "text": "   $$"}
+{"doc_id": "D001", "sid": 342, "start": 14903, "end": 14965, "kind": "prose", "text": "   \\frac{\\lambda}{\\omega_n}=\\frac{\\mathcal H}{4\\pi^2}=0.05899."}
+{"doc_id": "D001", "sid": 343, "start": 14966, "end": 14971, "kind": "prose", "text": "   $$"}
+{"doc_id": "D001", "sid": 344, "start": 14972, "end": 15017, "kind": "list", "text": "3. **测量效应**：用逆量子 Zeno 的矩形响应（有效模型）把去相位率变成寿命修正："}
+{"doc_id": "D001", "sid": 345, "start": 15018, "end": 15023, "kind": "prose", "text": "   $$"}
+{"doc_id": "D001", "sid": 346, "start": 15024, "end": 15095, "kind": "prose", "text": "   \\kappa=\\frac{10}{3}\\left(\\frac{\\mathcal H}{4\\pi^2}\\right)^2=1.160\\%,"}
+{"doc_id": "D001", "sid": 347, "start": 15096, "end": 15105, "kind": "prose", "text": "   \\qquad"}
+{"doc_id": "D001", "sid": 348, "start": 15106, "end": 15178, "kind": "prose", "text": "   \\frac{\\tau_{\\rm bottle}}{\\tau_{\\rm beam}}=\\frac{1}{1+\\kappa}=0.98853."}
+{"doc_id": "D001", "sid": 349, "start": 15179, "end": 15184, "kind": "prose", "text": "   $$"}
+{"doc_id": "D001", "sid": 350, "start": 15186, "end": 15229, "kind": "prose", "text": "观测是 \\(877.75/888.0=0.98846\\)，差 \\(0.008\\%\\)。"}
+{"doc_id": "D001", "sid": 351, "start": 15231, "end": 15276, "kind": "prose", "text": "**为什么值得注意**：几何常数、运动学关系和 IZE 系数都由结构给出，没有调连续参数；"}
+{"doc_id": "D001", "sid": 352, "start": 15276, "end": 15312, "kind": "prose", "text": "一个几何常数直接落到 \\(0.008\\%\\)，至少是一个很强的候选线索。"}
+{"doc_id": "D001", "sid": 353, "start": 15314, "end": 15325, "kind": "prose", "text": "**还不能说什么**："}
+{"doc_id": "D001", "sid": 354, "start": 15327, "end": 15375, "kind": "list", "text": "- IZE 矩形响应是外部有效模型，\\(\\alpha=5\\) 是领头标度，不是严格 β 衰变谱；"}
+{"doc_id": "D001", "sid": 355, "start": 15375, "end": 15397, "kind": "list", "text": "闭链／开链映射与“零刚度＝去相位”仍是构造。"}
+{"doc_id": "D001", "sid": 356, "start": 15398, "end": 15436, "kind": "list", "text": "- \\(0.008\\%\\) 是后验匹配，不是盲预言；可能是巧合，需独立复现。"}
+{"doc_id": "D001", "sid": 357, "start": 15437, "end": 15481, "kind": "list", "text": "- 若束传输链实际是闭链，J-PARC 2024 的 \\(877.2\\) s 就不矛盾；"}
+{"doc_id": "D001", "sid": 358, "start": 15481, "end": 15499, "kind": "list", "text": "拓扑必须独立判定，不能事后都叫闭链。"}
+{"doc_id": "D001", "sid": 359, "start": 15501, "end": 15535, "kind": "prose", "text": "**状态**：候选链条，构造后验数字校验，待独立复现；不是已证结论。"}
+{"doc_id": "D001", "sid": 360, "start": 15535, "end": 15767, "kind": "prose", "text": "→ [完整论文](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/blob/main/10%20探索/中子寿命/CQM_专论一_退相干寿命比.md)、[推导与文献对照](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/blob/main/10%20探索/中子寿命/CQM_探索_中子寿命差异第一性推导.md)"}
+{"doc_id": "D001", "sid": 361, "start": 15769, "end": 15772, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 362, "start": 15774, "end": 15790, "kind": "heading", "text": "## 5 哲学基础：历史唯物主义"}
+{"doc_id": "D001", "sid": 363, "start": 15792, "end": 15813, "kind": "prose", "text": "CQM 的哲学基础是**历史唯物主义**。"}
+{"doc_id": "D001", "sid": 364, "start": 15813, "end": 15849, "kind": "prose", "text": "它不是装饰性前言，而是三条本体论承诺，直接决定理论允许什么、不允许什么："}
+{"doc_id": "D001", "sid": 365, "start": 15851, "end": 15870, "kind": "table", "text": "| 承诺 | 在 CQM 中的落点 |"}
+{"doc_id": "D001", "sid": 366, "start": 15871, "end": 15882, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 367, "start": 15883, "end": 15951, "kind": "table", "text": "| **物质先在，存在先于过程** | 质子/中子是有限本体，先于再生产闭环；再生产 $\\mu^2=\\mu$ 是**维持**而非生成 |"}
+{"doc_id": "D001", "sid": 368, "start": 15952, "end": 16023, "kind": "table", "text": "| **对称性不是先验形式** | 群被读作物质自组织中的组织约束；$\\mathrm{SU}(5)$ 不是预设，而是第一稳定构型被自然锁定 |"}
+{"doc_id": "D001", "sid": 369, "start": 16024, "end": 16087, "kind": "table", "text": "| **数学结构是物质自组织的化石** | 自守形式、黎曼零点谱、量纲，都是自组织留下的结构印记，而非独立自存的柏拉图对象 |"}
+{"doc_id": "D001", "sid": 370, "start": 16089, "end": 16110, "kind": "prose", "text": "再加一条方法论承诺：**层级不是还原**。"}
+{"doc_id": "D001", "sid": 371, "start": 16110, "end": 16158, "kind": "prose", "text": "基础层级是边界层、条件层、原料层，**不是决定层**；高层受低层物质条件限定，但不能从低层推导。"}
+{"doc_id": "D001", "sid": 372, "start": 16158, "end": 16210, "kind": "prose", "text": "这使 CQM 同时拒绝「上层可完全还原」与「上层凭空涌现」两种片面立场，而采取「条件—展开」的横向结构。"}
+{"doc_id": "D001", "sid": 373, "start": 16212, "end": 16317, "kind": "prose", "text": "历史唯物主义的「有限本体—再生产—分化—阈值—重组」语法，与差异-记忆核超导链逐环对应：再生产给出固有时，固有时给出节点间节律差异，差异给出配对通道，配对经渗流给出连通域，刚度判据界定相变，相变留下记忆核平台。"}
+{"doc_id": "D001", "sid": 374, "start": 16319, "end": 16396, "kind": "prose", "text": "**边界（必须保留）**：这是**结构同构**，不是把社会范畴还原为物理量；哲学层只提供本体论定位，**不构成物理证明**，也不改变任何缺口的严格性状态。"}
+{"doc_id": "D001", "sid": 375, "start": 16396, "end": 16424, "kind": "prose", "text": "社会与 AI 的类比只作结构类比，不构成超导机制的证据。"}
+{"doc_id": "D001", "sid": 376, "start": 16426, "end": 16537, "kind": "prose", "text": "→ [历史唯物主义与超导发生学](01%20核心理论/CQM_核心_历史唯物主义与超导发生学.md)、[资本主义、旧物理学与层级还原论批判](05%20方法论与批判/CQM_方法论_资本主义-旧物理-层级还原论批判.md)"}
+{"doc_id": "D001", "sid": 377, "start": 16539, "end": 16542, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 378, "start": 16544, "end": 16560, "kind": "heading", "text": "## 6 严格性、缺口与可检验性"}
+{"doc_id": "D001", "sid": 379, "start": 16562, "end": 16576, "kind": "heading", "text": "### 6.1 状态词的含义"}
+{"doc_id": "D001", "sid": 380, "start": 16578, "end": 16589, "kind": "table", "text": "| 标记 | 含义 |"}
+{"doc_id": "D001", "sid": 381, "start": 16590, "end": 16601, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 382, "start": 16602, "end": 16623, "kind": "table", "text": "| **严格** | 框架内已给出证明 |"}
+{"doc_id": "D001", "sid": 383, "start": 16624, "end": 16647, "kind": "table", "text": "| **条件严格** | 在明确条件下成立 |"}
+{"doc_id": "D001", "sid": 384, "start": 16648, "end": 16669, "kind": "table", "text": "| **构造** | 框架内构造，未证 |"}
+{"doc_id": "D001", "sid": 385, "start": 16670, "end": 16702, "kind": "table", "text": "| **构造假设** | 研究线的新构造，未证，登记待推编号 |"}
+{"doc_id": "D001", "sid": 386, "start": 16703, "end": 16720, "kind": "table", "text": "| **待推** | 未完成项 |"}
+{"doc_id": "D001", "sid": 387, "start": 16721, "end": 16758, "kind": "table", "text": "| **文献对照** | 外部文献结论，只作对照，不并入 CQM 口径 |"}
+{"doc_id": "D001", "sid": 388, "start": 16759, "end": 16788, "kind": "table", "text": "| **哲学诠释** | 本体论定位，非物理/数学命题 |"}
+{"doc_id": "D001", "sid": 389, "start": 16790, "end": 16802, "kind": "heading", "text": "### 6.2 核心缺口"}
+{"doc_id": "D001", "sid": 390, "start": 16804, "end": 16821, "kind": "table", "text": "| 缺口 | 内容 | 优先级 |"}
+{"doc_id": "D001", "sid": 391, "start": 16822, "end": 16839, "kind": "table", "text": "|:---|:---|:---:|"}
+{"doc_id": "D001", "sid": 392, "start": 16840, "end": 16884, "kind": "table", "text": "| **C** | 前核子本体的几何为何恰好是 $A_4$（正四单纯形）？ | 核心 |"}
+{"doc_id": "D001", "sid": 393, "start": 16885, "end": 16924, "kind": "table", "text": "| **G2** | 耦合空间 → 双曲 Laplacian 的必要性 | |"}
+{"doc_id": "D001", "sid": 394, "start": 16925, "end": 16972, "kind": "table", "text": "| **G3** | $\\hat D=-i(\\partial_u-1/2)$ 的唯一性 | |"}
+{"doc_id": "D001", "sid": 395, "start": 16973, "end": 17022, "kind": "table", "text": "| **G4** | $\\hat D\\to\\hat H=\\hat D^2+1/4$ 的涌现 | |"}
+{"doc_id": "D001", "sid": 396, "start": 17023, "end": 17065, "kind": "table", "text": "| **G5** | 退相干 → 边界条件 $\\vartheta_n$ 锁定 | |"}
+{"doc_id": "D001", "sid": 397, "start": 17066, "end": 17103, "kind": "table", "text": "| **G7** | $\\Sigma_{ij}$ 的第一性数值来源 | |"}
+{"doc_id": "D001", "sid": 398, "start": 17104, "end": 17141, "kind": "table", "text": "| **G8** | CP 破坏相位 $\\delta$ 的严格来源 | |"}
+{"doc_id": "D001", "sid": 399, "start": 17143, "end": 17280, "kind": "prose", "text": "另有 **G9–G22**（超导涌现链，权威处在 [超导核心理论](06%20超导/CQM_超导核心理论.md) §13）与 **N1–N4**（中子缺陷矩阵与 FG 角亏，权威处在 [引力存在论前提](01%20核心理论/CQM_核心_引力存在论前提.md) §二.5）。"}
+{"doc_id": "D001", "sid": 400, "start": 17280, "end": 17445, "kind": "prose", "text": "三套编号作用域不同，引用时不得混用；G6 未定义（编号保留，不得填补）；链层另有 `审-1…审-15`、`临-1…临-26`、`链外-A…F`、`M1–M10` 等约 62 项，权威处为 [推导链](10%20探索/超导相关/CQM_探索_推导链.md) 与 [缺口台账](08%20理论组织和形式化框架/附录/缺口台账.md)。"}
+{"doc_id": "D001", "sid": 401, "start": 17447, "end": 17491, "kind": "prose", "text": "**P 编号三系**（同名不同物，引用须指出出处）：渗流篇 P1–P6 是外部对照缺口；"}
+{"doc_id": "D001", "sid": 402, "start": 17491, "end": 17538, "kind": "prose", "text": "关系性实在论篇 P1–P7 是可检验候选；反物质引力篇 P1–P3 是结构层 null 预测。"}
+{"doc_id": "D001", "sid": 403, "start": 17538, "end": 17562, "kind": "prose", "text": "三系不并入 C/G/N 编号，也不升级既有缺口。"}
+{"doc_id": "D001", "sid": 404, "start": 17564, "end": 17585, "kind": "heading", "text": "### 6.3 哪些地方可以被检验、被反驳"}
+{"doc_id": "D001", "sid": 405, "start": 17587, "end": 17603, "kind": "prose", "text": "CQM 不是「什么都对」的框架。"}
+{"doc_id": "D001", "sid": 406, "start": 17603, "end": 17617, "kind": "prose", "text": "它给出三类可操作的判别接口："}
+{"doc_id": "D001", "sid": 407, "start": 17619, "end": 17711, "kind": "list", "text": "1. **反物质引力 null 预测**：$G_N$ 公式只含实谱不变量，因此结构层预测 $G_{++}=G_{--}=G_{+-}=G_N$（$+$/$-$ 分别标记物质/反物质）。"}
+{"doc_id": "D001", "sid": 408, "start": 17711, "end": 17856, "kind": "list", "text": "这与 ALPHA-g、MICROSCOPE 等实验直接对照；若观测到三组耦合不等，该 null 预测即被违反，公式或其「单一 $m_p$ 锚点」前提须修改并新增缺口（详见 [反物质引力与 GN 推导边界](04%20前沿研究/CQM_前沿研究_反物质引力与GN推导边界.md) §5.5）。"}
+{"doc_id": "D001", "sid": 409, "start": 17857, "end": 17925, "kind": "list", "text": "2. **超导的尺度判据**：$\\ell_*$（联合协方差关联长度）与 $R_{\\rm DNR}$（同切片、异协方差的响应差）是可算量；"}
+{"doc_id": "D001", "sid": 410, "start": 17925, "end": 17956, "kind": "list", "text": "赝能隙到 ARPES/STM 的映射登记为 G21，尚未闭合。"}
+{"doc_id": "D001", "sid": 411, "start": 17957, "end": 18022, "kind": "list", "text": "3. **贝尔与测量**：贝尔不等式作为实验事实仍被违反；CQM 只改本体论解读，**不提出新预言**——这是必须如实写明的边界。"}
+{"doc_id": "D001", "sid": 412, "start": 18024, "end": 18107, "kind": "prose", "text": "**没有给出的东西**：$T_c$ 的定量预测（未推、暂时未定）、$G_N$ 的独立第一性证明（构造后验）、RH 的证明（路线图）、以及任何超出标准模型的新实验信号。"}
+{"doc_id": "D001", "sid": 413, "start": 18107, "end": 18140, "kind": "prose", "text": "把这些写成「已证」会违反本仓库的三条红线：不欺骗、不绕过、不虚构。"}
+{"doc_id": "D001", "sid": 414, "start": 18142, "end": 18159, "kind": "heading", "text": "### 6.4 常见问题（FAQ）"}
+{"doc_id": "D001", "sid": 415, "start": 18161, "end": 18184, "kind": "prose", "text": "**Q：CQM 是一个已完成的「万物理论」吗？"}
+{"doc_id": "D001", "sid": 416, "start": 18184, "end": 18186, "kind": "prose", "text": "**"}
+{"doc_id": "D001", "sid": 417, "start": 18187, "end": 18190, "kind": "prose", "text": "不是。"}
+{"doc_id": "D001", "sid": 418, "start": 18190, "end": 18245, "kind": "prose", "text": "它是研究框架，主要研究物理系统的费米—强子尺度（质子/中子内部与禁闭边界）；核/原子、分子、宇宙尺度尚未定论。"}
+{"doc_id": "D001", "sid": 419, "start": 18245, "end": 18268, "kind": "prose", "text": "核心代数在框架内严格，但涌现链与关键缺口开放。"}
+{"doc_id": "D001", "sid": 420, "start": 18270, "end": 18299, "kind": "prose", "text": "**Q：它和 1970 年代的 SU(5) 大统一一样吗？"}
+{"doc_id": "D001", "sid": 421, "start": 18299, "end": 18301, "kind": "prose", "text": "**"}
+{"doc_id": "D001", "sid": 422, "start": 18302, "end": 18306, "kind": "prose", "text": "不一样。"}
+{"doc_id": "D001", "sid": 423, "start": 18306, "end": 18360, "kind": "prose", "text": "CQM 的 SU(5) 是前核子本体的未分化层锁定结构，不是把标准模型直接嵌入 SU(5) 的质子衰变模型；"}
+{"doc_id": "D001", "sid": 424, "start": 18360, "end": 18397, "kind": "prose", "text": "最小 SU(5) 大统一模型已被 Super-Kamiokande 排除。"}
+{"doc_id": "D001", "sid": 425, "start": 18397, "end": 18439, "kind": "prose", "text": "CQM 的标准模型规范群由「规范重组」输出，重子数守恒（质子不衰变）属框架构造假设。"}
+{"doc_id": "D001", "sid": 426, "start": 18441, "end": 18455, "kind": "prose", "text": "**Q：黎曼猜想被证明了吗？"}
+{"doc_id": "D001", "sid": 427, "start": 18455, "end": 18457, "kind": "prose", "text": "**"}
+{"doc_id": "D001", "sid": 428, "start": 18458, "end": 18461, "kind": "prose", "text": "没有。"}
+{"doc_id": "D001", "sid": 429, "start": 18461, "end": 18514, "kind": "prose", "text": "仓库里是**证明路线图**与循环性诊断，不是证明本身：3 个已知环节 + 2 个待推环节 + 物理存在性；"}
+{"doc_id": "D001", "sid": 430, "start": 18514, "end": 18527, "kind": "prose", "text": "待推 1 的相位半仍未解。"}
+{"doc_id": "D001", "sid": 431, "start": 18529, "end": 18549, "kind": "prose", "text": "**Q：超导的 $T_c$ 能算出来吗？"}
+{"doc_id": "D001", "sid": 432, "start": 18549, "end": 18551, "kind": "prose", "text": "**"}
+{"doc_id": "D001", "sid": 433, "start": 18552, "end": 18557, "kind": "prose", "text": "目前不能。"}
+{"doc_id": "D001", "sid": 434, "start": 18557, "end": 18635, "kind": "prose", "text": "相变条件与 $T_c$ **未推、暂时未定**；均匀、弱耦合、单带 $s$ 波极限退化为 BCS 表达式是条件命题，不是「已从 CQM 公设推出 BCS」。"}
+{"doc_id": "D001", "sid": 435, "start": 18637, "end": 18669, "kind": "prose", "text": "**Q：$G_N$ 偏差 $-3$ ppm 说明理论被验证了吗？"}
+{"doc_id": "D001", "sid": 436, "start": 18669, "end": 18671, "kind": "prose", "text": "**"}
+{"doc_id": "D001", "sid": 437, "start": 18672, "end": 18678, "kind": "prose", "text": "不能这样读。"}
+{"doc_id": "D001", "sid": 438, "start": 18678, "end": 18718, "kind": "prose", "text": "这是**构造后验数字校验，待独立复现**；标准物理中 $G_N$ 仍是实验参数。"}
+{"doc_id": "D001", "sid": 439, "start": 18718, "end": 18750, "kind": "prose", "text": "仓库明确区分「框架内自洽」与「被主流学界接受的独立第一性推导」。"}
+{"doc_id": "D001", "sid": 440, "start": 18752, "end": 18780, "kind": "prose", "text": "**Q：它和圈量子引力、因果集、关系量子力学是什么关系？"}
+{"doc_id": "D001", "sid": 441, "start": 18780, "end": 18782, "kind": "prose", "text": "**"}
+{"doc_id": "D001", "sid": 442, "start": 18783, "end": 18828, "kind": "prose", "text": "CQM 直接建立在这三者之上，但重构其本体论：量子化的对象不是场或时空，而是耦合常数本身；"}
+{"doc_id": "D001", "sid": 443, "start": 18828, "end": 18880, "kind": "prose", "text": "LQG 提供 Regge/自旋网络工具，因果集提供离散因果序，RQM 提供关系性实在与引力参与的退相干。"}
+{"doc_id": "D001", "sid": 444, "start": 18882, "end": 18902, "kind": "prose", "text": "**Q：为什么用历史唯物主义作哲学基础？"}
+{"doc_id": "D001", "sid": 445, "start": 18902, "end": 18904, "kind": "prose", "text": "**"}
+{"doc_id": "D001", "sid": 446, "start": 18905, "end": 18960, "kind": "prose", "text": "因为它提供三条本体论承诺（物质先在、对称性非先验、数学结构是自组织的化石），并使「层级不是还原」有了明确表述。"}
+{"doc_id": "D001", "sid": 447, "start": 18960, "end": 18994, "kind": "prose", "text": "这是**结构同构**与本体论定位，不构成物理证明，也不改变缺口状态。"}
+{"doc_id": "D001", "sid": 448, "start": 18996, "end": 18999, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 449, "start": 19001, "end": 19012, "kind": "heading", "text": "## 7 形式化与验证"}
+{"doc_id": "D001", "sid": 450, "start": 19014, "end": 19061, "kind": "prose", "text": "CQM 的数学结构配有 Lean 4 形式化、结构化数据、概念本体、超图与可重复构建的组织层。"}
+{"doc_id": "D001", "sid": 451, "start": 19063, "end": 19077, "kind": "heading", "text": "### 7.1 Lean 4"}
+{"doc_id": "D001", "sid": 452, "start": 19079, "end": 19095, "kind": "table", "text": "| 项目 | 位置 | 现状 |"}
+{"doc_id": "D001", "sid": 453, "start": 19096, "end": 19112, "kind": "table", "text": "|:---|:---|:---|"}
+{"doc_id": "D001", "sid": 454, "start": 19113, "end": 19357, "kind": "table", "text": "| Lean 工具链与 Mathlib 基线 | [`08 理论组织和形式化框架/04_Lean对接/Lean源码/`](08%20理论组织和形式化框架/04_Lean对接/Lean源码/) | Lean 4.29.1；`lakefile.toml` 不声明外部依赖（mathlib olean 由本地 `.lake/packages` 提供，CI 只验证工程骨架）；当前工作树不含 `SuperconductivityChain` 库（源码保留于 git 历史 `53af525`） |"}
+{"doc_id": "D001", "sid": 455, "start": 19358, "end": 19540, "kind": "table", "text": "| 形式化载体 | [`08 理论组织和形式化框架/04_Lean对接/Lean源码/CQMFormal/`](08%20理论组织和形式化框架/04_Lean对接/Lean源码/CQMFormal/) | `FGfromSR.lean` 单文件校验（`vA_one`、`vB_pos`、`vC_one` 等）；原 `10 探索/超导第一性研究/` 路径不再保留 |"}
+{"doc_id": "D001", "sid": 456, "start": 19541, "end": 19632, "kind": "table", "text": "| 编译方式 | `Lean源码/CQMFormal/` | `lake env lean FGfromSR.lean`；不使用 `sorry`／`axiom`／`unsafe` |"}
+{"doc_id": "D001", "sid": 457, "start": 19634, "end": 19667, "kind": "quote", "text": "> 形式化覆盖的是**已陈述的代数与结构命题**，不覆盖开放缺口。"}
+{"doc_id": "D001", "sid": 458, "start": 19667, "end": 19702, "kind": "quote", "text": "`axiom` 与 `sorry` 按缺口台账登记，不得读作已证结论。"}
+{"doc_id": "D001", "sid": 459, "start": 19702, "end": 19760, "kind": "quote", "text": "当前 `CQMFormal/FGfromSR.lean` 不使用 `sorry`／`axiom`／`unsafe`；"}
+{"doc_id": "D001", "sid": 460, "start": 19760, "end": 19775, "kind": "quote", "text": "原研究侧 A 闸路径不再保留。"}
+{"doc_id": "D001", "sid": 461, "start": 19777, "end": 19788, "kind": "heading", "text": "### 7.2 组织层"}
+{"doc_id": "D001", "sid": 462, "start": 19790, "end": 19860, "kind": "prose", "text": "[`08 理论组织和形式化框架/`](08%20理论组织和形式化框架/) 把自然语言理论重构为可计算、可推理、可验证的结构化系统（七维度）："}
+{"doc_id": "D001", "sid": 463, "start": 19862, "end": 19895, "kind": "list", "text": "- **结构化数据**：83 个概念、63 条命题、69 条论证；"}
+{"doc_id": "D001", "sid": 464, "start": 19896, "end": 19938, "kind": "list", "text": "- **概念本体**：OWL 本体 25 类 / 427 个体 / 16 对象属性；"}
+{"doc_id": "D001", "sid": 465, "start": 19939, "end": 19986, "kind": "list", "text": "- **超图与知识图谱**：83 节点 / 19 超边 / 50 有向边；5,425 三元组；"}
+{"doc_id": "D001", "sid": 466, "start": 19987, "end": 20020, "kind": "list", "text": "- **语料与证据**：20,239 句索引、215 条证据映射；"}
+{"doc_id": "D001", "sid": 467, "start": 20021, "end": 20055, "kind": "list", "text": "- **展示可视化**：VitePress 阅读站、检索台、驾驶舱。"}
+{"doc_id": "D001", "sid": 468, "start": 20057, "end": 20069, "kind": "heading", "text": "### 7.3 复现命令"}
+{"doc_id": "D001", "sid": 469, "start": 20071, "end": 20084, "kind": "code", "text": "```powershell"}
+{"doc_id": "D001", "sid": 470, "start": 20085, "end": 20101, "kind": "code", "text": "# 组织层一致性（在仓库根目录）"}
+{"doc_id": "D001", "sid": 471, "start": 20102, "end": 20152, "kind": "code", "text": "python \"08 理论组织和形式化框架/_build/check_consistency.py\""}
+{"doc_id": "D001", "sid": 472, "start": 20153, "end": 20202, "kind": "code", "text": "python \"08 理论组织和形式化框架/_build/check_provenance.py\""}
+{"doc_id": "D001", "sid": 473, "start": 20203, "end": 20203, "kind": "code", "text": ""}
+{"doc_id": "D001", "sid": 474, "start": 20204, "end": 20255, "kind": "code", "text": "# Lean 单文件编译（在 Lean源码/CQMFormal 目录执行，提供 Mathlib 基线）"}
+{"doc_id": "D001", "sid": 475, "start": 20256, "end": 20283, "kind": "code", "text": "lake env lean FGfromSR.lean"}
+{"doc_id": "D001", "sid": 476, "start": 20284, "end": 20287, "kind": "code", "text": "```"}
+{"doc_id": "D001", "sid": 477, "start": 20289, "end": 20292, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 478, "start": 20294, "end": 20303, "kind": "heading", "text": "## 8 仓库结构"}
+{"doc_id": "D001", "sid": 479, "start": 20305, "end": 20308, "kind": "code", "text": "```"}
+{"doc_id": "D001", "sid": 480, "start": 20309, "end": 20313, "kind": "code", "text": "CQM/"}
+{"doc_id": "D001", "sid": 481, "start": 20314, "end": 20333, "kind": "code", "text": "├── README.md ← 本文件"}
+{"doc_id": "D001", "sid": 482, "start": 20334, "end": 20364, "kind": "code", "text": "├── 专题档案.md ← 专题/论证链登记（文档体系结构）"}
+{"doc_id": "D001", "sid": 483, "start": 20365, "end": 20395, "kind": "code", "text": "├── AGENTS.md ← 项目规范（红线、同步、验证）"}
+{"doc_id": "D001", "sid": 484, "start": 20396, "end": 20397, "kind": "code", "text": "│"}
+{"doc_id": "D001", "sid": 485, "start": 20398, "end": 20441, "kind": "code", "text": "├── 00 第一性研究/ ← 量子引力发生学（公设的前提）与公设 01–04 接口层"}
+{"doc_id": "D001", "sid": 486, "start": 20442, "end": 20484, "kind": "code", "text": "│                  （十六阶骨架，含公设 01–04 的接口展开；"}
+{"doc_id": "D001", "sid": 487, "start": 20485, "end": 20532, "kind": "code", "text": "│                   01 差异动力学＝X–N–S–F 统一相变链条，构造）"}
+{"doc_id": "D001", "sid": 488, "start": 20533, "end": 20534, "kind": "code", "text": "│"}
+{"doc_id": "D001", "sid": 489, "start": 20535, "end": 20579, "kind": "code", "text": "├── 01 核心理论/ ← 理论主干（集成理论、量纲与群论、朗兰兹分层、唯物主义群论、"}
+{"doc_id": "D001", "sid": 490, "start": 20580, "end": 20626, "kind": "code", "text": "│                  共形场论与OPE、声子、引力存在论前提、历史唯物主义）"}
+{"doc_id": "D001", "sid": 491, "start": 20627, "end": 20674, "kind": "code", "text": "├── 02 量子引力/ ← 量子引力的层级归属讨论（结论：不另立量子引力层，由 FG 承担）"}
+{"doc_id": "D001", "sid": 492, "start": 20675, "end": 20711, "kind": "code", "text": "├── 03 引力与退相干/ ← G_N 公式、引力因果场、跨层级深耦合"}
+{"doc_id": "D001", "sid": 493, "start": 20712, "end": 20754, "kind": "code", "text": "├── 04 前沿研究/ ← DNR、自守形式、黎曼猜想路线、规范重组、反物质引力、"}
+{"doc_id": "D001", "sid": 494, "start": 20755, "end": 20812, "kind": "code", "text": "│                  Theta 对应、量子快置乱、渗流、Wyler 常数、Berry–Regge"}
+{"doc_id": "D001", "sid": 495, "start": 20813, "end": 20854, "kind": "code", "text": "├── 05 方法论与批判/ ← Hilbert–Pólya 批判、层级还原论批判"}
+{"doc_id": "D001", "sid": 496, "start": 20855, "end": 20901, "kind": "code", "text": "├── 06 超导/ ← 差异-记忆核超导（理论卷 + 材料与界面卷 + 数据 + 设计器）"}
+{"doc_id": "D001", "sid": 497, "start": 20902, "end": 20947, "kind": "code", "text": "├── 07 精细引力（FG）/ ← FG 核心理论、纤维丛理论、LQG–Regge 映射"}
+{"doc_id": "D001", "sid": 498, "start": 20948, "end": 20995, "kind": "code", "text": "├── 08 理论组织和形式化框架/ ← 结构化数据、OWL、超图、Lean 对接、展示可视化"}
+{"doc_id": "D001", "sid": 499, "start": 20996, "end": 21050, "kind": "code", "text": "├── 09 研究站服务/ ← 本地 Spring Boot 服务（阅读站 + SPARQL + 证据复核）"}
+{"doc_id": "D001", "sid": 500, "start": 21051, "end": 21096, "kind": "code", "text": "├── 10 探索/ ← 27 环推导链、相变锚、锚–H–K 桥梁、Lean 验证、稳定稿"}
+{"doc_id": "D001", "sid": 501, "start": 21097, "end": 21125, "kind": "code", "text": "├── 动画宣传/ ← 理论动画脚本、样片与成片交付说明"}
+{"doc_id": "D001", "sid": 502, "start": 21126, "end": 21157, "kind": "code", "text": "└── 归档/ ← 历史文档与参考文献 PDF（只读，不修改）"}
+{"doc_id": "D001", "sid": 503, "start": 21158, "end": 21161, "kind": "code", "text": "```"}
+{"doc_id": "D001", "sid": 504, "start": 21163, "end": 21166, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 505, "start": 21168, "end": 21177, "kind": "heading", "text": "## 9 阅读路径"}
+{"doc_id": "D001", "sid": 506, "start": 21179, "end": 21194, "kind": "table", "text": "| 你的目的 | 建议路径 |"}
+{"doc_id": "D001", "sid": 507, "start": 21195, "end": 21206, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 508, "start": 21207, "end": 21266, "kind": "table", "text": "| **先看全貌** | 本文件 §1–§4 → [集成理论](01%20核心理论/CQM_核心_集成理论.md) |"}
+{"doc_id": "D001", "sid": 509, "start": 21267, "end": 21414, "kind": "table", "text": "| **看发生学总次序** | [十六阶发生学次序](00%20第一性研究/00_量子引力发生学（公设的前提）.md) → [朗兰兹分层](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子.md) §0 → [集成理论](01%20核心理论/CQM_核心_集成理论.md) §13 |"}
+{"doc_id": "D001", "sid": 510, "start": 21415, "end": 21528, "kind": "table", "text": "| **理解差异动力学** | [差异动力学（统一相变链条）](00%20第一性研究/01_差异动力学（统一相变链条）.md) → 本文件 §2 → [集成理论](01%20核心理论/CQM_核心_集成理论.md) §13 |"}
+{"doc_id": "D001", "sid": 511, "start": 21529, "end": 21642, "kind": "table", "text": "| **理解「量子化耦合常数」** | [集成理论](01%20核心理论/CQM_核心_集成理论.md) §3–§4 → [DNR](04%20前沿研究/CQM_前沿研究_分布式不对易关系与非马尔可夫性.md) §3、§6 |"}
+{"doc_id": "D001", "sid": 512, "start": 21643, "end": 21779, "kind": "table", "text": "| **理解超导** | [超导核心理论](06%20超导/CQM_超导核心理论.md) §0 → [推导链](10%20探索/超导相关/CQM_探索_推导链.md) → [历史唯物主义与超导发生学](01%20核心理论/CQM_核心_历史唯物主义与超导发生学.md) |"}
+{"doc_id": "D001", "sid": 513, "start": 21780, "end": 21943, "kind": "table", "text": "| **理解量纲与常数** | [量纲与群论](01%20核心理论/CQM_核心_量纲与群论.md) §一、§六、§七 → [GN 可能公式](03%20引力与退相干/CQM_引力_GN可能公式.md) → [GN 第一性推导（时空差异动力学）](04%20前沿研究/CQM_前沿研究_GN第一性推导_公理化证明稿.md) |"}
+{"doc_id": "D001", "sid": 514, "start": 21944, "end": 22064, "kind": "table", "text": "| **理解自守形式与 RH** | [朗兰兹分层](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子.md) → [RH 路线图](04%20前沿研究/CQM_前沿研究_黎曼猜想证明思路.md) → RH 路线图 §待推 1 |"}
+{"doc_id": "D001", "sid": 515, "start": 22065, "end": 22174, "kind": "table", "text": "| **看形式化与验证** | [Lean 载体](08%20理论组织和形式化框架/04_Lean对接/Lean源码/CQMFormal/) → [组织层总览](08%20理论组织和形式化框架/README.md) |"}
+{"doc_id": "D001", "sid": 516, "start": 22175, "end": 22294, "kind": "table", "text": "| **看哲学与方法论** | [历史唯物主义与超导发生学](01%20核心理论/CQM_核心_历史唯物主义与超导发生学.md) → [层级还原论批判](05%20方法论与批判/CQM_方法论_资本主义-旧物理-层级还原论批判.md) |"}
+{"doc_id": "D001", "sid": 517, "start": 22296, "end": 22305, "kind": "prose", "text": "<details>"}
+{"doc_id": "D001", "sid": 518, "start": 22306, "end": 22338, "kind": "prose", "text": "<summary><b>完整文档索引</b></summary>"}
+{"doc_id": "D001", "sid": 519, "start": 22340, "end": 22352, "kind": "prose", "text": "**00 第一性研究**"}
+{"doc_id": "D001", "sid": 520, "start": 22354, "end": 22366, "kind": "table", "text": "| 文档 | 一句话 |"}
+{"doc_id": "D001", "sid": 521, "start": 22367, "end": 22378, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 522, "start": 22379, "end": 22477, "kind": "table", "text": "| [量子引力发生学（公设的前提）](00%20第一性研究/00_量子引力发生学（公设的前提）.md) | 十六阶发生学骨架：发生学先于公设且本身不是公设；各阶要素、中介、严格性状态与缺口登记 |"}
+{"doc_id": "D001", "sid": 523, "start": 22478, "end": 22602, "kind": "table", "text": "| [差异动力学（统一相变链条）](00%20第一性研究/01_差异动力学（统一相变链条）.md) | 动力学层（序号 01，非公设 01）：$X$–$N$–$S$–$F$ 元语言、五步链与相变侧对齐、四实例、形式化四要素 E1–E4；状态构造 |"}
+{"doc_id": "D001", "sid": 524, "start": 22604, "end": 22615, "kind": "prose", "text": "**01 核心理论**"}
+{"doc_id": "D001", "sid": 525, "start": 22617, "end": 22629, "kind": "table", "text": "| 文档 | 一句话 |"}
+{"doc_id": "D001", "sid": 526, "start": 22630, "end": 22641, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 527, "start": 22642, "end": 22745, "kind": "table", "text": "| [集成理论](01%20核心理论/CQM_核心_集成理论.md) | 十三部分总框架：本体论、耦合空间、动力学、禁闭、$\\mathrm{SU}(5)$ 谱、零点谱、两种引力、核子层级、超导、标准理论 |"}
+{"doc_id": "D001", "sid": 528, "start": 22746, "end": 22827, "kind": "table", "text": "| [引力存在论前提](01%20核心理论/CQM_核心_引力存在论前提.md) | 单形内部时间和空间组织/GR/FG 三层、中子缺陷矩阵、缺口 N1–N4 |"}
+{"doc_id": "D001", "sid": 529, "start": 22828, "end": 22904, "kind": "table", "text": "| [因果网络同步理论](01%20核心理论/CQM_核心_因果网络同步理论.md) | CNST：从黎曼结构提取同步理论；引力是因果同步的必要前提 |"}
+{"doc_id": "D001", "sid": 530, "start": 22905, "end": 23027, "kind": "table", "text": "| [朗兰兹分层共振与相变量子](01%20核心理论/CQM_核心_朗兰兹分层共振与相变量子.md) | 质数 → $\\mathrm{GL}(5)$ → $\\mathrm{SU}(5)$ → 规范群；$\\alpha$ 与 $☯$ 的统一位置 |"}
+{"doc_id": "D001", "sid": 531, "start": 23028, "end": 23117, "kind": "table", "text": "| [共形场论与 OPE](01%20核心理论/CQM_核心_共形场论与OPE.md) | CFT＝同步过程机制；共形自举＝OPE 结合律；$A_4$ 锁 $s,p,d,f$ |"}
+{"doc_id": "D001", "sid": 532, "start": 23118, "end": 23174, "kind": "table", "text": "| [声子理论](01%20核心理论/CQM_核心_声子理论.md) | 声子＝曲率量子，是同步与时空的前提 |"}
+{"doc_id": "D001", "sid": 533, "start": 23175, "end": 23250, "kind": "table", "text": "| [量纲与群论](01%20核心理论/CQM_核心_量纲与群论.md) | 量纲发生学、$K_T/K_L/K_M$、自然单位制批判、自守形式猜想 |"}
+{"doc_id": "D001", "sid": 534, "start": 23251, "end": 23356, "kind": "table", "text": "| [唯物主义群论](01%20核心理论/CQM_核心_唯物主义群论.md) | $\\mathrm{Sym}\\supset\\mathrm{Diff}\\supset GL$、群约束性、不变性、$S_n$ 谱系 |"}
+{"doc_id": "D001", "sid": 535, "start": 23357, "end": 23441, "kind": "table", "text": "| [历史唯物主义与超导发生学](01%20核心理论/CQM_核心_历史唯物主义与超导发生学.md) | 哲学专论：发生学语法的逐环对照、结构同构的边界、H1–H6 |"}
+{"doc_id": "D001", "sid": 536, "start": 23443, "end": 23464, "kind": "prose", "text": "**02–03 量子引力、引力与退相干**"}
+{"doc_id": "D001", "sid": 537, "start": 23466, "end": 23478, "kind": "table", "text": "| 文档 | 一句话 |"}
+{"doc_id": "D001", "sid": 538, "start": 23479, "end": 23490, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 539, "start": 23491, "end": 23567, "kind": "table", "text": "| [量子引力讨论](02%20量子引力/CQM_引力_量子引力讨论.md) | 两个候选；体系采用「禁闭内部只是 QCD，FG 承担量子引力内容」 |"}
+{"doc_id": "D001", "sid": 540, "start": 23568, "end": 23645, "kind": "table", "text": "| [GN 可能公式](03%20引力与退相干/CQM_引力_GN可能公式.md) | $G_N$ 的谱公式与十位数值（构造后验数字校验，待独立复现） |"}
+{"doc_id": "D001", "sid": 541, "start": 23646, "end": 23714, "kind": "table", "text": "| [引力因果场](03%20引力与退相干/CQM_退相干_引力因果场.md) | 因果截断不等式、互耦/观测/自耦退相干、四层结构 |"}
+{"doc_id": "D001", "sid": 542, "start": 23715, "end": 23800, "kind": "table", "text": "| [跨层级深耦合与唯一性难题](03%20引力与退相干/CQM_退相干_跨层级深耦合与唯一性难题.md) | 唯一性难题的层级还原论诊断；基础层是边界/条件/原料层 |"}
+{"doc_id": "D001", "sid": 543, "start": 23802, "end": 23813, "kind": "prose", "text": "**04 前沿研究**"}
+{"doc_id": "D001", "sid": 544, "start": 23815, "end": 23827, "kind": "table", "text": "| 文档 | 一句话 |"}
+{"doc_id": "D001", "sid": 545, "start": 23828, "end": 23839, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 546, "start": 23840, "end": 23950, "kind": "table", "text": "| [分布式不对易关系与非马尔可夫性](04%20前沿研究/CQM_前沿研究_分布式不对易关系与非马尔可夫性.md) | DNR 理论构造卷：约束代数、记忆核奇偶通道、$\\ell_*$ 与 $R_{\\rm DNR}$ |"}
+{"doc_id": "D001", "sid": 547, "start": 23951, "end": 24040, "kind": "table", "text": "| [关系性实在论与对称性重组](04%20前沿研究/CQM_前沿研究_关系性实在论与对称性重组.md) | 五层链：本体论→代数→群论→拓扑→解释；P1–P7、E6–E12 |"}
+{"doc_id": "D001", "sid": 548, "start": 24041, "end": 24175, "kind": "table", "text": "| [规范重组超导与 SU5 五重态内禀时间](04%20前沿研究/CQM_前沿研究_规范重组超导与SU5五重态内禀时间.md) | Elitzur/FMS/Fradkin–Shenker 支撑「重组非破缺」；$\\mathrm{SU}(5)$ 五重态与质子衰变边界 |"}
+{"doc_id": "D001", "sid": 549, "start": 24176, "end": 24274, "kind": "table", "text": "| [量子快置乱普适速率极限](04%20前沿研究/CQM_前沿研究_量子快置乱普适速率极限.md) | PRL 2026 证明链条精读；$\\mathrm{GL}(5)$ 谱形状因子与置乱交叉 |"}
+{"doc_id": "D001", "sid": 550, "start": 24275, "end": 24360, "kind": "table", "text": "| [渗流连通性与临界同步](04%20前沿研究/CQM_前沿研究_渗流连通性与临界同步.md) | 外部对照：局域随机连通 vs 局域关系→全局相位相干；P1–P6 |"}
+{"doc_id": "D001", "sid": 551, "start": 24361, "end": 24438, "kind": "table", "text": "| [相变弧线与自守形式同步](04%20前沿研究/CQM_前沿研究_相变弧线与自守形式同步.md) | 自守因子的第五重身份「紧化桥」；四层紧化框架 |"}
+{"doc_id": "D001", "sid": 552, "start": 24439, "end": 24516, "kind": "table", "text": "| [质量的量纲地位与自守来源](04%20前沿研究/CQM_前沿研究_质量的量纲地位与自守来源.md) | 质量不是基本输入，而是自守关联的涌现结果 |"}
+{"doc_id": "D001", "sid": 553, "start": 24517, "end": 24595, "kind": "table", "text": "| [黎曼猜想证明思路](04%20前沿研究/CQM_前沿研究_黎曼猜想证明思路.md) | 路线图与循环性诊断：3 已知 + 2 待推 + 物理存在性 |"}
+{"doc_id": "D001", "sid": 554, "start": 24596, "end": 24686, "kind": "table", "text": "| 待推 1 边界条件（在 [RH 路线图](04%20前沿研究/CQM_前沿研究_黎曼猜想证明思路.md) §待推 1 内） | 长度半已由 RvM 反解、相位半仍是实质缺口 |"}
+{"doc_id": "D001", "sid": 555, "start": 24687, "end": 24803, "kind": "table", "text": "| [GN 第一性推导（时空差异动力学）](04%20前沿研究/CQM_前沿研究_GN第一性推导_公理化证明稿.md) | 传递取对数→模式响应谱和给 $☯$→双向闭路透射率 $e^{-2/☯}$；指数由动力学给出，前因子为构造 |"}
+{"doc_id": "D001", "sid": 556, "start": 24804, "end": 24908, "kind": "table", "text": "| [反物质引力与 GN 推导边界](04%20前沿研究/CQM_前沿研究_反物质引力与GN推导边界.md) | 结构层 null 预测 $G_{++}=G_{--}=G_{+-}=G_N$；G8 未闭合 |"}
+{"doc_id": "D001", "sid": 557, "start": 24909, "end": 25020, "kind": "table", "text": "| [Theta 对应与 GRH 新证明对照](04%20前沿研究/CQM_前沿研究_Theta对应与GRH新证明对照.md) | 外部文献对照：Theta lift 与 322 页 GRH 证明，不并入 CQM 口径 |"}
+{"doc_id": "D001", "sid": 558, "start": 25021, "end": 25113, "kind": "table", "text": "| [Wyler 常数 A4 群论分解](04%20前沿研究/Wyler常数_A4群论分解.md) | Wyler 常数的 $A_4$ 群论不变量表达（0.61 ppm，构造后验） |"}
+{"doc_id": "D001", "sid": 559, "start": 25114, "end": 25202, "kind": "table", "text": "| [贝里曲率与 Regge 曲率关联](04%20前沿研究/FG_贝里曲率与Regge曲率的关联_研究论文.md) | 文献调研：联络—曲率—和乐的共同骨架与量子几何启示 |"}
+{"doc_id": "D001", "sid": 560, "start": 25204, "end": 25217, "kind": "prose", "text": "**05 方法论与批判**"}
+{"doc_id": "D001", "sid": 561, "start": 25219, "end": 25231, "kind": "table", "text": "| 文档 | 一句话 |"}
+{"doc_id": "D001", "sid": 562, "start": 25232, "end": 25243, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 563, "start": 25244, "end": 25333, "kind": "table", "text": "| [Hilbert–Pólya 批判](05%20方法论与批判/CQM_方法论_HilbertPolya批判.md) | 保留「自伴算符—实谱」，超越至「物理过程铸造算符」 |"}
+{"doc_id": "D001", "sid": 564, "start": 25334, "end": 25422, "kind": "table", "text": "| [资本主义、旧物理学与层级还原论批判](05%20方法论与批判/CQM_方法论_资本主义-旧物理-层级还原论批判.md) | 正题—反题—合题：CQM 作为新层级涌现论 |"}
+{"doc_id": "D001", "sid": 565, "start": 25424, "end": 25433, "kind": "prose", "text": "**06 超导**"}
+{"doc_id": "D001", "sid": 566, "start": 25435, "end": 25447, "kind": "table", "text": "| 文档 | 一句话 |"}
+{"doc_id": "D001", "sid": 567, "start": 25448, "end": 25459, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 568, "start": 25460, "end": 25541, "kind": "table", "text": "| [超导核心理论（理论卷）](06%20超导/CQM_超导核心理论.md) | 差异-记忆核理论：27 环发生学、八环节骨架、$T_c$ 未推、G9–G22 |"}
+{"doc_id": "D001", "sid": 569, "start": 25542, "end": 25633, "kind": "table", "text": "| [超导核心理论（材料与界面卷）](06%20超导/CQM_超导核心理论_材料与界面卷.md) | §11.7–§11.14、§17：元素周期表、同位素效应、材料数值、界面超导 |"}
+{"doc_id": "D001", "sid": 570, "start": 25634, "end": 25700, "kind": "table", "text": "| [超导材料设计器](06%20超导/超导材料设计器/) | 元素同位素数据库、超导判定算法、嘉当矩阵参数化、Godot 项目 |"}
+{"doc_id": "D001", "sid": 571, "start": 25701, "end": 25798, "kind": "table", "text": "| [实验数据库](06%20超导/cqm_analysis/superconductors_deduplicated.csv) | 226 条超导材料实验记录（不含 $T_c$ 预测结果） |"}
+{"doc_id": "D001", "sid": 572, "start": 25800, "end": 25815, "kind": "prose", "text": "**07 精细引力（FG）**"}
+{"doc_id": "D001", "sid": 573, "start": 25817, "end": 25829, "kind": "table", "text": "| 文档 | 一句话 |"}
+{"doc_id": "D001", "sid": 574, "start": 25830, "end": 25841, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 575, "start": 25842, "end": 25913, "kind": "table", "text": "| [FG 核心理论](07%20精细引力（FG）/FG_核心理论.md) | FG 物理机制层：本体论、发生学、紧化算符、群谱、物理常数 |"}
+{"doc_id": "D001", "sid": 576, "start": 25914, "end": 25992, "kind": "table", "text": "| [FG 纤维丛理论](07%20精细引力（FG）/FG_纤维丛理论.md) | FG 丛几何层：主丛、联络与和乐、Regge 对应、CFT 严格对应 |"}
+{"doc_id": "D001", "sid": 577, "start": 25993, "end": 26076, "kind": "table", "text": "| [LQG–Regge 显式映射](07%20精细引力（FG）/FG_LQG-Regge显式映射.md) | 自旋—面积—角—亏角的运动学词典（条件性显式映射） |"}
+{"doc_id": "D001", "sid": 578, "start": 26078, "end": 26097, "kind": "prose", "text": "**08 组织层、10 探索与归档**"}
+{"doc_id": "D001", "sid": 579, "start": 26099, "end": 26111, "kind": "table", "text": "| 文档 | 一句话 |"}
+{"doc_id": "D001", "sid": 580, "start": 26112, "end": 26123, "kind": "table", "text": "|:---|:---|"}
+{"doc_id": "D001", "sid": 581, "start": 26124, "end": 26193, "kind": "table", "text": "| [组织层总览](08%20理论组织和形式化框架/README.md) | 七维度：结构化、ML 数据准备、形式化验证、展示可视化等 |"}
+{"doc_id": "D001", "sid": 582, "start": 26194, "end": 26281, "kind": "table", "text": "| [术语表](08%20理论组织和形式化框架/附录/术语表.md) / [缺口台账](08%20理论组织和形式化框架/附录/缺口台账.md) | 术语权威口径与缺口登记 |"}
+{"doc_id": "D001", "sid": 583, "start": 26282, "end": 26343, "kind": "table", "text": "| [推导链](10%20探索/超导相关/CQM_探索_推导链.md) | 环 1–27 推导链与缺口登记（非权威源） |"}
+{"doc_id": "D001", "sid": 584, "start": 26344, "end": 26411, "kind": "table", "text": "| [相变锚与相变判据](10%20探索/超导相关/CQM_探索_相变锚与相变判据.md) | 相变锚三层定义、判据提炼（过程稿） |"}
+{"doc_id": "D001", "sid": 585, "start": 26412, "end": 26499, "kind": "table", "text": "| [锚–H–K 结构桥梁](10%20探索/超导相关/CQM_探索_锚-H-K结构桥梁推导.md) | 锚、历史总和 $\\mathsf H$、记忆核 $K$ 的结构桥梁 |"}
+{"doc_id": "D001", "sid": 586, "start": 26500, "end": 26609, "kind": "table", "text": "| [二维晶格超导全链路](10%20探索/超导相关/CQM_二维晶格超导_全链路整合.md) / [一维闭环节点链](10%20探索/超导相关/CQM_一维闭环节点链.md) | 稳定稿（非权威源，待第三方复现） |"}
+{"doc_id": "D001", "sid": 587, "start": 26610, "end": 26706, "kind": "table", "text": "| [Lean 载体](08%20理论组织和形式化框架/04_Lean对接/Lean源码/CQMFormal/) | `FGfromSR.lean` 单文件校验；原研究侧工作台路径不再保留 |"}
+{"doc_id": "D001", "sid": 588, "start": 26707, "end": 26766, "kind": "table", "text": "| [归档](归档/) | 量子引力集成、框架路线纪要、混合矩阵、质数数轴、超导旧框架承接卷、FG 自守形式条件链 |"}
+{"doc_id": "D001", "sid": 589, "start": 26768, "end": 26778, "kind": "prose", "text": "</details>"}
+{"doc_id": "D001", "sid": 590, "start": 26780, "end": 26783, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 591, "start": 26785, "end": 26796, "kind": "heading", "text": "## 10 引用与许可"}
+{"doc_id": "D001", "sid": 592, "start": 26798, "end": 26864, "kind": "prose", "text": "引用本仓库时，请注明仓库地址与所引文档的标题、章节；引用具体数值时，请一并保留该处的状态标注（如「构造后验数字校验，待独立复现」）。"}
+{"doc_id": "D001", "sid": 593, "start": 26866, "end": 26875, "kind": "code", "text": "```bibtex"}
+{"doc_id": "D001", "sid": 594, "start": 26876, "end": 26890, "kind": "code", "text": "@misc{cqm2026,"}
+{"doc_id": "D001", "sid": 595, "start": 26891, "end": 26911, "kind": "code", "text": "  author = {ruster},"}
+{"doc_id": "D001", "sid": 596, "start": 26912, "end": 26944, "kind": "code", "text": "  title  = {CQM: 耦合常数量子力学形式化框架},"}
+{"doc_id": "D001", "sid": 597, "start": 26945, "end": 26963, "kind": "code", "text": "  year   = {2026},"}
+{"doc_id": "D001", "sid": 598, "start": 26964, "end": 27040, "kind": "code", "text": "  note   = {GitHub repository: Qp1117b/Coupling-Constant-Quantum-Mechanics},"}
+{"doc_id": "D001", "sid": 599, "start": 27041, "end": 27116, "kind": "code", "text": "  url    = {https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics}"}
+{"doc_id": "D001", "sid": 600, "start": 27117, "end": 27118, "kind": "code", "text": "}"}
+{"doc_id": "D001", "sid": 601, "start": 27119, "end": 27122, "kind": "code", "text": "```"}
+{"doc_id": "D001", "sid": 602, "start": 27124, "end": 27167, "kind": "prose", "text": "外部文献 PDF 存于 [`归档/一体化研究/文献/`](归档/一体化研究/文献/)。"}
+{"doc_id": "D001", "sid": 603, "start": 27169, "end": 27205, "kind": "prose", "text": "**许可**：本仓库暂未附许可证文件；在补充许可证前，默认保留所有权利。"}
+{"doc_id": "D001", "sid": 604, "start": 27205, "end": 27219, "kind": "prose", "text": "转载、引用或合作请联系作者。"}
+{"doc_id": "D001", "sid": 605, "start": 27221, "end": 27224, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 606, "start": 27226, "end": 27237, "kind": "heading", "text": "## 11 参与与反馈"}
+{"doc_id": "D001", "sid": 607, "start": 27239, "end": 27300, "kind": "list", "text": "- **指出错误**：推导、文献出处、术语口径、相对链接、`$` 配对、缺口标注——欢迎开 Issue，附文档路径与行号。"}
+{"doc_id": "D001", "sid": 608, "start": 27301, "end": 27352, "kind": "list", "text": "- **可复现性**：若你复现（或复现失败）某个数值，请附环境、命令与输出；这正是本仓库最需要的反馈。"}
+{"doc_id": "D001", "sid": 609, "start": 27353, "end": 27414, "kind": "list", "text": "- **不接受**：绕过缺口把「构造」写成「已证」、把外部文献结论写成 CQM 既有口径、新开缺口编号或升级既有缺口状态。"}
+{"doc_id": "D001", "sid": 610, "start": 27415, "end": 27460, "kind": "list", "text": "- **提交前**：请先读 [`AGENTS.md`](AGENTS.md) 的审校规则；"}
+{"doc_id": "D001", "sid": 611, "start": 27460, "end": 27518, "kind": "list", "text": "改动理论文档须同步派生产物并跑通 `check_consistency` 与 `check_provenance`。"}
+{"doc_id": "D001", "sid": 612, "start": 27519, "end": 27535, "kind": "list", "text": "- **讨论语言**：简体中文。"}
+{"doc_id": "D001", "sid": 613, "start": 27537, "end": 27540, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 614, "start": 27542, "end": 27548, "kind": "heading", "text": "## 关键词"}
+{"doc_id": "D001", "sid": 615, "start": 27550, "end": 27737, "kind": "prose", "text": "**中文**：耦合常数量子力学 · 大统一理论 · 量子化耦合常数 · 因果集 · 关系量子力学 · 圈量子引力 · 量纲发生学 · 自守形式 · 朗兰兹纲领 · 广义黎曼猜想 · 黎曼猜想 · 精细结构常数 · 牛顿引力常数 · 固有时流速 · 分布式不对易 · 差异-记忆核超导 · 精细引力 · 历史唯物主义 · 禁闭边界 · SU(5) · GL(5) · 相变量子"}
+{"doc_id": "D001", "sid": 616, "start": 27739, "end": 28264, "kind": "prose", "text": "**English**: Coupling Constant Quantum Mechanics · CQM · grand unified theory · quantized coupling constant · causal set · relational quantum mechanics · loop quantum gravity · dimensional genesis · automorphic forms · Langlands program · generalized Riemann hypothesis · Riemann hypothesis · fine-structure constant · Newtonian gravitational constant · proper-time flow · distributed noncommutativity · difference–memory-kernel superconductivity · fine gravity · historical materialism · confinement boundary · SU(5) · GL(5)"}
+{"doc_id": "D001", "sid": 617, "start": 28266, "end": 28269, "kind": "prose", "text": "---"}
+{"doc_id": "D001", "sid": 618, "start": 28271, "end": 28290, "kind": "heading", "text": "## English Abstract"}
+{"doc_id": "D001", "sid": 619, "start": 28292, "end": 29019, "kind": "prose", "text": "**CQM** is a research framework for a *grand-unified* description of physics built on a single substitution: quantize the coupling constant itself. Instead of the position–momentum pair, CQM takes the logarithmic coupling $\\hat u=\\ln\\hat r$ and the proper-time-flow momentum $\\hat p_u=\\hat v_\\tau/\\mathscr{C}$ as canonical conjugates, with $[\\hat u,\\hat p_u]=i$; here $\\mathscr{C}$ is the English notation for the phase quantum $☯$. The framework is constructed on causal sets, relational quantum mechanics, and loop quantum gravity, but repositions their ontology: spacetime, gauge interactions, Standard-Model parameters, and superconductivity are treated as emergent consequences of this algebra at the confinement boundary."}
+{"doc_id": "D001", "sid": 620, "start": 29021, "end": 29701, "kind": "prose", "text": "The programme is organized around five connected lines: (1) proper-time–coupling noncommutativity, $\\Delta u\\,\\Delta v_\\tau\\ge\\mathscr{C}/2$; (2) distributed noncommutativity, $[\\hat u_G,v_\\tau^{(i)}]=i\\mathscr{C}/N$, which supplies an algebraic origin for non-Markovianity; (3) a difference–memory-kernel theory of superconductivity with a 27-ring genesis chain; (4) dimensional genesis, in which time is the first dimension and $K_L$, $K_M=G_N^{-1}$ are implementation constants; and (5) automorphic/Langlands stratification, $\\mathrm{GL}(5)\\to\\mathrm{SU}(5)\\Rightarrow U(1)\\times SU(2)\\times SU(3)$, where GRH is the real-spectrum condition at the fixed $\\mathrm{GL}(5)$ level."}
+{"doc_id": "D001", "sid": 621, "start": 29703, "end": 29983, "kind": "prose", "text": "Its philosophical foundation is historical materialism: matter is primary, symmetry is an organizational constraint rather than a prior form, and mathematical structure is a fossil of material self-organization. This foundation is an ontological positioning, not a physical proof."}
+{"doc_id": "D001", "sid": 622, "start": 29985, "end": 30371, "kind": "prose", "text": "**Status**: core algebra is proved within the framework; the emergence chain and key gaps (C, G2–G8, G9–G22, N1–N4) remain open. Numerical agreements (e.g. $G_N$ at the ppm level, $\\alpha^{-1}$ via $A_4$ invariants) are **post-hoc numerical checks awaiting independent reproduction**, not accepted first-principles derivations. The Riemann-hypothesis document is a roadmap, not a proof."}
+{"doc_id": "D001", "sid": 623, "start": 30373, "end": 30603, "kind": "prose", "text": "**Keywords**: grand unified theory, quantized coupling constant, causal sets, loop quantum gravity, automorphic forms, Langlands program, Riemann hypothesis, superconductivity, dimensional analysis, Lean 4, historical materialism."}
 {"doc_id": "D002", "sid": 0, "start": 0, "end": 10, "kind": "heading", "text": "# CQM 项目规范"}
 {"doc_id": "D002", "sid": 1, "start": 12, "end": 59, "kind": "quote", "text": "> 本文件是 AI 协作代理的项目级规范，对齐 `归档/一体化研究/科研AI全栈方案.md`。"}
 {"doc_id": "D002", "sid": 2, "start": 59, "end": 72, "kind": "quote", "text": "所有 Agent 须遵守。"}
@@ -1371,7 +1371,7 @@
 {"doc_id": "D058", "sid": 472, "start": 22732, "end": 22763, "kind": "list", "text": "故 FG 不以 GR 为结构基底，GR 也不先于 FG 存在。"}
 {"doc_id": "D058", "sid": 473, "start": 22764, "end": 22783, "kind": "list", "text": "- **CQM 不另立\"量子引力\"层。"}
 {"doc_id": "D058", "sid": 474, "start": 22783, "end": 22868, "kind": "list", "text": "** 候选二被采用：禁闭内部只是 QCD；通常归给量子引力的内容全部落在 FG——无量纲不确定性关系、固有时流速涨落、亏角量子涨落、紧化算符（量子引力讨论 §三、§六）。"}
-{"doc_id": "D058", "sid": 475, "start": 22868, "end": 22889, "kind": "list", "text": "量子引力讨论的结论是\"FG 就是 FG\"。"}
+{"doc_id": "D058", "sid": 475, "start": 22868, "end": 22889, "kind": "list", "text": "量子引力讨论的结论是：FG 就是量子引力。"}
 {"doc_id": "D058", "sid": 476, "start": 22890, "end": 22911, "kind": "list", "text": "- **FG 的因果机制（承第 ⑥ 阶）。"}
 {"doc_id": "D058", "sid": 477, "start": 22911, "end": 23010, "kind": "list", "text": "** $v_\\tau^{(k)}=\\sqrt{1-\\varepsilon^{(k)}/(2\\pi)}$，$\\varepsilon$ 是 LQG 标准亏角（铰链亏角、骨亏），挂在铰链上，不是顶点角亏；"}
 {"doc_id": "D058", "sid": 478, "start": 23010, "end": 23101, "kind": "list", "text": "$[\\hat u,\\hat p_u]=i$，$u=\\ln r$，$p_u=v_\\tau/☯$，$\\Delta u\\,\\Delta v_\\tau\\ge ☯/2$（集成理论 §9.3）。"}
@@ -7572,79 +7572,79 @@
 {"doc_id": "D013", "sid": 0, "start": 0, "end": 21, "kind": "heading", "text": "# CQM 量子引力讨论：两个候选与 FG"}
 {"doc_id": "D013", "sid": 1, "start": 23, "end": 36, "kind": "prose", "text": "**作者**：ruster"}
 {"doc_id": "D013", "sid": 2, "start": 38, "end": 86, "kind": "quote", "text": "> **本文的立场**：**物质的质是作为其潜在而存在的**——不需要假设质本身在叠加、在涨落。"}
-{"doc_id": "D013", "sid": 3, "start": 86, "end": 158, "kind": "quote", "text": "CQM **不另立“量子引力”层**：**FG 就是 FG**——无量纲不确定性关系、固有时流速涨落、亏角量子涨落与紧化算符的作用就是它的内容。"}
-{"doc_id": "D013", "sid": 4, "start": 158, "end": 208, "kind": "quote", "text": "**体系采用候选二**（禁闭内部只是 QCD），故这些内容落在 FG，而不在禁闭内部（§三、§四）。"}
-{"doc_id": "D013", "sid": 5, "start": 209, "end": 210, "kind": "quote", "text": ">"}
-{"doc_id": "D013", "sid": 6, "start": 211, "end": 433, "kind": "quote", "text": "> 相关文档：`07 精细引力（FG）/FG_核心理论.md` §3.1（无量纲不确定性关系与固有时流速）、`01 核心理论/CQM_核心_因果网络同步理论.md`（同步与固有时流速）、`01 核心理论/CQM_核心_朗兰兹分层共振与相变量子.md` §0（SU(5) 由物质自组织锁定）、`01 核心理论/CQM_核心_唯物主义群论.md` 引言（群＝物质自组织中的组织约束）、`归档/CQM_引力_量子引力集成.md`（候选一的完整表述）。"}
-{"doc_id": "D013", "sid": 7, "start": 435, "end": 438, "kind": "prose", "text": "---"}
-{"doc_id": "D013", "sid": 8, "start": 440, "end": 458, "kind": "heading", "text": "## 一、出发点：质作为其潜在而存在"}
-{"doc_id": "D013", "sid": 9, "start": 460, "end": 515, "kind": "prose", "text": "CQM 的出发点在别处：**物质的质是作为其潜在而存在的**——不需要假设质本身在叠加、在涨落，这是无中生有。"}
-{"doc_id": "D013", "sid": 10, "start": 517, "end": 534, "kind": "prose", "text": "其本身显在-潜在的状态上叠加涨落："}
-{"doc_id": "D013", "sid": 11, "start": 536, "end": 560, "kind": "prose", "text": "假设一：会叠加涨落但无约束，这样会破坏量变质变律"}
-{"doc_id": "D013", "sid": 12, "start": 562, "end": 587, "kind": "prose", "text": "假设二：会叠加涨落但有约束，可能经典化为量变质变律"}
-{"doc_id": "D013", "sid": 13, "start": 589, "end": 658, "kind": "prose", "text": "假设三：不会叠加涨落——这个更好，因为：量经由量子物理会叠加涨落，如果质也叠加涨落，那么量变本身无法定义，所以假设一和二都破坏量变质变律；"}
-{"doc_id": "D013", "sid": 14, "start": 658, "end": 697, "kind": "prose", "text": "再者事物之间存在普遍的联系，质之间也存在普遍联系，因此量变质变也不存在质变断裂"}
-{"doc_id": "D013", "sid": 15, "start": 699, "end": 727, "kind": "prose", "text": "由此有一个更细的分叉：**量子引力的内容落在哪一层**。"}
-{"doc_id": "D013", "sid": 16, "start": 727, "end": 736, "kind": "prose", "text": "本文比较两个候选："}
-{"doc_id": "D013", "sid": 17, "start": 738, "end": 762, "kind": "list", "text": "- **候选一**：禁闭内部**是**量子引力；"}
-{"doc_id": "D013", "sid": 18, "start": 763, "end": 797, "kind": "list", "text": "- **候选二**：禁闭内部**只是 QCD**，量子引力另有其所。"}
-{"doc_id": "D013", "sid": 19, "start": 799, "end": 859, "kind": "prose", "text": "“量子引力”这一名目的所指对两者都成立：它要说明的是时空与引力由何而来，其现实化的产物是**时空同步**与**引力**。"}
-{"doc_id": "D013", "sid": 20, "start": 859, "end": 883, "kind": "prose", "text": "两个候选的分歧在于——量子引力的内容落在哪一层。"}
-{"doc_id": "D013", "sid": 21, "start": 885, "end": 903, "kind": "heading", "text": "## 二、候选一：禁闭内部是量子引力"}
-{"doc_id": "D013", "sid": 22, "start": 905, "end": 936, "kind": "prose", "text": "**内容**：量子引力的物理实在位于单个质子／中子的禁闭内部。"}
-{"doc_id": "D013", "sid": 23, "start": 936, "end": 990, "kind": "prose", "text": "FG 的那个**无量纲**不确定性关系，在量子引力这一层反映的不是固有时流速，而是**因果序**一类的结构。"}
-{"doc_id": "D013", "sid": 24, "start": 992, "end": 1011, "kind": "prose", "text": "**无量纲不确定性关系的两处读法**："}
-{"doc_id": "D013", "sid": 25, "start": 1013, "end": 1029, "kind": "table", "text": "| 读法 | 形式 | 变量 |"}
-{"doc_id": "D013", "sid": 26, "start": 1030, "end": 1046, "kind": "table", "text": "|:---|:---|:---|"}
-{"doc_id": "D013", "sid": 27, "start": 1047, "end": 1203, "kind": "table", "text": "| **FG 侧**（§3.1） | $\\Delta u\\cdot\\Delta v_{\\tau}\\geq ☯/2$ | $u=\\ln r_{\\rm coupling}$（耦合空间坐标，无量纲）、$v_{\\tau}=d\\tau/dt$（固有时流速，无量纲）、$p_u=v_{\\tau}/☯$，$☯$ 为相变量子 |"}
-{"doc_id": "D013", "sid": 28, "start": 1204, "end": 1304, "kind": "table", "text": "| **量子引力侧**（候选一） | $[\\hat u,\\hat p_u]=i$，其五个等价方面之一 | 以因果序的方向叠加**替换**固有时流速涨落 $\\Delta v_{\\tau}\\neq0$ |"}
-{"doc_id": "D013", "sid": 29, "start": 1306, "end": 1460, "kind": "prose", "text": "量子引力集成文档把该关系列为五个等价方面：耦合常数的不确定性关系 $[\\hat u,\\hat p_u]=i$、固有时流速涨落 $\\Delta v_{\\tau}\\neq0$、非交换几何 $[x^{\\mu},x^{\\nu}]\\neq0$、量子嘉当矩阵 $A_4^{(q)}$ 的非对角结构、因果序本身的方向叠加。"}
-{"doc_id": "D013", "sid": 30, "start": 1460, "end": 1534, "kind": "prose", "text": "→ 候选一要做的事，是把其中的“**固有时流速涨落**”替换为“**因果序**”——理由是在这一层度规尚未获得定义，$v_{\\tau}$ 无从谈起。"}
-{"doc_id": "D013", "sid": 31, "start": 1536, "end": 1545, "kind": "prose", "text": "**三处缺陷**："}
-{"doc_id": "D013", "sid": 32, "start": 1547, "end": 1562, "kind": "table", "text": "| # | 缺陷 | 展开 |"}
-{"doc_id": "D013", "sid": 33, "start": 1563, "end": 1579, "kind": "table", "text": "|:---|:---|:---|"}
-{"doc_id": "D013", "sid": 34, "start": 1580, "end": 1820, "kind": "table", "text": "| ① | **固有时流速不好定义，而引力又恰恰与固有时流速有关** | 量子引力区（度规未定义）里 $v_{\\tau}=d\\tau/dt$ 无从定义；但引力正落在固有时流速上——FG 因果条件 $v_{\\tau}^{(k)}=\\sqrt{1-\\varepsilon^{(k)}/(2\\pi)}$（§3.1），GR 侧 $d\\tau/dt=\\sqrt{g_{00}}\\approx1+\\Phi/c^{2}$。→ 把引力所系的那个量换成“因果序”，等于把被解释项替换掉，是生硬的 |"}
-{"doc_id": "D013", "sid": 35, "start": 1821, "end": 1989, "kind": "table", "text": "| ② | **因果结构的叠加与自组织的层级性不相容** | 若所有因果结构都叠加，就没有层级；而层级性正是自组织的**内在特征**——群是物质自组织中组织约束的体现（唯物主义群论引言），FG 层级紧化算符体系与层级因果断裂皆以此为骨架。说“层级性是退相干之后的产物”可以自辩，但那会使层级性沦为副产品而非自组织的内在结构，并不自然 |"}
-{"doc_id": "D013", "sid": 36, "start": 1990, "end": 2033, "kind": "table", "text": "| ③ | **没有事实依据** | 上述替换不产生新的可检验输出，也没有观测支持 |"}
-{"doc_id": "D013", "sid": 37, "start": 2035, "end": 2054, "kind": "heading", "text": "## 三、候选二：禁闭内部只是 QCD"}
-{"doc_id": "D013", "sid": 38, "start": 2056, "end": 2074, "kind": "prose", "text": "**内容**：禁闭内部只是 QCD。"}
-{"doc_id": "D013", "sid": 39, "start": 2074, "end": 2121, "kind": "prose", "text": "那个无量纲不确定性关系是 **FG 的**，不是量子引力的；SU(5) 也是物质自组织出来的；"}
-{"doc_id": "D013", "sid": 40, "start": 2121, "end": 2151, "kind": "prose", "text": "在质子／中子诞生之前没有时空，**但物质仍存在内在运动**。"}
-{"doc_id": "D013", "sid": 41, "start": 2153, "end": 2250, "kind": "prose", "text": "这一候选把量子引力的内容安放在**物质的内在运动**上，而不是安放在某个已命名的内部结构（因果序的叠加）上：时空与引力是这重内在运动的产物，而 QCD 在时空出现之前就已经是物质自身的运动方式。"}
-{"doc_id": "D013", "sid": 42, "start": 2252, "end": 2265, "kind": "prose", "text": "**FG 就是 FG**。"}
-{"doc_id": "D013", "sid": 43, "start": 2265, "end": 2464, "kind": "prose", "text": "既然禁闭内部不是量子引力的所在，通常归给量子引力的那部分内容就全部落在 FG 上：无量纲不确定性关系 $\\Delta u\\cdot\\Delta v_{\\tau}\\geq ☯/2$、固有时流速 $v_{\\tau}^{(k)}=\\sqrt{1-\\varepsilon^{(k)}/(2\\pi)}$、亏角的量子涨落 $\\hat{\\varepsilon}^{(1)}$、紧化算符的作用，都是 FG 的内容。"}
-{"doc_id": "D013", "sid": 44, "start": 2464, "end": 2518, "kind": "prose", "text": "→ CQM **不另立“量子引力”层**：FG 不是某个更基础层的实现，也不是某个层的别名，它就是这层本身。"}
-{"doc_id": "D013", "sid": 45, "start": 2520, "end": 2533, "kind": "heading", "text": "## 四、候选二的四条后果"}
-{"doc_id": "D013", "sid": 46, "start": 2535, "end": 2573, "kind": "list", "text": "1. **引力仍只由质子／中子提供；嘉当矩阵描述的是禁闭边界，不是夸克**。"}
-{"doc_id": "D013", "sid": 47, "start": 2573, "end": 2640, "kind": "list", "text": "$A_4=\\mathrm{Cartan}(\\mathrm{SU}(5))$ 是**禁闭边界**涌现的代数结构（README 术语表）。"}
-{"doc_id": "D013", "sid": 48, "start": 2640, "end": 2709, "kind": "list", "text": "夸克不属于禁闭边界层面的物理，故嘉当矩阵给出的结构不落在夸克上；提供引力的仍是质子／中子这一**有限本体**——时空是有限本体之间的关系。"}
-{"doc_id": "D013", "sid": 49, "start": 2710, "end": 2730, "kind": "list", "text": "2. **全息宇宙论依然不一定成立**。"}
-{"doc_id": "D013", "sid": 50, "start": 2730, "end": 2787, "kind": "list", "text": "禁闭边界与全息原理（AdS/CFT）相关，但全息原理是否成立未知，全息宇宙论是否成立同样未知，框架不采用全息原理。"}
-{"doc_id": "D013", "sid": 51, "start": 2787, "end": 2798, "kind": "list", "text": "候选二不改变这一判定。"}
-{"doc_id": "D013", "sid": 52, "start": 2799, "end": 2815, "kind": "list", "text": "3. **时空同步依然成立**。"}
-{"doc_id": "D013", "sid": 53, "start": 2815, "end": 2870, "kind": "list", "text": "时空同步是物质内在运动现实化的一环，不因禁闭内部归为 QCD 而失效；固有时流速与同步条件仍由 FG 侧给出。"}
-{"doc_id": "D013", "sid": 54, "start": 2871, "end": 2885, "kind": "list", "text": "4. **需要改进之处**。"}
-{"doc_id": "D013", "sid": 55, "start": 2885, "end": 2977, "kind": "list", "text": "候选二把无量纲不确定性关系明确归给 FG，就须把它与 QCD 尺度区分开：$K_L$ 作为耦合空间到物理长度的映射（量纲文档 §6.3.1）属量纲发生学一侧，不是 QCD 的耦合常数；"}
-{"doc_id": "D013", "sid": 56, "start": 2977, "end": 3023, "kind": "list", "text": "同时“物质在时空之前的内在运动”需要自身的动力学刻画，而不能只由 QCD 的拉格朗日量承担。"}
-{"doc_id": "D013", "sid": 57, "start": 3025, "end": 3035, "kind": "heading", "text": "## 五、两候选对照"}
-{"doc_id": "D013", "sid": 58, "start": 3037, "end": 3073, "kind": "table", "text": "| | 候选一（禁闭内部＝量子引力） | 候选二（禁闭内部＝QCD） |"}
-{"doc_id": "D013", "sid": 59, "start": 3074, "end": 3090, "kind": "table", "text": "|:---|:---|:---|"}
-{"doc_id": "D013", "sid": 60, "start": 3091, "end": 3129, "kind": "table", "text": "| 无量纲不确定性关系 | 禁闭内部层，读作因果序 | **FG 层** |"}
-{"doc_id": "D013", "sid": 61, "start": 3130, "end": 3165, "kind": "table", "text": "| 固有时流速 | 该层无从定义，被替换掉 | FG 层的量，保留 |"}
-{"doc_id": "D013", "sid": 62, "start": 3166, "end": 3204, "kind": "table", "text": "| 自组织的层级性 | 与“全叠加”不相容 | 保留（自组织的内在结构） |"}
-{"doc_id": "D013", "sid": 63, "start": 3205, "end": 3252, "kind": "table", "text": "| $A_4$ 嘉当矩阵 | 量子嘉当矩阵 $A_4^{(q)}$ | 禁闭边界的代数结构 |"}
-{"doc_id": "D013", "sid": 64, "start": 3253, "end": 3282, "kind": "table", "text": "| 引力来源 | 禁闭内部 | 质子／中子（有限本体） |"}
-{"doc_id": "D013", "sid": 65, "start": 3283, "end": 3314, "kind": "table", "text": "| 时空同步 | 退相干后的涌现 | 物质内在运动的现实化 |"}
-{"doc_id": "D013", "sid": 66, "start": 3315, "end": 3345, "kind": "table", "text": "| 依据 | 无事实依据 | 与既有 FG／同步结构一致 |"}
-{"doc_id": "D013", "sid": 67, "start": 3347, "end": 3354, "kind": "heading", "text": "## 六、结论"}
-{"doc_id": "D013", "sid": 68, "start": 3356, "end": 3413, "kind": "prose", "text": "$$\\boxed{\\begin{aligned}&\\text{物质的质是作为其潜在而存在的，不需要质本身叠加涨落；"}
-{"doc_id": "D013", "sid": 69, "start": 3413, "end": 3416, "kind": "prose", "text": "}\\\\"}
-{"doc_id": "D013", "sid": 70, "start": 3417, "end": 3483, "kind": "prose", "text": "&\\text{CQM 不另立“量子引力”层：FG 就是 FG；}\\\\&\\text{候选一在固有时流速、层级性、事实依据三处均不成立；"}
-{"doc_id": "D013", "sid": 71, "start": 3483, "end": 3573, "kind": "prose", "text": "}\\\\&\\text{候选二把无量纲不确定性关系归还 FG，保留层级性与时空同步；}\\\\&\\text{引力仍由质子／中子这一有限本体提供，}A_4\\text{ 描述禁闭边界而非夸克；"}
-{"doc_id": "D013", "sid": 72, "start": 3573, "end": 3576, "kind": "prose", "text": "}\\\\"}
-{"doc_id": "D013", "sid": 73, "start": 3577, "end": 3617, "kind": "prose", "text": "&\\text{通常归给量子引力的内容由 FG 承担，“量子引力”不设为独立的层。"}
-{"doc_id": "D013", "sid": 74, "start": 3617, "end": 3634, "kind": "prose", "text": "}\\end{aligned}}$$"}
-{"doc_id": "D013", "sid": 75, "start": 3636, "end": 3881, "kind": "quote", "text": "> **标注**：（FG 因果条件 $v_{\\tau}^{(k)}=\\sqrt{1-\\varepsilon^{(k)}/(2\\pi)}$、$\\Delta u\\cdot\\Delta v_{\\tau}\\geq ☯/2$、SU(5) 由物质自组织锁定、框架不采用全息原理）＋标准数学／文献（$A_4=\\mathrm{Cartan}(\\mathrm{SU}(5))$、$[\\hat u,\\hat p_u]=i$、$d\\tau/dt=\\sqrt{g_{00}}$）＋构造假设（两候选的取舍与其后果）。"}
+{"doc_id": "D013", "sid": 3, "start": 86, "end": 159, "kind": "quote", "text": "CQM **不另立“量子引力”层**：**FG 就是量子引力**——无量纲不确定性关系、固有时流速涨落、亏角量子涨落与紧化算符的作用就是它的内容。"}
+{"doc_id": "D013", "sid": 4, "start": 159, "end": 209, "kind": "quote", "text": "**体系采用候选二**（禁闭内部只是 QCD），故这些内容落在 FG，而不在禁闭内部（§三、§四）。"}
+{"doc_id": "D013", "sid": 5, "start": 210, "end": 211, "kind": "quote", "text": ">"}
+{"doc_id": "D013", "sid": 6, "start": 212, "end": 434, "kind": "quote", "text": "> 相关文档：`07 精细引力（FG）/FG_核心理论.md` §3.1（无量纲不确定性关系与固有时流速）、`01 核心理论/CQM_核心_因果网络同步理论.md`（同步与固有时流速）、`01 核心理论/CQM_核心_朗兰兹分层共振与相变量子.md` §0（SU(5) 由物质自组织锁定）、`01 核心理论/CQM_核心_唯物主义群论.md` 引言（群＝物质自组织中的组织约束）、`归档/CQM_引力_量子引力集成.md`（候选一的完整表述）。"}
+{"doc_id": "D013", "sid": 7, "start": 436, "end": 439, "kind": "prose", "text": "---"}
+{"doc_id": "D013", "sid": 8, "start": 441, "end": 459, "kind": "heading", "text": "## 一、出发点：质作为其潜在而存在"}
+{"doc_id": "D013", "sid": 9, "start": 461, "end": 516, "kind": "prose", "text": "CQM 的出发点在别处：**物质的质是作为其潜在而存在的**——不需要假设质本身在叠加、在涨落，这是无中生有。"}
+{"doc_id": "D013", "sid": 10, "start": 518, "end": 535, "kind": "prose", "text": "其本身显在-潜在的状态上叠加涨落："}
+{"doc_id": "D013", "sid": 11, "start": 537, "end": 561, "kind": "prose", "text": "假设一：会叠加涨落但无约束，这样会破坏量变质变律"}
+{"doc_id": "D013", "sid": 12, "start": 563, "end": 588, "kind": "prose", "text": "假设二：会叠加涨落但有约束，可能经典化为量变质变律"}
+{"doc_id": "D013", "sid": 13, "start": 590, "end": 659, "kind": "prose", "text": "假设三：不会叠加涨落——这个更好，因为：量经由量子物理会叠加涨落，如果质也叠加涨落，那么量变本身无法定义，所以假设一和二都破坏量变质变律；"}
+{"doc_id": "D013", "sid": 14, "start": 659, "end": 698, "kind": "prose", "text": "再者事物之间存在普遍的联系，质之间也存在普遍联系，因此量变质变也不存在质变断裂"}
+{"doc_id": "D013", "sid": 15, "start": 700, "end": 728, "kind": "prose", "text": "由此有一个更细的分叉：**量子引力的内容落在哪一层**。"}
+{"doc_id": "D013", "sid": 16, "start": 728, "end": 737, "kind": "prose", "text": "本文比较两个候选："}
+{"doc_id": "D013", "sid": 17, "start": 739, "end": 763, "kind": "list", "text": "- **候选一**：禁闭内部**是**量子引力；"}
+{"doc_id": "D013", "sid": 18, "start": 764, "end": 798, "kind": "list", "text": "- **候选二**：禁闭内部**只是 QCD**，量子引力另有其所。"}
+{"doc_id": "D013", "sid": 19, "start": 800, "end": 860, "kind": "prose", "text": "“量子引力”这一名目的所指对两者都成立：它要说明的是时空与引力由何而来，其现实化的产物是**时空同步**与**引力**。"}
+{"doc_id": "D013", "sid": 20, "start": 860, "end": 884, "kind": "prose", "text": "两个候选的分歧在于——量子引力的内容落在哪一层。"}
+{"doc_id": "D013", "sid": 21, "start": 886, "end": 904, "kind": "heading", "text": "## 二、候选一：禁闭内部是量子引力"}
+{"doc_id": "D013", "sid": 22, "start": 906, "end": 937, "kind": "prose", "text": "**内容**：量子引力的物理实在位于单个质子／中子的禁闭内部。"}
+{"doc_id": "D013", "sid": 23, "start": 937, "end": 991, "kind": "prose", "text": "FG 的那个**无量纲**不确定性关系，在量子引力这一层反映的不是固有时流速，而是**因果序**一类的结构。"}
+{"doc_id": "D013", "sid": 24, "start": 993, "end": 1012, "kind": "prose", "text": "**无量纲不确定性关系的两处读法**："}
+{"doc_id": "D013", "sid": 25, "start": 1014, "end": 1030, "kind": "table", "text": "| 读法 | 形式 | 变量 |"}
+{"doc_id": "D013", "sid": 26, "start": 1031, "end": 1047, "kind": "table", "text": "|:---|:---|:---|"}
+{"doc_id": "D013", "sid": 27, "start": 1048, "end": 1204, "kind": "table", "text": "| **FG 侧**（§3.1） | $\\Delta u\\cdot\\Delta v_{\\tau}\\geq ☯/2$ | $u=\\ln r_{\\rm coupling}$（耦合空间坐标，无量纲）、$v_{\\tau}=d\\tau/dt$（固有时流速，无量纲）、$p_u=v_{\\tau}/☯$，$☯$ 为相变量子 |"}
+{"doc_id": "D013", "sid": 28, "start": 1205, "end": 1305, "kind": "table", "text": "| **量子引力侧**（候选一） | $[\\hat u,\\hat p_u]=i$，其五个等价方面之一 | 以因果序的方向叠加**替换**固有时流速涨落 $\\Delta v_{\\tau}\\neq0$ |"}
+{"doc_id": "D013", "sid": 29, "start": 1307, "end": 1461, "kind": "prose", "text": "量子引力集成文档把该关系列为五个等价方面：耦合常数的不确定性关系 $[\\hat u,\\hat p_u]=i$、固有时流速涨落 $\\Delta v_{\\tau}\\neq0$、非交换几何 $[x^{\\mu},x^{\\nu}]\\neq0$、量子嘉当矩阵 $A_4^{(q)}$ 的非对角结构、因果序本身的方向叠加。"}
+{"doc_id": "D013", "sid": 30, "start": 1461, "end": 1535, "kind": "prose", "text": "→ 候选一要做的事，是把其中的“**固有时流速涨落**”替换为“**因果序**”——理由是在这一层度规尚未获得定义，$v_{\\tau}$ 无从谈起。"}
+{"doc_id": "D013", "sid": 31, "start": 1537, "end": 1546, "kind": "prose", "text": "**三处缺陷**："}
+{"doc_id": "D013", "sid": 32, "start": 1548, "end": 1563, "kind": "table", "text": "| # | 缺陷 | 展开 |"}
+{"doc_id": "D013", "sid": 33, "start": 1564, "end": 1580, "kind": "table", "text": "|:---|:---|:---|"}
+{"doc_id": "D013", "sid": 34, "start": 1581, "end": 1821, "kind": "table", "text": "| ① | **固有时流速不好定义，而引力又恰恰与固有时流速有关** | 量子引力区（度规未定义）里 $v_{\\tau}=d\\tau/dt$ 无从定义；但引力正落在固有时流速上——FG 因果条件 $v_{\\tau}^{(k)}=\\sqrt{1-\\varepsilon^{(k)}/(2\\pi)}$（§3.1），GR 侧 $d\\tau/dt=\\sqrt{g_{00}}\\approx1+\\Phi/c^{2}$。→ 把引力所系的那个量换成“因果序”，等于把被解释项替换掉，是生硬的 |"}
+{"doc_id": "D013", "sid": 35, "start": 1822, "end": 1990, "kind": "table", "text": "| ② | **因果结构的叠加与自组织的层级性不相容** | 若所有因果结构都叠加，就没有层级；而层级性正是自组织的**内在特征**——群是物质自组织中组织约束的体现（唯物主义群论引言），FG 层级紧化算符体系与层级因果断裂皆以此为骨架。说“层级性是退相干之后的产物”可以自辩，但那会使层级性沦为副产品而非自组织的内在结构，并不自然 |"}
+{"doc_id": "D013", "sid": 36, "start": 1991, "end": 2034, "kind": "table", "text": "| ③ | **没有事实依据** | 上述替换不产生新的可检验输出，也没有观测支持 |"}
+{"doc_id": "D013", "sid": 37, "start": 2036, "end": 2055, "kind": "heading", "text": "## 三、候选二：禁闭内部只是 QCD"}
+{"doc_id": "D013", "sid": 38, "start": 2057, "end": 2075, "kind": "prose", "text": "**内容**：禁闭内部只是 QCD。"}
+{"doc_id": "D013", "sid": 39, "start": 2075, "end": 2122, "kind": "prose", "text": "那个无量纲不确定性关系是 **FG 的**，不是量子引力的；SU(5) 也是物质自组织出来的；"}
+{"doc_id": "D013", "sid": 40, "start": 2122, "end": 2152, "kind": "prose", "text": "在质子／中子诞生之前没有时空，**但物质仍存在内在运动**。"}
+{"doc_id": "D013", "sid": 41, "start": 2154, "end": 2251, "kind": "prose", "text": "这一候选把量子引力的内容安放在**物质的内在运动**上，而不是安放在某个已命名的内部结构（因果序的叠加）上：时空与引力是这重内在运动的产物，而 QCD 在时空出现之前就已经是物质自身的运动方式。"}
+{"doc_id": "D013", "sid": 42, "start": 2253, "end": 2267, "kind": "prose", "text": "**FG 就是量子引力**。"}
+{"doc_id": "D013", "sid": 43, "start": 2267, "end": 2466, "kind": "prose", "text": "既然禁闭内部不是量子引力的所在，通常归给量子引力的那部分内容就全部落在 FG 上：无量纲不确定性关系 $\\Delta u\\cdot\\Delta v_{\\tau}\\geq ☯/2$、固有时流速 $v_{\\tau}^{(k)}=\\sqrt{1-\\varepsilon^{(k)}/(2\\pi)}$、亏角的量子涨落 $\\hat{\\varepsilon}^{(1)}$、紧化算符的作用，都是 FG 的内容。"}
+{"doc_id": "D013", "sid": 44, "start": 2466, "end": 2520, "kind": "prose", "text": "→ CQM **不另立“量子引力”层**：FG 不是某个更基础层的实现，也不是某个层的别名，它就是这层本身。"}
+{"doc_id": "D013", "sid": 45, "start": 2522, "end": 2535, "kind": "heading", "text": "## 四、候选二的四条后果"}
+{"doc_id": "D013", "sid": 46, "start": 2537, "end": 2575, "kind": "list", "text": "1. **引力仍只由质子／中子提供；嘉当矩阵描述的是禁闭边界，不是夸克**。"}
+{"doc_id": "D013", "sid": 47, "start": 2575, "end": 2642, "kind": "list", "text": "$A_4=\\mathrm{Cartan}(\\mathrm{SU}(5))$ 是**禁闭边界**涌现的代数结构（README 术语表）。"}
+{"doc_id": "D013", "sid": 48, "start": 2642, "end": 2711, "kind": "list", "text": "夸克不属于禁闭边界层面的物理，故嘉当矩阵给出的结构不落在夸克上；提供引力的仍是质子／中子这一**有限本体**——时空是有限本体之间的关系。"}
+{"doc_id": "D013", "sid": 49, "start": 2712, "end": 2732, "kind": "list", "text": "2. **全息宇宙论依然不一定成立**。"}
+{"doc_id": "D013", "sid": 50, "start": 2732, "end": 2789, "kind": "list", "text": "禁闭边界与全息原理（AdS/CFT）相关，但全息原理是否成立未知，全息宇宙论是否成立同样未知，框架不采用全息原理。"}
+{"doc_id": "D013", "sid": 51, "start": 2789, "end": 2800, "kind": "list", "text": "候选二不改变这一判定。"}
+{"doc_id": "D013", "sid": 52, "start": 2801, "end": 2817, "kind": "list", "text": "3. **时空同步依然成立**。"}
+{"doc_id": "D013", "sid": 53, "start": 2817, "end": 2872, "kind": "list", "text": "时空同步是物质内在运动现实化的一环，不因禁闭内部归为 QCD 而失效；固有时流速与同步条件仍由 FG 侧给出。"}
+{"doc_id": "D013", "sid": 54, "start": 2873, "end": 2887, "kind": "list", "text": "4. **需要改进之处**。"}
+{"doc_id": "D013", "sid": 55, "start": 2887, "end": 2979, "kind": "list", "text": "候选二把无量纲不确定性关系明确归给 FG，就须把它与 QCD 尺度区分开：$K_L$ 作为耦合空间到物理长度的映射（量纲文档 §6.3.1）属量纲发生学一侧，不是 QCD 的耦合常数；"}
+{"doc_id": "D013", "sid": 56, "start": 2979, "end": 3025, "kind": "list", "text": "同时“物质在时空之前的内在运动”需要自身的动力学刻画，而不能只由 QCD 的拉格朗日量承担。"}
+{"doc_id": "D013", "sid": 57, "start": 3027, "end": 3037, "kind": "heading", "text": "## 五、两候选对照"}
+{"doc_id": "D013", "sid": 58, "start": 3039, "end": 3075, "kind": "table", "text": "| | 候选一（禁闭内部＝量子引力） | 候选二（禁闭内部＝QCD） |"}
+{"doc_id": "D013", "sid": 59, "start": 3076, "end": 3092, "kind": "table", "text": "|:---|:---|:---|"}
+{"doc_id": "D013", "sid": 60, "start": 3093, "end": 3131, "kind": "table", "text": "| 无量纲不确定性关系 | 禁闭内部层，读作因果序 | **FG 层** |"}
+{"doc_id": "D013", "sid": 61, "start": 3132, "end": 3167, "kind": "table", "text": "| 固有时流速 | 该层无从定义，被替换掉 | FG 层的量，保留 |"}
+{"doc_id": "D013", "sid": 62, "start": 3168, "end": 3206, "kind": "table", "text": "| 自组织的层级性 | 与“全叠加”不相容 | 保留（自组织的内在结构） |"}
+{"doc_id": "D013", "sid": 63, "start": 3207, "end": 3254, "kind": "table", "text": "| $A_4$ 嘉当矩阵 | 量子嘉当矩阵 $A_4^{(q)}$ | 禁闭边界的代数结构 |"}
+{"doc_id": "D013", "sid": 64, "start": 3255, "end": 3284, "kind": "table", "text": "| 引力来源 | 禁闭内部 | 质子／中子（有限本体） |"}
+{"doc_id": "D013", "sid": 65, "start": 3285, "end": 3316, "kind": "table", "text": "| 时空同步 | 退相干后的涌现 | 物质内在运动的现实化 |"}
+{"doc_id": "D013", "sid": 66, "start": 3317, "end": 3347, "kind": "table", "text": "| 依据 | 无事实依据 | 与既有 FG／同步结构一致 |"}
+{"doc_id": "D013", "sid": 67, "start": 3349, "end": 3356, "kind": "heading", "text": "## 六、结论"}
+{"doc_id": "D013", "sid": 68, "start": 3358, "end": 3415, "kind": "prose", "text": "$$\\boxed{\\begin{aligned}&\\text{物质的质是作为其潜在而存在的，不需要质本身叠加涨落；"}
+{"doc_id": "D013", "sid": 69, "start": 3415, "end": 3418, "kind": "prose", "text": "}\\\\"}
+{"doc_id": "D013", "sid": 70, "start": 3419, "end": 3486, "kind": "prose", "text": "&\\text{CQM 不另立“量子引力”层：FG 就是量子引力；}\\\\&\\text{候选一在固有时流速、层级性、事实依据三处均不成立；"}
+{"doc_id": "D013", "sid": 71, "start": 3486, "end": 3576, "kind": "prose", "text": "}\\\\&\\text{候选二把无量纲不确定性关系归还 FG，保留层级性与时空同步；}\\\\&\\text{引力仍由质子／中子这一有限本体提供，}A_4\\text{ 描述禁闭边界而非夸克；"}
+{"doc_id": "D013", "sid": 72, "start": 3576, "end": 3579, "kind": "prose", "text": "}\\\\"}
+{"doc_id": "D013", "sid": 73, "start": 3580, "end": 3620, "kind": "prose", "text": "&\\text{通常归给量子引力的内容由 FG 承担，“量子引力”不设为独立的层。"}
+{"doc_id": "D013", "sid": 74, "start": 3620, "end": 3637, "kind": "prose", "text": "}\\end{aligned}}$$"}
+{"doc_id": "D013", "sid": 75, "start": 3639, "end": 3884, "kind": "quote", "text": "> **标注**：（FG 因果条件 $v_{\\tau}^{(k)}=\\sqrt{1-\\varepsilon^{(k)}/(2\\pi)}$、$\\Delta u\\cdot\\Delta v_{\\tau}\\geq ☯/2$、SU(5) 由物质自组织锁定、框架不采用全息原理）＋标准数学／文献（$A_4=\\mathrm{Cartan}(\\mathrm{SU}(5))$、$[\\hat u,\\hat p_u]=i$、$d\\tau/dt=\\sqrt{g_{00}}$）＋构造假设（两候选的取舍与其后果）。"}
 {"doc_id": "D014", "sid": 0, "start": 0, "end": 22, "kind": "heading", "text": "# CQM 牛顿引力常数 G_N 的可能公式"}
 {"doc_id": "D014", "sid": 1, "start": 24, "end": 72, "kind": "quote", "text": "> **发生学定位**：本文是第 ⑪ 阶（GR：静态亏角集体平均极限与 $G_N$）的局部展开；"}
 {"doc_id": "D014", "sid": 2, "start": 72, "end": 143, "kind": "quote", "text": "全局次序以 `00 第一性研究/00_量子引力发生学（公设的前提）.md` 为准——发生学是前提，公设 01–04 是接口，本文不复制该次序。"}
