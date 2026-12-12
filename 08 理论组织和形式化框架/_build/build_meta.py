@@ -114,7 +114,7 @@ def write_version(manifest, by_dir):
 
 {scripts}
 
-> 脚本位于 `08 理论组织和形式化框架/_build/`，从 `01_结构化数据/*.csv` 与外部 Lean 源码可重复生成全部产物（`build_reader.py` 另读 `README.md` 与 `01`–`07` 理论文本）；`_build/` 不计入产品文件统计。
+> 脚本位于 `08 理论组织和形式化框架/_build/`，从 `01_结构化数据/*.csv` 与外部 Lean 源码可重复生成全部产物（`build_reader_site.py` 另读 `README.md` 与 `01`–`07` 理论文本）；`_build/` 不计入产品文件统计。
 """)
 
 

@@ -10,7 +10,7 @@
     —— 另生成 **CQM 用户词典**（概念名/同义词/符号名/缺口编号）实现术语级检索
   · 数学 = pymdownx.arithmatex + `tex-svg.js`（复用 VitePress 研究站 MathJax bundle）
 
-语料口径与 `build_reader.py` 完全一致（根 README + 01–07 + 一体化研究/附录，全部**只读**）：
+语料口径与此前自研单页阅读站一致（根 README + 01–07 + 一体化研究/附录，全部**只读**）：
   · staging 复制到 `_build/mkdocs_src/docs/`（在 _build 内 → 不计产品文件、不进 md 扫描）
   · 跨文档 .md 链接改写为 staged 文件名；被引用的图片/附件复制到 `docs/_src/`
   · 01–07 理论文本永不修改

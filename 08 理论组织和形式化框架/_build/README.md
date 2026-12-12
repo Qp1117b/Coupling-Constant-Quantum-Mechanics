@@ -35,8 +35,6 @@ python build_vitepress_site.py # 10：研究站（VitePress v1.6.4：阅读页/�
 python build_meta.py       # 11：manifest / 版本 / 变更日志 / 验证状态
 ```
 
-> `build_reader.py`（v1.7 自研单页阅读站）自 **v1.8.0 起由 `build_reader_site.py` 接替**，保留存档不再执行。
-
 ## 说明
 
 - 各脚本内部含**断言预检**（如 81/63/69 行数、级联累计可达 = 06 仿真值），不符即中止。
