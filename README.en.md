@@ -36,7 +36,7 @@
   </tr>
 </table>
 
-> **In one sentence**: CQM replaces just one conjugate pair — $(\hat x,\hat p)$ becomes $(\hat u,\hat p_u)$. Here $\hat u=\ln\hat r$ is the logarithmic coupling constant, and $\hat p_u=\hat v_\tau/☯$ is the momentum conjugate to the proper-time flow. Spacetime, gauge interactions, Standard-Model parameters, and superconducting transitions are all read as consequences of this algebra unfolding on the **primordial entity ($A_4$ regular 4-simplex; called the pre-nucleon body in earlier documents)** and taking shape as classical structures at the **confinement boundary**.
+> **In one sentence**: CQM replaces just one conjugate pair — $(\hat x,\hat p)$ becomes $(\hat u,\hat p_u)$. Here $\hat u=\ln\hat r$ is the logarithmic coupling constant, and $\hat p_u=\hat v_\tau/☯$ is the momentum conjugate to the proper-time flow. Spacetime, gauge interactions, Standard-Model parameters, and superconducting transitions are all read as consequences of this algebra unfolding on the **primordial entity ($A_4$ regular 4-simplex)** and taking shape as classical structures at the **confinement boundary**.
 
 > **Reading note (honest disclaimer)**: This is a research framework in progress, not a completed theory accepted by the mainstream community. "Rigorous" here means **proved within the framework**; numerical agreement with experiment is a **post-hoc numerical check awaiting independent reproduction**. In standard physics, the fine-structure constant and Newton's gravitational constant remain experimental parameters or fundamental inputs.
 
@@ -446,7 +446,7 @@ The grammar of historical materialism — "finite body—reproduction—differen
 
 | Gap | Content | Priority |
 |:---|:---|:---:|
-| **C** | Why is the geometry of the primordial-entity body (called the pre-nucleon body in earlier documents) exactly $A_4$ (the regular 4-simplex)? | Core |
+| **C** | Why is the geometry of the primordial-entity body exactly $A_4$ (the regular 4-simplex)? | Core |
 | **G2** | Necessity of the coupling space → hyperbolic Laplacian | |
 | **G3** | Uniqueness of $\hat D=-i(\partial_u-1/2)$ | |
 | **G4** | Emergence of $\hat D\to\hat H=\hat D^2+1/4$ | |
@@ -513,8 +513,8 @@ CQM's mathematical structure is accompanied by Lean 4 formalization, structured 
 
 - **Structured data**: 83 concepts, 63 propositions, 69 arguments;
 - **Concept ontology**: OWL ontology with 25 classes / 427 individuals / 16 object properties;
-- **Hypergraph and knowledge graph**: 83 nodes / 19 hyperedges / 50 directed edges; 5,425 triples;
-- **Corpus and evidence**: 19,963-sentence index, 215 evidence mappings;
+- **Hypergraph and knowledge graph**: 83 nodes / 19 hyperedges / 50 directed edges; 5,424 triples;
+- **Corpus and evidence**: 19,961-sentence index, 215 evidence mappings;
 - **Presentation and visualization**: VitePress reading site, search console, dashboard.
 
 ### 7.3 Reproduction Commands
