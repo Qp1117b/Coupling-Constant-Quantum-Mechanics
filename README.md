@@ -3,14 +3,15 @@
 **一个把「耦合常数本身」量子化的大统一框架**
 *A grand-unified framework built on a quantized coupling constant*
 
-**语言**：简体中文（附英文摘要）｜ **状态**：理论框架（核心代数严格；涌现链与关键缺口开放）
+**语言**：简体中文（附英文摘要）｜ [English](README.en.md) ｜ **状态**：理论框架（核心代数严格；涌现链与关键缺口开放）
 
-> **使用声明**：任何人可自由查阅、研究、获取、修改、转载、发表与引用，无需申请许可，也无需联系作者；唯一要求是务必坚持[历史唯物主义（辩证法）](#5-哲学基础历史唯物主义)。**历史溯源是唯一的事实和根据。**
+> **使用声明**：Copyright (C) 2026 ruster。本仓库以 [GPL-3.0](LICENSE) 发布：任何人可自由查阅、研究、获取、修改、转载、发表与引用，无需申请许可，也无需联系作者；衍生作品须同样以 GPL-3.0 开放。除 GPL-3.0 的许可条件外，唯一的思想要求是务必坚持[历史唯物主义（辩证法）](#5-哲学基础历史唯物主义)。**历史溯源是唯一的事实和根据。**
 
 [![Lean 4](https://img.shields.io/badge/Lean-4.29.1-6f42c1)](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/tree/main/10%20%E6%8E%A2%E7%B4%A2/%E8%B6%85%E5%AF%BC%E7%AC%AC%E4%B8%80%E6%80%A7%E7%A0%94%E7%A9%B6/05_Lean%E9%AA%8C%E8%AF%81)
 [![Docs](https://img.shields.io/badge/docs-49%2B%20articles-blue)](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/blob/main/%E4%B8%93%E9%A2%98%E6%A1%A3%E6%A1%88.md)
 [![Status](https://img.shields.io/badge/status-research%20framework-orange)](#6-严格性缺口与可检验性)
 [![Language](https://img.shields.io/badge/language-Chinese-red)](#关键词)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/blob/main/LICENSE)
 
 ## 作者与贡献者
 
@@ -503,7 +504,7 @@ CQM 的数学结构配有 Lean 4 形式化、结构化数据、概念本体、�
 - **结构化数据**：83 个概念、63 条命题、69 条论证；
 - **概念本体**：OWL 本体 25 类 / 427 个体 / 16 对象属性；
 - **超图与知识图谱**：83 节点 / 19 超边 / 50 有向边；5,425 三元组；
-- **语料与证据**：20,239 句索引、215 条证据映射；
+- **语料与证据**：19,963 句索引、215 条证据映射；
 - **展示可视化**：VitePress 阅读站、检索台、驾驶舱。
 
 ### 7.3 复现命令
@@ -524,6 +525,8 @@ lake env lean FGfromSR.lean
 ```
 CQM/
 ├── README.md ← 本文件
+├── README.en.md ← 英文译本
+├── LICENSE ← GPL-3.0 许可证全文
 ├── 专题档案.md ← 专题/论证链登记（文档体系结构）
 ├── AGENTS.md ← 项目规范（红线、同步、验证）
 │
@@ -658,7 +661,7 @@ CQM/
 
 ## 10 引用
 
-使用、修改与获取说明见文首「使用声明」。
+使用、修改与获取说明见文首「使用声明」。本仓库以 [GPL-3.0](LICENSE) 发布；引用与再发布请遵守该许可证。
 
 为便于溯源，引用时建议注明仓库地址与所引文档的标题、章节；引用具体数值时，请一并保留该处的状态标注（如「构造后验数字校验，待独立复现」）。
 
@@ -667,6 +670,7 @@ CQM/
   author = {ruster},
   title  = {CQM: 耦合常数量子力学形式化框架},
   year   = {2026},
+  license = {GPL-3.0},
   note   = {GitHub repository: Qp1117b/Coupling-Constant-Quantum-Mechanics},
   url    = {https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics}
 }
