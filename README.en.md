@@ -4,7 +4,7 @@
 
 **Language**: English | [简体中文](README.md) ｜ **Status**: research framework (core algebra rigorous; emergence chain and key gaps open)
 
-> **Usage notice**: Copyright (C) 2026 ruster. This repository is released under [GPL-3.0](LICENSE): anyone may freely read, research, obtain, modify, reproduce, publish, and cite it without applying for permission or contacting the author; derivative works must likewise be released under GPL-3.0. Apart from the GPL-3.0 conditions, the only intellectual requirement is to uphold [historical materialism (dialectics)](#5-philosophical-foundation-historical-materialism). **Historical tracing is the only fact and basis.**
+> **Usage notice**: Copyright (C) 2026 ruster. This repository is released under [GPL-3.0](LICENSE): anyone may freely read, research, obtain, modify, reproduce, publish, and cite it without applying for permission or contacting the author; derivative works must likewise be released under GPL-3.0. Apart from the GPL-3.0 conditions, the only intellectual requirement is to uphold [historical materialism (dialectics)](#5-philosophical-foundation-historical-materialism).
 
 > **Translation note**: This is an English translation of the Chinese [`README.md`](README.md), intended for international readers. The Chinese README is the authoritative source; if the two versions differ, the Chinese text prevails. Numerical values, gap identifiers and statuses, and formal claims are quoted from the Chinese source; this translation neither adds nor upgrades any claim.
 
