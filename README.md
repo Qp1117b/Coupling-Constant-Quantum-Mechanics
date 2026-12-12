@@ -5,7 +5,7 @@
 
 **语言**：简体中文（附英文摘要）｜ [English](README.en.md) ｜ **状态**：理论框架（核心代数严格；涌现链与关键缺口开放）
 
-> **使用声明**：Copyright (C) 2026 ruster。本仓库以 [GPL-3.0](LICENSE) 发布：任何人可自由查阅、研究、获取、修改、转载、发表与引用，无需申请许可，也无需联系作者；衍生作品须同样以 GPL-3.0 开放。除 GPL-3.0 的许可条件外，唯一的思想要求是务必坚持[历史唯物主义（辩证法）](#5-哲学基础历史唯物主义)。
+> **使用声明**：Copyright (C) 2026 ruster。本仓库以 [GPL-3.0](LICENSE) 发布：任何人可自由查阅、研究、获取、修改、转载、发表与引用，无需申请许可，也无需联系作者；衍生作品须同样以 GPL-3.0 开放。除 GPL-3.0 的许可条件外，唯一的思想要求是务必坚持[历史唯物主义-辩证法](#5-哲学基础历史唯物主义)。
 
 [![Lean 4](https://img.shields.io/badge/Lean-4.29.1-6f42c1)](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/tree/main/10%20%E6%8E%A2%E7%B4%A2/%E8%B6%85%E5%AF%BC%E7%AC%AC%E4%B8%80%E6%80%A7%E7%A0%94%E7%A9%B6/05_Lean%E9%AA%8C%E8%AF%81)
 [![Docs](https://img.shields.io/badge/docs-49%2B%20articles-blue)](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/blob/main/%E4%B8%93%E9%A2%98%E6%A1%A3%E6%A1%88.md)
