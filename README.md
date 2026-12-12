@@ -5,11 +5,12 @@
 
 **语言**：简体中文（附英文摘要）｜ **状态**：理论框架（核心代数严格；涌现链与关键缺口开放）
 
+> **使用声明**：任何人可自由查阅、研究、获取、修改、转载与引用，无需申请许可，也无需联系作者；唯一要求是务必坚持[历史唯物主义（辩证法）](#5-哲学基础历史唯物主义)。**历史溯源是唯一的事实和根据。**
+
 [![Lean 4](https://img.shields.io/badge/Lean-4.29.1-6f42c1)](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/tree/main/10%20%E6%8E%A2%E7%B4%A2/%E8%B6%85%E5%AF%BC%E7%AC%AC%E4%B8%80%E6%80%A7%E7%A0%94%E7%A9%B6/05_Lean%E9%AA%8C%E8%AF%81)
 [![Docs](https://img.shields.io/badge/docs-49%2B%20articles-blue)](https://github.com/Qp1117b/Coupling-Constant-Quantum-Mechanics/blob/main/%E4%B8%93%E9%A2%98%E6%A1%A3%E6%A1%88.md)
 [![Status](https://img.shields.io/badge/status-research%20framework-orange)](#6-严格性缺口与可检验性)
 [![Language](https://img.shields.io/badge/language-Chinese-red)](#关键词)
-[![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](#10-引用与许可)
 
 ## 作者与贡献者
 
@@ -51,7 +52,7 @@
 7. [形式化与验证](#7-形式化与验证)
 8. [仓库结构](#8-仓库结构)
 9. [阅读路径](#9-阅读路径)
-10. [引用与许可](#10-引用与许可)
+10. [引用](#10-引用)
 11. [参与与反馈](#11-参与与反馈)
 
 ---
@@ -655,9 +656,11 @@ CQM/
 
 ---
 
-## 10 引用与许可
+## 10 引用
 
-引用本仓库时，请注明仓库地址与所引文档的标题、章节；引用具体数值时，请一并保留该处的状态标注（如「构造后验数字校验，待独立复现」）。
+使用、修改与获取说明见文首「使用声明」。
+
+为便于溯源，引用时建议注明仓库地址与所引文档的标题、章节；引用具体数值时，请一并保留该处的状态标注（如「构造后验数字校验，待独立复现」）。
 
 ```bibtex
 @misc{cqm2026,
@@ -670,8 +673,6 @@ CQM/
 ```
 
 外部文献 PDF 存于 [`归档/一体化研究/文献/`](归档/一体化研究/文献/)。
-
-**许可**：本仓库暂未附许可证文件；在补充许可证前，默认保留所有权利。转载、引用或合作请联系作者。
 
 ---
 
