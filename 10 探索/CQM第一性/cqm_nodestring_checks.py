@@ -193,6 +193,22 @@ def mean_decay(u0, lam_avg, lam_diff):
     return u0 / d, -d
 
 
+def promotion_vtau(theta, tau0=1.0, dt_step=1.0):
+    """提升：外部时对内禀计数步的步长 dt_step=dt/dk 给出 v_tau = theta*tau0/dt_step。"""
+    return theta * tau0 / dt_step
+
+
+def promotion_baseline_step(tau0=1.0):
+    """基准对齐（归一化恒等式）：theta=1 <=> v_tau=1 要求 dt_step=tau0。"""
+    return tau0
+
+
+def promotion_lossy_example(tau0=1.0):
+    """有损反例：不同 (theta, dt_step) 给出同一 v_tau。返回 [(theta, dt_step, v_tau), ...]。"""
+    cases = [(1.0, 1.0), (2.0, 2.0), (0.5, 0.5)]
+    return [(th, dt, promotion_vtau(th, tau0, dt)) for th, dt in cases]
+
+
 def p1_after_steps(s=2.0, t=1, nmax=80):
     """降档链：每步 n->n-1、n=1 吸收，t 步后 P(n=1)=sum_{n<=t+1} P_s(n)。"""
     z = zeta(s)
@@ -538,6 +554,26 @@ def main():
     print("  alpha    k      bound")
     for alpha, k, bound in density_dependent_growth():
         print("  %.1f  %5d  %10.3f" % (alpha, k, bound))
+    print()
+
+    print("提升（§6.6，构造）：v_tau = theta*tau0/dt_step，dt_step=dt/dk")
+    print("  tau0   dt_step   v_tau(theta=1)   基准对齐(dt_step=tau0)?")
+    for tau0, dt in ((1.0, 0.5), (1.0, 1.0), (1.0, 2.0), (2.0, 2.0)):
+        v = promotion_vtau(1.0, tau0, dt)
+        print("  %.2f   %.2f      %.4f          %s"
+              % (tau0, dt, v, "是" if abs(dt - tau0) < 1e-12 else "否"))
+    print()
+
+    print("换参保差（逐点可逆）：d_v_tau = tau0*d_theta/dt_step")
+    print("  d_theta  dt_step   d_v_tau")
+    for dth, dt in ((0.10, 1.0), (0.10, 0.5), (0.10, 2.0)):
+        print("  %.2f     %.2f      %.6f"
+              % (dth, dt, promotion_vtau(dth, 1.0, dt)))
+    print()
+
+    print("有损反例（同一 v_tau，不同 theta 与 dt_step）：")
+    for th, dt, v in promotion_lossy_example():
+        print("  (theta=%.1f, dt_step=%.1f) -> v_tau=%.6f" % (th, dt, v))
 
 
 def _var_of(s, n_max=200_000):
