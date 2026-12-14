@@ -209,6 +209,11 @@ def promotion_lossy_example(tau0=1.0):
     return [(th, dt, promotion_vtau(th, tau0, dt)) for th, dt in cases]
 
 
+def doubled_floor_weight(s=2.0):
+    """增殖 n->2n 后最低可达档的权重（不重新归一）：2^-s/zeta(s)。归一后形状不变。"""
+    return 2.0 ** (-s) / zeta(s)
+
+
 def p1_after_steps(s=2.0, t=1, nmax=80):
     """降档链：每步 n->n-1、n=1 吸收，t 步后 P(n=1)=sum_{n<=t+1} P_s(n)。"""
     z = zeta(s)
@@ -574,6 +579,14 @@ def main():
     print("有损反例（同一 v_tau，不同 theta 与 dt_step）：")
     for th, dt, v in promotion_lossy_example():
         print("  (theta=%.1f, dt_step=%.1f) -> v_tau=%.6f" % (th, dt, v))
+    print()
+
+    print("P(n=1) 的两个方向（§5.8.2，构造；均在 ζ 权族内）：")
+    print("  s     平均化（降档链 t=0,1,2,3,5,10）        增殖(n->2n)：基准档 / 最低可达档(不归一)")
+    for s in (1.5, 2.0, 2.5, 3.0):
+        chain = " ".join("%.4f" % p1_after_steps(s, t) for t in (0, 1, 2, 3, 5, 10))
+        print("  %.1f   %s     0.0000 / %.4f"
+              % (s, chain, doubled_floor_weight(s)))
 
 
 def _var_of(s, n_max=200_000):
