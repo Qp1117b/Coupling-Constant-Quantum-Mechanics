@@ -581,7 +581,7 @@ def main():
         print("  (theta=%.1f, dt_step=%.1f) -> v_tau=%.6f" % (th, dt, v))
     print()
 
-    print("判据层（同一坐标 u=log n 上的两个漂移率）：lam_diff=p*log2，lam_avg=log(1/(1-eps))")
+    print("判据层（同一坐标 u=log n 上的两个漂移率，r=1 即每步一次平均化事件）：lam_diff=p*log2，lam_avg=log(1/(1-eps))")
     print("  p     eps    lam_diff  lam_avg   g=ld-la   p_c     判据")
     for p, eps in ((0.05, 0.10), (0.10, 0.10), (0.15, 0.10),
                     (0.20, 0.10), (0.30, 0.10), (0.40, 0.10),
