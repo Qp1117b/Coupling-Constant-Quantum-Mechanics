@@ -51,7 +51,7 @@ def minus_dlog_zeta(s, n_max=200_000):
 
 
 def p_abs_gt_one(s, n_max=200_000):
-    """P(F/f0 > 1) = P(ln n > 1)，基态零点口径。"""
+    """P(F/f0 > 2) = P(n >= 3) = zeta(s,3)/zeta(s)，基态零点口径。"""
     z = zeta(s, n_max)
     return (z - 1.0 - 2.0 ** (-s)) / z
 
@@ -225,8 +225,19 @@ def eps_from_beta1(b1, kappa=0.1):
     return kappa * b1
 
 
+def log2_zeta_tail(s, n_max):
+    """sum_{k>N} (ln k)^2 / k^s 的积分尾（分部积分两次）。"""
+    u = math.log(n_max)
+    d = s - 1.0
+    return n_max ** (1.0 - s) * (u * u / d + 2.0 * u / (d * d) + 2.0 / (d ** 3)) \
+        + 0.5 * u * u * n_max ** (-s)
+
+
 def spectral_energy_moments(s=2.0, nmax=200000):
-    """谱能量 E=log n 的均值与方差；Var = (log zeta)''（逆温度 s 的涨落）。"""
+    """谱能量 E=log n 的均值与方差；Var = (log zeta)''（逆温度 s 的涨落）。
+
+    m1、m2 均补上积分尾：否则 s 小时与 minus_dlog_zeta（同一量的 -zeta'/zeta）不一致。
+    """
     z = zeta(s, nmax)
     m1 = 0.0
     m2 = 0.0
@@ -235,11 +246,13 @@ def spectral_energy_moments(s=2.0, nmax=200000):
         e = math.log(n)
         m1 += w * e
         m2 += w * e * e
+    m1 += log_zeta_tail(s, nmax) / z
+    m2 += log2_zeta_tail(s, nmax) / z
     return m1, m2 - m1 * m1
 
 
 def p_static_base(s=2.0, nmax=200000):
-    """静态基准口径：阈值 F/f0>2，即 n>=8；p = 1 - sum_{n<=7} P_s(n)。"""
+    """静态基准口径：阈值落点 E_n > 2，即 n>=8；p = 1 - sum_{n<=7} P_s(n)。"""
     z = zeta(s, nmax)
     tail = sum(n ** (-s) for n in range(1, 8)) / z
     return 1.0 - tail
@@ -425,10 +438,10 @@ def main():
     print("2 * xi'(1)/xi(1)            = %.15f" % (2.0 * x))
     print()
 
-    print("表 1 复核（<F/f0> = -zeta'/zeta，P = P(F/f0 > 1)，末列为同方差高斯单侧尾）：")
+    print("表 1 复核（<E> = <log(F/f0)> = -zeta'/zeta，P = P(F/f0 > 2) = P(n>=3)，末列为同方差高斯单侧尾）：")
     for s in (1.5, 2.0, 2.5, 3.0, 4.0):
         v = _var_of(s)
-        print("  s = %.1f   <F/f0> = %.5f   Var = %.5f   P = %.5f   gauss1 = %.5f"
+        print("  s = %.1f   <E> = %.5f   Var = %.5f   P = %.5f   gauss1 = %.5f"
               % (s, minus_dlog_zeta(s), v, p_abs_gt_one(s),
                  gauss_one_sided(math.sqrt(v))))
     print()
@@ -458,7 +471,7 @@ def main():
     print("      D 的对易子下界由 2 sin(pi/M) ~ 2 pi/M 给出。")
     print()
 
-    print("表 2 复核（p = P(F/f0>1)，gamma = ln(1+p)）：")
+    print("表 2 复核（p = P(F/f0>2) = P(n>=3)，gamma = ln(1+p)）：")
     print("     s      p          gamma      gamma/10   1/p")
     for s, p, g, g10, inv in proliferation_table():
         print("  %4.1f  %.6f  %.6f  %.6f  %8.4f" % (s, p, g, g10, inv))
@@ -510,7 +523,7 @@ def main():
                     for k in (0, 5, 10, 20)))
     print()
 
-    print("M2（危机化在前，平均量下降在后）：u(t)=u0-(lam_avg-lam_diff)t")
+    print("M2（危机化在前，平均量下降在后；取 r=1）：u(t)=u0-(lam_avg-lam_diff)t")
     print("  u0    lam_diff  lam_avg   t_c=u0/(lam_avg-lam_diff)")
     for u0, ld, la in ((1.0, 0.20, 0.30), (1.0, 0.24, 0.30),
                        (1.0, 0.24, 0.32), (1.0, 0.30, 0.30)):
@@ -535,7 +548,7 @@ def main():
     print()
 
     print("谱的基态论证（§5.8.2）：E=log n、逆温度 s")
-    print("     s   <E>      Var(E)   P(n=1)   p(基态零点)  p(静态基准)")
+    print("     s   <E>      Var(E)   P(n=1)   p(基态零点, n>=3)  p(静态基准, n>=8)")
     for s in (1.5, 2.0, 2.5, 3.0):
         m1, v = spectral_energy_moments(s)
         p1, _, p3 = spectral_prob(s)
@@ -603,16 +616,8 @@ def main():
 
 
 def _var_of(s, n_max=200_000):
-    """Var(E) = (log zeta)''(s)。"""
-    z = zeta(s, n_max)
-    m1 = 0.0
-    m2 = 0.0
-    for n in range(1, n_max + 1):
-        w = n ** (-s) / z
-        e = math.log(n)
-        m1 += w * e
-        m2 += w * e * e
-    return m2 - m1 * m1
+    """Var(E) = (log zeta)''(s)；与 spectral_energy_moments 同源（含积分尾）。"""
+    return spectral_energy_moments(s, n_max)[1]
 
 
 if __name__ == "__main__":
