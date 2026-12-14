@@ -581,8 +581,21 @@ def main():
         print("  (theta=%.1f, dt_step=%.1f) -> v_tau=%.6f" % (th, dt, v))
     print()
 
-    print("P(n=1) 的两个方向（§5.8.2，构造；均在 ζ 权族内）：")
-    print("  s     平均化（降档链 t=0,1,2,3,5,10）        增殖(n->2n)：基准档 / 最低可达档(不归一)")
+    print("判据层（同一坐标 u=log n 上的两个漂移率）：lam_diff=p*log2，lam_avg=log(1/(1-eps))")
+    print("  p     eps    lam_diff  lam_avg   g=ld-la   p_c     判据")
+    for p, eps in ((0.05, 0.10), (0.10, 0.10), (0.15, 0.10),
+                    (0.20, 0.10), (0.30, 0.10), (0.40, 0.10),
+                    (0.03, 0.05), (0.10, 0.05), (0.16, 0.05)):
+        ld = p * math.log(2.0)
+        la = math.log(1.0 / (1.0 - eps))
+        pc = critical_p(eps)
+        print("  %.2f  %.2f   %.4f    %.4f   %+.4f   %.4f  %s"
+              % (p, eps, ld, la, ld - la, pc,
+                 "危机化（平均化占优）" if ld < la else "未危机化（增殖占优）"))
+    print()
+
+    print("P(n=1) 的两端点情形（§5.8.2，构造；均在 ζ 权族内）：")
+    print("  s     平均化端（降档链 t=0,1,2,3,5,10）        增殖端(n->2n)：基准档 / 最低可达档(不归一)")
     for s in (1.5, 2.0, 2.5, 3.0):
         chain = " ".join("%.4f" % p1_after_steps(s, t) for t in (0, 1, 2, 3, 5, 10))
         print("  %.1f   %s     0.0000 / %.4f"
