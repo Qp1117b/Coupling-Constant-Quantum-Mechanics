@@ -1,6 +1,8 @@
 # 节点弦模型：统一推导流程与逐案试验
 
-本文件从原初节点开始，统一写出节点弦模型的共同推导流程、概念口径、概率分布次序与模型差异位置。所有方案共用后段流程，只在最前端的微观事件假设上不同。
+节点弦模型从原初节点出发，共用同一套后段推导流程、概念口径与概率分布次序，只在最前端的微观事件假设上分出不同方案。
+
+逐层账目采用五通道 $(产,持,收,支,余)$ 的 4+1 分解：完整节点保留五通道零和账目；单层平衡余量由同层四个活性通道决定，而历史—积累—剩余总量及多步路径不能由当前四维活性向量给出。若已知每层四个活性通道的完整演化，逐层余量与累计前缀可由平衡式和历史求和推出，因此它们不是独立于完整活性史的额外动力学自由度；但在增广状态中必须保留历史—积累—剩余/非马尔可夫记忆核扇区。标准张量结构作用于四维活性部分 $(产,-持,收,-支)$，历史扇区不占标准张量腿。$N$ 阶四维张量是节点完整多体因果供需结构在活性通道上的展开；$N=1$ 给出逐层标量账目所需的活性四维向量，$N=2$ 给出 $4\times4$ 矩阵候选载体。
 
 ## 前置说明
 
@@ -10,7 +12,7 @@
 
 模型判据：理论推出质子质量半径，由于整个单形谱是概率分布的，A4只是其中一种，目前没有证据表明它是必然的，判据合规性：用普朗克公式算质子频率，得到频率标定，大量节点弦构成的骨架A4的频率可以用模型第一性算出，再通过代价量换算，得到代价量的单位，也是长度的单位，那么就能推出A4骨架对应的代价量，从而理论上计算出质子质量半径，但是有一个必要前提：A4实现路径不唯一但实现结果唯一
 
-事件如果要保持连续性，又要保不对易关系，那么允许欠账是最好的，但是如果欠账允许，就麻烦多了
+欠账路线是否允许、如何偿还仍未闭合；当前推进采用不透支的支付门槛 $C_j\le R_i^{(-)}$，不把尚未偿还的欠账作为已成立分支。
 
 概率分布是时间和坐标（空间被原初节点生成出来）的函数，增殖率为0的区域或者节点自然构成了边界，等于说要求增殖率分布能求导出具有构成边界的零点来，那就能画出正四单纯形
 
@@ -24,7 +26,9 @@
 
 ---
 
-## 0. 基本量与共同前设
+## 0. 基本量、五通道账目与 4+1 分解
+
+### 0.1 原初节点与基本量
 
 原初节点取
 
@@ -42,6 +46,278 @@ $$
 - 涨落产出 $L_i=c/m$：当本次涨落进入生产支时，节点得到的产出读数。
 
 频率代表身份，固有时与代价由身份决定；单次涨落只改变因果边的实现，不改变节点已有的固有频率与固有时。否则有限本体在与自身涨落的比较中就会改动自身同一性。
+
+### 0.2 五通道流量与四维活性坐标
+
+五通道按固定顺序排列为
+
+$$
+(产,持,收,支,余).
+$$
+
+记第 $n$ 层的单层带符号五通道流量为
+
+$$
+x_i^{(n)}
+=(L_i^{(n)},-m_i^{(n)},I_i^{(n)},-O_i^{(n)},-R_i^{(n)})^{\top}\in H
+:=\left\{x\in\mathbb R^5:\mathbf 1_5^{\top}x=0\right\},
+$$
+
+其零和条件就是单层余额恒等式
+
+$$
+L_i^{(n)}+I_i^{(n)}=m_i^{(n)}+O_i^{(n)}+R_i^{(n)},
+$$
+
+亦即单层余量为
+
+$$
+R_i^{(n)}=L_i^{(n)}-m_i^{(n)}+I_i^{(n)}-O_i^{(n)}.
+$$
+
+把前四个活性通道写成四维活性向量
+
+$$
+u_i^{(n)}=(L_i^{(n)},-m_i^{(n)},I_i^{(n)},-O_i^{(n)})^{\top}\in\mathbb R^4,
+$$
+
+则第 $n$ 层的平衡余量由同层活性部分的带符号和读出：
+
+$$
+R_i^{(n)}=\mathbf 1_4^{\top}u_i^{(n)}
+=L_i^{(n)}-m_i^{(n)}+I_i^{(n)}-O_i^{(n)}.
+$$
+
+这里必须区分两个对象：
+
+- $R_i^{(n)}$ 是**单层平衡余量**，由同层四个活性通道的平衡关系决定，只是“余”通道在该层的增量；
+- “余”作为历史—积累—剩余总量是跨层累计
+  $$
+  R_i^{(≤n)}:=\sum_{k=1}^{n}R_i^{(k)},
+  \qquad
+  R_i:=\sum_{k\ge1}R_i^{(k)},
+  \qquad
+  R_i^{(-)}:=R_i^{(≤n-1)} .
+  $$
+  它不能由当前层四维活性向量 $u_i^{(n)}$ 单独重构，必须由保存各层流量序列的历史场
+  $$
+  \mathcal H_i^{(n)}:=(u_i^{(1)},\ldots,u_i^{(n)})
+  $$
+  或等价的多层张量历史给出；$R_i^{(≤n)}$ 只是该历史场的标量前缀读出。
+
+五维零和坐标与四维活性坐标之间的逐层嵌入、投影为
+
+$$
+\iota(u)=(u_1,u_2,u_3,u_4,-u_1-u_2-u_3-u_4)^{\top}\in H,
+\qquad
+\pi(v)=(v_1,v_2,v_3,v_4)^{\top}.
+$$
+
+于是
+
+$$
+x_i^{(n)}=\iota(u_i^{(n)}),
+\qquad
+\pi\circ\iota=\mathrm{id}_{\mathbb R^4},
+\qquad
+\iota\circ\pi=\mathrm{id}_H.
+$$
+
+若把某一层的全部节点并列为矩阵，设 $U^{(n)}$ 的第 $i$ 列为 $u_i^{(n)}$，则
+
+$$
+X^{(n)}=E\,U^{(n)},\qquad
+E:=
+\begin{pmatrix}
+I_4\\[2pt]
+-\mathbf 1_4^{\top}
+\end{pmatrix}\in\mathbb R^{5\times4}.
+$$
+
+第五行的**单层余量** $R_i^{(n)}$ 不是独立的第五个标准张量指标，而是前四行同层活性部分的带符号和；**历史累积余量** $R_i^{(≤n)}$ 与完整多步历史不能由当前四维活性向量给出，而由历史—积累—剩余/记忆核扇区 $\mathcal H_i$ 承载。给定完整逐层四通道演化时，$R_i^{(≤n)}$ 可由逐层求和推出，故它不是独立于活性历史的额外自由度；但在当前层状态的马尔可夫描述中必须另存历史扇区。4+1 分解中的“1”指这个历史记忆/增广扇区，不是指单层余量这一个已由四通道决定的标量，也不是新的独立动力学变量。
+
+“持”通道同时带有节点的自持额 $m_i$ 与固有频率标签 $F_i$。频率不是新的第五个数值通道，而是挂在持通道纤维上的身份标签；自持与容量满足
+
+$$
+0\le m_i\le C_i=\frac{c}{F_i}.
+$$
+
+单层账目中的活性向量允许余量 $R_i^{(n)}\in\mathbb R$ 带符号：当 $R_i^{(n)}\ge0$ 时该层同时是一个五通道非负账目；当 $R_i^{(n)}<0$ 时表示本层赤字，由历史前缀 $R_i^{(≤n-1)}$ 覆盖，不能把本层赤字误写成非负余量，也不能把单层赤字当成历史总余量。
+
+### 0.3 单事件根步与账目更新
+
+按通道顺序 $(产,持,收,支)$ 取活性坐标标准基 $\hat e_{\rm 产},\hat e_{\rm 持},\hat e_{\rm 收},\hat e_{\rm 支}$，并取五通道标准基 $e_{\rm 产},e_{\rm 持},e_{\rm 收},e_{\rm 支},e_{\rm 余}$。若第 $n$ 层某事件使实际通道量增加 $\Delta>0$，则活性向量与五通道向量在本层的增量为
+
+$$
+u_i^{(n)\prime}=u_i^{(n)}+\sigma_a\Delta\,\hat e_a,
+\qquad
+x_i^{(n)\prime}=x_i^{(n)}+\sigma_a\Delta\,(e_a-e_{\rm 余}),
+$$
+
+其中
+
+$$
+\sigma_{\rm 产}=+1,\qquad
+\sigma_{\rm 持}=-1,\qquad
+\sigma_{\rm 收}=+1,\qquad
+\sigma_{\rm 支}=-1.
+$$
+
+逐项展开为：
+
+| 事件（改变量 $\Delta>0$） | 活性四维变化 $\Delta u_i^{(n)}$ | 五通道变化 $\Delta x_i^{(n)}$ |
+|:---|:---|:---|
+| 生产 $\Delta L$ | $+\Delta\hat e_{\rm 产}$ | $\Delta(e_{\rm 产}-e_{\rm 余})$ |
+| 自持 $\Delta m$ | $-\Delta\hat e_{\rm 持}$ | $\Delta(e_{\rm 余}-e_{\rm 持})$ |
+| 收入 $\Delta I$ | $+\Delta\hat e_{\rm 收}$ | $\Delta(e_{\rm 收}-e_{\rm 余})$ |
+| 支出 $\Delta O$ | $-\Delta\hat e_{\rm 支}$ | $\Delta(e_{\rm 余}-e_{\rm 支})$ |
+
+因此无论事件如何组合，更新后的单层五通道向量自动保持零和：
+
+$$
+\mathbf 1_5^{\top}x_i^{(n)\prime}=0,
+$$
+
+单层余量自动随活性变化给出
+
+$$
+R_i^{(n)\prime}=\mathbf 1_4^{\top}u_i^{(n)\prime},
+\qquad
+\Delta R_i^{(n)}=
+\begin{cases}
++\Delta,& \text{生产或收入},\\
+-\Delta,& \text{自持或支出}.
+\end{cases}
+$$
+
+这里 $\Delta R_i^{(n)}$ 只是本层余量增量；历史总余量 $R_i^{(≤n)}=\sum_{k=1}^n R_i^{(k)}$ 须由历史场逐层累计，不能从当前层 $\Delta R_i^{(n)}$ 单独得到。
+
+上述根步对应四个简单根方向：
+
+$$
+\alpha_1=e_{\rm 产}-e_{\rm 持},\quad
+\alpha_2=e_{\rm 持}-e_{\rm 收},\quad
+\alpha_3=e_{\rm 收}-e_{\rm 支},\quad
+\alpha_4=e_{\rm 支}-e_{\rm 余}.
+$$
+
+生产 $\Delta L$ 沿 $\Delta(\alpha_1+\alpha_2+\alpha_3+\alpha_4)$ 移动；自持 $\Delta m$ 沿 $-\Delta(\alpha_2+\alpha_3+\alpha_4)$ 移动；收入 $\Delta I$ 沿 $\Delta(\alpha_3+\alpha_4)$ 移动；支出 $\Delta O$ 沿 $-\Delta\alpha_4$ 移动。活性向量 $u_i$ 与简单根坐标
+
+$$
+c_i=(L_i,\ L_i-m_i,\ L_i-m_i+I_i,\ L_i-m_i+I_i-O_i)
+=(L_i,\ L_i-m_i,\ L_i-m_i+I_i,\ R_i)
+$$
+
+之间由前缀和矩阵连接：
+
+$$
+c_i=P u_i,\qquad
+P=
+\begin{pmatrix}
+1&0&0&0\\
+1&1&0&0\\
+1&1&1&0\\
+1&1&1&1
+\end{pmatrix}.
+$$
+
+涉及 $A_4$ 嘉当矩阵与 Dynkin 标签的公式在简单根坐标 $c_i$ 中计算，不能把活性通道坐标 $u_i$ 直接当作简单根坐标。
+
+### 0.4 $N$ 阶四维活性张量与多体事件
+
+完整节点的未分解多体账目先写在五通道张量空间：
+
+$$
+\mathcal X_i^{(N;n)}\in(\mathbb R^5)^{\otimes N},
+$$
+
+其每条通道腿满足五通道零和约束。作 4+1 分解时，把“余”的历史—积累—剩余部分从标准张量腿中移出，留在历史—积累—剩余/记忆核扇区（不占标准张量腿）；各层活性四通道仍写成
+
+$$
+\mathcal S_i^{(N;n)}
+\in(\mathbb R^4)^{\otimes N},
+\qquad
+\mathcal S_{i,a_1\cdots a_N}^{(N;n)}
+\quad(a_r\in\{产,持,收,支\}).
+$$
+
+完整节点对象采用 4+1 分解：
+
+$$
+\mathcal S_i^{\rm tot}
+=
+\left(\mathcal S_i^{\rm active},\mathcal H_i\right),
+$$
+
+其中
+
+$$
+\mathcal S_i^{\rm active}
+\in
+\bigoplus_{N\ge1}\bigoplus_{n}
+(\mathbb R^4)^{\otimes N},
+$$
+
+而历史扇区必须保留多步序列，不能退化成当前层的一个标量：
+
+$$
+\mathcal H_i^{(n)}
+=
+\left(
+\mathcal S_i^{\rm active(1)},\ldots,\mathcal S_i^{\rm active(n)}
+\right),
+\qquad
+R_i^{(≤n)}
+=
+\sum_{k=1}^{n}\mathbf 1_4^{\top}u_i^{(k)},
+\qquad
+R_i=\sum_{k\ge1}\mathbf 1_4^{\top}u_i^{(k)} .
+$$
+
+历史扇区还承载依赖整段路径的非马尔可夫记忆核。即使两个节点的当前活性向量 $u_i^{(n)}$ 相同，只要历史前缀 $R_i^{(≤n-1)}$ 或路径不同，其支付门槛、存活状态与后续演化就不同；因此多步历史不能由单层四维活性张量还原。给定逐层活性张量序列时，历史余量可由逐层平衡式读出；但在当前层状态的描述中必须由历史场 $\mathcal H_i$ 保存，它是历史增广/记忆变量，不是额外独立自由度。当前层的单层平衡余量 $R_i^{(n)}=\mathbf 1_4^{\top}u_i^{(n)}$ 只是同一层四通道的平衡读出。
+
+$N=2$ 时张量分量与 $4\times4$ 矩阵
+
+$$
+\mathcal S_{i,ab}^{(2;n)}
+$$
+
+一一对应。该二阶四维张量是能动张量原型的候选载体，尚不是物理时空中的 $T_{\mu\nu}$；物理身份仍需涌现时空标架、洛伦兹号差、对称性与守恒方程。
+
+逐层收支账目读取的是一阶活性部分：
+
+$$
+u_i^{(n)}:=\mathcal S_i^{(1;n)}
+=(L_i^{(n)},-m_i^{(n)},I_i^{(n)},-O_i^{(n)})^{\top}.
+$$
+
+更高阶 $N\ge2$ 的分量保留同一节点参与多条因果边时的多体关联；它们不代替一阶账目读出，除非另行规定明确的缩并映射。当前试验公式只显式使用一阶活性账目；完整 $N$ 阶事件核与一般缩并列为待推项。
+
+对于二元转移事件 $i\to j$，在活性张量中记通道分辨的转移张量
+
+$$
+\Delta\mathcal T_{ij}
+=C_{ij}\,e_{\rm 支}\otimes e_{\rm 收}
+\in(\mathbb R^4)^{\otimes2}.
+$$
+
+其局部一阶读出为
+
+$$
+\Delta u_i=-C_{ij}\hat e_{\rm 支},
+\qquad
+\Delta u_j=+C_{ij}\hat e_{\rm 收},
+$$
+
+对应的五通道变化分别为
+
+$$
+\Delta x_i=C_{ij}(e_{\rm 余}-e_{\rm 支}),
+\qquad
+\Delta x_j=C_{ij}(e_{\rm 收}-e_{\rm 余}).
+$$
+
+这给出 $N=2$ 张量分量与逐节点收、支账目之间的关系：父节点的支出与新节点的收入是同一二元转移张量的两个局部边际，不能把几何边向量与通道转移张量混为同一对象。
 
 边一律相对节点命名：
 
@@ -61,17 +337,67 @@ $$
 
 一次涨落 $m\sim\rho_i$ 按 $m$ 与固有频率 $F_i$ 的关系分为两支：
 
-- 生产支：$1\le m\le F_i$，节点把该次涨落作为产出， $L_i=\frac{c}{m};$
- 不改图，不产生新节点。
-- 增殖支：$m\ge F_i+1$，剩余 $k=m-F_i\ge1 .$
- 节点把握不了超出 $F_i$ 的部分，以剩余 $k$ 作为新节点的固有频率： $F_j=k=F_{\rm fl}^{(i)}-F_i .$
- 但增殖支进入后还须支付前向边代价 $C_j=\frac{c}{F_j}=\frac{c}{k}.$
- 记 $R_i^{(-)}$ 为节点在该事件前持有的历史剩余（即此前各层剩余之和，在逐层推进中等于事件前累计余额），则完成增殖须满足 $C_j\le R_i^{(-)} .$
- 不满足时，该次事件虽已越出生产支，却不能形成新节点，不改记为生产支。
+- 生产支：$1\le m\le F_i$，节点把该次涨落作为产出，
+  $$
+  L_i=\frac{c}{m},
+  $$
+  本层活性账目更新为
+  $$
+  u_i^{(n)\prime}=u_i^{(n)}+\frac{c}{m}\hat e_{\rm 产},
+  \qquad
+  R_i^{(n)\prime}=R_i^{(n)}+\frac{c}{m}.
+  $$
+  不改图，不产生新节点。
+
+- 增殖支：$m\ge F_i+1$，剩余
+  $$
+  k=m-F_i\ge1 .
+  $$
+  节点把握不了超出 $F_i$ 的部分，以剩余 $k$ 作为新节点的固有频率：
+  $$
+  F_j=k=F_{\rm fl}^{(i)}-F_i .
+  $$
+  但增殖支进入后还须支付前向边代价
+  $$
+  C_j=\frac{c}{F_j}=\frac{c}{k}.
+  $$
+  记 $R_i^{(-)}$ 为节点在该事件前持有的历史剩余（即此前各层余量之和，在逐层推进中等于事件前历史前缀 $R_i^{(≤n-1)}$），则完成增殖须满足
+  $$
+  C_j\le R_i^{(-)} .
+  $$
+  支付时父节点账目更新为
+  $$
+  u_i^{(n)\prime}=u_i^{(n)}-C_j\hat e_{\rm 支},
+  \qquad
+  R_i^{(n)\prime}=R_i^{(n)}-C_j,
+  $$
+  即父节点支出增加 $C_j$、本层余量减少 $C_j$；按主动边/被动边记号，新节点同时收到被动边收入，其初始活性向量取
+  $$
+  u_j^{(0)}=C_j\hat e_{\rm 收},
+  \qquad
+  x_j^{(0)}=C_j(e_{\rm 收}-e_{\rm 余}).
+  $$
+  该收入计入新节点的初始层，随后新节点发出主动边时按支出根步扣减并同样受历史前缀 $R_j^{(≤n)}\ge0$ 约束。新节点的频率标签 $F_j=k$ 挂在持通道纤维上，容量为 $C_j=c/k$；此后自持与回边支出继续按 §0.3 的根步更新。
+  不满足支付门槛时，该次事件虽已越出生产支，却不能形成新节点，不改记为生产支，也不记父节点支出或新节点收入。
 
 不设“空事件”分支。原初节点 $F_{\rm root}=1$ 时，$m=1$ 走生产支，$m\ge2$ 即走增殖支；$m=2$ 进入增殖支并给出 $k=1$、$F_j=1$，能否完成增殖仍受上述支付条件约束。
 
-**原初节点的增殖前置**【构造】：原初节点无出生供给，初始又无其他节点，故事件前剩余 $R_{\rm root}^{(-)}=0$，不能直接支付任何 $C_j>0$。取 $F_{\rm root}=1$，生产支只有 $m=1$，每次生产给出 $L_{\rm root}=c$；扣除自持成本 $m_{\rm root}$ 后，单次积累为 $c-m_{\rm root}$。因此原初节点必须先在产出支积累，达到 $R_{\rm root}^{(-)}\ge C_j=c/k$ 后才能完成相应增殖。若 $m_{\rm root}=c$，剩余不增长，原初节点不能完成增殖；若 $m_{\rm root}<c$，则需一次或多次生产积累，$m_{\rm root}=0$ 时一次生产即可支付 $k=1$ 的代价。
+**原初节点的增殖前置**【构造】：原初节点无出生供给，初始又无其他节点，故事件前剩余 $R_{\rm root}^{(-)}=0$，不能直接支付任何 $C_j>0$。取 $F_{\rm root}=1$，生产支只有 $m=1$，每次生产给出 $L_{\rm root}=c$；设自持成本为 $m_{\rm root}$，则单层活性向量为
+
+$$
+u_{\rm root}^{(n)}
+=(c,-m_{\rm root},0,0)^{\top},
+\qquad
+R_{\rm root}^{(n)}=c-m_{\rm root}.
+$$
+
+因此原初节点必须先在产出支积累，达到
+
+$$
+R_{\rm root}^{(≤n)}\ge C_j=\frac{c}{k}
+$$
+
+后才能完成相应增殖。若 $m_{\rm root}=c$，剩余不增长，原初节点不能完成增殖；若 $m_{\rm root}<c$，则需一次或多次生产积累，$m_{\rm root}=0$ 时一次生产即可支付 $k=1$ 的代价。
 
 采用剩余方案时，新节点的频率身份由其出生剩余直接给出，不把整个涨落频率 $m$ 或 $m+F_i$ 当作新节点频率。
 
@@ -99,7 +425,7 @@ $$
 a_i+b_i=1 .
 $$
 
-## 2. 生产分布与节点存活
+## 2. 生产分布、层账目与节点存活
 
 生产支给出该节点的产出分布
 
@@ -107,35 +433,94 @@ $$
 P_i(L)=\sum_{m\le F_i:\,c/m=L}\rho_i(m).
 $$
 
-节点 $i$ 在第 $n$ 层的收支为
+节点 $i$ 在第 $n$ 层的活性四维向量由本层全部事件根步相加：
 
 $$
-R_i^{(n)} = L_i^{(n)}+I_i^{(n)}-O_i^{(n)}-m_i^{(n)},
+u_i^{(n)}
+=
+\begin{pmatrix}
+L_i^{(n)}\\[2pt]
+-m_i^{(n)}\\[2pt]
+I_i^{(n)}\\[2pt]
+-O_i^{(n)}
+\end{pmatrix}
+=
+(L_i^{(n)},-m_i^{(n)},I_i^{(n)},-O_i^{(n)})^{\top}.
 $$
 
-其中 $I_i^{(n)}$ 为被动边收入，$O_i^{(n)}$ 为主动边支出，$m_i^{(n)}$ 为自持成本。累计余额
+其中 $L_i^{(n)}$ 为生产，$I_i^{(n)}$ 为被动边收入，$O_i^{(n)}$ 为主动边支出，$m_i^{(n)}$ 为自持成本。本层平衡余量为
 
 $$
-B_i^{(n)} = B_i^{(n-1)}+R_i^{(n)} .
+R_i^{(n)}
+=\mathbf 1_4^{\top}u_i^{(n)}
+=L_i^{(n)}-m_i^{(n)}+I_i^{(n)}-O_i^{(n)}.
 $$
 
-事件前持有的历史剩余记为 $R_i^{(-)}$；在逐层推进中它等于事件前累计余额 $B_i^{(n-1)}$。
+五个通道的带符号零和坐标写成
+
+$$
+x_i^{(n)}=\iota(u_i^{(n)})
+=(L_i^{(n)},-m_i^{(n)},I_i^{(n)},-O_i^{(n)},-R_i^{(n)})^{\top},
+$$
+
+满足 $L_i^{(n)}+I_i^{(n)}=m_i^{(n)}+O_i^{(n)}+R_i^{(n)}$。当 $R_i^{(n)}<0$ 时，本层为赤字层，账面平衡仍成立，但本层余量读出为负，由历史前缀覆盖。
+
+全部节点在该层并列为
+
+$$
+U^{(n)}=\begin{pmatrix}u_1^{(n)}&\cdots&u_{V_n}^{(n)}\end{pmatrix},
+\qquad
+X^{(n)}=E\,U^{(n)}.
+$$
+
+历史—积累—剩余前缀由历史场逐层累计：
+
+$$
+R_i^{(≤n)}=R_i^{(≤n-1)}+R_i^{(n)}
+=R_i^{(≤n-1)}+\mathbf 1_4^{\top}u_i^{(n)},
+\qquad
+R_i^{(≤0)}=0.
+$$
+
+这里的 $R_i^{(≤n)}$ 是历史场 $\mathcal H_i^{(n)}=(u_i^{(1)},\ldots,u_i^{(n)})$ 的标量前缀读出；完整历史总余量 $R_i=\sum_{k\ge1}R_i^{(k)}$ 不能由当前层 $u_i^{(n)}$ 单独得到。
+
+事件前持有的历史剩余记为 $R_i^{(-)}$；在逐层推进中它等于事件前历史前缀 $R_i^{(≤n-1)}$。它不是第五个张量通道，而是历史场/记忆核扇区的累计前缀读出；给定完整逐层四通道演化时可由逐层求和推出。
 
 供需存活条件为
 
 $$
-B_i^{(n)}\ge0,
+R_i^{(≤n)}\ge0,
+$$
+
+等价于
+
+$$
+\mathbf 1_4^{\top}u_i^{(n)}+R_i^{(≤n-1)}\ge0.
 $$
 
 由此得到存活概率
 
 $$
-P_{\rm surv}(i,n) = \Pr\left( L_i^{(n)}+I_i^{(n)} \ge O_i^{(n)}+m_i^{(n)}-B_i^{(n-1)} \right).
+P_{\rm surv}(i,n)
+=
+\Pr\left(
+\mathbf 1_4^{\top}u_i^{(n)}+R_i^{(≤n-1)}\ge0
+\right),
+$$
+
+即
+
+$$
+P_{\rm surv}(i,n)
+=
+\Pr\left(
+L_i^{(n)}+I_i^{(n)}\ge O_i^{(n)}+m_i^{(n)}-R_i^{(≤n-1)}
+\right).
 $$
 
 另有 $n=1$ 消亡通道：只有这一级的节点可以不经供需赤字而消亡，其概率另记。增殖支本身不产生本次产出，父节点仍须支付前向边；新节点在入环前也须满足存活条件。生产分布先于首环分布计算，并改变后续存活节点数与环结构。
 
-## 3. 参考时间、坐标与主动边
+## 3. 参考时间、坐标、主动边与通道转移
 
 ### 3.1 时间
 
@@ -148,8 +533,15 @@ $$
 节点 $i$ 的固有时为 $\tau_i=1/F_i$，在原初参考时间中的事件率为 $F_i$。连续时间生成元写为
 
 $$
-(\mathcal L f)(\mathcal X) = \sum_{i\in V} F_i \sum_{m\ge1}\rho_i(m) \left[ f(\mathcal X_{i,m})-f(\mathcal X) \right].
+(\mathcal L f)(\mathcal X)
+=
+\sum_{i\in V} F_i \sum_{m\ge1}\rho_i(m)
+\left[
+f(\mathcal X_{i,m})-f(\mathcal X)
+\right].
 $$
+
+这里状态 $\mathcal X$ 包含节点的 $N$ 阶活性张量状态、多步历史场 $\{\mathcal H_i\}$、累计前缀 $\{R_i^{(≤n)}\}$、图与主动边。事件更新 $\mathcal X_{i,m}$ 按 4+1 账目执行：若 $m\le F_i$，按 §1 的生产根步更新 $u_i$；若 $m=F_i+k$ 且支付门槛成立，按 §1 的增殖根步同时更新父节点、新节点、频率标签与图；若支付门槛不成立，则不改账、不增节点、不改记为生产支。
 
 “第 $n$ 层每节点一次事件”只是局部事件层，不是统一原初参考时间；严格的时间推进用上述生成元，或在每个原初周期内让频率为 $F_i$ 的节点平均发生 $F_i$ 次事件。
 
@@ -183,7 +575,7 @@ $$
 
 这里的 $x$ 是内部向量空间坐标，不是外部物理时空坐标。要得到物理空间坐标，须另给内部空间到物理空间的嵌入或粗粒化映射。
 
-### 3.3 因果边向量
+### 3.3 因果边向量与通道转移张量
 
 主动边 $e:a\to b$ 带内部向量 $\vec\ell_{ab}$，模长表示支付与代价大小，方向在内部向量空间中。其相对节点记账符号为：主动边记负，被动边记正。
 
@@ -200,6 +592,12 @@ $$
 $$
 \vec\Phi_C = \sum_{e\in C}\vec\ell_e .
 $$
+
+几何边向量与通道转移张量是两个不同载体：
+
+- 几何边向量 $\vec\ell_{ab}$ 属于内部坐标空间，控制节点位置与闭环 holonomy；
+- 通道转移张量 $\Delta\mathcal T_{ab}=C_{ab}e_{\rm 支}\otimes e_{\rm 收}\in(\mathbb R^4)^{\otimes2}$ 属于节点的 $N=2$ 活性通道张量，控制父节点支出与新节点收入；
+- 前者满足闭环条件 $\sum_{e\in C}\vec\ell_e=0$，后者按 §0.3 的支出/收入根步更新两个端点的账目，不能互相替代。
 
 ## 4. 增殖极限、边界与闭环判据
 
@@ -300,10 +698,22 @@ $$
 在给定状态 $\mathcal X$ 下，一次事件由节点 $i$ 产生活动并形成新节点的概率密度写成
 
 $$
-\mathcal K_{\rm pro}(d\mathcal X';t,x\mid\mathcal X) = \sum_i F_i\,p_{\rm surv}(i,t\mid\mathcal X)\, \sum_{k\ge1} \rho_i(F_i+k)\, \mathbf 1_{\{c/k\le R_i^{(-)}\}}\, q_i(k;t,x\mid\mathcal X)\, \delta_{\mathcal X'-\Phi_{i,k}(x,\mathcal X)} .
+\mathcal K_{\rm pro}(d\mathcal X';t,x\mid\mathcal X)
+=
+\sum_i F_i\,p_{\rm surv}(i,t\mid\mathcal X)
+\sum_{k\ge1}\rho_i(F_i+k)\,
+\mathbf 1_{\{c/k\le R_i^{(-)}\}}\,
+q_i(k;t,x\mid\mathcal X)\,
+\delta_{\mathcal X'-\Phi_{i,k}(x,\mathcal X)} .
 $$
 
-其中 $q_i(k;t,x\mid\mathcal X)$ 是剩余频率 $k$ 在目标位置与已有节点上完成主动连接的条件分布；$\Phi_{i,k}$ 是新节点、主动边与图的更新映射。
+其中：
+
+- $R_i^{(-)}$ 是历史场给出的支付门槛可用余额，等于事件前累计前缀剩余；
+- $q_i(k;t,x\mid\mathcal X)$ 是剩余频率 $k$ 在目标位置与已有节点上完成主动连接的条件分布；
+- $\Phi_{i,k}$ 是 $N$ 阶活性张量状态、历史场与图的更新映射：父节点活性向量增加 $-C_j\hat e_{\rm 支}$，新节点初始活性向量取 $+C_j\hat e_{\rm 收}$，并写入频率标签 $F_j=k$、容量 $C_j=c/k$、坐标 $x_j$ 与相应边。
+
+若支付门槛不成立，更新映射不写入新节点、不改父节点账目；该次增殖支事件不转为生产支。
 
 ### 5.2 连接概率
 
@@ -348,13 +758,22 @@ $$
 则
 
 $$
-\Pr\left( T_1\in[t,t+dt),\, X_1\in dx \right) = \mathbb E\left[ \mathbf 1_{\{T_1>t\}}\, \Lambda_{\rm loop}(t,dx\mid\mathcal X_t) \right]dt .
+\Pr\left( T_1\in[t,t+dt),\, X_1\in dx \right)
+=
+\mathbb E\left[ \mathbf 1_{\{T_1>t\}}\,
+\Lambda_{\rm loop}(t,dx\mid\mathcal X_t) \right]dt .
 $$
 
 总首环概率为
 
 $$
-\Pr(T_1<\infty) = \int_0^\infty \mathbb E\left[ \mathbf 1_{\{T_1>t\}}\, \Lambda_{\rm loop}(t,\mathcal V\mid\mathcal X_t) \right]dt .
+\Pr(T_1<\infty)
+=
+\int_0^\infty
+\mathbb E\left[
+\mathbf 1_{\{T_1>t\}}\,
+\Lambda_{\rm loop}(t,\mathcal V\mid\mathcal X_t)
+\right]dt .
 $$
 
 离散层中同层多处并列成立时，规定首次成环层唯一，层内按事件顺序取第一个；连续时间生成元下并列概率为零。
@@ -362,7 +781,11 @@ $$
 长度 $m$ 的成环分布为
 
 $$
-P_{\rm loop}(m\mid G) = \sum_{\substack{C\subset G\\ |C|=m}} \Pr(C\text{ 的主动边全部存在})\, \mathbf 1_{\{\sum_{e\in C}\vec\ell_e=0\}} .
+P_{\rm loop}(m\mid G)
+=
+\sum_{\substack{C\subset G\\ |C|=m}}
+\Pr(C\text{ 的主动边全部存在})\,
+\mathbf 1_{\{\sum_{e\in C}\vec\ell_e=0\}} .
 $$
 
 若主动边向量独立同分布为 $\mu$，则
@@ -392,7 +815,17 @@ $$
 定义局域序参量
 
 $$
-q_{A4}(t) = \frac{ \left\langle \#\left\{\text{近似 }K_5\text{ 或 }4\text{-单纯形局域团簇}\right\} \right\rangle }{ \left\langle \#\left\{\text{候选五点团簇}\right\} \right\rangle }.
+q_{A4}(t)
+=
+\frac{
+\left\langle
+\#\left\{\text{近似 }K_5\text{ 或 }4\text{-单纯形局域团簇}\right\}
+\right\rangle
+}{
+\left\langle
+\#\left\{\text{候选五点团簇}\right\}
+\right\rangle
+}.
 $$
 
 若 $q_{A4}(t)$ 在扩大化极限附近出现平台，说明 $A_4$ 局域预骨架粗略成形。此时边界仍是区域平均增殖概率为零的停止层，主动边闭环尚未整体闭合；经相变阶段的原子化、配对、质数化后，才把预骨架接成闭合边界并满足
@@ -400,6 +833,8 @@ $$
 $$
 \partial C=0,\qquad \oint_C\vec\ell=0 .
 $$
+
+此处的 $A_4$ 是物理节点闭合边界的最小粗粒化骨架，与通道空间 Cartan 矩阵 $C_4$ 所在的 $A_4$ 同名但载体不同：前者是图与边界，后者是五通道简单根空间的度量矩阵。
 
 边界形状可由边界密度给出：
 
@@ -414,57 +849,112 @@ $$
 边界轮廓取
 
 $$
-\{x:\rho_{\partial,\epsilon}(t,x)\ge\rho_c\} \quad\text{或}\quad \{\bar p_{\rm pro}(t,x)=0\}.
+\{x:\rho_{\partial,\epsilon}(t,x)\ge\rho_c\}
+\quad\text{或}\quad
+\{\bar p_{\rm pro}(t,x)=0\}.
 $$
 
 这是内部坐标下的系综平均边界；物理空间形状需另加嵌入或粗粒化映射。边界内部、过渡层、边界层分别满足
 
 $$
-\bar p_{\rm pro}>0,\qquad 0<\bar p_{\rm pro}<\epsilon_{\rm tol},\qquad \bar p_{\rm pro}=0 .
+\bar p_{\rm pro}>0,\qquad
+0<\bar p_{\rm pro}<\epsilon_{\rm tol},\qquad
+\bar p_{\rm pro}=0 .
 $$
 
 ## 7. 差异动力学及其分布
 
-差异化对象取节点利润率：
+差异化对象取节点利润率。节点的历史总余量是各层单层平衡余量的总和，而不是当前层活性向量的一次读出：
 
 $$
-\pi_i=\frac{R_i}{D_i},\qquad D_i=m_i+O_i,\qquad \bar\pi=\frac{\sum_iR_i}{\sum_iD_i}.
+R_i=\sum_{\tau}R_i^{(\tau)}
+=\sum_{\tau}\mathbf 1_4^{\top}u_i^{(\tau)},
+$$
+
+$$
+D_i=\sum_{\tau}\left(m_i^{(\tau)}+O_i^{(\tau)}\right)
+=
+\sum_{\tau}\left[
+-\left(\hat e_{\rm 持}+\hat e_{\rm 支}\right)^{\top}u_i^{(\tau)}
+\right],
+$$
+
+其中 $\hat e_{\rm 持},\hat e_{\rm 支}$ 为活性四维坐标标准基。利润率写为
+
+$$
+\pi_i=\frac{R_i}{D_i}
+=
+\frac{\sum_{\tau}\mathbf 1_4^{\top}u_i^{(\tau)}}
+{\sum_{\tau}\left[-\left(\hat e_{\rm 持}+\hat e_{\rm 支}\right)^{\top}u_i^{(\tau)}\right]}
+=
+\frac{\sum_{\tau}(L_i^{(\tau)}+I_i^{(\tau)}-m_i^{(\tau)}-O_i^{(\tau)})}
+{\sum_{\tau}(m_i^{(\tau)}+O_i^{(\tau)})},
+$$
+
+并要求 $D_i>0$。这里 $R_i$ 依赖完整历史场 $\mathcal H_i$，不能由当前层 $u_i^{(n)}$ 单独给出。平均利润率为
+
+$$
+\bar\pi=\frac{\sum_iR_i}{\sum_iD_i}.
 $$
 
 进入平均化的是平衡环核：
 
 $$
-K_{\mathcal Z_{\rm bal}}(t) = \frac{ \sum_{C\in\mathcal Z_{\rm bal}(G)}w_C K_C(t) }{ \sum_{C\in\mathcal Z_{\rm bal}(G)}w_C },
+K_{\mathcal Z_{\rm bal}}(t)
+=
+\frac{
+\sum_{C\in\mathcal Z_{\rm bal}(G)}w_C K_C(t)
+}{
+\sum_{C\in\mathcal Z_{\rm bal}(G)}w_C
+},
 $$
 
 共享核平均化方程为
 
 $$
-\dot\pi_i(t) = -\lambda \int_0^t K_{\mathcal Z_{\rm bal}}(t-s) \left( \pi_i(s)-\bar\pi(s) \right)ds .
+\dot\pi_i(t)
+=
+-\lambda\int_0^t
+K_{\mathcal Z_{\rm bal}}(t-s)
+\left(
+\pi_i(s)-\bar\pi(s)
+\right)ds .
 $$
 
-成员集与 $D_i$ 不变时，
+这里 $K_{\mathcal Z_{\rm bal}}$ 属于历史—积累—剩余/非马尔可夫记忆核扇区，不是活性张量的第五个通道指标。成员集与 $D_i$ 不变时，
 
 $$
-\sum_iD_i\dot\pi_i=0, \qquad g_X = \frac{d}{dt}\operatorname{Var}_D(\pi) = -2\lambda\,\operatorname{Var}_D(\pi).
+\sum_iD_i\dot\pi_i=0,
+\qquad
+g_X = \frac{d}{dt}\operatorname{Var}_D(\pi) = -2\lambda\,\operatorname{Var}_D(\pi).
 $$
 
 $\pi_i$、收支、存活、平衡环结构都由概率核决定，因此差异动力学是随机过程。状态记为
 
 $$
-\mathcal X_n = \left( V_n,\{F_i\},\{\pi_i\},G_n,\mathcal Z_{\rm bal}(G_n) \right),
+\mathcal X_n
+=
+\left(
+V_n,\{F_i\},\{\mathcal S_i^{\rm active}\},\{\mathcal H_i\},\{R_i^{(≤n)}\},G_n,\mathcal Z_{\rm bal}(G_n)
+\right),
 $$
 
-其分布按
+其中更一般的多体关联保存在 $\{\mathcal S_i^{(N)}\}$ 中，当前利润率读出使用各层一阶活性账目 $u_i^{(\tau)}$ 的历史求和。其分布按
 
 $$
-\mu_{n+1}(d\mathcal X') = \int\mu_n(d\mathcal X)\, K_{\rm diff}(\mathcal X,d\mathcal X')
+\mu_{n+1}(d\mathcal X')
+=
+\int\mu_n(d\mathcal X)\, K_{\rm diff}(\mathcal X,d\mathcal X')
 $$
 
 推进。利润率方差的随机增长率
 
 $$
-g_X^{(n)} = \operatorname{Var}_{\mathcal X_n}(\pi) - \operatorname{Var}_{\mathcal X_{n-1}}(\pi)
+g_X^{(n)}
+=
+\operatorname{Var}_{\mathcal X_n}(\pi)
+-
+\operatorname{Var}_{\mathcal X_{n-1}}(\pi)
 $$
 
 也按 $\mu_n$ 推前得到分布。
@@ -472,13 +962,18 @@ $$
 危机化要求扩大化失效与平均化同时发生：扩大化失效取增殖导数趋于零，平均化取 $g_X<0$。危机时间记为
 
 $$
-\tau_{\rm crisis} = \inf\left\{ t: \partial_t p_{\rm pro}\to0 \ \text{且}\ g_X<0 \right\}.
+\tau_{\rm crisis}
+=
+\inf\left\{ t: \partial_t p_{\rm pro}\to0 \ \text{且}\ g_X<0 \right\}.
 $$
 
 其分布为
 
 $$
-\Pr(\tau_{\rm crisis}\in dt) = \int\mu_t(d\mathcal X)\, \mathbf 1_{\{\partial_t p_{\rm pro}=0,\ g_X<0\}}\,dt .
+\Pr(\tau_{\rm crisis}\in dt)
+=
+\int\mu_t(d\mathcal X)\,
+\mathbf 1_{\{\partial_t p_{\rm pro}=0,\ g_X<0\}}\,dt .
 $$
 
 ## 8. 相变阶段：原子化、配对、质数化与 Zeta 提升
@@ -486,7 +981,14 @@ $$
 相变次序为
 
 $$
-\text{原子化} \to \text{配对} \to \text{质数化} \to \text{边界闭合} \to A_4\text{ 骨架} \to \text{Zeta 提升} \to \text{显式公式临界} \to \text{RH 稳定假设}.
+\text{原子化}\to
+\text{配对}\to
+\text{质数化}\to
+\text{边界闭合}\to
+A_4\text{ 骨架}\to
+\text{Zeta 提升}\to
+\text{显式公式临界}\to
+\text{RH 稳定假设}.
 $$
 
 ### 8.1 危机相关配对
@@ -494,39 +996,70 @@ $$
 配对是概率事件，且与危机化分布相关；越危机，配对概率越大。取危机度
 
 $$
-\mathcal C(\mathcal X) = w_1\mathcal H(-\Delta L_{\rm bal}) +w_2\max(0,-g_X) +w_3\frac{N_{\rm dead}}{N}, \qquad w_i\ge0 .
+\mathcal C(\mathcal X)
+=
+w_1\mathcal H(-\Delta L_{\rm bal})
++w_2\max(0,-g_X)
++w_3\frac{N_{\rm dead}}{N},
+\qquad w_i\ge0 .
 $$
 
 匹配权重取
 
 $$
-\kappa_{ab}(\mathcal X) = \kappa_{ab}^{(0)} + \kappa_{ab}^{(1)}\mathcal C(\mathcal X), \qquad \kappa_{ab}^{(0)},\kappa_{ab}^{(1)}\ge0 .
+\kappa_{ab}(\mathcal X)
+=
+\kappa_{ab}^{(0)}
++\kappa_{ab}^{(1)}\mathcal C(\mathcal X),
+\qquad
+\kappa_{ab}^{(0)},\kappa_{ab}^{(1)}\ge0 .
 $$
 
 条件匹配分布为
 
 $$
-P_{\rm pair}(M\mid\mathcal X) = \frac{ \prod_{\{a,b\}\in M}\kappa_{ab}(\mathcal X) }{ \sum_{M'\in\mathcal M(\mathcal U)} \prod_{\{a,b\}\in M'}\kappa_{ab}(\mathcal X) },
+P_{\rm pair}(M\mid\mathcal X)
+=
+\frac{
+\prod_{\{a,b\}\in M}\kappa_{ab}(\mathcal X)
+}{
+\sum_{M'\in\mathcal M(\mathcal U)}
+\prod_{\{a,b\}\in M'}\kappa_{ab}(\mathcal X)
+},
 $$
 
 空匹配权重为 $1$。非空配对概率
 
 $$
-P(\text{有配对}\mid\mathcal X) = 1-\frac{1}{Z(\mathcal X)}
+P(\text{有配对}\mid\mathcal X)
+=
+1-\frac{1}{Z(\mathcal X)}
 $$
 
 随 $\mathcal C(\mathcal X)$ 单调不减。无条件配对分布须对危机分布平均：
 
 $$
-P_{\rm pair}(M) = \int\mu_{\rm crisis}(d\mathcal X)\, P_{\rm pair}(M\mid\mathcal X).
+P_{\rm pair}(M)
+=
+\int\mu_{\rm crisis}(d\mathcal X)\,
+P_{\rm pair}(M\mid\mathcal X).
 $$
+
+当前保留标量危机核 $\kappa_{ab}$；若将配对权重细化为通道分辨张量 $\kappa_{ab,cd}$，须另行给出其从 $N$ 阶活性张量与历史场的读出规则，不能直接由标量式改写冒充已证。
 
 ### 8.2 质数化与 Zeta 提升
 
 质数化核把频率档映到质数频率档：
 
 $$
-P_{\rm prime}(p\mid f,M) = \frac{\pi_p(f,M)} {\sum_q\pi_q(f,M)}, \qquad \eta_p(s) = \frac{p^{-s}}{\sum_q q^{-s}} .
+P_{\rm prime}(p\mid f,M)
+=
+\frac{\pi_p(f,M)}
+{\sum_q\pi_q(f,M)},
+\qquad
+\eta_p(s)
+=
+\frac{p^{-s}}{\sum_q q^{-s}} .
 $$
 
 质数化模式数达到阈值 $N_\pi(t)\ge N_c$ 时触发 Zeta 提升，首达时间为随机停时
@@ -567,7 +1100,7 @@ $A_4$ 是边界闭合的最小粗粒化骨架，具有 5 个角点、10 条边�
 
 ## 9. 质量半径检验
 
-质子由大量节点弦构成，质量半径检验必须计入相变后的全部节点，不能只取 $A_4$ 的 5 个角点；$A_4$ 只是边界闭合的最小粗粒化骨架。
+质子由大量节点弦构成，质量半径检验必须计入相变后的全部节点，不能只取 $A_4$ 的 5 个角点；$A_4$ 只是边界闭合的最小粗粒化骨架。节点活性张量 $\mathcal S_i^{(N)}$ 与历史场 $\mathcal H_i$ 是相变核的状态载体；质量半径读出仍按全部节点的模式求和，不能用单个张量分量或单个张量迹替代总节点求和。
 
 首先保留总节点模式求和：
 
@@ -584,17 +1117,31 @@ $$
 相变后的总节点在物理空间中的归一化质量密度记为
 
 $$
-\rho_m(\mathbf{x}) = \sum_{\alpha=1}^{N_{\rm total}} w_\alpha\,p_\alpha(\mathbf{x}), \qquad \int p_\alpha(\mathbf{x})\,d^3x=1,
+\rho_m(\mathbf{x}) = \sum_{\alpha=1}^{N_{\rm total}} w_\alpha\,p_\alpha(\mathbf{x}),
+\qquad
+\int p_\alpha(\mathbf{x})\,d^3x=1,
 $$
 
 $$
-w_\alpha = \frac{\eta_\alpha f_\alpha} {\sum_{\beta=1}^{N_{\rm total}}\eta_\beta f_\beta}, \qquad \sum_{\alpha=1}^{N_{\rm total}}w_\alpha=1 .
+w_\alpha = \frac{\eta_\alpha f_\alpha} {\sum_{\beta=1}^{N_{\rm total}}\eta_\beta f_\beta},
+\qquad
+\sum_{\alpha=1}^{N_{\rm total}}w_\alpha=1 .
 $$
 
 质量半径按总节点质量密度的二阶矩定义：
 
 $$
-R_m^2 = \frac{ \int |\mathbf{x}|^2\rho_m(\mathbf{x})\,d^3x }{ \int \rho_m(\mathbf{x})\,d^3x } = \sum_{\alpha=1}^{N_{\rm total}} w_\alpha \left\langle |\mathbf{x}|^2\right\rangle_\alpha .
+R_m^2
+=
+\frac{
+\int |\mathbf{x}|^2\rho_m(\mathbf{x})\,d^3x
+}{
+\int \rho_m(\mathbf{x})\,d^3x
+}
+=
+\sum_{\alpha=1}^{N_{\rm total}}
+w_\alpha
+\left\langle |\mathbf{x}|^2\right\rangle_\alpha .
 $$
 
 这里 $\mathbf{x}$ 必须由内部坐标经嵌入或粗粒化映射得到；$p_\alpha(\mathbf{x})$ 必须由相变后的边界节点分布给出，并包含原子化、配对、质数化与边界闭合后的总节点分布，不能用单个 $A_4$ 骨架或单环周期倒数替代。
@@ -614,7 +1161,20 @@ $$
 所有方案的统一流程为
 
 $$
-\begin{aligned} &\text{原初节点 }(F_{\rm root}=1,\tau_{\rm root}=1,C_{\rm root}=c) \\ &\Rightarrow \text{涨落谱 }\rho_i(m) \Rightarrow \text{生产分布与增殖分布} \\ &\Rightarrow \text{收支、存活与 }n=1\text{ 消亡} \\ &\Rightarrow \text{时间、内部坐标与主动边向量} \\ &\Rightarrow \text{全局唯一零和首环与成环分布} \\ &\Rightarrow \text{增殖极限（导数趋于零）、区域边界与 }A_4\text{ 预骨架} \\ &\Rightarrow \text{平衡环反馈、利润率平均化与差异动力学分布} \\ &\Rightarrow \text{危机化} \\ &\Rightarrow \text{原子化—配对—质数化—边界闭合—}A_4 \\ &\Rightarrow \text{Zeta 提升—黎曼显式公式临界—RH 外部稳定假设} \\ &\Rightarrow \text{总节点分布与质量密度给出质量半径}. \end{aligned}
+\begin{aligned}
+&\text{原初节点 }(F_{\rm root}=1,\tau_{\rm root}=1,C_{\rm root}=c) \\
+&\to \text{涨落谱 }\rho_i(m)
+\to \text{生产分布与增殖分布（4+1 活性张量根步、历史门槛）} \\
+&\to \text{层活性向量 }u_i^{(n)}\text{、单层余量 }R_i^{(n)}\text{、历史场 }\mathcal H_i\text{ 与累计前缀 }R_i^{(≤n)}\text{（存活）} \\
+&\to \text{时间、内部坐标、主动边向量与通道转移张量} \\
+&\to \text{全局唯一零和首环与成环分布} \\
+&\to \text{增殖极限（导数趋于零）、区域边界与 }A_4\text{ 预骨架} \\
+&\to \text{平衡环反馈、利润率平均化与差异动力学分布} \\
+&\to \text{危机化} \\
+&\to \text{原子化—配对—质数化—边界闭合—}A_4 \\
+&\to \text{Zeta 提升—黎曼显式公式临界—RH 外部稳定假设} \\
+&\to \text{总节点分布与质量密度给出质量半径}.
+\end{aligned}
 $$
 
 方案差异只放在最前面的微观核：
@@ -632,16 +1192,19 @@ $$
 - 案 5：算符保留不对易，读出取 POVM 条件分布；承认 $L$ 与 $F$ 不可同时确定。
 - 案 6：取 $\kappa=0$，取消不对易，只保留统计谱 $\rho_i(F)$；作为无不对易备选。
 
-各案后续的存活、零和成环、首环、差异动力学、危机化、配对、质数化、Zeta 提升与质量半径检验使用同一套核；模型之间只比较最前面的 $K_{\rm mic}^{(a)}$。
+各案后续的层账目、存活、零和成环、首环、差异动力学、危机化、配对、质数化、Zeta 提升与质量半径检验使用同一套 4+1 账目与同一套核；模型之间只比较最前面的 $K_{\rm mic}^{(a)}$。
 
 ## 11. 缺口与待定项
 
 - 涨落谱 $\rho_i(m)$ 未给定，生产分布、增殖分布与存活概率只能写为 $\rho_i$ 的泛函。
-- 自持额 $m_i$、主动边支付规则、前向边支付与容量条件 $k\ge F_t$ 的严格口径仍需闭合。
-- 增殖的前向边支付门槛 $C_j\le R_i^{(-)}$ 已写入 §1 与 §5.1，但自持额、收入流与逐层余额共同决定 $R_i^{(-)}$ 的演化，实际增殖率与扩大化失效时间仍不能数值化。
+- 自持额 $m_i$、主动边支付规则、前向边支付、容量条件 $k\ge F_t$ 与持通道容量约束 $0\le m_i\le c/F_i$ 的严格口径仍需闭合。
+- 增殖的前向边支付门槛 $C_j\le R_i^{(-)}$ 已写入 §1 与 §5.1；自持额、收入流与逐层余量共同决定 $R_i^{(-)}$ 的演化，实际增殖率与扩大化失效时间仍不能数值化。
+- 单层余量 $R_i^{(n)}$ 允许为负并用历史前缀 $R_i^{(≤n)}$ 判定存活；非负账本 $R_i^{(n)}\ge0$ 只是其特例。历史总余量 $R_i=\sum_\tau R_i^{(\tau)}$ 不能由当前层四维活性向量单独给出，但可由完整逐层四通道演化求和推出；它不是额外独立动力学自由度，只需在增广状态中以多步历史场/记忆核扇区保存。其完整多体历史相关与核动力学仍需闭合。
 - 主动边向量分布 $\mu$、内部联络与 holonomy 的取值格点未定，致成环概率 $(\mu^{*m})(0)$ 无数值。
 - 窗口尺度 $\epsilon$、边界阈值 $\epsilon_{\rm tol}$、局域序参量 $q_{A4}$ 的阈值未定。
 - 平均化核 $K_{\mathcal Z_{\rm bal}}$ 与 $\lambda$ 未给，$g_X$ 分布与危机停时分布无法数值化。
 - 配对核 $\kappa_{ab}^{(0)},\kappa_{ab}^{(1)}$、质数化核 $\pi_p(f,M)$、阈值 $N_c$、相变核 $K_{\rm tr}$ 均未给定。
 - 总节点数 $N_{\rm total}$、模式频率 $f_\alpha$、权重 $\eta_\alpha$、物理空间嵌入 $p_\alpha(\mathbf{x})$ 的概率分布未给，质量半径尚无独立数值预言。
-- 当前只能确认统一流程与各判据的逻辑位置，不能宣布任何方案已经推出 $A_4$ 相变或质子质量半径。
+- $N\ge2$ 的四维活性张量分量、$N$ 阶全局事件核、通道分辨转移张量与一阶账目 $u_i$ 的一般缩并关系尚未给定；$N=2$ 矩阵目前只是候选载体，不能直接称为物理 $T_{\mu\nu}$。
+- “相变—对称性使完整 N 阶五维结构约化为有效二阶四维张量”仍是待推机制；当前只在静态账目层使用 4+1 分解，不能把有效二阶约化写成已证动力学结论。
+- 当前只能确认统一流程、4+1 账目更新与各判据的逻辑位置，不能宣布任何方案已经推出 $A_4$ 相变或质子质量半径。

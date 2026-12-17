@@ -120,7 +120,10 @@ def main():
     # 2026-11-21（v1.9.248）：RH/Goldbach 以显式外部假设接入，声明 118→124、定理 56→60。
     # 2026-12-02：CQMFormal 新库（CQMFormal/FGfromSR.lean）进入 08 Lean 对接，
     # 抽取结果为 13 声明 / 2 模块；此前的 0/0 基线随新库入库更新。
-    check("Lean 声明 13 / 模块 2（CQMFormal）", (len(decls), len(mods)) == (13, 2),
+    # 2026-12-17：新增 CQMFormal/CausalString/CausalString.lean（因果弦静态形式化与 4+1 分解），
+    # 抽取结果为 70 声明 / 3 模块；补充 4+1 等价、前缀坐标变换并清理字段复述后为 73 声明 / 3 模块；
+    # 随后补入带符号层流量、事件根步、累计存活、利润率读出与二元转移张量，抽取结果为 108 声明 / 3 模块。
+    check("Lean 声明 108 / 模块 3（CQMFormal）", (len(decls), len(mods)) == (108, 3),
           f"{len(decls)}/{len(mods)}")
     lmap = rd(os.path.join(ROOT, "04_Lean对接", "Lean↔概念映射.csv"))
     bad = []
