@@ -10,7 +10,13 @@
     "probe": "node tools/probe.mjs",
     "render": "node tools/gate.mjs && remotion render src/index.js CQMPromo out/promo-v3.mp4 --browser-executable=\"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe\" --concurrency=8 --codec h264 --audio-codec aac --color-space=bt709 --overwrite --log=error",
     "verify": "C:/Python314/python.exe tools/verify.py",
-    "release": "node tools/gate.mjs && remotion render src/index.js CQMPromo out/promo-v3.mp4 --browser-executable=\"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe\" --concurrency=8 --codec h264 --audio-codec aac --color-space=bt709 --overwrite --log=error && C:/Python314/python.exe tools/verify.py"
+    "release": "node tools/gate.mjs && remotion render src/index.js CQMPromo out/promo-v3.mp4 --browser-executable=\"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe\" --concurrency=8 --codec h264 --audio-codec aac --color-space=bt709 --overwrite --log=error && C:/Python314/python.exe tools/verify.py",
+    "bili:music": "C:/Users/13649/miniconda3/python.exe tools/make_bili_music.py --normalize public/bili-music.wav",
+    "bili:probe": "node tools/bili_probe.mjs",
+    "bili:render": "remotion render src/index.js BiliPromo out/bili-promo-1080p60.mp4 --browser-executable=\"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe\" --concurrency=8 --codec h264 --crf=16 --audio-codec aac --audio-bitrate=320k --color-space=bt709 --image-format=jpeg --jpeg-quality=95 --overwrite --log=error",
+    "bili:verify": "C:/Users/13649/miniconda3/python.exe tools/bili_verify.py",
+    "bili:trailer": "C:/Users/13649/miniconda3/python.exe tools/bili_trailer.py",
+    "bili:release": "npm run bili:render && npm run bili:verify"
   },
   "dependencies": {
     "remotion": "4.0.543",
