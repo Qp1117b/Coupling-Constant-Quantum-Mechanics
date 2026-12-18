@@ -19,25 +19,27 @@ const Row = ({y, f, start, color, icon, title, sub, formula}) => {
   );
 };
 
-// 01 · 节点弦（24–66 s）：前 21 s 保持原节奏；后 21 s 推进到多边供需与增殖
+// 01 · 节点弦（36–90 s）：数学理想模型为一根单端振源的振动弦
 const NodeStringSceneOld = ({frame, duration}) => {
   const f = frame;
 
-  // 面板内 SVG 动画
-  const rings = [];
-  for (let k = 0; k < 3; k++) {
-    const age = f - k * 50;
-    if (age > 0) rings.push({cyc: age % 150, k});
-  }
   const edgeP = easeOutCubic(progress(f, 20, 80));
-  const handAngle = (f / 50) * 360;
   const panelFloat = drift(f, 4.5, 220, 1.1);
 
-  // 沿边脉冲：4 个等距
-  const pulses = Array.from({length: 4}).map((_, k) => {
-    const t = (((f / 58 + k / 4) % 1) + 1) % 1;
-    return {t, x: lerp(266, 820, t)};
-  });
+  // 振动弦：左端为振动源（节点端），右端固定；振幅自振源向固定端衰减
+  const x0 = 226;
+  const x1 = 832;
+  const yc = 388;
+  const waveAmp = 40;
+  const xEnd = lerp(x0, x1, edgeP);
+  const sourceY = yc + waveAmp * Math.sin(f / 8.2) * edgeP;
+  const waveY = u => yc + waveAmp * Math.cos((Math.PI * u) / 2) * Math.sin(f / 8.2 - Math.PI * u * 1.8) * edgeP;
+  const wavePath = Array.from({length: 73}, (_, i) => {
+    const u = i / 72;
+    const x = x0 + (xEnd - x0) * u;
+    return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${waveY(u).toFixed(1)}`;
+  }).join(' ');
+  const wavePulses = [0, 1, 2, 3].map(k => (((f / 96 + k / 4) % 1) + 1) % 1);
 
   return (
     <AbsoluteFill style={{fontFamily: FONT_ZH, color: C.ink}}>
@@ -54,7 +56,7 @@ const NodeStringSceneOld = ({frame, duration}) => {
           <span style={{color: C.teal}}>因果边</span>
         </div>
         <div style={{marginTop: 10, fontSize: 28, color: C.mute, letterSpacing: '0.03em', ...enter(f, 34, 22, 18)}}>
-          因果节点的连接形态；不是弦论的弦。
+          数学理想模型：一根弦，振动源在端点。
         </div>
 
         <div style={{position: 'absolute', left: 0, top: 272, width: 710, height: 330}}>
@@ -94,9 +96,9 @@ const NodeStringSceneOld = ({frame, duration}) => {
             color={C.teal}
             icon={
               <svg width={62} height={58} viewBox="0 0 62 58">
-                <line x1={3} y1={29} x2={55} y2={29} stroke={C.teal} strokeWidth={5} strokeLinecap="round" />
-                <circle cx={3} cy={29} r={6} fill={C.orange} stroke={C.ink} strokeWidth={2.5} />
-                <path d="M46 19 L58 29 L46 39" fill="none" stroke={C.teal} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M12 29 C 18 11, 25 11, 31 29 S 45 47, 55 29" fill="none" stroke={C.teal} strokeWidth={5} strokeLinecap="round" />
+                <line x1={4} y1={17} x2={4} y2={41} stroke={C.orange} strokeWidth={5} strokeLinecap="round" />
+                <path d="M -2 23 L 4 15 L 10 23 M -2 35 L 4 43 L 10 35" fill="none" stroke={C.orange} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             }
             title="因果边"
@@ -135,112 +137,101 @@ const NodeStringSceneOld = ({frame, duration}) => {
         <div style={{position: 'absolute', inset: 0, transform: `translateY(${panelFloat}px)`}}>
           <svg width={956} height={762} viewBox="0 0 956 762" style={{position: 'absolute', left: 0, top: 0}}>
             <defs>
-              <linearGradient id="nsEdge" gradientUnits="userSpaceOnUse" x1={226} x2={832} y1={366} y2={366}>
-                <stop offset="0%" stopColor={C.teal} />
+              <linearGradient id="nsEdge" gradientUnits="userSpaceOnUse" x1={x0} x2={x1} y1={yc} y2={yc}>
+                <stop offset="0%" stopColor={C.orange} />
+                <stop offset="45%" stopColor={C.teal} />
                 <stop offset="100%" stopColor={C.blue} />
               </linearGradient>
             </defs>
 
-            {/* 节点脉冲环：上限收在 146，避免扫过 F = 1/τ 文字 */}
-            {rings.map(({cyc, k}) => {
-              const r = 44 + cyc * 0.68;
-              const op = Math.max(0, 1 - cyc / 150) * 0.42;
-              return <circle key={k} cx={226} cy={366} r={r} fill="none" stroke={C.orange} strokeWidth={4} opacity={op} />;
-            })}
-            {/* 缓慢旋转的虚线刻度环 */}
-            <circle
-              cx={226}
-              cy={366}
-              r={124}
-              fill="none"
-              stroke={C.ink}
-              strokeWidth={2.2}
-              strokeDasharray="3 16"
-              opacity={0.28}
-              transform={`rotate(${(f * 0.35).toFixed(2)} 226 366)`}
-            />
+            {/* 平衡位置虚线：弦本身按固有频率来回振动 */}
+            <line x1={x0} y1={yc} x2={x1} y2={yc} stroke={C.ink} strokeWidth={2.2} strokeDasharray="5 11" opacity={0.24} />
 
-            {/* 刻度与节律指针 */}
-            <g transform="translate(226,366)">
-              {Array.from({length: 12}).map((_, i) => {
-                const a = (i / 12) * Math.PI * 2;
-                const r1 = 78;
-                const r2 = i % 3 === 0 ? 96 : 88;
-                return (
-                  <line
-                    key={i}
-                    x1={Math.cos(a) * r1}
-                    y1={Math.sin(a) * r1}
-                    x2={Math.cos(a) * r2}
-                    y2={Math.sin(a) * r2}
-                    stroke={C.ink}
-                    strokeWidth={i % 3 === 0 ? 3 : 2}
-                    strokeLinecap="round"
-                    opacity={0.45}
-                  />
-                );
-              })}
-              <line x1={0} y1={0} x2={0} y2={-64} stroke={C.ink} strokeWidth={4} strokeLinecap="round" transform={`rotate(${handAngle})`} opacity={0.8} />
+            {/* 振动弦：单端振源，长度像对应弦长 */}
+            <path d={wavePath} fill="none" stroke="url(#nsEdge)" strokeWidth={19} strokeLinecap="round" opacity={0.12} />
+            <path d={wavePath} fill="none" stroke="url(#nsEdge)" strokeWidth={7.5} strokeLinecap="round" />
+
+            {/* 沿弦传播的亮点 */}
+            {edgeP > 0.9
+              ? wavePulses.map((u, i) => {
+                  const px = x0 + (x1 - x0) * u;
+                  const py = waveY(u);
+                  return (
+                    <g key={i} opacity={Math.sin(Math.PI * u) * 0.9}>
+                      <circle cx={px} cy={py} r={14} fill={C.blue} opacity={0.14} />
+                      <circle cx={px} cy={py} r={5.5} fill={C.white} stroke={C.blue} strokeWidth={3} />
+                    </g>
+                  );
+                })
+              : null}
+
+            {/* 右端固定端：弦在端点被约束 */}
+            <g opacity={edgeP}>
+              <line x1={x1} y1={yc - 40} x2={x1} y2={yc + 40} stroke={C.ink} strokeWidth={4.5} strokeLinecap="round" />
+              {[0, 1, 2, 3].map(i => (
+                <line
+                  key={i}
+                  x1={x1 + 4}
+                  y1={yc - 34 + i * 19}
+                  x2={x1 + 17}
+                  y2={yc - 43 + i * 19}
+                  stroke={C.ink}
+                  strokeWidth={2.4}
+                  opacity={0.5}
+                />
+              ))}
+              <text x={x1 + 34} y={yc + 8} fontFamily={FONT_ZH} fontSize={22} fill={C.mute}>固定端</text>
             </g>
 
-            {/* 因果边 */}
-            <line x1={226} y1={366} x2={lerp(226, 832, edgeP)} y2={366} stroke="url(#nsEdge)" strokeWidth={7} strokeLinecap="round" />
-            <path d="M 814 352 L 834 366 L 814 380" fill="none" stroke={C.blue} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" opacity={edgeP} />
-
-            {/* 传播脉冲 */}
-            {edgeP > 0.95
-              ? pulses.map(({t, x}, i) => (
-                  <g key={i}>
-                    <circle cx={x} cy={366} r={20} fill={C.blue} opacity={Math.sin(Math.PI * t) * 0.16} />
-                    <circle cx={x} cy={366} r={11} fill={C.blue} opacity={Math.sin(Math.PI * t) * 0.3} />
-                    <circle cx={x} cy={366} r={6.5} fill={C.blue} opacity={Math.sin(Math.PI * t) * 0.95} />
-                  </g>
-                ))
-              : null}
+            {/* 左端振动源：端点由振源驱动，不是静止圆点 */}
+            <g transform={`translate(${144}, ${sourceY.toFixed(2)})`} opacity={Math.min(1, 0.25 + 0.75 * edgeP)}>
+              <rect x={0} y={-44} width={34} height={88} rx={12} fill={C.orangeSoft} stroke={C.orange} strokeWidth={4} />
+              <line x1={17} y1={-22} x2={17} y2={22} stroke={C.orange} strokeWidth={4} strokeLinecap="round" />
+              <path d="M 9 -13 L 17 -24 L 25 -13 M 9 13 L 17 24 L 25 13" fill="none" stroke={C.orange} strokeWidth={3.6} strokeLinecap="round" strokeLinejoin="round" />
+              <line x1={34} y1={0} x2={82} y2={0} stroke={C.orange} strokeWidth={6} strokeLinecap="round" />
+              <rect x={68} y={-18} width={20} height={36} rx={8} fill={C.orange} stroke={C.ink} strokeWidth={3.4} />
+            </g>
 
             {/* L 括号：把 L 嵌在尺寸线上，避免孤立成“漂着的字母” */}
             <g opacity={edgeP}>
-              <line x1={262} y1={456} x2={832} y2={456} stroke={C.ink} strokeWidth={2.4} opacity={0.55} />
-              <line x1={262} y1={444} x2={262} y2={468} stroke={C.ink} strokeWidth={2.4} opacity={0.55} />
-              <line x1={832} y1={444} x2={832} y2={468} stroke={C.ink} strokeWidth={2.4} opacity={0.55} />
-              <rect x={518} y={430} width={58} height={52} rx={12} fill={C.paperHi} />
-              <text x={547} y={472} textAnchor="middle" fontFamily={FONT_MATH} fontStyle="italic" fontSize={50} fill={C.ink}>
+              <line x1={262} y1={482} x2={832} y2={482} stroke={C.ink} strokeWidth={2.4} opacity={0.55} />
+              <line x1={262} y1={470} x2={262} y2={494} stroke={C.ink} strokeWidth={2.4} opacity={0.55} />
+              <line x1={832} y1={470} x2={832} y2={494} stroke={C.ink} strokeWidth={2.4} opacity={0.55} />
+              <rect x={518} y={456} width={58} height={52} rx={12} fill={C.paperHi} />
+              <text x={547} y={498} textAnchor="middle" fontFamily={FONT_MATH} fontStyle="italic" fontSize={50} fill={C.ink}>
                 L
               </text>
-              <text x={547} y={516} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.mute}>长度像</text>
+              <text x={547} y={542} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.mute}>长度像</text>
             </g>
 
             {/* 标注 */}
-            <text x={226} y={128} textAnchor="middle" fontFamily={FONT_ZH} fontSize={37} fontWeight={700} fill={C.ink}>
+            <text x={226} y={112} textAnchor="middle" fontFamily={FONT_ZH} fontSize={37} fontWeight={700} fill={C.ink}>
               因果节点
             </text>
-            <text x={226} y={184} textAnchor="middle" fontFamily={FONT_MATH} fontSize={45} fill={C.orange}>
+            <text x={226} y={166} textAnchor="middle" fontFamily={FONT_MATH} fontSize={45} fill={C.orange}>
               F = 1/τ
             </text>
-            <text x={574} y={296} textAnchor="middle" fontFamily={FONT_ZH} fontSize={37} fontWeight={700} fill={C.ink}>
+            <text x={168} y={268} textAnchor="middle" fontFamily={FONT_ZH} fontSize={22} fontWeight={700} fill={C.orange}>
+              振动源
+            </text>
+            <text x={574} y={276} textAnchor="middle" fontFamily={FONT_ZH} fontSize={37} fontWeight={700} fill={C.ink}>
               因果边
             </text>
-            <text x={574} y={342} textAnchor="middle" fontFamily={FONT_ZH} fontSize={27} fill={C.ink2}>
+            <text x={574} y={322} textAnchor="middle" fontFamily={FONT_ZH} fontSize={27} fill={C.ink2}>
               给邻接 · 长度像 L = hc/P
             </text>
-
-            {/* 节点 */}
-            <g transform={`translate(226,366) scale(${(0.94 + 0.05 * Math.sin(f / 21)).toFixed(4)})`}>
-              <circle cx={0} cy={0} r={36} fill={C.orange} stroke={C.ink} strokeWidth={5} />
-              <circle cx={0} cy={0} r={10} fill={C.paperHi} />
-            </g>
           </svg>
 
           <div style={{position: 'absolute', left: 0, right: 0, top: 642, textAlign: 'center', fontFamily: FONT_ZH, fontSize: 31, color: C.ink2, letterSpacing: '0.06em'}}>
             因果节点的连接形态 <span style={{color: C.mute}}>（构造读法）</span>
           </div>
-          <div style={{position: 'absolute', left: 0, right: 0, top: 690, textAlign: 'center', fontFamily: FONT_ZH, fontSize: 27, color: C.mute, letterSpacing: '0.08em'}}>
-            节点给节律 · 边给邻接
+          <div style={{position: 'absolute', left: 0, right: 0, top: 690, textAlign: 'center', fontFamily: FONT_ZH, fontSize: 26, color: C.mute, letterSpacing: '0.05em'}}>
+            按固有频率 F 振动 · 振源在端点 · 弦长可理解为固有代价
           </div>
         </div>
       </Panel>
 
-      <Footnote>构造读法 · 因果节点的连接形态 · 不是弦论的弦 · 外部弦论只作形态对照，不取本体论</Footnote>
+      <Footnote>构造读法 · 数学理想模型：单端振源、按 F 振动的弦 · 弦长可理解为固有代价 · 不是弦论的弦</Footnote>
     </AbsoluteFill>
   );
 };

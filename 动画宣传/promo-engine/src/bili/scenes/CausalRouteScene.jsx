@@ -339,8 +339,8 @@ const CausalExt = ({h}) => {
             ))}
           </g>
           <text x={742} y={566} textAnchor="middle" fontFamily={FONT_ZH} fontSize={22} fill={C.mute}>光锥格点：只作极限对照</text>
-          <rect x={300} y={512} width={400} height={48} rx={13} fill={C.white} stroke={C.teal} strokeWidth={2.5} opacity={easeOutCubic(progress(h, 380, 470))} />
-          <text x={500} y={544} textAnchor="middle" fontFamily={FONT_ZH} fontSize={22} fill={C.ink} opacity={easeOutCubic(progress(h, 380, 470))}>不把 A₄ 五顶点直接当作因果集</text>
+          <rect x={300} y={496} width={400} height={42} rx={13} fill={C.white} stroke={C.teal} strokeWidth={2.5} opacity={easeOutCubic(progress(h, 380, 470))} />
+          <text x={500} y={524} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.ink} opacity={easeOutCubic(progress(h, 380, 470))}>不把 A₄ 五顶点直接当作因果集</text>
         </svg>
       </Panel>
       <div style={{position: 'absolute', left: 1160, top: 236, width: 656}}>

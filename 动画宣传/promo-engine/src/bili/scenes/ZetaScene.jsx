@@ -210,8 +210,8 @@ const Z3 = ({f}) => {
   const burst = h > 435 ? Math.min(1, (h - 435) / 70) : 0;
   const nodesPos = Array.from({length: 12}, (_, i) => {
     const a = (i / 12) * Math.PI * 2 + 0.3;
-    const r = 92 + (i % 3) * 36;
-    return {x: 265 + Math.cos(a) * r, y: 348 + Math.sin(a) * r};
+    const r = 88 + (i % 3) * 32;
+    return {x: 265 + Math.cos(a) * r, y: 340 + Math.sin(a) * r};
   });
   return (
     <AbsoluteFill>
@@ -228,7 +228,7 @@ const Z3 = ({f}) => {
             ))}
             <line x1={34 + Nc * 25 - 5} y1={76} x2={34 + Nc * 25 - 5} y2={106} stroke={C.orange} strokeWidth={3} strokeDasharray="4 4" />
             <text x={34 + Nc * 25 - 5} y={122} textAnchor="middle" fontFamily={FONT_ZH} fontSize={18} fontWeight={700} fill={C.orange}>阈值 N_c</text>
-            <circle cx={265} cy={348} r={170} fill="rgba(36,80,240,0.035)" />
+            <circle cx={265} cy={340} r={162} fill="rgba(36,80,240,0.035)" />
             {nodesPos.map((p, i) => {
               const on = i < Npi;
               const pulse = 0.5 + 0.5 * Math.sin(h / 14 + i);
@@ -242,8 +242,8 @@ const Z3 = ({f}) => {
             })}
             {burst > 0 && burst < 1 ? (
               <g>
-                <circle cx={265} cy={348} r={170 + burst * 120} fill="none" stroke={C.violet} strokeWidth={5} opacity={1 - burst} />
-                <circle cx={265} cy={348} r={170 + burst * 70} fill="none" stroke={C.blue} strokeWidth={3} opacity={(1 - burst) * 0.7} />
+                <circle cx={265} cy={340} r={162 + burst * 120} fill="none" stroke={C.violet} strokeWidth={5} opacity={1 - burst} />
+                <circle cx={265} cy={340} r={162 + burst * 70} fill="none" stroke={C.blue} strokeWidth={3} opacity={(1 - burst) * 0.7} />
               </g>
             ) : null}
             <text x={34} y={540} fontFamily={FONT_ZH} fontSize={20} fill={C.mute}>每个新出现的质数化模式，计数加一；越过阈值触发提升。</text>

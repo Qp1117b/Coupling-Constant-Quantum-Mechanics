@@ -84,11 +84,18 @@ const StepIcon = ({i, h, color}) => {
 
 const Intro = ({f}) => {
   const edgeP = easeOutCubic(progress(f, 50, 260));
-  const nodeX = 392;
-  const nodeY = 566;
-  const edgeX = lerp(nodeX + 62, 900, edgeP);
-  const edgeLocalEnd = edgeX - nodeX;
-  const edgeMid = 62 + (edgeLocalEnd - 62) / 2;
+  const sx = 40;
+  const stringLen = 700;
+  const xEnd = sx + stringLen * edgeP;
+  const waveAmp = 52;
+  const waveY = u => waveAmp * Math.cos((Math.PI * u) / 2) * Math.sin(f / 8.6 - Math.PI * u * 1.8) * edgeP;
+  const sourceY = waveY(0);
+  const wavePath = Array.from({length: 73}, (_, i) => {
+    const u = i / 72;
+    return `${i === 0 ? 'M' : 'L'} ${(sx + (xEnd - sx) * u).toFixed(1)} ${waveY(u).toFixed(1)}`;
+  }).join(' ');
+  const edgeMid = sx + (xEnd - sx) / 2;
+  const pulses = [0, 1, 2].map(k => (((f / 88 + k / 3) % 1) + 1) % 1);
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: 104, top: 124}}>
@@ -96,35 +103,67 @@ const Intro = ({f}) => {
       </div>
 
       <svg width={980} height={820} viewBox="0 0 980 820" style={{position: 'absolute', left: 20, top: 178}}>
-        <g transform="translate(372,388)">
-          {[0, 1, 2].map(i => {
-            const t = ((f + i * 42) % 140) / 140;
-            return <circle key={i} cx={0} cy={0} r={62 + t * 36} fill="none" stroke={C.orange} strokeWidth={3} opacity={(1 - t) * 0.44} />;
-          })}
-          <circle cx={0} cy={0} r={62 + 4 * Math.sin(f / 13)} fill={C.orange} opacity={0.98} />
-          <circle cx={0} cy={0} r={24} fill={C.paperHi} />
-          <text x={0} y={-116} textAnchor="middle" fontFamily={FONT_ZH} fontSize={38} fontWeight={800} fill={C.ink}>节点</text>
-          <rect x={-72} y={112} width={144} height={50} rx={25} fill={C.paperHi} opacity={0.86} />
-          <text x={0} y={147} textAnchor="middle" fontFamily={FONT_MATH} fontSize={31} fill={C.orange} fontStyle="italic">F = 1/τ</text>
+        <defs>
+          <linearGradient id="hookString" gradientUnits="userSpaceOnUse" x1={sx} x2={sx + stringLen} y1={0} y2={0}>
+            <stop offset="0%" stopColor={C.orange} />
+            <stop offset="45%" stopColor={C.teal} />
+            <stop offset="100%" stopColor={C.blue} />
+          </linearGradient>
+        </defs>
+        <g transform="translate(150,388)">
+          <text x={10} y={-116} textAnchor="middle" fontFamily={FONT_ZH} fontSize={36} fontWeight={800} fill={C.ink}>振动源端点</text>
+          <rect x={-32} y={112} width={144} height={50} rx={25} fill={C.paperHi} opacity={0.86} />
+          <text x={40} y={147} textAnchor="middle" fontFamily={FONT_MATH} fontSize={31} fill={C.orange} fontStyle="italic">F = 1/τ</text>
 
-          {/* 因果边 */}
-          <line x1={62} y1={0} x2={edgeLocalEnd} y2={0} stroke={C.blue} strokeWidth={11} strokeLinecap="round" opacity={0.2} />
-          <line x1={62} y1={0} x2={edgeLocalEnd} y2={0} stroke={C.blue} strokeWidth={5.5} strokeLinecap="round" strokeDasharray="14 12" strokeDashoffset={(-f * 1.6) % 52} />
-          {edgeP > 0.9 ? (
-            <path d={`M ${edgeLocalEnd - 4} -16 l 22 16 l -22 16`} fill="none" stroke={C.blue} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+          {/* 平衡位置 */}
+          <line x1={sx} y1={0} x2={sx + stringLen} y2={0} stroke={C.ink} strokeWidth={3} strokeDasharray="7 11" opacity={0.24} />
+
+          {/* 振动弦：振源在左端点，弦长可理解为固有代价 */}
+          <path d={wavePath} fill="none" stroke="url(#hookString)" strokeWidth={21} strokeLinecap="round" opacity={0.14} />
+          <path d={wavePath} fill="none" stroke="url(#hookString)" strokeWidth={7.5} strokeLinecap="round" />
+
+          {/* 沿弦传播的亮点 */}
+          {edgeP > 0.45
+            ? pulses.map((u, i) => (
+                <circle
+                  key={i}
+                  cx={sx + (xEnd - sx) * u}
+                  cy={waveY(u)}
+                  r={7}
+                  fill={C.white}
+                  stroke={C.blue}
+                  strokeWidth={3.4}
+                  opacity={Math.sin(Math.PI * u) * edgeP}
+                />
+              ))
+            : null}
+
+          {/* 右端固定端 */}
+          {edgeP > 0.25 ? (
+            <g opacity={edgeP}>
+              <line x1={xEnd} y1={-34} x2={xEnd} y2={34} stroke={C.ink} strokeWidth={4.5} strokeLinecap="round" />
+              {[0, 1, 2].map(i => (
+                <line key={i} x1={xEnd + 4} y1={-28 + i * 20} x2={xEnd + 16} y2={-36 + i * 20} stroke={C.ink} strokeWidth={2.4} opacity={0.48} />
+              ))}
+            </g>
           ) : null}
-          {[0, 1, 2, 3].map(k => {
-            const tt = ((f / 64 + k * 0.25) % 1 + 1) % 1;
-            const x = 62 + tt * Math.max(1, edgeLocalEnd - 70);
-            return <circle key={k} cx={x} cy={0} r={9} fill={C.blue} opacity={0.86 * edgeP} />;
-          })}
-          <text x={edgeMid} y={-52} textAnchor="middle" fontFamily={FONT_ZH} fontSize={36} fontWeight={800} fill={C.ink} opacity={edgeP}>因果边</text>
-          <text x={edgeMid} y={-14} textAnchor="middle" fontFamily={FONT_MATH} fontSize={31} fill={C.blue} opacity={edgeP}>长度 L</text>
+
+          {/* 左端振动源 */}
+          <g transform={`translate(0, ${sourceY.toFixed(2)})`} opacity={Math.min(1, 0.3 + 0.7 * edgeP)}>
+            <rect x={-38} y={-42} width={32} height={84} rx={12} fill={C.orangeSoft} stroke={C.orange} strokeWidth={4} />
+            <line x1={-22} y1={-21} x2={-22} y2={21} stroke={C.orange} strokeWidth={4} strokeLinecap="round" />
+            <path d="M -30 -12 L -22 -23 L -14 -12 M -30 12 L -22 23 L -14 12" fill="none" stroke={C.orange} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" />
+            <line x1={-6} y1={0} x2={40} y2={0} stroke={C.orange} strokeWidth={6} strokeLinecap="round" />
+            <rect x={27} y={-18} width={20} height={36} rx={8} fill={C.orange} stroke={C.ink} strokeWidth={3.4} />
+          </g>
+
+          <text x={edgeMid} y={-148} textAnchor="middle" fontFamily={FONT_ZH} fontSize={36} fontWeight={800} fill={C.ink} opacity={edgeP}>因果边</text>
+          <text x={edgeMid} y={-106} textAnchor="middle" fontFamily={FONT_ZH} fontSize={29} fontWeight={700} fill={C.blue} opacity={edgeP}>弦长 ↔ 固有代价</text>
         </g>
       </svg>
 
       <div style={{position: 'absolute', left: 1000, top: 214, width: 800}}>
-        <KineticText text="一个节点。**一个频率**。一条边。" f={f} start={30} size={54} weight={800} accent={C.orange} stagger={2} style={{marginBottom: 26}} />
+        <KineticText text="一根弦。**一个频率**。一个振源。" f={f} start={30} size={54} weight={800} accent={C.orange} stagger={2} style={{marginBottom: 26}} />
         <div style={{opacity: easeOutCubic(progress(f, 280, 340)), transform: `translateY(${(1 - easeOutCubic(progress(f, 280, 340))) * 26}px)`}}>
           <div style={{fontFamily: FONT_DISPLAY, fontSize: 156, fontWeight: 800, letterSpacing: '0.03em', lineHeight: 1.05, color: C.ink, textShadow: `7px 7px 0 ${C.orange}2e`}}>节点弦</div>
           <div style={{width: 120, height: 9, background: C.orange, borderRadius: 5, marginTop: 18, marginBottom: 26}} />
@@ -142,7 +181,7 @@ const Intro = ({f}) => {
       <div style={{position: 'absolute', left: 104, top: 826, width: 1712, display: 'flex', gap: 24}}>
         {[
           {k: '节点', t: '一个内禀频率 F', s: '节律 → 固有时 τ = 1/F', c: C.orange},
-          {k: '因果边', t: '一条邻接与长度 L', s: '先支付，再生产', c: C.blue},
+          {k: '因果边', t: '一条邻接 · 弦长', s: '弦长可理解为固有代价', c: C.blue},
           {k: '发生学', t: '从差异到时空', s: '构造读法 · 缺口留在明处', c: C.teal},
         ].map((x, i) => {
           const p = easeOutCubic(progress(f, 300 + i * 35, 380 + i * 35));
@@ -163,7 +202,7 @@ const Intro = ({f}) => {
 
 const ChainPreview = ({h}) => {
   const lineP = easeOutCubic(progress(h, 80, 760));
-  const y = 470;
+  const y = 248;
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: 104, top: 122, width: 1712}}>
@@ -173,7 +212,7 @@ const ChainPreview = ({h}) => {
         </div>
       </div>
 
-      <svg width={1712} height={520} viewBox="0 0 1712 520" style={{position: 'absolute', left: 104, top: 270}}>
+      <svg width={1712} height={520} viewBox="0 0 1712 520" style={{position: 'absolute', left: 104, top: 268}}>
         <line x1={110} y1={y} x2={1602} y2={y} stroke="rgba(19,22,28,0.16)" strokeWidth={4} strokeLinecap="round" />
         <line x1={110} y1={y} x2={110 + 1492 * lineP} y2={y} stroke={C.orange} strokeWidth={6} strokeLinecap="round" />
         {STEPS.map((s, i) => {
@@ -182,14 +221,14 @@ const ChainPreview = ({h}) => {
           const live = smooth(h, 80 + i * 115, 150 + i * 115);
           return (
             <g key={s.k} opacity={pin} transform={`translate(${x}, ${y}) scale(${(0.8 + 0.2 * pin).toFixed(3)})`}>
-              <circle cx={0} cy={0} r={82} fill={C.paperHi} opacity={0.78} />
-              <circle cx={0} cy={0} r={66 + 3 * Math.sin(h / 14 + i)} fill={C.paperHi} stroke={s.color} strokeWidth={5} />
-              <g transform="translate(0,-2)">
+              <circle cx={0} cy={0} r={80} fill={C.paperHi} opacity={0.78} />
+              <circle cx={0} cy={0} r={64 + 3 * Math.sin(h / 14 + i)} fill={C.paperHi} stroke={s.color} strokeWidth={5} />
+              <g transform="translate(0,-2) scale(0.92)">
                 <StepIcon i={i} h={h} color={s.color} />
               </g>
-              <text x={0} y={122} textAnchor="middle" fontFamily={FONT_MATH} fontSize={30} fontWeight={700} fill={s.color}>{s.k}</text>
-              <text x={0} y={164} textAnchor="middle" fontFamily={FONT_ZH} fontSize={35} fontWeight={800} fill={C.ink}>{s.name}</text>
-              <text x={0} y={203} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.mute} opacity={live}>{s.desc}</text>
+              <text x={0} y={116} textAnchor="middle" fontFamily={FONT_MATH} fontSize={30} fontWeight={700} fill={s.color}>{s.k}</text>
+              <text x={0} y={160} textAnchor="middle" fontFamily={FONT_ZH} fontSize={35} fontWeight={800} fill={C.ink}>{s.name}</text>
+              <text x={0} y={200} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.mute} opacity={live}>{s.desc}</text>
             </g>
           );
         })}

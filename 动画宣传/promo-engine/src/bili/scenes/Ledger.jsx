@@ -249,13 +249,13 @@ const CH5 = [
 ];
 
 const LedgerExtA = ({h}) => {
-  const cx = 246;
-  const cy = 326;
+  const cx = 150;
+  const cy = 282;
   const neighbors = [
-    {x: 620, y: 128, i: 1},
-    {x: 850, y: 238, i: 2},
-    {x: 850, y: 452, i: 3},
-    {x: 620, y: 566, i: 4},
+    {x: 870, y: 130, i: 1},
+    {x: 870, y: 235, i: 2},
+    {x: 870, y: 340, i: 3},
+    {x: 870, y: 445, i: 4},
   ];
   return (
     <AbsoluteFill>
@@ -276,19 +276,18 @@ const LedgerExtA = ({h}) => {
           <text x={956} y={57} textAnchor="end" fontFamily={FONT_MATH} fontSize={29} fill={C.ink2}>5 维：产 · 持 · 收 · 支 · 余</text>
           {neighbors.map((nd, i) => {
             const on = easeOutCubic(progress(h, 40 + i * 60, 170 + i * 60));
-            const ex = lerp(cx, nd.x, on);
-            const ey = lerp(cy, nd.y, on);
-            const mx = (cx + nd.x) / 2;
-            const my = (cy + nd.y) / 2;
+            const xEnd = lerp(455, nd.x, on);
+            const vx = 545;
+            const vy = nd.y;
             return (
               <g key={nd.i}>
-                <line x1={cx} y1={cy} x2={ex} y2={ey} stroke={C.ink} strokeWidth={4.5} opacity={0.45} strokeDasharray={nd.i > 2 ? '7 8' : 'none'} />
+                <path d={`M ${cx} ${cy} C ${cx + 210} ${cy}, 300 ${vy}, 455 ${vy} L ${xEnd} ${vy}`} fill="none" stroke={C.ink} strokeWidth={4.5} opacity={0.45} strokeDasharray={nd.i > 2 ? '7 8' : 'none'} />
                 {/* 每条边带一组 5 维通道 */}
                 <g opacity={easeOutCubic(progress(h, 150 + i * 70, 220 + i * 70))}>
                   {CH5.map((c, k) => (
-                    <rect key={c.k} x={mx - 86 + k * 35} y={my - 52} width={28} height={70} rx={7} fill={c.c} opacity={0.86} />
+                    <rect key={c.k} x={vx - 82 + k * 34} y={vy - 44} width={26} height={50} rx={7} fill={c.c} opacity={0.86} />
                   ))}
-                  <text x={mx} y={my + 44} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.ink2}>第 {nd.i} 条边 · 五维向量</text>
+                  <text x={vx} y={vy + 38} textAnchor="middle" fontFamily={FONT_ZH} fontSize={20} fill={C.ink2}>第 {nd.i} 条边 · 五维向量</text>
                 </g>
                 <circle cx={nd.x} cy={nd.y} r={30} fill={C.teal} opacity={0.15} />
                 <circle cx={nd.x} cy={nd.y} r={22} fill={C.teal} />
@@ -302,8 +301,8 @@ const LedgerExtA = ({h}) => {
           <circle cx={cx} cy={cy} r={42} fill={C.orange} stroke={C.ink} strokeWidth={4} />
           <text x={cx} y={cy + 11} textAnchor="middle" fontFamily={FONT_MATH} fontStyle="italic" fontSize={36} fill={C.white}>i</text>
           <text x={cx} y={cy + 78} textAnchor="middle" fontFamily={FONT_ZH} fontSize={23} fill={C.ink2}>一个节点 · 多个邻居</text>
-          <rect x={520} y={508} width={400} height={58} rx={16} fill={C.white} stroke={C.orange} strokeWidth={2.5} />
-          <text x={544} y={545} fontFamily={FONT_ZH} fontSize={25} fill={C.ink}>N 阶：连接多个节点 × 5 维：五个通道</text>
+          <rect x={270} y={514} width={640} height={54} rx={16} fill={C.white} stroke={C.orange} strokeWidth={2.5} />
+          <text x={590} y={549} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fill={C.ink}>N 阶：连接多个节点 × 5 维：五个通道</text>
         </svg>
       </Panel>
       <div style={{position: 'absolute', left: 1160, top: 236, width: 656}}>
