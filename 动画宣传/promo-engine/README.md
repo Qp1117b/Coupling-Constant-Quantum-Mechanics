@@ -2,6 +2,8 @@
 
 Remotion 工程，仅包含一个 Composition：`BiliPromo`。
 
+> **项目渲染约定：固定 1 分钟（60 秒）为渲染单位。** 以后新增章节、延长总时长或新做动画，一律按 60 秒分段纳入 `tools/bili_segments.mjs`；`TOTAL_SECONDS` 保持 60 的整数倍，新增内容并入所在分钟段。详见 `../AGENTS.md`。
+
 - 时长：1380 s（23 分 00 秒）/ 82,800 帧 / 60 fps
 - 画面：1920×1080，亮色纸面 + 墨色 + 五通道强调色
 - 音频：`public/bili-music.wav`（80 BPM / 460 小节 / 1380.000 s）
@@ -23,6 +25,7 @@ promo-engine/
 ├── tools/
 │   ├── make_bili_music.py    # 程序配乐与 loudnorm 母带
 │   ├── bili_probe.mjs        # 指定时间点抽帧
+│   ├── bili_segments.mjs     # 60 秒分段增量渲染与拼接（默认 bili:render）
 │   ├── bili_verify.py        # 成片级硬门禁验收
 │   └── bili_trailer.py       # 11 段预告重剪
 ├── public/bili-music.wav     # 配乐母带
@@ -59,14 +62,41 @@ promo-engine/
 cd D:\WorkSpace\物理\CQMFormal\动画宣传\promo-engine
 
 npm run studio        # 实时预览
-npm run bili:render   # 渲染主片到 out/bili-promo-1080p60.mp4
+npm run bili:render   # 增量渲染过期分钟分段并拼接成片到 out/bili-promo-1080p60.mp4
+npm run bili:segments # 只渲染过期分段（不拼接）
+npm run bili:segments:list  # 查看 23 个 60 秒分段的缓存状态
+npm run bili:assemble # 只把现有 23 段拼接并封装配乐
 npm run bili:verify   # 成片级自动验收（默认读 out/bili-promo-1080p60.mp4）
 npm run bili:trailer  # 从主片重剪预告到 out/bili-promo-trailer.mp4
 npm run bili:music    # 生成 public/bili-music.wav（约 10 分钟）
 npm run bili:probe    # 用 TIMES 环境变量指定秒数批量抽帧到 out/bili-probe/
 ```
 
-渲染参数：Edge 浏览器、`--concurrency=2`、H.264 CRF 16、JPEG q95、`--color-space=bt709`、`--muted` 分段渲染后拼接混流；临时目录 `TEMP/TMP` 建议指向空间充足的盘符。全片约需 80–90 分钟；也可用 `--frames` 拆成 10 段并行渲染后 `ffmpeg concat` 再混入 `public/bili-music.wav`。
+## 分钟分段增量渲染
+
+主片 23:00 按 60 秒一段切成 23 段（帧区间各 3600 帧，末段 79200–82799），缓存在 `out/segments/seg-01.mp4` … `seg-23.mp4`，清单为 `out/segments/manifest.json`。每段按“共享层 + 当前分钟命中的章节场景及其 import 闭包”计算内容哈希：只改某个场景时，只有包含该章节的分钟会重渲；改 `theme.js`、`components.jsx`、`vibe.jsx`、`anim.js` 等共享文件才会重渲全部。
+
+```powershell
+# 只重渲第 5 分钟和第 8–10 分钟，然后自动拼接
+node tools/bili_segments.mjs --only 5,8-10
+
+# 全部重渲（并行 4 段、每段 Remotion 并发 4；20 线程机器可用）
+node tools/bili_segments.mjs --force --jobs 4 --concurrency 4
+
+# 只渲染过期分段，不拼接
+node tools/bili_segments.mjs --no-assemble
+
+# 只拼接现有分段（缺失或过期会拒绝；确认可用 --allow-stale 强行拼接）
+node tools/bili_segments.mjs --assemble-only
+
+# 拼接后自动跑成片验收 / 验收后复制到 ../输出/
+node tools/bili_segments.mjs --verify
+node tools/bili_segments.mjs --publish
+```
+
+分段渲染使用 Remotion `--frames=起始-结束 --muted`，保持全局绝对帧号（`useCurrentFrame()` 仍是全片帧号），因此每段画面与整片渲染一致；视频段不带音轨，拼接时由 WSL 的 `ffmpeg` 以 `-c:v copy` 拼接并无损封装 `public/bili-music.wav`（AAC 320k / 48 kHz / 立体声 / `+faststart`）。`bili:render:full` 保留原来的整片直渲命令作为回退。
+
+渲染参数：Edge 浏览器、`--concurrency=2`、H.264 CRF 16、JPEG q95、`--color-space=bt709`；临时目录由脚本指向 `out/.render-tmp`，不占用 C 盘。全片直渲约需 80–90 分钟；分段后首次建议并行渲染建立缓存，之后每次调整只需重渲命中的分钟分段，再拼接封装。
 
 ## 验收与最新实测
 

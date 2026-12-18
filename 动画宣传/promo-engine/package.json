@@ -7,10 +7,14 @@
     "studio": "remotion studio src/index.js",
     "bili:music": "C:/Users/13649/miniconda3/python.exe tools/make_bili_music.py --normalize public/bili-music.wav",
     "bili:probe": "node tools/bili_probe.mjs",
-    "bili:render": "remotion render src/index.js BiliPromo out/bili-promo-1080p60.mp4 --browser-executable=\"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe\" --concurrency=2 --codec h264 --crf=16 --audio-codec aac --audio-bitrate=320k --color-space=bt709 --image-format=jpeg --jpeg-quality=95 --overwrite --log=error",
+    "bili:segments": "node tools/bili_segments.mjs",
+    "bili:segments:list": "node tools/bili_segments.mjs --list",
+    "bili:assemble": "node tools/bili_segments.mjs --assemble-only",
+    "bili:render": "node tools/bili_segments.mjs",
+    "bili:render:full": "remotion render src/index.js BiliPromo out/bili-promo-1080p60.mp4 --browser-executable=\"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe\" --concurrency=2 --codec h264 --crf=16 --audio-codec aac --audio-bitrate=320k --color-space=bt709 --image-format=jpeg --jpeg-quality=95 --overwrite --log=error",
     "bili:verify": "C:/Users/13649/miniconda3/python.exe tools/bili_verify.py",
     "bili:trailer": "C:/Users/13649/miniconda3/python.exe tools/bili_trailer.py",
-    "bili:release": "npm run bili:render && npm run bili:verify"
+    "bili:release": "node tools/bili_segments.mjs --verify"
   },
   "dependencies": {
     "remotion": "4.0.543",
