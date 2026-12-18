@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""B 站主片成片级自动验收（BiliPromo · 11 分钟版 · 含超导专章）。
+"""B 站主片成片级自动验收（BiliPromo · 23:00 版 · 含发生学与超导专章）。
 
 用法：
   C:/Python314/python.exe tools/bili_verify.py [mp4路径]
 
 默认使用本机 ffmpeg（BILI_FFMPEG，否则 imageio-ffmpeg / Remotion 自带），不依赖 WSL。
-硬门禁：全片解码、39600 帧、660 s、1920×1080 / 60 fps、H.264 yuv420p bt709、
-AAC 48 kHz 立体声、响度与峰值、1 fps 帧差 / 静帧 / 黑帧 / 分段运动死角，并抽 16 帧接触表。
+硬门禁：全片解码、82800 帧、1380 s、1920×1080 / 60 fps、H.264 yuv420p bt709、
+AAC 48 kHz 立体声、响度与峰值、1 fps 帧差 / 静帧 / 黑帧 / 分段运动死角，并抽 28 帧接触表。
 任何硬门禁不过即 exit 1。
 """
 import os
@@ -81,8 +81,8 @@ info = (r.stderr or '') + (r.stdout or '')
 ok(r.returncode == 0, 'V1 全片解码退出码 %d' % r.returncode)
 frame_hits = re.findall(r'frame=\s*(\d+)', info)
 frames = int(frame_hits[-1]) if frame_hits else -1
-FRAMES_EXPECTED = 39600
-SECS_EXPECTED = 660.0
+FRAMES_EXPECTED = 82800
+SECS_EXPECTED = 1380.0
 ok(frames == FRAMES_EXPECTED, 'V1 帧数 %d ≠ %d' % (frames, FRAMES_EXPECTED))
 d = re.search(r'Duration:\s*(\d+):(\d+):([\d.]+)', info)
 secs = (int(d.group(1)) * 3600 + int(d.group(2)) * 60 + float(d.group(3))) if d else -1
@@ -110,7 +110,7 @@ p = run_ff(
 raw = p.stdout or b''
 ok(p.returncode == 0, 'V2 1 fps 解码退出码 %d' % p.returncode)
 nfr = len(raw) // (W * H * 3)
-ok(nfr >= 658, 'V2 抽帧仅 %d 帧' % nfr)
+ok(nfr >= 1378, 'V2 抽帧仅 %d 帧' % nfr)
 if nfr >= 2:
     a = np.frombuffer(raw[: nfr * W * H * 3], dtype=np.uint8).reshape(nfr, H, W, 3).astype(np.int16)
     diff = np.abs(np.diff(a, axis=0)).mean(axis=(1, 2, 3))
@@ -150,7 +150,7 @@ if ns > 0:
     audio_secs = ns / 48000.0
     peak = float(np.max(np.abs(audio)))
     rms_db = float(20 * np.log10(np.sqrt(np.mean(audio.astype(np.float64) ** 2)) + 1e-12))
-    bounds = [0, 24, 66, 114, 162, 222, 282, 330, 396, 444, 492, 540, 564, 630, 645, 660]
+    bounds = [0, 36, 90, 186, 240, 306, 372, 540, 612, 666, 720, 750, 822, 930, 990, 1110, 1230, 1326, 1350, 1380]
     ar = []
     for a0, b0 in zip(bounds[:-1], bounds[1:]):
         seg = audio[int(a0 * 48000) : int(b0 * 48000)]
@@ -183,12 +183,15 @@ if pe.returncode == 0 and mi is not None:
 else:
     print('  WARN V3b 本机 ffmpeg 无法读取 ebur128，跳过响度门禁')
 
-# V4 抽 16 帧接触表（4 列 × 4 行，供最后一次目视）
+# V4 抽 28 帧接触表（4 列 × 7 行，供最后一次目视）
 TS = [
-    (8, 'Hook·节点弦'), (52, '节点弦·多边供需'), (104, '不对易·测量次序'), (150, '读出·账目'),
-    (205, '五通道账·4+1'), (266, '配对几何·载体'), (321, '差异动力学·相变'), (388, 'ATG·全局代价与五步链'),
-    (438, '类因果集·边界'), (486, '原初子·单形到曲率'), (520, '前重子与重子'), (552, '从重子到超导'),
-    (590, '超导·锚与K'), (612, '超导·与BCS'), (642, '形式化与缺口'), (652, '结尾'),
+    (8, 'Hook·节点弦'), (55, '节点弦·多边供需'), (115, '不对易·L原谱'), (155, '不对易·涨落谱'),
+    (205, '读出层·模波长'), (270, '五通道账·4+1'), (330, '从账本到几何'), (400, '发生学·原初子到时空'),
+    (445, '发生学·前重子'), (475, '发生学·暴涨'), (510, '发生学·正反不对称'), (575, 'ATG·全局代价'),
+    (630, '类因果集'), (690, '质量与规范群'), (735, '物质→超导中继'), (768, '超导·27环'),
+    (805, '超导·配对相位锚'), (855, '固有时流速'), (885, '固有时·五步'), (950, '耦合常数·涨落'),
+    (1010, '配对与质数化'), (1080, 'Goldbach配对'), (1130, 'Zeta提升'), (1200, '黎曼与稳定性'),
+    (1250, '记忆核'), (1285, 'BCS回归'), (1338, '形式化与缺口'), (1370, '结尾'),
 ]
 COLS = 4
 CW, CH = 480, 270
@@ -214,7 +217,7 @@ sheet_path = os.path.join(OUT, '_contact.png')
 sheet.save(sheet_path)
 
 size_mb = os.path.getsize(MP4) / 1024 / 1024
-print('===== CQM B 站主片 · 成片级验收（11 分钟版 · 超导专章） =====')
+print('===== CQM B 站主片 · 成片级验收（23:00 版 · 发生学与超导专章） =====')
 print('  文件        %s (%.2f MB)' % (os.path.basename(MP4), size_mb))
 print('  V1 解码     rc=%d, %d 帧, %.2fs' % (r.returncode, frames, secs))
 print('  V1 视频     %s' % vstream[:150])

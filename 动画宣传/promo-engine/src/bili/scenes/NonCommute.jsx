@@ -1,341 +1,331 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C, FONT_ZH, FONT_MATH, FONT_DISPLAY} from '../theme';
-import {progress, easeOutCubic, easeInOutCubic, lerp, enter, beatStyle, drift} from '../anim';
-import {Footnote, Kicker, M, V} from '../components';
+import {C, FONT_ZH, FONT_MATH, FONT_MONO, FONT_DISPLAY} from '../theme';
+import {progress, easeOutCubic, easeInCubic, easeOutBack, easeInOutCubic, lerp, beat, smooth} from '../anim';
+import {Footnote, Kicker, M, Panel} from '../components';
+import {KineticText, Tag} from '../vibe';
 
-// 02 · 不对易（66–114 s）：先量 L 还是先量 F —— 测量次序的动画
-const NonCommuteSceneOld = ({frame, duration}) => {
-  const f = frame;
+const W = 1920;
+const TOTAL = 5760;
 
-  // 0–6 s：先量 L（ΔL 窄，ΔF 宽）
-  // 6–12 s：先量 F（ΔF 窄，ΔL 宽）
-  // 12 s 以后：权衡态，缓慢呼吸
-  const toF = easeInOutCubic(progress(f, 330, 410));
-  const toBalance = easeInOutCubic(progress(f, 660, 740));
-  const breathe = 0.5 + 0.5 * Math.sin(f / 36);
-  const dL = lerp(lerp(150, 500, toF), 340, toBalance) + (toBalance > 0 ? breathe * 96 : 0);
-  const dF = lerp(lerp(340, 92, toF), 212, toBalance) + (toBalance > 0 ? breathe * 58 : 0);
+const Beat = ({f, a, b, children}) => {
+  if (f < a || f >= b) return null;
+  const pin = a === 0 ? 1 : 0.5 + 0.5 * easeOutCubic(progress(f, a, a + 14));
+  const pout = 1 - easeInCubic(progress(f, b - 12, b));
+  return <AbsoluteFill style={{opacity: Math.min(pin, pout)}}>{children}</AbsoluteFill>;
+};
 
-  const cx = 552;
-  const cy = 520;
-  const rx = dL / 2;
-  const ry = dF / 2;
-  // 沿分辨边界环绕的三颗光点：让相平面保持呼吸感
-  const orbA = f / 68;
-  const orbs = [0, 1, 2].map(k => {
-    const a = orbA + (k * Math.PI * 2) / 3;
-    return {
-      x: rx * 0.86 * Math.cos(a),
-      y: ry * 0.82 * Math.sin(a),
-      c: [C.orange, C.blue, C.teal][k],
-    };
-  });
+const Head = ({kicker, title, color = C.orange, f, start = -16}) => (
+  <>
+    <div style={{position: 'absolute', left: 104, top: 124}}>
+      <Kicker color={color}>{kicker}</Kicker>
+    </div>
+    <div style={{position: 'absolute', left: 104, top: 170, width: 1712}}>
+      <KineticText text={title} f={f} start={start} size={66} weight={800} accent={color} accentBg={color === C.orange ? C.orangeSoft : color === C.blue ? C.blueSoft : C.violetSoft} stagger={2.2} />
+    </div>
+  </>
+);
 
-  // 坐标轴
-  const x0 = 152;
-  const y0 = 760;
-  const x1 = 1010;
-  const y1 = 252;
+const gaussianPath = (cx, base, amp, sigma, x0, x1, n = 90) => {
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const x = lerp(x0, x1, i / n);
+    const y = base - amp * Math.exp(-((x - cx) * (x - cx)) / (2 * sigma * sigma));
+    d += `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)} `;
+  }
+  return d;
+};
 
-  // 右侧文案节拍
-  const b1 = beatStyle(f, -10, 350, 14, 12, 24);
-  const b2 = beatStyle(f, 350, 680, 16, 12, 24);
-  const b3Opacity = easeOutCubic(progress(f, 680, 730));
-  const formulaOut = easeOutCubic(progress(f, 1540, 1600));
-
+// ---------------- 1. 先量 L，还是先量 F ----------------
+const BeatOrder = ({f}) => {
+  const p1 = easeOutCubic(progress(f, 170, 520));
+  const p2 = easeOutCubic(progress(f, 560, 880));
+  const formIn = easeOutCubic(progress(f, 80, 180));
   return (
-    <AbsoluteFill style={{fontFamily: FONT_ZH, color: C.ink}}>
-      {/* 左侧：L–F 相平面 */}
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1080, opacity: 1 - 0.25 * formulaOut}}>
-        <svg width={1080} height={1080} viewBox="0 0 1080 1080" style={{position: 'absolute', left: 0, top: 0}}>
-          {/* 网格 */}
-          <g opacity={0.42}>
-            {Array.from({length: 8}).map((_, i) => {
-              const x = 152 + i * 120;
-              return <line key={'v' + i} x1={x} y1={270} x2={x} y2={760} stroke={C.ink} strokeWidth={1} opacity={0.12} />;
+    <AbsoluteFill>
+      <Head f={f} kicker="02 · 不对易" title="先量 L，还是先量 F？" color={C.orange} />
+      <div style={{position: 'absolute', left: 104, top: 286, width: 936, height: 620}}>
+        <Panel style={{left: 0, top: 0, width: 936, height: 620}}>
+          <svg width={936} height={620} viewBox="0 0 936 620">
+            <text x={44} y={54} fontFamily={FONT_ZH} fontSize={26} fill={C.ink2}>同一对量，换一个测量次序</text>
+            {/* 两车道 */}
+            {[
+              {y: 168, a: '① 先读 L：边伸到 5', b: '② 再量 F：节律 = 2', res: 'L·F ≈ 10', col: C.blue, p: p1},
+              {y: 394, a: '① 先量 F：节律 = 2', b: '② 再读 L：边落到 3', res: 'L·F ≈ 6', col: C.violet, p: p2},
+            ].map((lane, li) => {
+              const edgeLen = 210 + 70 * lane.p;
+              const phase = li === 0 ? 2 : 2;
+              return (
+                <g key={li} opacity={0.45 + 0.55 * lane.p}>
+                  <rect x={34} y={lane.y - 66} width={868} height={148} rx={20} fill={li === 0 ? 'rgba(36,80,240,0.055)' : 'rgba(124,77,224,0.055)'} stroke={lane.col} strokeWidth={2.5} />
+                  {/* node */}
+                  <circle cx={104} cy={lane.y + 6} r={29} fill={C.paperHi} stroke={C.orange} strokeWidth={5} />
+                  <circle cx={104} cy={lane.y + 6} r={11 + 2 * Math.sin(f / 9 + li)} fill={C.orange} />
+                  <line x1={134} y1={lane.y + 6} x2={134 + edgeLen} y2={lane.y + 6} stroke={lane.col} strokeWidth={6} strokeLinecap="round" />
+                  <line x1={134 + edgeLen} y1={lane.y - 14} x2={134 + edgeLen} y2={lane.y + 26} stroke={C.ink} strokeWidth={3} />
+                  <text x={170} y={lane.y - 22} fontFamily={FONT_ZH} fontSize={27} fontWeight={700} fill={C.ink}>{lane.a}</text>
+                  <text x={170} y={lane.y + 54} fontFamily={FONT_ZH} fontSize={27} fontWeight={700} fill={C.ink}>{lane.b}</text>
+                  <rect x={642} y={lane.y - 30} width={234} height={72} rx={16} fill={C.paperHi} stroke={lane.col} strokeWidth={3} />
+                  <text x={759} y={lane.y + 16} textAnchor="middle" fontFamily={FONT_MATH} fontSize={35} fontWeight={700} fill={lane.col}>{lane.res}</text>
+                </g>
+              );
             })}
-            {Array.from({length: 5}).map((_, i) => {
-              const y = 270 + i * 122;
-              return <line key={'h' + i} x1={152} y1={y} x2={1000} y2={y} stroke={C.ink} strokeWidth={1} opacity={0.12} />;
-            })}
-          </g>
-
-          {/* 坐标轴 */}
-          <line x1={x0} y1={y0} x2={x1} y2={y0} stroke={C.ink} strokeWidth={3.5} />
-          <path d="M 994 746 L 1014 760 L 994 774" fill="none" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
-          <line x1={x0} y1={y0} x2={x0} y2={y1} stroke={C.ink} strokeWidth={3.5} />
-          <path d="M 138 268 L 152 248 L 166 268" fill="none" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
-          <text x={1030} y={778} fontFamily={FONT_MATH} fontStyle="italic" fontSize={52} fill={C.ink}>L</text>
-          <text x={112} y={240} fontFamily={FONT_MATH} fontStyle="italic" fontSize={52} fill={C.ink}>F</text>
-          <text x={136} y={806} fontFamily={FONT_ZH} fontSize={27} fill={C.mute}>边长度</text>
-          <text x={50} y={322} fontFamily={FONT_ZH} fontSize={27} fill={C.mute}>再生产频率</text>
-
-          {/* 分辨区域：矩形 + 椭圆叠层 */}
-          <g transform={`translate(${cx},${cy})`}>
-            <rect
-              x={-rx}
-              y={-ry}
-              width={rx * 2}
-              height={ry * 2}
-              rx={20}
-              fill={C.blueSoft}
-              stroke={C.blue}
-              strokeWidth={3}
-              opacity={0.95}
-            />
-            <ellipse
-              cx={0}
-              cy={0}
-              rx={rx * 0.78}
-              ry={ry * 0.78}
-              fill="none"
-              stroke={C.blue}
-              strokeWidth={2.4}
-              strokeDasharray="10 10"
-              strokeDashoffset={(-f * 0.9).toFixed(1)}
-              opacity={0.55}
-            />
-            {orbs.map((o, k) => (
-              <g key={k}>
-                <circle cx={o.x} cy={o.y} r={17} fill={o.c} opacity={0.18} />
-                <circle cx={o.x} cy={o.y} r={7.5} fill={o.c} opacity={0.9} />
-              </g>
-            ))}
-            <circle cx={0} cy={0} r={9} fill={C.orange} stroke={C.ink} strokeWidth={3} />
-            {/* ΔL 标注 */}
-            <line x1={-rx} y1={ry + 26} x2={rx} y2={ry + 26} stroke={C.ink} strokeWidth={2} opacity={0.65} />
-            <line x1={-rx} y1={ry + 16} x2={-rx} y2={ry + 36} stroke={C.ink} strokeWidth={2} opacity={0.65} />
-            <line x1={rx} y1={ry + 16} x2={rx} y2={ry + 36} stroke={C.ink} strokeWidth={2} opacity={0.65} />
-            <text x={0} y={ry + 64} textAnchor="middle" fontFamily={FONT_MATH} fontSize={34} fill={C.ink}>
-              ΔL
-            </text>
-            {/* ΔF 标注 */}
-            <line x1={-rx - 26} y1={-ry} x2={-rx - 26} y2={ry} stroke={C.ink} strokeWidth={2} opacity={0.65} />
-            <line x1={-rx - 36} y1={-ry} x2={-rx - 16} y2={-ry} stroke={C.ink} strokeWidth={2} opacity={0.65} />
-            <line x1={-rx - 36} y1={ry} x2={-rx - 16} y2={ry} stroke={C.ink} strokeWidth={2} opacity={0.65} />
-            <text x={-rx - 66} y={10} textAnchor="middle" fontFamily={FONT_MATH} fontSize={34} fill={C.ink} transform={`rotate(-90 ${-rx - 66} 10)`}>
-              ΔF
-            </text>
-          </g>
-
-          {/* 平面内角落提示：逐段完全淡出，避免叠字 */}
-          <g opacity={easeOutCubic(progress(f, 40, 100)) * (1 - easeOutCubic(progress(f, 300, 352)))}>
-            <text x={206} y={318} fontFamily={FONT_ZH} fontSize={30} fontWeight={700} fill={C.ink}>先量 L：ΔL 收窄</text>
-            <text x={206} y={360} fontFamily={FONT_ZH} fontSize={28} fill={C.ink2}>频率的分辨范围随之张开</text>
-          </g>
-          <g opacity={easeOutCubic(progress(f, 385, 440)) * (1 - easeOutCubic(progress(f, 640, 702)))}>
-            <text x={206} y={318} fontFamily={FONT_ZH} fontSize={30} fontWeight={700} fill={C.ink}>先量 F：ΔF 收窄</text>
-            <text x={206} y={360} fontFamily={FONT_ZH} fontSize={28} fill={C.ink2}>长度的分辨范围随之张开</text>
-          </g>
-          <g opacity={easeOutCubic(progress(f, 740, 800))}>
-            <text x={206} y={318} fontFamily={FONT_ZH} fontSize={30} fontWeight={700} fill={C.ink}>两者不能同时收窄</text>
-            <text x={206} y={360} fontFamily={FONT_ZH} fontSize={28} fill={C.ink2}>ΔL · ΔF 有下界：标度由 c 承担</text>
-          </g>
-        </svg>
+            <text x={468} y={592} textAnchor="middle" fontFamily={FONT_ZH} fontSize={26} fill={C.mute}>读出次序改变，结果不是同一个数</text>
+          </svg>
+        </Panel>
       </div>
 
-      {/* 右侧：文案与公式 */}
-      <div style={{position: 'absolute', left: 1100, top: 168, width: 720, transform: `translateY(${(Math.sin(f / 72) * 4.5).toFixed(2)}px)`}}>
-        <Kicker style={{marginBottom: 26}} color={C.blue}>原初不对易</Kicker>
-
-        <div style={{position: 'absolute', left: 0, top: 68, width: 720, ...b1}}>
-          <div style={{fontSize: 76, fontWeight: 700, lineHeight: 1.2}}>边有多长？</div>
-          <div style={{fontSize: 40, color: C.ink2, marginTop: 26, lineHeight: 1.5}}>
-            压窄 <M size={42} color={C.blue}>ΔL</M>，
-            <br />
-            <M size={42} color={C.orange}>ΔF</M> 就张开。
-          </div>
-          <div style={{fontSize: 30, color: C.mute, marginTop: 44, lineHeight: 1.6}}>
-            长度是边的几何量；
-            <br />
-            频率是节点的节律量。
-          </div>
+      <div style={{position: 'absolute', left: 1090, top: 318, width: 726, opacity: formIn, transform: `translateY(${(1 - formIn) * 26}px)`}}>
+        <div style={{fontFamily: FONT_MATH, fontSize: 102, lineHeight: 1.25, color: C.ink, letterSpacing: '0.01em'}}>
+          [ L̂ , F̂ ] ≠ 0
         </div>
-
-        <div style={{position: 'absolute', left: 0, top: 68, width: 720, ...b2}}>
-          <div style={{fontSize: 76, fontWeight: 700, lineHeight: 1.2}}>节律有多快？</div>
-          <div style={{fontSize: 40, color: C.ink2, marginTop: 26, lineHeight: 1.5}}>
-            压窄 <M size={42} color={C.orange}>ΔF</M>，
-            <br />
-            <M size={42} color={C.blue}>ΔL</M> 就张开。
-          </div>
-          <div style={{fontSize: 30, color: C.mute, marginTop: 44, lineHeight: 1.6}}>
-            L 与 F 不是同一个对象；
-            <br />
-            它们不能同时被读出。
-          </div>
+        <div style={{fontFamily: FONT_MATH, fontSize: 54, marginTop: 8, color: C.ink2}}>
+          = i c <span style={{fontFamily: FONT_ZH, fontSize: 28, color: C.mute, marginLeft: 8}}>（构造）</span>
         </div>
-
-        <div style={{position: 'absolute', left: 0, top: 54, width: 720, opacity: b3Opacity}}>
-          <div style={{fontFamily: FONT_MATH, fontSize: 112, lineHeight: 1.15, color: C.ink, whiteSpace: 'nowrap'}}>
-            [<span style={{fontStyle: 'italic'}}>L̂</span>, <span style={{fontStyle: 'italic'}}>F̂</span>] ≠ 0
-          </div>
-          <div style={{marginTop: 12, height: 2, width: 360, background: C.ink, opacity: 0.25}} />
-          <div style={{marginTop: 26, display: 'flex', alignItems: 'baseline', gap: 18, flexWrap: 'nowrap'}}>
-            <span style={{fontFamily: FONT_MATH, fontSize: 68}}>
-              Δ<span style={{fontStyle: 'italic'}}>L</span> · Δ<span style={{fontStyle: 'italic'}}>F</span>
-            </span>
-            <span style={{fontFamily: FONT_ZH, fontSize: 38, color: C.mute}}>量级</span>
-            <span style={{fontFamily: FONT_MATH, fontSize: 78, color: C.orange}}>∼ c</span>
-          </div>
-          <div style={{fontSize: 36, color: C.ink2, lineHeight: 1.55, marginTop: 22}}>
-            边的长度 × 节点的频率
-            <br />
-            量纲是速度；标度由 c 承担。
-          </div>
-          <div style={{marginTop: 34, paddingLeft: 22, borderLeft: `5px solid ${C.blue}`}}>
-            <div style={{fontSize: 40, fontWeight: 700, lineHeight: 1.45}}>
-              不能同时读出
-              <br />
-              长度与节律。
-            </div>
-          </div>
+        <div style={{width: 92, height: 7, background: C.orange, borderRadius: 4, marginTop: 32, marginBottom: 26}} />
+        <div style={{fontFamily: FONT_ZH, fontSize: 40, fontWeight: 800, lineHeight: 1.5}}>
+          量的是边，还是节点节律？<br />两条路，不能交换着读。
+        </div>
+        <div style={{fontFamily: FONT_ZH, fontSize: 30, color: C.ink2, marginTop: 26, lineHeight: 1.6}}>
+          量纲是速度：<M size={34}>[L̂, F̂] ~ c</M><br />
+          算符次序、系数与实现未给。
         </div>
       </div>
 
-      <Footnote size={22}>
-        构造读法 · 算符实现、系数与 2π 约定待推 · 外部对照：Heisenberg 1927, DOI:10.1007/BF01397280；Robertson 1929, DOI:10.1103/PhysRev.34.163
-      </Footnote>
+      <Footnote>不对易与 c 的标度是构造：只有量纲论证 · 算符实现、算符次序、系数未给 · 读出层不是同时本征值</Footnote>
     </AbsoluteFill>
   );
 };
 
-const OrderPanel = ({h, order, color, title}) => {
-  const cyc = ((h % 700) + 700) % 700;
-  const p1 = easeInOutCubic(progress(cyc, 40, 210));
-  const p2 = easeInOutCubic(progress(cyc, 270, 440));
-  const rel = easeInOutCubic(progress(cyc, 590, 700));
-  const firstL = order === 'LF';
-  // 初始圆 → 第一步压缩一个轴 → 第二步压缩另一轴并展宽前一轴
-  let rx = 128;
-  let ry = 128;
-  if (firstL) {
-    rx = lerp(128, 34, p1);
-    ry = lerp(128, 204, p1);
-    rx = lerp(rx, 204, p2);
-    ry = lerp(ry, 34, p2);
-  } else {
-    ry = lerp(128, 34, p1);
-    rx = lerp(128, 204, p1);
-    ry = lerp(ry, 204, p2);
-    rx = lerp(rx, 34, p2);
-  }
-  rx = lerp(rx, 128, rel);
-  ry = lerp(ry, 128, rel);
-  const phase = cyc < 240 ? p1 : p2;
-  const cx = 404;
-  const cy = 206;
-  const dots = Array.from({length: 44}).map((_, i) => {
-    const a = i * 2.399963;
-    const r = Math.sqrt((i + 0.5) / 44);
-    return {x: cx + Math.cos(a) * r * rx, y: cy + Math.sin(a) * r * ry, i};
-  });
-  const yL = cx - 34;
-  const xF = cy - 34;
-  const showBadge = cyc > 440 && cyc < 585;
-  const outX = firstL ? -58 : 56;
-  const outY = firstL ? 22 : -20;
+// ---------------- 2. 原谱：F 正整数，L 倒正整数 ----------------
+const BeatPrimordial = ({f}) => {
+  const h = f - 1040;
+  const nList = [1, 2, 3, 4, 5, 6, 7];
+  const barsX = 998;
+  const barBase = 438;
+  const maxH = 226;
+  const mapP = easeOutCubic(progress(h, 430, 900));
   return (
-    <div style={{position: 'relative', width: 808, height: 560}}>
-      <div style={{position: 'absolute', left: 28, top: 19, fontFamily: FONT_ZH, fontSize: 27, fontWeight: 700, color: C.ink}}>
-        <span style={{color, marginRight: 10}}>{order === 'LF' ? '①' : '②'}</span>
-        {title}
-      </div>
-      <svg width={808} height={440} viewBox="0 0 808 440" style={{position: 'absolute', left: 0, top: 58}}>
-        <line x1={70} y1={cy} x2={740} y2={cy} stroke="rgba(19,22,28,0.28)" strokeWidth={2.5} />
-        <line x1={cx} y1={26} x2={cx} y2={392} stroke="rgba(19,22,28,0.28)" strokeWidth={2.5} />
-        <text x={742} y={cy - 12} fontFamily={FONT_MATH} fontStyle="italic" fontSize={28} fill={C.ink2}>L</text>
-        <text x={cx + 12} y={38} fontFamily={FONT_MATH} fontStyle="italic" fontSize={28} fill={C.ink2}>F</text>
-        {/* 未测量前云团 */}
-        <circle cx={cx} cy={cy} r={128} fill="none" stroke="rgba(19,22,28,0.16)" strokeWidth={2} strokeDasharray="5 9" opacity={1 - 0.65 * Math.max(p1, p2)} />
-        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={color} opacity={0.1} />
-        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={color} strokeWidth={4} />
-        {dots.map(d => (
-          <circle key={d.i} cx={d.x} cy={d.y} r={4.2} fill={color} opacity={0.55} />
-        ))}
-        {/* 第一步测量狭缝 */}
-        {firstL ? (
-          <g opacity={beatOpacity(cyc, 20, 250)}>
-            <line x1={yL} y1={20} x2={yL} y2={392} stroke={C.ink} strokeWidth={2} strokeDasharray="4 8" opacity={0.4} />
-            <line x1={yL + 68} y1={20} x2={yL + 68} y2={392} stroke={C.ink} strokeWidth={2} strokeDasharray="4 8" opacity={0.4} />
-            <text x={yL - 4} y={414} fontFamily={FONT_ZH} fontSize={21} fill={C.ink2}>先量 L：压窄 ΔL</text>
-          </g>
-        ) : (
-          <g opacity={beatOpacity(cyc, 20, 250)}>
-            <line x1={60} y1={xF} x2={750} y2={xF} stroke={C.ink} strokeWidth={2} strokeDasharray="4 8" opacity={0.4} />
-            <line x1={60} y1={xF + 68} x2={750} y2={xF + 68} stroke={C.ink} strokeWidth={2} strokeDasharray="4 8" opacity={0.4} />
-            <text x={64} y={42} fontFamily={FONT_ZH} fontSize={21} fill={C.ink2}>先量 F：压窄 ΔF</text>
-          </g>
-        )}
-        {/* 第二步测量 */}
-        <g opacity={beatOpacity(cyc, 250, 470)}>
-          <text x={64} y={42} fontFamily={FONT_ZH} fontSize={21} fill={C.ink2}>{firstL ? '再量 F → 反作用展宽 ΔL' : '再量 L → 反作用展宽 ΔF'}</text>
+    <AbsoluteFill>
+      <Head f={h} kicker="02 · 谱 · 原谱" title="一套整数，两种读法。" color={C.blue} />
+      <svg width={1712} height={540} viewBox="0 0 1712 540" style={{position: 'absolute', left: 104, top: 292}}>
+        <text x={0} y={30} fontFamily={FONT_ZH} fontSize={34} fontWeight={800} fill={C.orange}>F 的原谱</text>
+        <text x={0} y={64} fontFamily={FONT_ZH} fontSize={25} fill={C.ink2}>节点固有频率标签：正整数</text>
+        <text x={980} y={30} fontFamily={FONT_ZH} fontSize={34} fontWeight={800} fill={C.blue}>L 的模波长原谱</text>
+        <text x={980} y={64} fontFamily={FONT_ZH} fontSize={25} fill={C.ink2}>倒正整数：λ(n) = c / n</text>
+
+        {/* F ladder */}
+        <line x1={40} y1={228} x2={660} y2={228} stroke={C.ink} strokeWidth={3} opacity={0.55} />
+        {nList.map((n, i) => {
+          const x = 86 + i * 88;
+          const pin = easeOutBack(progress(h, 30 + i * 42, 60 + i * 42));
+          return (
+            <g key={n} opacity={pin}>
+              <line x1={x} y1={228} x2={x} y2={196} stroke={C.orange} strokeWidth={4} />
+              <circle cx={x} cy={228} r={22} fill={C.paperHi} stroke={C.orange} strokeWidth={4} />
+              <text x={x} y={236} textAnchor="middle" fontFamily={FONT_MATH} fontSize={24} fontWeight={700} fill={C.ink}>{n}</text>
+              <text x={x} y={274} textAnchor="middle" fontFamily={FONT_MATH} fontSize={24} fill={C.orange}>{n === 1 ? 'F=1' : `${n}`}</text>
+            </g>
+          );
+        })}
+        <text x={350} y={328} textAnchor="middle" fontFamily={FONT_ZH} fontSize={27} fill={C.ink2}>1，2，3，… 逐个节点固有</text>
+
+        {/* λ mapping arrow */}
+        <path d={`M 668 228 C 770 120, 880 120, 980 248`} fill="none" stroke={C.ink2} strokeWidth={3.5} strokeDasharray="10 9" opacity={0.45 + 0.5 * mapP} />
+        <g opacity={mapP}>
+          <text x={824} y={150} textAnchor="middle" fontFamily={FONT_MATH} fontSize={38} fontWeight={700} fill={C.ink}>λ(n) = c / n</text>
+          <text x={824} y={186} textAnchor="middle" fontFamily={FONT_ZH} fontSize={23} fill={C.mute}>同一套整数标签的像</text>
         </g>
-        <g opacity={showBadge ? 1 : 0}>
-          <circle cx={cx + outX} cy={cy + outY} r={16} fill={C.orange} stroke={C.white} strokeWidth={4} />
-          <circle cx={cx - outX} cy={cy - outY} r={16} fill={C.blue} stroke={C.white} strokeWidth={4} opacity={0.9} />
-          <text x={cx + (firstL ? -74 : 36)} y={cy + (firstL ? 62 : -42)} fontFamily={FONT_ZH} fontSize={21} fill={C.ink2}>读出落点不同</text>
-        </g>
+
+        {/* L reciprocal bars */}
+        <line x1={980} y1={barBase} x2={1608} y2={barBase} stroke={C.ink} strokeWidth={3} opacity={0.45} />
+        {nList.map((n, i) => {
+          const w = 62;
+          const x = barsX + i * 82;
+          const hgt = (maxH * (1 / n)) * easeOutCubic(progress(h, 430 + i * 34, 500 + i * 34));
+          return (
+            <g key={n}>
+              <rect x={x} y={barBase - hgt} width={w} height={hgt} rx={10} fill={i === 0 ? C.blue : i % 2 ? C.blue : C.teal} opacity={0.86} />
+              <text x={x + w / 2} y={barBase + 32} textAnchor="middle" fontFamily={FONT_MATH} fontSize={22} fill={C.ink2}>{n === 1 ? 'c' : `c/${n}`}</text>
+            </g>
+          );
+        })}
+        <text x={1290} y={barBase + 76} textAnchor="middle" fontFamily={FONT_ZH} fontSize={26} fill={C.ink2}>以 c 为最大元，向 0 聚拢</text>
       </svg>
-      <div style={{position: 'absolute', left: 28, bottom: 18, fontFamily: FONT_ZH, fontSize: 24, color: C.ink2}}>
-        {order === 'LF' ? '末态：ΔL 宽 · ΔF 窄' : '末态：ΔL 窄 · ΔF 宽'}
+
+      <div style={{position: 'absolute', left: 104, top: 858, width: 1712, display: 'flex', alignItems: 'center', gap: 22, opacity: easeOutCubic(progress(h, 720, 800))}}>
+        <Tag f={h} start={730} color={C.orange} size={25} rotate={-1.5}>不是两套标签</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 32, fontWeight: 700, color: C.ink2}}>
+          L 原谱是 F 原谱经 λ 的像；不是另一组独立标签，也不是算符本征谱。
+        </span>
       </div>
-    </div>
+      <Footnote>L 的模波长原谱：读出层谱集，以 c 为最大元、0 为聚点 · 不是 L̂ 的离散本征谱 · 强读为连续谱 · 缺口 30 未闭合</Footnote>
+    </AbsoluteFill>
   );
 };
 
-function beatOpacity(f, a, b) {
-  const pin = easeOutCubic(progress(f, a, a + 18));
-  const pout = 1 - easeOutCubic(progress(f, b - 18, b));
-  return Math.min(pin, pout);
-}
+// ---------------- 3. F 的涨落谱 ----------------
+const BeatFluct = ({f}) => {
+  const h = f - 2320;
+  const mList = [1, 2, 3, 4, 5, 6, 7, 8];
+  const heights = [64, 92, 300, 170, 138, 106, 84, 66];
+  const base = 500;
+  const barW = 68;
+  const gap = 24;
+  const x0 = 120;
+  const focusM = 5;
+  const focus = smooth(h, 560, 650);
+  const kIn = easeOutCubic(progress(h, 700, 800));
+  return (
+    <AbsoluteFill>
+      <Head f={h} kicker="02 · 谱 · 涨落" title="F 还有第二层：**涨落谱**。" color={C.blue} />
+      <div style={{position: 'absolute', left: 104, top: 290, width: 960, height: 590}}>
+        <Panel style={{left: 0, top: 0, width: 960, height: 590}}>
+          <svg width={960} height={590} viewBox="0 0 960 590">
+            <text x={40} y={48} fontFamily={FONT_ZH} fontSize={25} fill={C.ink2}>节点 i：固有频率 Fᵢ = 3；本次涨落标签 m</text>
+            <line x1={64} y1={base - 20} x2={892} y2={base - 20} stroke={C.ink} strokeWidth={2.5} opacity={0.45} />
+            {mList.map((m, i) => {
+              const x = x0 + 110 + i * (barW + gap);
+              const hp = easeOutCubic(progress(h, 50 + i * 30, 120 + i * 30));
+              const hgt = heights[i] * hp;
+              const isIntrinsic = m === 3;
+              const isFluc = m > 3;
+              const lit = m === focusM ? focus : 0;
+              const fill = isIntrinsic ? C.orange : isFluc ? (lit > 0.3 ? C.blue : C.teal) : C.ink2;
+              return (
+                <g key={m}>
+                  <rect x={x} y={base - 20 - hgt} width={barW} height={hgt} rx={9} fill={fill} opacity={isIntrinsic ? 0.95 : isFluc ? 0.3 + 0.62 * Math.max(0.5, lit) : 0.24} />
+                  {isIntrinsic ? <rect x={x - 5} y={base - 20 - hgt - 5} width={barW + 10} height={hgt + 8} rx={12} fill="none" stroke={C.orange} strokeWidth={3.5} /> : null}
+                  <text x={x + barW / 2} y={base + 12} textAnchor="middle" fontFamily={FONT_MATH} fontSize={26} fontWeight={isIntrinsic || m === focusM ? 700 : 400} fill={C.ink}>{m}</text>
+                </g>
+              );
+            })}
+            <line x1={x0 + 110 + 2 * (barW + gap) + barW / 2} y1={base - 20} x2={x0 + 110 + 2 * (barW + gap) + barW / 2} y2={base - 300} stroke={C.orange} strokeWidth={2.5} strokeDasharray="6 6" />
+            <text x={x0 + 110 + 2 * (barW + gap) + barW / 2} y={base - 340} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fontWeight={700} fill={C.orange}>原谱 Fᵢ</text>
+            <text x={x0 + 110 + 5.5 * (barW + gap)} y={base - 210} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.blue} opacity={focus}>涨落标签 m</text>
 
-const NonCommuteExt = ({h}) => (
-  <AbsoluteFill>
-    <div style={{position: 'absolute', left: 104, top: 128}}>
-      <Kicker color={C.blue}>Δ 不对易 · 测量次序</Kicker>
-    </div>
-    <div style={{position: 'absolute', left: 104, top: 178, fontFamily: FONT_ZH, fontWeight: 800, fontSize: 78, color: C.ink, letterSpacing: '-0.01em'}}>
-      先读 L，还是先读 F？
-    </div>
-    <div style={{position: 'absolute', right: 104, top: 196, padding: '12px 22px', borderRadius: 16, border: '2px solid rgba(19,22,28,0.22)', background: 'rgba(255,253,248,0.75)', fontFamily: FONT_MATH, fontSize: 34, color: C.ink}}>
-      [ L̂ , F̂ ] ≠ 0
-    </div>
-    <div style={{position: 'absolute', left: 104, top: 304, width: 808, height: 560, border: '2px solid rgba(19,22,28,0.82)', borderRadius: 28, background: 'rgba(255,252,244,0.72)', boxShadow: '10px 10px 0 rgba(19,22,28,0.07)', overflow: 'hidden'}}>
-      <OrderPanel h={h} order="LF" color={C.orange} title="先量 L → 再量 F" />
-    </div>
-    <div style={{position: 'absolute', left: 1008, top: 304, width: 808, height: 560, border: '2px solid rgba(19,22,28,0.82)', borderRadius: 28, background: 'rgba(255,252,244,0.72)', boxShadow: '10px 10px 0 rgba(19,22,28,0.07)', overflow: 'hidden'}}>
-      <OrderPanel h={h} order="FL" color={C.blue} title="先量 F → 再量 L" />
-    </div>
-    <div style={{position: 'absolute', left: 104, right: 104, top: 890, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-      <div style={{fontFamily: FONT_ZH, fontSize: 31, color: C.ink2, lineHeight: 1.45}}>
-        次序不同，末态不同：不对易不是一句口号，它改变了可读出的状态。
+            <g opacity={kIn}>
+              <path d={`M ${x0 + 110 + 4.5 * (barW + gap)} ${base - 20 - 138 - 18} L ${x0 + 110 + 6.5 * (barW + gap)} ${base - 20 - 138 - 18}`} stroke={C.blue} strokeWidth={3} strokeDasharray="6 6" />
+              <text x={x0 + 110 + 5.5 * (barW + gap)} y={base - 20 - 138 - 36} textAnchor="middle" fontFamily={FONT_ZH} fontSize={23} fontWeight={700} fill={C.blue}>k = m − Fᵢ</text>
+            </g>
+            <text x={480} y={558} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.ink2}>分布 ρᵢ(m) 尚未给出（缺口）；柱高只作示意</text>
+          </svg>
+        </Panel>
       </div>
-      <div style={{fontFamily: FONT_ZH, fontSize: 23, color: C.mute}}>算符实现、系数与 2π 约定待推</div>
-    </div>
-    <Footnote size={21}>
-      外部对照：Heisenberg 1927, DOI:10.1007/BF01397280；Robertson 1929, DOI:10.1103/PhysRev.34.163 · 动画只示意次序效应，不作算符推导
-    </Footnote>
-  </AbsoluteFill>
-);
+
+      <div style={{position: 'absolute', left: 1110, top: 300, width: 706}}>
+        <div style={{padding: '22px 26px', borderRadius: 20, background: C.orangeSoft, border: `2px solid ${C.orange}`, marginBottom: 20}}>
+          <div style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 800, color: C.orange}}>原谱 · 定身份</div>
+          <div style={{fontFamily: FONT_ZH, fontSize: 27, color: C.ink2, marginTop: 8, lineHeight: 1.5}}>Fᵢ ∈ ℤ₊ 出生后固定；τᵢ = 1/Fᵢ；生产支读 Lᵢ = c/Fᵢ。</div>
+        </div>
+        <div style={{padding: '22px 26px', borderRadius: 20, background: C.blueSoft, border: `2px solid ${C.blue}`, marginBottom: 20}}>
+          <div style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 800, color: C.blue}}>涨落谱 · 给新节点</div>
+          <div style={{fontFamily: FONT_ZH, fontSize: 27, color: C.ink2, marginTop: 8, lineHeight: 1.6}}>
+            m 是一次涨落标签；<br />
+            k = m − Fᵢ &gt; 0 进入增殖支：<br />
+            成功 → 新节点 Fⱼ = k；失败 → 不改图。
+          </div>
+        </div>
+        <div style={{fontFamily: FONT_ZH, fontSize: 28, fontWeight: 700, color: C.ink, lineHeight: 1.55, opacity: easeOutCubic(progress(h, 760, 850))}}>
+          原谱是身份，<span style={{color: C.blue}}>涨落谱</span>才决定长不长出新节点。
+        </div>
+      </div>
+      <Footnote>读出层示意（构造）· 原谱 Fᵢ 固定；涨落谱 ρᵢ(m) 是分布，不是第二套固定标签 · 分布、阈值与分支概率未闭合</Footnote>
+    </AbsoluteFill>
+  );
+};
+
+// ---------------- 4. 谱 × 不对易 ----------------
+const BeatUncertain = ({f}) => {
+  const h = f - 3480;
+  const cyc = 0.5 + 0.5 * Math.sin(h / 105);
+  const sigF = 38 + 58 * cyc;
+  const sigL = 190 - 118 * cyc;
+  const pathF = gaussianPath(450, 440, 210, sigF, 80, 820, 110);
+  const pathL = gaussianPath(1370, 440, 180, sigL, 1020, 1740, 110);
+  const in2 = easeOutCubic(progress(h, 60, 160));
+  const in3 = easeOutCubic(progress(h, 280, 400));
+  return (
+    <AbsoluteFill>
+      <Head f={h} kicker="02 · 谱 × 不对易" title="两把尺，不能同时读准。" color={C.violet} />
+      <svg width={1712} height={600} viewBox="0 0 1712 600" style={{position: 'absolute', left: 104, top: 286}}>
+        <line x1={70} y1={440} x2={820} y2={440} stroke={C.ink} strokeWidth={2.5} opacity={0.4} />
+        <line x1={1010} y1={440} x2={1740} y2={440} stroke={C.ink} strokeWidth={2.5} opacity={0.4} />
+        <path d={pathF} fill="none" stroke={C.orange} strokeWidth={7} strokeLinecap="round" />
+        <path d={pathL} fill="none" stroke={C.blue} strokeWidth={7} strokeLinecap="round" />
+        <line x1={860} y1={200} x2={860} y2={494} stroke="rgba(19,22,28,0.2)" strokeWidth={2.5} strokeDasharray="8 10" />
+        <text x={450} y={126} textAnchor="middle" fontFamily={FONT_ZH} fontSize={33} fontWeight={800} fill={C.orange} opacity={in2}>F 谱峰：钉得越窄</text>
+        <text x={1370} y={126} textAnchor="middle" fontFamily={FONT_ZH} fontSize={33} fontWeight={800} fill={C.blue} opacity={in2}>L 谱包：摊得越开</text>
+        <text x={450} y={506} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fill={C.ink2} opacity={in2}>原谱标签越确定</text>
+        <text x={1370} y={506} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fill={C.ink2} opacity={in2}>模波长越没有确定值</text>
+      </svg>
+
+      <div style={{position: 'absolute', left: 104, top: 806, width: 1712, opacity: in3, transform: `translateY(${(1 - in3) * 20}px)`}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 34}}>
+          <div style={{fontFamily: FONT_MATH, fontSize: 76, lineHeight: 1.2, color: C.ink, whiteSpace: 'nowrap'}}>
+            ΔL · ΔF ≳ c
+          </div>
+          <div style={{width: 3, height: 92, background: 'rgba(19,22,28,0.25)'}} />
+          <div style={{fontFamily: FONT_ZH, fontSize: 31, fontWeight: 700, color: C.ink2, lineHeight: 1.55}}>
+            不是算符等式 L̂ = c/F̂；<br />
+            <span style={{color: C.violet}}>不对易 ⇒ 没有同时本征态。</span>
+          </div>
+        </div>
+        <div style={{marginTop: 14, display: 'flex', alignItems: 'center', gap: 16}}>
+          <Tag f={h} start={520} color={C.orange} size={24} rotate={-1}>F = n 可写成模标签</Tag>
+          <Tag f={h} start={560} color={C.blue} size={24} rotate={1.2}>L = c/n 只是读出读数</Tag>
+          <span style={{fontFamily: FONT_ZH, fontSize: 27, color: C.mute}}>强读下 L̂ 为连续谱</span>
+        </div>
+      </div>
+      <Footnote>宽度系数与 2π 约定仍待推 · 这里只表达量级关系 · 整数标签属读出层，不是 L̂ 的离散本征值</Footnote>
+    </AbsoluteFill>
+  );
+};
+
+// ---------------- 5. 三句话收束 ----------------
+const BeatSummary = ({f}) => {
+  const h = f - 4680;
+  const rows = [
+    {c: C.orange, n: 'F', t: '原谱是正整数；涨落谱是围绕它的分布 ρᵢ(m)。'},
+    {c: C.blue, n: 'L', t: '原谱是倒正整数谱 c/n：同一套标签经 λ 的像。'},
+    {c: C.violet, n: '≠', t: '不对易说：不能同时把 F=n 与 L=c/n 都钉成确定值。'},
+  ];
+  return (
+    <AbsoluteFill>
+      <Head f={h} kicker="02 · 三句话带走" title="先有谱的分层，才有不对易的读数。" color={C.orange} />
+      <div style={{position: 'absolute', left: 104, top: 318, width: 1712}}>
+        {rows.map((r, i) => {
+          const pin = easeOutCubic(progress(h, -20 + i * 110, 50 + i * 110));
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 30, marginBottom: 28, padding: '22px 30px', borderRadius: 22, background: 'rgba(255,252,244,0.78)', border: `2px solid ${r.c}55`, opacity: pin, transform: `translateX(${(1 - pin) * 40}px)`}}>
+              <div style={{width: 92, height: 92, borderRadius: 24, background: r.c, color: C.white, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT_MATH, fontSize: 50, fontWeight: 700, flexShrink: 0}}>{r.n}</div>
+              <div style={{fontFamily: FONT_ZH, fontSize: 39, fontWeight: 800, color: C.ink, lineHeight: 1.4}}>{r.t}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 796, width: 1712, display: 'flex', alignItems: 'center', gap: 26, opacity: easeOutCubic(progress(h, 520, 600))}}>
+        <div style={{fontFamily: FONT_MATH, fontSize: 68, color: C.ink, whiteSpace: 'nowrap'}}>[ L̂ , F̂ ] = i c</div>
+        <div style={{width: 3, height: 68, background: 'rgba(19,22,28,0.25)'}} />
+        <div style={{fontFamily: FONT_ZH, fontSize: 31, fontWeight: 700, color: C.ink2}}>
+          L̂ ≠ c/F̂ · c/F 只是读出层的模波长读数
+        </div>
+        <Tag f={h} start={600} color={C.gold} size={23} rotate={-1.2} style={{marginLeft: 'auto'}}>构造 · 待推</Tag>
+      </div>
+      <Footnote>算符实现、算符次序、系数与 2π 约定未定 · 涨落分布 ρᵢ(m) 未给 · 不闭合任何缺口，状态不变</Footnote>
+    </AbsoluteFill>
+  );
+};
 
 export const NonCommuteScene = ({frame}) => {
   const f = frame;
-  const oldOp = 1 - easeOutCubic(progress(f, 1608, 1634));
-  const extOp = easeOutCubic(progress(f, 1620, 1650));
   return (
     <AbsoluteFill>
-      {oldOp > 0 ? (
-        <AbsoluteFill style={{opacity: oldOp}}>
-          <NonCommuteSceneOld frame={f} duration={1620} />
-        </AbsoluteFill>
-      ) : null}
-      {f >= 1612 ? (
-        <AbsoluteFill style={{opacity: extOp}}>
-          <NonCommuteExt h={f - 1640} />
-        </AbsoluteFill>
-      ) : null}
+      <Beat f={f} a={0} b={1040}><BeatOrder f={f} /></Beat>
+      {f >= 1040 && f < 2320 ? <Beat f={f} a={1040} b={2320}><BeatPrimordial f={f} /></Beat> : null}
+      {f >= 2320 && f < 3480 ? <Beat f={f} a={2320} b={3480}><BeatFluct f={f} /></Beat> : null}
+      {f >= 3480 && f < 4680 ? <Beat f={f} a={3480} b={4680}><BeatUncertain f={f} /></Beat> : null}
+      {f >= 4680 ? <Beat f={f} a={4680} b={TOTAL + 40}><BeatSummary f={f} /></Beat> : null}
     </AbsoluteFill>
   );
 };

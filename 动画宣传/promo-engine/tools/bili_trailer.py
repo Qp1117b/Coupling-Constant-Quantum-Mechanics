@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""从 BiliPromo（11 分钟版）主片剪出约 56 s 高密度预告切片。
+"""从 BiliPromo（23:00 版）主片剪出约 55 s 高密度预告切片。
 
-按 80 BPM 节拍网格选取九段（覆盖节点弦 → 不对易 → 差异动力学 → ATG → 之后 → 超导 → 结尾），
-段间 0.30 s 交叉淡化：源时长合计 58.5 s，扣除 8 处交叉淡化后约 56.1 s。
+按 80 BPM 节拍网格选取十一段（覆盖节点弦 → 不对易与谱 → 发生学 → 超导 27 环 →
+固有时相变 → 耦合跃阶 → Goldbach 配对 → Zeta 与黎曼 → 结尾），
+段间 0.30 s 交叉淡化：源时长合计 58.3 s，扣除 10 处交叉淡化后为 55.3 s。
 
 用法：
   C:/Python314/python.exe tools/bili_trailer.py [输入mp4] [输出mp4]
@@ -21,15 +22,17 @@ SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_IN)
 DST = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else DEFAULT_OUT)
 
 SEGMENTS = [
-    (0.0, 6.0, 'Hook'),
-    (47.0, 52.5, 'NodeString'),
-    (98.0, 104.0, 'NonCommute·Order'),
-    (296.0, 302.0, 'DiffDynamics'),
-    (378.0, 384.0, 'ATG·GlobalCost'),
-    (484.0, 490.0, 'Primitive·Curvature'),
-    (512.0, 518.0, 'Matter'),
-    (575.0, 586.0, 'Superconductivity'),
-    (647.0, 653.0, 'Ending'),
+    (0.0, 5.3, 'Hook'),
+    (132.0, 137.3, 'NonCommute·Spectrum'),
+    (386.0, 391.3, 'Genesis·PrimitiveToSpacetime'),
+    (470.0, 475.3, 'Genesis·Inflation'),
+    (526.0, 531.3, 'Genesis·Asymmetry'),
+    (766.0, 771.3, 'Superconductivity·27Rings'),
+    (900.0, 905.3, 'ProperTime·PhaseTransition'),
+    (968.0, 973.3, 'Coupling·U1toZn'),
+    (1078.0, 1083.3, 'Prime·Goldbach'),
+    (1197.0, 1202.3, 'Zeta·Riemann'),
+    (1368.0, 1373.3, 'Ending'),
 ]
 XFADE = 0.30
 

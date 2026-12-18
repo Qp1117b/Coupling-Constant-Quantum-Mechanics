@@ -2,19 +2,24 @@ import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {C, CHAPTERS, chapterAtFrame, FPS, TOTAL_FRAMES} from './theme';
 import {PaperBackdrop, Header, SceneFade} from './components';
+import {GlobalProgress} from './vibe';
 import {HookScene} from './scenes/Hook';
 import {NodeStringScene} from './scenes/NodeString';
 import {NonCommuteScene} from './scenes/NonCommute';
 import {ReadoutScene} from './scenes/Readout';
 import {LedgerScene} from './scenes/Ledger';
 import {SimplexScene} from './scenes/Simplex';
-import {DiffDynamicsScene} from './scenes/DiffDynamicsScene';
+import {GenesisScene} from './scenes/GenesisScene';
 import {ATGScene} from './scenes/ATGScene';
 import {CausalRouteScene} from './scenes/CausalRouteScene';
-import {PrimitiveScene} from './scenes/PrimitiveScene';
 import {MatterScene} from './scenes/MatterScene';
 import {MatterLaterScene} from './scenes/MatterLaterScene';
-import {SuperconductivityScene} from './scenes/SuperconductivityScene';
+import {SuperconductivityOverviewScene} from './scenes/SuperconductivityScene';
+import {ProperTimeScene} from './scenes/ProperTimeScene';
+import {CouplingConstantScene} from './scenes/CouplingConstantScene';
+import {PrimeScene} from './scenes/PrimeScene';
+import {ZetaScene} from './scenes/ZetaScene';
+import {SuperconductivityKernelScene} from './scenes/SuperconductivityKernelScene';
 import {FormalScene} from './scenes/FormalScene';
 import {EndingScene} from './scenes/Ending';
 
@@ -25,13 +30,17 @@ const SCENES = {
   readout: ReadoutScene,
   ledger: LedgerScene,
   simplex: SimplexScene,
-  diff: DiffDynamicsScene,
+  genesis: GenesisScene,
   atg: ATGScene,
   causal: CausalRouteScene,
-  after1: PrimitiveScene,
-  after2: MatterScene,
+  matter: MatterScene,
   after3: MatterLaterScene,
-  sc: SuperconductivityScene,
+  sc_overview: SuperconductivityOverviewScene,
+  sc_proper: ProperTimeScene,
+  sc_coupling: CouplingConstantScene,
+  sc_prime: PrimeScene,
+  sc_zeta: ZetaScene,
+  sc_kernel: SuperconductivityKernelScene,
   formal: FormalScene,
   ending: EndingScene,
 };
@@ -50,7 +59,8 @@ export const BiliPromo = () => {
       <SceneFade key={chapter.id} frame={localFrame} duration={chapter.endFrame - chapter.startFrame}>
         <Scene frame={sceneFrame} duration={chapter.endFrame - chapter.startFrame} />
       </SceneFade>
-      <Header chapter={chapter} />
+      <Header chapter={chapter} frame={frame} totalFrames={TOTAL_FRAMES} chapters={CHAPTERS} />
+      <GlobalProgress frame={frame} totalFrames={TOTAL_FRAMES} chapters={CHAPTERS} chapter={chapter} />
       <Audio src={staticFile('bili-music.wav')} />
     </AbsoluteFill>
   );

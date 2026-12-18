@@ -1,309 +1,253 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C, FONT_ZH, FONT_MATH, FONT_MONO} from '../theme';
-import {progress, easeOutCubic, easeOutBack, enter, beat} from '../anim';
-import {Footnote, Kicker, Panel} from '../components';
+import {C, FONT_ZH, FONT_MATH, FONT_DISPLAY} from '../theme';
+import {progress, easeOutCubic, easeOutBack, easeInOutCubic, lerp, beat, smooth} from '../anim';
+import {Footnote, Kicker, M, Panel} from '../components';
+import {KineticText, Tag} from '../vibe';
 
-// 10 · 之后②：前重子与重子（492–540 s）：前 39 s 保留旧节奏；后 9 s 收束质量、引力与 G
-const MatterSceneOld = ({frame}) => {
-  const f = frame;
+const TOTAL = 3240;
 
-  const phaseA = beat(f, 0, 690, 18, 24);
-  const phaseB = beat(f, 680, 1220, 24, 24);
-  const phaseC = beat(f, 1210, 1910, 24, 24);
-  const phaseD = beat(f, 1900, 2340, 24, 18);
+const Act = ({f, a, b, children}) => {
+  if (f < a || f >= b) return <AbsoluteFill style={{opacity: 0}}>{children}</AbsoluteFill>;
+  const pin = a === 0 ? 1 : 0.5 + 0.5 * easeOutCubic(progress(f, a, a + 14));
+  const pout = 1 - easeOutCubic(progress(f, b - 14, b));
+  return <AbsoluteFill style={{opacity: Math.min(pin, pout)}}>{children}</AbsoluteFill>;
+};
 
-  const pairs = [
-    {x: 330, y: 520, name: '前质子', sign: '+', col: C.orange},
-    {x: 960, y: 400, name: '前中子', sign: '0', col: C.blue},
-    {x: 1580, y: 610, name: '反前重子', sign: '−', col: C.violet},
-  ];
+const Head = ({kicker, title, color = C.blue, f, start = -16}) => (
+  <>
+    <div style={{position: 'absolute', left: 104, top: 124}}>
+      <Kicker color={color}>{kicker}</Kicker>
+    </div>
+    <div style={{position: 'absolute', left: 104, top: 170, width: 1712}}>
+      <KineticText text={title} f={f} start={start} size={64} weight={800} accent={color} accentBg={color === C.blue ? C.blueSoft : C.orangeSoft} stagger={2.1} />
+    </div>
+  </>
+);
 
+// 1. 质量与引力同源
+const PartMass = ({f}) => {
+  const lock = smooth(f, 420, 620);
   return (
-    <AbsoluteFill style={{fontFamily: FONT_ZH, color: C.ink}}>
-      {/* A：真空涨落 → 前重子 */}
-      <div style={{opacity: phaseA}}>
-        <div style={{position: 'absolute', left: 104, top: 138, width: 1712}}>
-          <Kicker color={C.blue} style={{marginBottom: 12}}>之后 02 · 前重子与重子</Kicker>
-          <div style={{fontSize: 64, fontWeight: 700, lineHeight: 1.1, ...enter(f, 6, 24, 24)}}>
-            真空结构先激发，规范群再完成。
-          </div>
-          <div style={{fontSize: 31, color: C.ink2, marginTop: 14, ...enter(f, 24, 24, 16)}}>
-            第 ⑪ 阶：原初子真空结构激发出的反物质＋物质；前质子、前中子、反前重子仍不是质子／中子。
-          </div>
-        </div>
-
-        <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
-          {/* 真空网格 */}
-          {Array.from({length: 11}).map((_, i) =>
-            Array.from({length: 5}).map((__, j) => {
-              const x = 180 + i * 154;
-              const y = 390 + j * 135 + (i % 2) * 42;
-              const pulse = 0.2 + 0.28 * (0.5 + 0.5 * Math.sin(f / 28 + i * 0.6 + j));
-              return <circle key={`${i}-${j}`} cx={x} cy={y} r={4.5} fill={C.blue} opacity={pulse * 0.5} />;
-            })
-          )}
-          {/* 涨落波纹 */}
-          {[0, 1, 2].map(k => {
-            const cyc = (((f + k * 85) % 255) + 255) % 255;
-            return (
-              <ellipse
-                key={k}
-                cx={960}
-                cy={610}
-                rx={120 + cyc * 4.6}
-                ry={70 + cyc * 2.3}
-                fill="none"
-                stroke={C.blue}
-                strokeWidth={3}
-                opacity={Math.max(0, 1 - cyc / 255) * 0.26}
-              />
-            );
-          })}
-          {/* 三个前重子 */}
-          {pairs.map((p, i) => {
-            const q = easeOutBack(progress(f, 190 + i * 95, 300 + i * 95));
-            const bob = Math.sin(f / 34 + i * 1.2) * 8;
-            return (
-              <g key={p.name} transform={`translate(${p.x} ${p.y + bob}) scale(${Math.max(0.001, q)})`}>
-                <circle r={86} fill={C.paperHi} stroke={p.col} strokeWidth={6} />
-                <circle r={86} fill="none" stroke={p.col} strokeWidth={2} strokeDasharray="4 12" opacity={0.38} transform={`rotate(${f * 0.25 + i * 30})`} />
-                <text x={0} y={18} textAnchor="middle" fontFamily={FONT_MATH} fontSize={58} fontWeight={700} fill={p.col}>
-                  {p.sign}
-                </text>
-                <text x={0} y={142} textAnchor="middle" fontFamily={FONT_ZH} fontSize={35} fontWeight={700} fill={C.ink}>
-                  {p.name}
-                </text>
-              </g>
-            );
-          })}
-          <text x={960} y={925} textAnchor="middle" fontFamily={FONT_ZH} fontSize={30} fill={C.ink2}>
-            第 ⑪ 阶 · 原初子真空结构的激发 · 继承 A₄ 内部组织
-          </text>
-        </svg>
-
-        <Panel style={{left: 104, top: 300, width: 340, height: 150, padding: '18px 24px', borderTop: `7px solid ${C.violet}`}}>
-          <div style={{fontSize: 26, fontWeight: 700}}>反物质 ＋ 物质</div>
-          <div style={{fontSize: 22, color: C.ink2, marginTop: 6}}>成对激发，不等于已观测粒子</div>
+    <AbsoluteFill>
+      <Head f={f} kicker="09 · 物质与质量 · 质量从哪里来" title="质量与引力，是同一节律的**两面**。" color={C.blue} />
+      <div style={{position: 'absolute', left: 104, top: 300, width: 760, height: 570}}>
+        <Panel style={{left: 0, top: 0, width: 760, height: 570}}>
+          <svg width={760} height={570} viewBox="0 0 760 570">
+            <text x={34} y={46} fontFamily={FONT_ZH} fontSize={26} fill={C.ink2}>左面 · 惯性：再生产的节律</text>
+            {[0, 1, 2, 3].map(i => {
+              const t = ((f + i * 24) % 96) / 96;
+              return <circle key={i} cx={232} cy={286} r={58 + t * 128} fill="none" stroke={C.blue} strokeWidth={3} opacity={(1 - t) * 0.45} />;
+            })}
+            <circle cx={232} cy={286} r={54 + 4 * Math.sin(f / 10)} fill={C.blue} />
+            <circle cx={232} cy={286} r={20} fill={C.paperHi} />
+            <text x={232} y={386} textAnchor="middle" fontFamily={FONT_MATH} fontSize={32} fill={C.blue}>频率 F</text>
+            <text x={470} y={224} fontFamily={FONT_MATH} fontSize={50} fill={C.ink}>E = h F</text>
+            <text x={470} y={288} fontFamily={FONT_MATH} fontSize={36} fill={C.ink2}>m ∝ F₀</text>
+            <text x={470} y={352} fontFamily={FONT_MATH} fontSize={32} fill={C.ink2}>m_p c² = η ħ γ₁ F₀</text>
+            <text x={470} y={398} fontFamily={FONT_ZH} fontSize={22} fill={C.mute}>同源锁定 · 构造</text>
+            <path d={`M 620 260 C 650 260, ${650 + 40 * lock}, 286, 700 300`} fill="none" stroke={C.orange} strokeWidth={4} opacity={lock} strokeDasharray="8 8" />
+            <text x={644} y={246} fontFamily={FONT_ZH} fontSize={22} fill={C.orange} opacity={lock}>同一 F₀</text>
+          </svg>
         </Panel>
-        <Footnote>
-          第 ⑪ 阶前重子 · 真空结构未定义／激发谱与物种分配未闭合 · 禁止把前重子直接叫作质子／中子
-        </Footnote>
       </div>
 
-      {/* B：质量与引力的位置 */}
-      <div style={{opacity: phaseB}}>
-        <div style={{position: 'absolute', left: 104, top: 138, width: 1712}}>
-          <Kicker color={C.gold} style={{marginBottom: 12}}>⑫ 惯性质量 · ⑬ 引力质量</Kicker>
-          <div style={{fontSize: 64, fontWeight: 700, lineHeight: 1.1}}>质量不是“另一个公设”，是频率与响应的两读。</div>
-          <div style={{fontSize: 31, color: C.ink2, marginTop: 14}}>
-            第 ⑫ 阶把再生产频率读成惯性质量；第 ⑬ 阶给静态亏角连续平均与 G 的涨落锁定。
-          </div>
-        </div>
-        <Panel style={{left: 104, top: 350, width: 840, height: 430, padding: '32px 38px', borderTop: `9px solid ${C.orange}`}}>
-          <div style={{fontFamily: FONT_ZH, fontSize: 24, color: C.orange, fontWeight: 700}}>12 · 惯性质量</div>
-          <div style={{fontFamily: FONT_MATH, fontSize: 51, marginTop: 26, color: C.ink}}>
-            E = hF
-          </div>
-          <div style={{fontSize: 28, color: C.ink2, lineHeight: 1.6, marginTop: 24}}>
-            再生产频率定在化后读成惯性质量；频率是身份与节律，不是外加的质量标签。
-          </div>
+      <div style={{position: 'absolute', left: 900, top: 300, width: 916, height: 570}}>
+        <Panel style={{left: 0, top: 0, width: 916, height: 570, overflow: 'hidden'}}>
+          <svg width={916} height={570} viewBox="0 0 916 570">
+            <text x={34} y={46} fontFamily={FONT_ZH} fontSize={26} fill={C.ink2}>右面 · 引力：时空的弯曲响应</text>
+            {/* curved grid */}
+            <g transform="translate(460, 308)">
+              {Array.from({length: 9}).map((_, i) => {
+                const x = -360 + i * 90;
+                const dip = 86 * Math.exp(-((x * x) / (2 * 150 * 150)));
+                return <path key={`v${i}`} d={`M ${x} -180 C ${x} -80, ${x} ${-40 + dip}, ${x} ${150 + dip}`} fill="none" stroke="rgba(36,80,240,0.28)" strokeWidth={2.5} />;
+              })}
+              {Array.from({length: 6}).map((_, i) => {
+                const y = -180 + i * 66;
+                return <path key={`h${i}`} d={`M -360 ${y + 30} Q 0 ${y + 86}, 360 ${y + 30}`} fill="none" stroke="rgba(36,80,240,0.22)" strokeWidth={2.5} />;
+              })}
+              {[0, 1, 2].map(k => {
+                const t = ((f / 96 + k * 0.33) % 1 + 1) % 1;
+                return <circle key={k} cx={lerp(-260, 260, t)} cy={44 + 78 * Math.exp(-(Math.pow(lerp(-260, 260, t), 2) / (2 * 150 * 150)))} r={11} fill={C.orange} opacity={0.85} />;
+              })}
+              <circle cx={0} cy={38 + 86 + 6 * Math.sin(f / 14)} r={26} fill={C.orange} stroke={C.paperHi} strokeWidth={5} />
+              <text x={0} y={188} textAnchor="middle" fontFamily={FONT_ZH} fontSize={23} fontWeight={800} fill={C.orange}>质量 = 弯曲源</text>
+            </g>
+            <text x={884} y={514} textAnchor="end" fontFamily={FONT_ZH} fontSize={22} fill={C.mute}>G 锁定 = 耦合涨落平均 · 构造</text>
+          </svg>
         </Panel>
-        <Panel style={{left: 976, top: 350, width: 840, height: 430, padding: '32px 38px', borderTop: `9px solid ${C.blue}`}}>
-          <div style={{fontFamily: FONT_ZH, fontSize: 24, color: C.blue, fontWeight: 700}}>13 · 响应引力质量</div>
-          <div style={{fontFamily: FONT_MATH, fontSize: 45, marginTop: 26, color: C.ink}}>
-            G：原初耦合涨落锁定
-          </div>
-          <div style={{fontSize: 28, color: C.ink2, lineHeight: 1.6, marginTop: 24}}>
-            静态亏角连续平均给出 Regge 曲率与 GR 候选；响应质量与惯性质量等效，但 G 的第一性来源仍待推。
-          </div>
-        </Panel>
-        <Footnote>
-          质量本质是惯性 · G_N 与 κ 的第一性来源未给 · 构造后验数字校验，待独立复现（凡出现 G_N 数值必须带限定语）
-        </Footnote>
       </div>
 
-      {/* C：U(1) × SU(2) × SU(3) 完成重子 */}
-      <div style={{opacity: phaseC}}>
-        <div style={{position: 'absolute', left: 104, top: 138, width: 1712}}>
-          <Kicker color={C.teal} style={{marginBottom: 12}}>14–17 · 规范群完成</Kicker>
-          <div style={{fontSize: 64, fontWeight: 700, lineHeight: 1.1}}>三次暴涨，三次群论重组。</div>
-          <div style={{fontSize: 31, color: C.ink2, marginTop: 14}}>
-            前重子继续差异化：U(1) → SU(2) → SU(3) 在重子层完成；质子与中子在这里成为有限本体。
-          </div>
-        </div>
-        <div style={{position: 'absolute', left: 104, top: 340, width: 1712, display: 'flex', gap: 22}}>
-          {[
-            {g: 'U(1)', sub: '电磁 · 电荷', body: '关系性自组织、电荷与耦合涨落的第一次重组', col: C.orange, start: 1300},
-            {g: 'SU(2)', sub: '弱 · 层级', body: '耦合常数—固有时流速不对易继续分化', col: C.blue, start: 1420},
-            {g: 'SU(3)', sub: '强 · 禁闭', body: '规范结构在重子层完成，边界稳定下来', col: C.teal, start: 1540},
-          ].map((x, i) => {
-            const p = easeOutBack(progress(f, x.start, x.start + 110));
-            return (
-              <Panel
-                key={x.g}
-                style={{
-                  position: 'relative',
-                  width: 546,
-                  height: 390,
-                  padding: '30px 34px',
-                  borderTop: `9px solid ${x.col}`,
-                  transform: `scale(${Math.max(0.001, p)})`,
-                  opacity: Math.min(1, p * 1.4),
-                }}
-              >
-                <div style={{fontFamily: FONT_MATH, fontSize: 66, fontWeight: 700, color: x.col, lineHeight: 1.05}}>{x.g}</div>
-                <div style={{fontSize: 30, fontWeight: 700, marginTop: 12}}>{x.sub}</div>
-                <div style={{fontSize: 26, color: C.ink2, lineHeight: 1.55, marginTop: 18}}>{x.body}</div>
-              </Panel>
-            );
-          })}
-        </div>
-        <div style={{position: 'absolute', left: 104, top: 775, width: 1712, ...enter(f, 1690, 26, 20)}}>
-          <Panel style={{position: 'relative', width: 1712, padding: '24px 34px', borderColor: C.teal}}>
-            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-              <div style={{fontSize: 36, fontWeight: 700}}>质子 p · 中子 n <span style={{fontSize: 26, color: C.mute, fontWeight: 400}}>（第 17 阶 · 有限本体）</span></div>
-              <div style={{fontFamily: FONT_MATH, fontSize: 38, color: C.teal}}>U(1) × SU(2) × SU(3)</div>
-            </div>
-          </Panel>
-        </div>
-        <Footnote>
-          规范群重组为构造／待推 · SU(5) 读法与质数化未闭合 · 不宣称已经推出质子质量半径
-        </Footnote>
+      <div style={{position: 'absolute', left: 104, top: 892, width: 1712, display: 'flex', alignItems: 'center', gap: 20}}>
+        <Tag f={f} start={560} color={C.blue} size={25} rotate={-1.2}>惯性质量 ← F₀ 的节律</Tag>
+        <Tag f={f} start={640} color={C.orange} size={25} rotate={1}>引力耦合 ← 同一 F₀ 的锁定</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 28, color: C.mute, opacity: easeOutCubic(progress(f, 700, 780))}}>同一组锁定点 · 两个读面</span>
       </div>
-
-      {/* D：缺口与限定 */}
-      <div style={{opacity: phaseD}}>
-        <div style={{position: 'absolute', left: 104, top: 138, width: 1712}}>
-          <Kicker color={C.orange} style={{marginBottom: 12}}>这一段的边界</Kicker>
-          <div style={{fontSize: 62, fontWeight: 700, lineHeight: 1.1}}>规范群完成，不等于所有数都算完。</div>
-        </div>
-        {[
-          {t: '前重子激发谱未给', b: '真空结构未定义；物种分配与正反不对称仍待推。', c: C.blue},
-          {t: 'SU(5) 读法待闭合', b: '前质子／前中子与 SU(5) 的对应是构造假设；质数化未闭合。', c: C.orange},
-          {t: '质子质量半径未推出', b: '质量半径是检验目标，不是已经得到的数值预言；不宣称已推出 A₄ 相变。', c: C.violet},
-        ].map((x, i) => (
-          <Panel key={x.t} style={{left: 104 + i * 578, top: 300, width: 546, height: 320, padding: '28px 32px', borderTop: `9px solid ${x.c}`, ...enter(f, 1950 + i * 70, 24, 22)}}>
-            <div style={{fontSize: 35, fontWeight: 700, lineHeight: 1.25}}>{x.t}</div>
-            <div style={{fontSize: 27, color: C.ink2, lineHeight: 1.55, marginTop: 22}}>{x.b}</div>
-          </Panel>
-        ))}
-        <div style={{position: 'absolute', left: 104, top: 700, width: 1712, textAlign: 'center', fontSize: 40, fontWeight: 700, color: C.ink2, ...enter(f, 2170, 26, 20)}}>
-          下一步：把涨落谱、阈值与核数值化，再让路线接受计算检验。
-        </div>
-        <Footnote>
-          缺口与状态全部保留：构造／待推／构造后验数字校验，待独立复现 · 不把“动画里出现”当作“理论已证”
-        </Footnote>
-      </div>
+      <Footnote>惯性与引力同源于前重子相变的同一锁定点（构造，未闭合）· 公式与 η 未定 · 质量与 G 的同源条件待证</Footnote>
     </AbsoluteFill>
   );
 };
 
-const MatterExt = ({h}) => {
-  const p = easeOutCubic(progress(h, 20, 380));
-  const t = h / 60;
-  const grid = [];
-  for (let r = 0; r < 7; r++) {
-    const pts = [];
-    for (let i = 0; i <= 20; i++) {
-      const x = 592 + i * 17.5;
-      const dx = (x - 770) / 110;
-      const dip = 46 * p * Math.exp(-dx * dx) * Math.cos(r * 0.55 - 0.4);
-      pts.push(`${x.toFixed(1)},${(152 + r * 44 + dip).toFixed(1)}`);
-    }
-    grid.push(pts.join(' '));
-  }
+// 2. 三次重组：规范群
+const PartGauge = ({f}) => {
+  const h = f - 900;
+  const rings = [
+    {name: 'U(1)', col: C.orange, at: 100, r: 150},
+    {name: 'SU(2)', col: C.blue, at: 280, r: 204},
+    {name: 'SU(3)', col: C.teal, at: 460, r: 258},
+  ];
+  const core = smooth(h, 60, 300);
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: 104, top: 128}}>
-        <Kicker color={C.teal}>质量 · 引力 · G</Kicker>
-      </div>
-      <div style={{position: 'absolute', left: 104, top: 180, fontFamily: FONT_ZH, fontSize: 70, fontWeight: 800, color: C.ink}}>
-        同一枚节律，写进质量与引力。
-      </div>
-      <Panel style={{left: 104, top: 292, width: 1000, height: 592, overflow: 'hidden'}}>
-        <svg width={1000} height={592} viewBox="0 0 1000 592">
-          {/* 节点与节律 */}
-          {[0, 1, 2].map(k => {
-            const q = ((h + k * 36) % 108) / 108;
-            return <circle key={k} cx={220} cy={286} r={36 + q * 110} fill="none" stroke={C.orange} strokeWidth={2.4} opacity={(1 - q) * 0.45} />;
+      <Head f={h} kicker="09 · 物质与质量 · 三次重组" title="三次重组，把规范群交给**重子**。" color={C.teal} />
+      <svg width={1712} height={640} viewBox="0 0 1712 640" style={{position: 'absolute', left: 104, top: 300}}>
+        {/* central baryon triple */}
+        <g transform="translate(500, 330)">
+          {[0, 1, 2].map(i => {
+            const a = -Math.PI / 2 + i * (Math.PI * 2) / 3 + h / 320;
+            const x = Math.cos(a) * 74;
+            const y = Math.sin(a) * 74;
+            const col = [C.orange, C.blue, C.teal][i];
+            return (
+              <g key={i} opacity={core}>
+                <line x1={0} y1={0} x2={x} y2={y} stroke={C.ink2} strokeWidth={5} opacity={0.5} />
+                <circle cx={x} cy={y} r={30 + 3 * Math.sin(h / 10 + i)} fill={C.paperHi} stroke={col} strokeWidth={5} />
+                <circle cx={x} cy={y} r={14} fill={col} />
+              </g>
+            );
           })}
-          <circle cx={220} cy={286} r={36 + 4 * Math.sin(t * 3)} fill={C.orange} stroke={C.ink} strokeWidth={4} />
-          <circle cx={220} cy={286} r={10} fill={C.paperHi} />
-          <text x={220} y={200} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fontWeight={700} fill={C.ink}>再生产节律</text>
-          <text x={220} y={376} textAnchor="middle" fontFamily={FONT_MATH} fontSize={38} fill={C.orange}>E = h F</text>
-          <text x={220} y={420} textAnchor="middle" fontFamily={FONT_ZH} fontSize={23} fill={C.ink2}>惯性质量</text>
-          <polyline
-            points={Array.from({length: 64}).map((_, i) => `${(54 + i * 5.2).toFixed(1)},${490 - 26 * Math.sin(i * 0.44 - t * 6)}`).join(' ')}
-            fill="none"
-            stroke={C.orange}
-            strokeWidth={3.5}
-            opacity={0.7}
-          />
-          <text x={220} y={552} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.mute}>频率代表身份与惯性</text>
-          {/* 中间箭头 */}
-          <g opacity={easeOutCubic(progress(h, 130, 230))}>
-            <path d="M 416 286 L 502 286" stroke={C.ink2} strokeWidth={4} />
-            <path d="M 488 272 L 504 286 L 488 300" fill="none" stroke={C.ink2} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
-            <text x={460} y={262} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.ink2}>等效？</text>
-          </g>
-          {/* 弯曲时空网格 */}
-          <g opacity={0.38 + 0.62 * p}>
-            {grid.map((pts, i) => (
-              <polyline key={`g${i}`} points={pts} fill="none" stroke={C.blue} strokeWidth={2.4} opacity={0.55} />
-            ))}
-            {Array.from({length: 11}).map((_, c) => {
-              const x = 592 + c * 35;
-              const dx = (x - 770) / 110;
-              const dip = 40 * p * Math.exp(-dx * dx);
-              return <line key={`v${c}`} x1={x} y1={152} x2={x} y2={416 + dip} stroke={C.blue} strokeWidth={2} opacity={0.36} />;
-            })}
-          </g>
-          <circle cx={770} cy={310 + 34 * p} r={24 + 2 * Math.sin(t * 3)} fill={C.teal} opacity={0.24} />
-          <circle cx={770} cy={310 + 34 * p} r={16} fill={C.teal} />
-          <text x={770} y={104} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fontWeight={700} fill={C.blue}>引力：静态亏角的平均响应</text>
-          <text x={770} y={498} textAnchor="middle" fontFamily={FONT_MATH} fontSize={30} fill={C.ink}>T<tspan baselineShift="sub" fontSize={18}>μν</tspan> ↔ G<tspan baselineShift="sub" fontSize={18}>μν</tspan></text>
-          <g opacity={easeOutCubic(progress(h, 250, 360))}>
-            <rect x={376} y={452} width={214} height={74} rx={16} fill={C.white} stroke={C.teal} strokeWidth={2.5} />
-            <text x={398} y={484} fontFamily={FONT_ZH} fontSize={21} fill={C.ink2}>原初耦合涨落锁定</text>
-            <text x={398} y={514} fontFamily={FONT_MATH} fontSize={27} fill={C.teal}>G<tspan baselineShift="sub" fontSize={16}>N</tspan>：构造后验</text>
-          </g>
-        </svg>
-      </Panel>
-      <div style={{position: 'absolute', left: 1160, top: 236, width: 656}}>
-        <Kicker color={C.teal}>惯性质量与引力质量</Kicker>
-        <div style={{marginTop: 18, fontFamily: FONT_ZH, fontWeight: 800, fontSize: 62, lineHeight: 1.26, color: C.ink}}>
-          质量与引力，<br />是同一颗节律的两面。
-        </div>
-        <div style={{width: 76, height: 7, background: C.teal, marginTop: 20, marginBottom: 18, borderRadius: 4}} />
-        <div style={{fontFamily: FONT_ZH, fontSize: 27, lineHeight: 1.62, color: C.ink2}}>
-          惯性质量读作再生产频率 E=hF；引力读作静态亏角的平均响应；两者在 G 处被锁定。
-        </div>
-        <div style={{marginTop: 18, padding: '14px 18px', borderRadius: 16, border: '2px solid rgba(19,22,28,0.16)', background: 'rgba(255,253,248,0.75)', fontFamily: FONT_ZH, fontSize: 21, lineHeight: 1.55, color: C.mute}}>
-          G_N 数值与来源：构造后验数字校验，待独立复现；不把此图当推导闭合。
-        </div>
+          <circle cx={0} cy={0} r={18 + 3 * Math.sin(h / 8)} fill={C.ink} opacity={0.8} />
+          <text x={-368} y={-8} textAnchor="middle" fontFamily={FONT_ZH} fontSize={26} fontWeight={800} fill={C.ink} opacity={core}>前重子 → 重子</text>
+          <text x={-368} y={28} textAnchor="middle" fontFamily={FONT_ZH} fontSize={19} fill={C.mute} opacity={core}>质子 / 中子三重态</text>
+        </g>
+
+        {/* three gauge rings */}
+        {rings.map((r, i) => {
+          const pin = easeOutBack(progress(h, r.at, r.at + 120));
+          const on = h > r.at;
+          return (
+            <g key={r.name} opacity={pin} transform={`translate(500, 330)`}>
+              <circle cx={0} cy={0} r={r.r} fill="none" stroke={r.col} strokeWidth={on ? 7 : 4} opacity={0.72} strokeDasharray={i === 0 ? 'none' : '14 10'} strokeDashoffset={(-h * (1.3 + i * 0.4)) % 48} />
+              {[0, 1, 2].map(k => {
+                const a = h / (40 + i * 12) + (k * Math.PI * 2) / 3 + i * 0.7;
+                const x = r.r * Math.cos(a);
+                const y = r.r * Math.sin(a);
+                return <circle key={k} cx={x} cy={y} r={12} fill={r.col} opacity={0.92} />;
+              })}
+              <g transform={`translate(${[-116, 26, 168][i]}, ${-(r.r + 28)})`}>
+                <rect x={-56} y={-24} width={112} height={48} rx={13} fill={C.paperHi} stroke={r.col} strokeWidth={3} />
+                <text x={0} y={8} textAnchor="middle" fontFamily={FONT_MATH} fontSize={28} fontWeight={700} fill={r.col}>{r.name}</text>
+              </g>
+            </g>
+          );
+        })}
+
+        {/* right explanation visual: three lock gates */}
+        <g transform="translate(1030, 30)">
+          {rings.map((r, i) => {
+            const pin = easeOutCubic(progress(h, 150 + i * 150, 250 + i * 150));
+            const y = 90 + i * 168;
+            return (
+              <g key={r.name} opacity={pin}>
+                <rect x={0} y={y - 53} width={600} height={126} rx={22} fill={C.paperHi} stroke={r.col} strokeWidth={3} />
+                <circle cx={62} cy={y + 6} r={28} fill={r.col} opacity={0.92} />
+                <text x={62} y={y + 16} textAnchor="middle" fontFamily={FONT_MATH} fontSize={27} fontWeight={700} fill={C.white}>{i + 1}</text>
+                <text x={112} y={y - 2} fontFamily={FONT_ZH} fontSize={31} fontWeight={800} fill={C.ink}>第 {i + 1} 次重组 · {r.name}</text>
+                <text x={112} y={y + 38} fontFamily={FONT_ZH} fontSize={24} fill={C.ink2}>
+                  {i === 0 ? '先锁超荷扇区' : i === 1 ? '再锁弱同位旋扇区' : '最后锁强色扇区'}
+                </text>
+                <path d={`M ${600 - 100} ${y + 12} l 34 0 m -12 -12 l 12 12 l -12 12`} fill="none" stroke={r.col} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" opacity={0.75} />
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+
+      <div style={{position: 'absolute', left: 104, top: 896, width: 1712, display: 'flex', alignItems: 'center', gap: 18}}>
+        <Tag f={h} start={480} color={C.teal} size={25} rotate={-1.2}>规范扇区 = 重组实现的输出</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 29, color: C.ink2, opacity: easeOutCubic(progress(h, 520, 590))}}>第三次重组把规范群交到重子手里 —— 全部是发生学框架内的构造读法</span>
       </div>
-      <Footnote>构造 · 质量—频率、亏角—GR 的贯通仍待推 · G_N 数值带构造后验数字校验，待独立复现</Footnote>
+      <Footnote>前重子 → 重子的三重态、U(1)→SU(2)→SU(3) 的三次重组为构造/框架示意 · 群实现与规范动力学未闭合 · 不是“已推导出标准模型”</Footnote>
+    </AbsoluteFill>
+  );
+};
+
+// 3. 三条边界
+const PartBounds = ({f}) => {
+  const h = f - 1900;
+  const cards = [
+    {t: '前重子激发谱', d: '真空结构 · 物种分配', c: C.orange, at: 40},
+    {t: '暴涨定量', d: '三次暴涨的机制与数值', c: C.violet, at: 180},
+    {t: 'G_N 构造后验', d: '待独立复现', c: C.blue, at: 320},
+  ];
+  return (
+    <AbsoluteFill>
+      <Head f={h} kicker="09 · 物质与质量 · 边界" title="把缺口留在**明处**。" color={C.orange} />
+      <div style={{position: 'absolute', left: 104, top: 320, width: 1712, display: 'flex', gap: 32}}>
+        {cards.map((c, i) => {
+          const pin = easeOutBack(progress(h, c.at, c.at + 110));
+          const wob = 1 + 0.05 * Math.sin(h / 24 + i);
+          return (
+            <div key={c.t} style={{width: 549, height: 440, borderRadius: 28, background: 'rgba(255,252,244,0.82)', border: `3px dashed ${c.c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, opacity: pin, transform: `translateY(${(1 - pin) * 30}px)`}}>
+              <svg width={170} height={170} viewBox="0 0 170 170">
+                <circle cx={85} cy={85} r={60 + 4 * Math.sin(h / 14 + i)} fill={c.c + '14'} stroke={c.c} strokeWidth={6} strokeDasharray="14 11" strokeDashoffset={(-h * 0.9) % 50} />
+                <rect x={65} y={86} width={40} height={36} rx={8} fill="none" stroke={c.c} strokeWidth={6} />
+                <path d={`M 73 86 v -16 a 12 12 0 0 1 24 0 v 12`} fill="none" stroke={c.c} strokeWidth={6} strokeLinecap="round" />
+                <circle cx={85} cy={104} r={5} fill={c.c} />
+              </svg>
+              <div style={{fontFamily: FONT_ZH, fontSize: 37, fontWeight: 800, color: C.ink, textAlign: 'center'}}>{c.t}</div>
+              <div style={{fontFamily: FONT_ZH, fontSize: 26, color: C.ink2, textAlign: 'center'}}>{c.d}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 834, width: 1712, textAlign: 'center', fontFamily: FONT_ZH, fontSize: 32, fontWeight: 800, color: C.ink2, opacity: easeOutCubic(progress(h, 430, 520))}}>
+        开放不是瑕疵，是路线图上的路标。
+      </div>
+      <Footnote>缺口状态不变 · G_N 只作构造后验数字校验，待独立复现 · 前重子激发谱与暴涨机制未闭合</Footnote>
+    </AbsoluteFill>
+  );
+};
+
+// 4. 收束
+const PartEnd = ({f}) => {
+  const h = f - 2520;
+  const pin = easeOutCubic(progress(h, 20, 120));
+  return (
+    <AbsoluteFill>
+      <Head f={h} kicker="09 · 物质与质量 · 收束" title="质量是惯性，引力是时空的**弯曲回应**。" color={C.blue} />
+      <div style={{position: 'absolute', left: 104, top: 360, width: 1712, display: 'flex', justifyContent: 'center', gap: 36, alignItems: 'center', opacity: pin}}>
+        {[
+          {t: '质量 · 惯性', s: 'F₀ 的再生产节律', c: C.blue},
+          {t: '引力 · 曲率', s: '同一 F₀ 的时空响应', c: C.orange},
+          {t: '同源 · 锁定', s: '同一相变锁定点', c: C.teal},
+        ].map((x, i) => (
+          <React.Fragment key={x.t}>
+            <div style={{width: 450, height: 250, borderRadius: 28, background: C.paperHi, border: `3px solid ${x.c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, transform: `translateY(${Math.sin(h / 20 + i) * 6}px)`}}>
+              <div style={{fontFamily: FONT_ZH, fontSize: 44, fontWeight: 800, color: x.c}}>{x.t}</div>
+              <div style={{fontFamily: FONT_ZH, fontSize: 28, color: C.ink2}}>{x.s}</div>
+            </div>
+            {i < 2 ? <div style={{fontFamily: FONT_MATH, fontSize: 56, color: C.mute}}>↔</div> : null}
+          </React.Fragment>
+        ))}
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 700, width: 1712, textAlign: 'center', fontFamily: FONT_ZH, fontSize: 36, fontWeight: 700, color: C.ink2, opacity: easeOutCubic(progress(h, 180, 280))}}>
+        同一节律的两次读法，而不是两套互不相干的物理。
+      </div>
+      <Footnote>同源锁定为构造读法（未闭合）· 惯性质量、G 与三次暴涨的定量关系仍待推</Footnote>
     </AbsoluteFill>
   );
 };
 
 export const MatterScene = ({frame}) => {
   const f = frame;
-  const oldOp = 1 - easeOutCubic(progress(f, 2328, 2354));
-  const extOp = easeOutCubic(progress(f, 2340, 2370));
   return (
     <AbsoluteFill>
-      {oldOp > 0 ? (
-        <AbsoluteFill style={{opacity: oldOp}}>
-          <MatterSceneOld frame={f} />
-        </AbsoluteFill>
-      ) : null}
-      {f >= 2332 ? (
-        <AbsoluteFill style={{opacity: extOp}}>
-          <MatterExt h={f - 2350} />
-        </AbsoluteFill>
-      ) : null}
+      <Act f={f} a={0} b={900}><PartMass f={f} /></Act>
+      {f >= 900 && f < 1900 ? <Act f={f} a={900} b={1900}><PartGauge f={f} /></Act> : null}
+      {f >= 1900 && f < 2520 ? <Act f={f} a={1900} b={2520}><PartBounds f={f} /></Act> : null}
+      {f >= 2520 ? <Act f={f} a={2520} b={TOTAL + 30}><PartEnd f={f} /></Act> : null}
     </AbsoluteFill>
   );
 };

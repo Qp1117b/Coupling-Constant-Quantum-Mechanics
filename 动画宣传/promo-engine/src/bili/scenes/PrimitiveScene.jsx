@@ -1,8 +1,9 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {C, FONT_ZH, FONT_MATH, FONT_MONO} from '../theme';
-import {progress, easeOutCubic, easeOutBack, enter, beat} from '../anim';
+import {progress, easeOutCubic, easeInOutCubic, easeOutBack, lerp, enter, beat} from '../anim';
 import {Footnote, Kicker, Panel} from '../components';
+import {KineticText, Tag} from '../vibe';
 
 const CX = 400;
 const CY = 620;
@@ -321,10 +322,79 @@ const PrimitiveExt = ({h}) => {
   );
 };
 
+const PrimitiveExt2 = ({h}) => {
+  const t = h / 60;
+  const cx = 420;
+  const cy = 560;
+  const R = 220;
+  const p = easeInOutCubic(progress(h, 60, 260));
+  // 5 个顶点在 3D 上的投影，随时间缓慢旋转
+  const verts = Array.from({length: 5}).map((_, i) => {
+    const a = -Math.PI / 2 + (i / 5) * Math.PI * 2 + t * 0.28;
+    const rr = i === 0 ? R * 0.62 : R;
+    return {x: cx + rr * Math.cos(a), y: cy + rr * Math.sin(a) * 0.82 + (i === 0 ? -70 : 0)};
+  });
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 104, top: 128}}>
+        <Kicker color={C.teal}>之后 · 原初子与时空</Kicker>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 178, width: 1712}}>
+        <KineticText text="十边成面，离散曲率走向**连续时空**。" f={h} start={6} size={60} weight={800} accent={C.teal} accentBg={C.tealSoft} stagger={2} />
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 300, width: 1712, height: 600}}>
+        <svg width={1712} height={600} viewBox="0 0 1712 600">
+          {verts.map((v, i) =>
+            verts.slice(i + 1).map((w, j) => (
+              <line key={`${i}-${j}`} x1={lerp(v.x, 720, p * 0.35)} y1={lerp(v.y, 300, p * 0.35)} x2={lerp(w.x, 720, p * 0.35)} y2={lerp(w.y, 300, p * 0.35)} stroke={C.teal} strokeWidth={3.5} opacity={0.5 + 0.2 * Math.sin(t * 3 + i + j)} />
+            ))
+          )}
+          {verts.map((v, i) => {
+            const x = lerp(v.x, 720, p * 0.35);
+            const y = lerp(v.y, 300, p * 0.35);
+            return (
+              <g key={i}>
+                <circle cx={x} cy={y} r={26 + 4 * Math.sin(t * 4 + i)} fill={C.teal} opacity={0.14} />
+                <circle cx={x} cy={y} r={15} fill={C.teal} stroke={C.ink} strokeWidth={2.5} />
+              </g>
+            );
+          })}
+          <text x={cx} y={80} textAnchor="middle" fontFamily={FONT_ZH} fontSize={26} fontWeight={700} fill={C.ink}>A₄ 单形：5 顶点 · 10 条边</text>
+          {/* 右：粗粒化 → 连续时空网格与光锥 */}
+          <g opacity={easeOutCubic(progress(h, 140, 240))}>
+            <rect x={980} y={60} width={680} height={470} rx={28} fill="rgba(255,252,244,0.72)" stroke="rgba(19,22,28,0.45)" strokeWidth={2.5} />
+            {Array.from({length: 7}).map((_, r) =>
+              Array.from({length: 9}).map((__, c) => (
+                <circle key={`${r}-${c}`} cx={1030 + c * 70} cy={130 + r * 52} r={5.5} fill={C.ink2} opacity={0.18 + 0.12 * Math.sin(t * 2 + r + c)} />
+              ))
+            )}
+            <path d="M 1320 300 L 1580 160 M 1320 300 L 1580 440" stroke={C.teal} strokeWidth={4} strokeDasharray="9 8" strokeDashoffset={(-h * 2) % 68} fill="none" />
+            <ellipse cx={1320} cy={300} rx={78 + 5 * Math.sin(t * 2)} ry={34} fill={C.teal} opacity={0.14} stroke={C.teal} strokeWidth={3} />
+            <circle cx={1320} cy={300} r={12} fill={C.teal} />
+            <text x={1320} y={508} textAnchor="middle" fontFamily={FONT_ZH} fontSize={22} fill={C.ink2}>粗粒化极限：局部光锥（示意）</text>
+          </g>
+          <g opacity={easeOutCubic(progress(h, 30, 110))}>
+            <path d="M 700 300 C 830 300, 880 300, 960 300" fill="none" stroke={C.ink2} strokeWidth={5} strokeLinecap="round" />
+            <path d="M 944 286 L 962 300 L 944 314" fill="none" stroke={C.ink2} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+            <text x={830} y={272} textAnchor="middle" fontFamily={FONT_ZH} fontSize={23} fill={C.ink2}>粗粒化</text>
+          </g>
+        </svg>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 900, width: 1712, display: 'flex', gap: 18, alignItems: 'center'}}>
+        <Tag f={h} start={190} color={C.teal} rotate={-1.5} size={26}>边长 → 面积量子</Tag>
+        <Tag f={h} start={212} color={C.violet} rotate={1.3} size={26}>角亏 → 离散曲率</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 27, color: C.ink2, opacity: easeOutCubic(progress(h, 240, 290))}}>N1–N4 未闭合：不是已经推出 GR</span>
+      </div>
+      <Footnote>第 ⑤ 阶 LQG—自旋泡沫读法为构造 · 第 ④ 阶 Regge 曲率与第 ⑥ 阶 GR 连续平均待推 · N1–N4 保留</Footnote>
+    </AbsoluteFill>
+  );
+};
+
 export const PrimitiveScene = ({frame}) => {
   const f = frame;
   const oldOp = 1 - easeOutCubic(progress(f, 2148, 2174));
-  const extOp = easeOutCubic(progress(f, 2160, 2190));
+  const extOp = easeOutCubic(progress(f, 2160, 2190)) * (1 - easeOutCubic(progress(f, 2850, 2878)));
+  const ext2Op = easeOutCubic(progress(f, 2852, 2882));
   return (
     <AbsoluteFill>
       {oldOp > 0 ? (
@@ -335,6 +405,11 @@ export const PrimitiveScene = ({frame}) => {
       {f >= 2152 ? (
         <AbsoluteFill style={{opacity: extOp}}>
           <PrimitiveExt h={f - 2170} />
+        </AbsoluteFill>
+      ) : null}
+      {f >= 2850 ? (
+        <AbsoluteFill style={{opacity: ext2Op}}>
+          <PrimitiveExt2 h={f - 2880} />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>

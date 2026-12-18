@@ -1,8 +1,9 @@
-import React from 'react';
+﻿import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {C, FONT_ZH, FONT_MATH, FONT_MONO} from '../theme';
-import {progress, easeOutCubic, easeOutBack, enter, beat, lerp, drift} from '../anim';
+import {progress, easeOutCubic, easeOutBack, easeInOutCubic, enter, beat, lerp, drift} from '../anim';
 import {Footnote, Kicker, Panel} from '../components';
+import {KineticText, Tag} from '../vibe';
 
 const SITES = [
   {x: 310, y: 660, label: 's₁'},
@@ -21,7 +22,9 @@ const ATGSceneOld = ({frame}) => {
   const hullPulse = 1 + 0.015 * Math.sin(f / 38);
   const centerPulse = 1 + 0.05 * Math.sin(f / 29);
 
-  const phase1 = beat(f, 30, 560, 30, 24);
+  const phase1 = f < 560
+    ? 1 - easeOutCubic(progress(f, 536, 560))
+    : 0;
   const phase2 = beat(f, 550, 1100, 26, 24);
   const phase3 = beat(f, 1090, 1620, 26, 24);
   const phase4 = beat(f, 1610, 2120, 26, 24);
@@ -36,10 +39,10 @@ const ATGSceneOld = ({frame}) => {
       <div style={{opacity: phase1}}>
         <div style={{position: 'absolute', left: 104, top: 138, width: 1712}}>
           <Kicker color={C.blue} style={{marginBottom: 12}}>算术张量几何 · 外部数学参照</Kicker>
-          <div style={{fontSize: 66, fontWeight: 700, lineHeight: 1.1, ...enter(f, 8, 24, 24)}}>
+          <div style={{fontSize: 66, fontWeight: 700, lineHeight: 1.1, ...enter(f, -24, 24, 24)}}>
             共享一次，才有全局价格。
           </div>
-          <div style={{fontSize: 32, color: C.ink2, marginTop: 14, ...enter(f, 26, 24, 16)}}>
+          <div style={{fontSize: 32, color: C.ink2, marginTop: 14, ...enter(f, -2, 24, 16)}}>
             同一指标被多个站点共享时，价格不按导线逐根相加，而由站点凸包的均宽决定。
           </div>
         </div>
@@ -52,12 +55,12 @@ const ATGSceneOld = ({frame}) => {
             strokeWidth={4}
             strokeDasharray="12 10"
             strokeDashoffset={(-f * 0.45).toFixed(2)}
-            opacity={0.72 * easeOutCubic(progress(f, 50, 220))}
+            opacity={0.72 * easeOutCubic(progress(f, 20, 190))}
             transform={`translate(${CX} ${CY}) scale(${hullPulse}) translate(${-CX} ${-CY})`}
           />
           {SITES.map((s, i) => {
-            const inP = easeOutBack(progress(f, 70 + i * 20, 120 + i * 20));
-            const rayP = easeOutCubic(progress(f, 150 + i * 18, 260 + i * 18));
+            const inP = easeOutBack(progress(f, 36 + i * 18, 88 + i * 18));
+            const rayP = easeOutCubic(progress(f, 100 + i * 16, 210 + i * 16));
             const pulse = 1 + 0.13 * Math.sin(f / 22 + i * 1.1);
             return (
               <g key={s.label}>
@@ -255,8 +258,42 @@ const ATGSceneOld = ({frame}) => {
             }}
           >
             <div style={{fontFamily: FONT_MONO, fontSize: 23, color: c.color, fontWeight: 700, marginBottom: 16}}>{c.tag}</div>
-            <div style={{fontSize: 33, fontWeight: 700, lineHeight: 1.25, marginBottom: 20}}>{c.title}</div>
+            <div style={{fontSize: 33, fontWeight: 700, lineHeight: 1.25, marginBottom: 18}}>{c.title}</div>
             <div style={{fontSize: 26, color: C.ink2, lineHeight: 1.55}}>{c.body}</div>
+            {/* 底部对照片：把“不等于”画出来，填满卡片下半部 */}
+            <div style={{position: 'absolute', left: 32, right: 32, bottom: 26, opacity: easeOutCubic(progress(f, 1810 + i * 60, 1880 + i * 60))}}>
+              <div style={{height: 2, background: `${c.color}33`, marginBottom: 16}} />
+              {i === 0 ? (
+                <>
+                  <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
+                    <span style={{fontFamily: FONT_ZH, fontSize: 21, fontWeight: 700, color: C.orange, background: C.orangeSoft, borderRadius: 12, padding: '8px 13px'}}>price · 长度 × bit</span>
+                    <span style={{fontFamily: FONT_MATH, fontSize: 30, color: C.ink2}}>≠</span>
+                    <span style={{fontFamily: FONT_ZH, fontSize: 21, fontWeight: 700, color: C.blue, background: C.blueSoft, borderRadius: 12, padding: '8px 13px'}}>Cᵢ · 读出长度</span>
+                  </div>
+                  <div style={{fontFamily: FONT_ZH, fontSize: 20, color: C.mute, marginTop: 12}}>量纲 / 角色 / 站点集都不同</div>
+                </>
+              ) : i === 1 ? (
+                <>
+                  <div style={{display: 'flex', alignItems: 'center', gap: 8}}>
+                    <span style={{fontFamily: FONT_ZH, fontSize: 22, fontWeight: 700, color: C.orange, border: `2px solid ${C.orange}77`, borderRadius: 12, padding: '7px 11px'}}>零点集</span>
+                    <span style={{fontFamily: FONT_MATH, fontSize: 26, color: C.ink2}}>≠</span>
+                    <span style={{fontFamily: FONT_ZH, fontSize: 22, fontWeight: 700, color: C.blue, border: `2px solid ${C.blue}77`, borderRadius: 12, padding: '7px 11px'}}>边界</span>
+                    <span style={{fontFamily: FONT_MATH, fontSize: 26, color: C.ink2}}>≠</span>
+                    <span style={{fontFamily: FONT_ZH, fontSize: 22, fontWeight: 700, color: C.violet, border: `2px solid ${C.violet}77`, borderRadius: 12, padding: '7px 11px'}}>A₄ 根系</span>
+                  </div>
+                  <div style={{fontFamily: FONT_ZH, fontSize: 20, color: C.mute, marginTop: 12}}>没有定理把三者连起来</div>
+                </>
+              ) : (
+                <>
+                  <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
+                    <span style={{fontFamily: FONT_ZH, fontSize: 21, fontWeight: 700, color: C.violet, background: 'rgba(124,77,224,0.10)', borderRadius: 12, padding: '8px 13px'}}>Langlands · L 函数 · ADE</span>
+                    <span style={{fontFamily: FONT_MATH, fontSize: 30, color: C.ink2}}>≠</span>
+                    <span style={{fontFamily: FONT_MONO, fontSize: 20, fontWeight: 700, color: C.teal, background: C.tealSoft, borderRadius: 12, padding: '8px 13px'}}>X→N→S→F</span>
+                  </div>
+                  <div style={{fontFamily: FONT_ZH, fontSize: 20, color: C.mute, marginTop: 12}}>外部数学不含五步链</div>
+                </>
+              )}
+            </div>
           </Panel>
         ))}
         <div style={{position: 'absolute', left: 104, top: 810, width: 1712, ...enter(f, 1940, 26, 22)}}>
@@ -467,11 +504,70 @@ const ATGExtB = ({h}) => {
   );
 };
 
+const ATGExtC = ({h}) => {
+  const t = h / 60;
+  const d = easeInOutCubic(progress(h, 24, 150));
+  const road = (off, col, label, sub, y0 = 420) => {
+    const pts = [];
+    for (let i = 0; i <= 60; i++) {
+      const x = 120 + i * 24;
+      const y = y0 + off * easeInOutCubic(progress(i, 14, 44)) + 18 * Math.sin(i * 0.22 + t * 2);
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    return {pts: pts.join(' '), col, label, sub};
+  };
+  const a = road(-90, C.teal, '五步链', '发生机制：X → N → 平均 → 危机 → 相变');
+  const b = road(90, C.orange, '算术张量几何', '共享代价 · 全局下界 · 分支上界');
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 104, top: 128}}>
+        <Kicker color={C.orange}>路线判据 · 同向 ≠ 同路</Kicker>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 178, width: 1712}}>
+        <KineticText text="同向，不等于**同路**。" f={h} start={6} size={68} weight={800} accent={C.orange} accentBg={C.orangeSoft} stagger={2} />
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 292, width: 1712, height: 620}}>
+        <svg width={1712} height={620} viewBox="0 0 1712 620">
+          {[a, b].map((rd, i) => (
+            <g key={i}>
+              <polyline points={rd.pts} fill="none" stroke={rd.col} strokeWidth={16} opacity={0.14} strokeLinecap="round" />
+              <polyline points={rd.pts} fill="none" stroke={rd.col} strokeWidth={5} strokeDasharray="14 12" strokeDashoffset={(-h * (1.6 + i * 0.4)) % 104} />
+              {[0, 1, 2].map(k => {
+                const q = (((h / 90 + k / 3 + i * 0.15) % 1) + 1) % 1;
+                const x = 140 + q * 1440;
+                const y = (i === 0 ? 420 : 420) + (i === 0 ? -90 : 90) * easeInOutCubic(progress(x, 456, 1176)) + 20;
+                return <circle key={k} cx={x} cy={y} r={9} fill={rd.col} opacity={0.85} />;
+              })}
+            </g>
+          ))}
+          {/* 中间桥：虚线问号 */}
+          <g opacity={easeOutCubic(progress(h, 120, 190))}>
+            <text x={120} y={58} fontFamily={FONT_ZH} fontSize={31} fontWeight={800} fill={C.teal}>五步链 · 回答“为什么动”</text>
+            <text x={1592} y={58} textAnchor="end" fontFamily={FONT_ZH} fontSize={31} fontWeight={800} fill={C.orange}>算术张量几何 · 给几何与下界</text>
+            <line x1={1046} y1={416} x2={1046} y2={456} stroke={C.violet} strokeWidth={4} strokeDasharray="7 7" />
+            {[0, 1, 2, 3, 4].map(k => (
+              <text key={k} x={900 + k * 74} y={448 - (k % 2) * 16} textAnchor="middle" fontFamily={FONT_MONO} fontSize={24} fill={C.violet} opacity={0.55 + 0.4 * Math.sin(t * 2 + k)}>?</text>
+            ))}
+          </g>
+          <text x={1592} y={112} textAnchor="end" fontFamily={FONT_ZH} fontSize={24} fill={C.violet}>桥 B1–B5：未闭合</text>
+        </svg>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 900, width: 1712, display: 'flex', gap: 18, alignItems: 'center'}}>
+        <Tag f={h} start={190} color={C.teal} rotate={-1.2} size={25}>五步链回答“为什么动”</Tag>
+        <Tag f={h} start={212} color={C.orange} rotate={1.4} size={25}>ATG 给出几何与下界</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 26, color: C.ink2, opacity: easeOutCubic(progress(h, 245, 290))}}>工具可借用，不等于物理已完成</span>
+      </div>
+      <Footnote>路线判断 · 同向 ≠ 同路 · ATG 是外部数学参照 · 五步链与 ATG 的桥 B1–B5 未闭合（主文档 §6）</Footnote>
+    </AbsoluteFill>
+  );
+};
+
 export const ATGScene = ({frame}) => {
   const f = frame;
   const oldOp = 1 - easeOutCubic(progress(f, 2508, 2534));
   const extA = beat(f, 2510, 3250, 22, 18);
-  const extB = beat(f, 3240, 3970, 22, 1);
+  const extB = beat(f, 3240, 3956, 22, 14);
+  const extC = easeOutCubic(progress(f, 3948, 3978));
   return (
     <AbsoluteFill>
       {oldOp > 0 ? (
@@ -487,6 +583,11 @@ export const ATGScene = ({frame}) => {
       {extB > 0 ? (
         <AbsoluteFill style={{opacity: extB}}>
           <ATGExtB h={f - 3240} />
+        </AbsoluteFill>
+      ) : null}
+      {f >= 3948 ? (
+        <AbsoluteFill style={{opacity: extC}}>
+          <ATGExtC h={f - 3970} />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>

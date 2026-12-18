@@ -3,6 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {C, FONT_ZH, FONT_MATH, FONT_MONO} from '../theme';
 import {progress, easeOutCubic, easeOutBack, easeInOutCubic, lerp, enter, beat, drift} from '../anim';
 import {Footnote, Kicker, Panel} from '../components';
+import {KineticText, Tag} from '../vibe';
 
 const LAYERS = [
   [{id: 'a0', x: 210, y: 470}, {id: 'a1', x: 210, y: 640}, {id: 'a2', x: 210, y: 810}],
@@ -32,13 +33,13 @@ const ROUTE = [
 // 08 · 节点弦类因果集路径（396–444 s）：前 36 s 保留旧节奏；后 12 s 明确与因果集的边界
 const CausalRouteSceneOld = ({frame}) => {
   const f = frame;
-  const layerP = i => easeOutCubic(progress(f, 60 + i * 55, 130 + i * 55));
-  const fwdP = i => easeOutCubic(progress(f, 170 + i * 10, 270 + i * 10));
-  const backP = i => easeOutCubic(progress(f, 430 + i * 32, 540 + i * 32));
-  const phaseA = beat(f, 0, 760, 16, 22);
-  const phaseB = beat(f, 760, 1260, 24, 22);
-  const phaseC = beat(f, 1250, 1800, 24, 22);
-  const phaseD = beat(f, 1790, 2160, 24, 18);
+  const layerP = i => easeOutCubic(progress(f, 10 + i * 40, 80 + i * 40));
+  const fwdP = i => easeOutCubic(progress(f, 110 + i * 9, 210 + i * 9));
+  const backP = i => easeOutCubic(progress(f, 400 + i * 30, 500 + i * 30));
+  const phaseA = f < 760 ? 1 - easeOutCubic(progress(f, 738, 760)) : 0;
+  const phaseB = beat(f, 756, 1260, 24, 22);
+  const phaseC = beat(f, 1253, 1800, 24, 22);
+  const phaseD = beat(f, 1793, 2160, 24, 18);
 
   return (
     <AbsoluteFill style={{fontFamily: FONT_ZH, color: C.ink}}>
@@ -46,10 +47,10 @@ const CausalRouteSceneOld = ({frame}) => {
       <div style={{opacity: phaseA}}>
         <div style={{position: 'absolute', left: 104, top: 138, width: 1712}}>
           <Kicker color={C.orange} style={{marginBottom: 12}}>节点弦类因果集路径 · 构造读法</Kicker>
-          <div style={{fontSize: 66, fontWeight: 700, lineHeight: 1.1, ...enter(f, 6, 24, 24)}}>
+          <div style={{fontSize: 66, fontWeight: 700, lineHeight: 1.1, ...enter(f, -20, 24, 24)}}>
             先有生产先行，才有因果序。
           </div>
-          <div style={{fontSize: 31, color: C.ink2, marginTop: 14, ...enter(f, 24, 24, 16)}}>
+          <div style={{fontSize: 31, color: C.ink2, marginTop: 14, ...enter(f, 2, 24, 16)}}>
             不是传统因果集的全局局部有限偏序：前向生产边按层给出严格先行，回边是反馈／剩余回流。
           </div>
         </div>
@@ -104,7 +105,7 @@ const CausalRouteSceneOld = ({frame}) => {
           {/* 节点 */}
           {LAYERS.flat().map((n, i) => {
             const layer = LAYERS.findIndex(L => L.some(x => x.id === n.id));
-            const p = easeOutBack(progress(f, 40 + layer * 55 + (i % 3) * 8, 105 + layer * 55 + (i % 3) * 8));
+            const p = easeOutBack(progress(f, -14 + layer * 44 + (i % 3) * 7, 44 + layer * 44 + (i % 3) * 7));
             const pulse = 1 + 0.08 * Math.sin(f / 28 + i * 0.8);
             const backTarget = BACK.some(([, b]) => b === n.id);
             return (
@@ -187,7 +188,7 @@ const CausalRouteSceneOld = ({frame}) => {
             </div>
           </Panel>
         </div>
-        <div style={{position: 'absolute', left: 104, top: 840, width: 1712, fontSize: 30, color: C.ink2, textAlign: 'center', ...enter(f, 1100, 24, 16)}}>
+        <div style={{position: 'absolute', left: 104, top: 840, width: 1712, fontSize: 30, color: C.ink2, textAlign: 'center', ...enter(f, 1000, 24, 16)}}>
           这一步是 <strong>静态代数内核</strong>；它不等于“任意因果序自动生成空间”，也不等于 ATG 的价格零点。
         </div>
         <Footnote>
@@ -360,10 +361,86 @@ const CausalExt = ({h}) => {
   );
 };
 
+const CausalExt2 = ({h}) => {
+  const t = h / 60;
+  const rows = [
+    [{x: 250, y: 150}, {x: 520, y: 112}, {x: 800, y: 158}, {x: 1080, y: 118}, {x: 1360, y: 162}],
+    [{x: 250, y: 310}, {x: 520, y: 270}, {x: 800, y: 320}, {x: 1080, y: 280}, {x: 1360, y: 324}],
+    [{x: 250, y: 470}, {x: 520, y: 432}, {x: 800, y: 480}, {x: 1080, y: 442}, {x: 1360, y: 486}],
+  ];
+  const edges = [
+    [0, 0, 0, 1], [0, 1, 0, 2], [0, 2, 0, 3], [0, 3, 0, 4],
+    [1, 0, 1, 1], [1, 1, 1, 2], [1, 2, 1, 3], [1, 3, 1, 4],
+    [0, 0, 1, 1], [0, 1, 1, 2], [1, 1, 0, 2], [0, 2, 1, 3], [1, 2, 0, 3], [0, 3, 1, 4], [1, 3, 0, 4],
+    [1, 0, 2, 1], [1, 1, 2, 2], [2, 1, 1, 2], [1, 2, 2, 3], [2, 2, 1, 3], [1, 3, 2, 4], [2, 2, 2, 3], [2, 3, 2, 4],
+  ];
+  const ray = easeOutCubic(progress(h, 20, 200));
+  const src = rows[0][0];
+  const dst = rows[1][4];
+  const pathSet = new Set(['0-0-0-1', '0-1-0-2', '0-2-0-3', '0-3-0-4', '0-3-1-4']);
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 104, top: 128}}>
+        <Kicker color={C.teal}>类因果集路径 · 可达关系</Kicker>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 178, width: 1712}}>
+        <KineticText text="因果序，是节点之间**能到达**的先后。" f={h} start={-12} size={60} weight={800} accent={C.teal} accentBg={C.tealSoft} stagger={2} />
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 300, width: 1712, height: 600}}>
+        <svg width={1712} height={600} viewBox="0 0 1712 600">
+          {edges.map(([r1, c1, r2, c2], k) => {
+            const A = rows[r1][c1];
+            const B = rows[r2][c2];
+            const on = pathSet.has(`${r1}-${c1}-${r2}-${c2}`);
+            const mx = (A.x + B.x) / 2;
+            const my = (A.y + B.y) / 2 - 46 - (k % 3) * 12;
+            return (
+              <path key={k} d={`M ${A.x} ${A.y} Q ${mx} ${my} ${B.x} ${B.y}`} fill="none" stroke={on ? C.teal : 'rgba(19,22,28,0.24)'} strokeWidth={on ? 6 : 2.6} opacity={on ? 0.95 : 0.55} strokeDasharray={on ? '12 9' : '3 7'} strokeDashoffset={(-h * 2) % 80} />
+            );
+          })}
+          {rows.map((row, r) => row.map((nd, c) => {
+            const isSrc = r === 0 && c === 0;
+            const isDst = r === 1 && c === 4;
+            return (
+              <g key={`${r}-${c}`}>
+                {isSrc || isDst ? <circle cx={nd.x} cy={nd.y} r={34 + 6 * Math.sin(h / 12)} fill={isSrc ? C.orange : C.teal} opacity={0.16} /> : null}
+                <circle cx={nd.x} cy={nd.y} r={isSrc || isDst ? 20 : 13} fill={isSrc ? C.orange : isDst ? C.teal : C.paperHi} stroke={isSrc ? C.orange : isDst ? C.teal : C.ink2} strokeWidth={isSrc || isDst ? 5 : 3} />
+                {isSrc ? <text x={nd.x} y={nd.y - 38} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fontWeight={800} fill={C.orange}>A</text> : null}
+                {isDst ? <text x={nd.x} y={nd.y - 38} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fontWeight={800} fill={C.teal}>B：A ≺ B</text> : null}
+              </g>
+            );
+          }))}
+          {/* 沿可达路径爬行的光点 */}
+          {[0, 1, 2].map(k => {
+            const q = (((h / 60 + k / 3) % 1) + 1) % 1;
+            const seg = Math.min(4, Math.floor(q * 5));
+            const u = q * 5 - seg;
+            const A = rows[0][seg];
+            const B = seg === 4 ? rows[1][4] : rows[0][seg + 1];
+            return <circle key={k} cx={lerp(A.x, B.x, u)} cy={lerp(A.y, B.y, u) - 24 * Math.sin(Math.PI * u)} r={9} fill={C.white} stroke={C.teal} strokeWidth={4} />;
+          })}
+          {/* 光锥示意 */}
+          <g opacity={0.55 * ray}>
+            <path d={`M ${src.x} ${src.y} L ${src.x + 300} ${src.y - 190} M ${src.x} ${src.y} L ${src.x + 300} ${src.y + 190}`} stroke={C.orange} strokeWidth={3} strokeDasharray="7 8" fill="none" />
+            <path d={`M ${dst.x} ${dst.y} L ${dst.x - 280} ${dst.y - 170} M ${dst.x} ${dst.y} L ${dst.x - 280} ${dst.y + 170}`} stroke={C.teal} strokeWidth={3} strokeDasharray="7 8" fill="none" />
+          </g>
+          <text x={120} y={580} fontFamily={FONT_ZH} fontSize={23} fill={C.mute}>示意：节点 = 事件 · 边 = 因果先后 · 路径 = 可达</text>
+        </svg>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 900, width: 1712, display: 'flex', gap: 18, alignItems: 'center'}}>
+        <Tag f={h} start={190} color={C.teal} rotate={-1.5} size={26}>因果序 = 偏序，不是全局时钟</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 27, color: C.ink2, opacity: easeOutCubic(progress(h, 225, 270))}}>连续时空只作粗粒化极限对照</span>
+      </div>
+      <Footnote>节点弦类因果集 ≠ 传统因果集 · 传统因果集只作粗粒化极限对照 · 外部文献只作参照，不引入其本体论</Footnote>
+    </AbsoluteFill>
+  );
+};
+
 export const CausalRouteScene = ({frame}) => {
   const f = frame;
   const oldOp = 1 - easeOutCubic(progress(f, 2148, 2174));
-  const extOp = easeOutCubic(progress(f, 2160, 2190));
+  const extOp = easeOutCubic(progress(f, 2160, 2190)) * (1 - easeOutCubic(progress(f, 2850, 2878)));
+  const ext2Op = easeOutCubic(progress(f, 2852, 2882));
   return (
     <AbsoluteFill>
       {oldOp > 0 ? (
@@ -374,6 +451,11 @@ export const CausalRouteScene = ({frame}) => {
       {f >= 2152 ? (
         <AbsoluteFill style={{opacity: extOp}}>
           <CausalExt h={f - 2170} />
+        </AbsoluteFill>
+      ) : null}
+      {f >= 2850 ? (
+        <AbsoluteFill style={{opacity: ext2Op}}>
+          <CausalExt2 h={f - 2880} />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>

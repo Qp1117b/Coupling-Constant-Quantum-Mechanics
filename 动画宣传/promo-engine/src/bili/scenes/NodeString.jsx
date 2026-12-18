@@ -3,6 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {C, FONT_ZH, FONT_MATH, FONT_DISPLAY} from '../theme';
 import {progress, easeOutCubic, enter, beatStyle, drift, lerp} from '../anim';
 import {Footnote, Panel, Kicker, M, V} from '../components';
+import {KineticText, Tag, PulseDot} from '../vibe';
 
 const Row = ({y, f, start, color, icon, title, sub, formula}) => {
   const st = enter(f, start, 22, 30);
@@ -101,7 +102,12 @@ const NodeStringSceneOld = ({frame, duration}) => {
             }
             title="因果边"
             sub="给邻接 · 边携带长度 L"
-            formula="L"
+            formula={
+              <>
+                <span>L</span>
+                <span style={{fontSize: 24, fontFamily: FONT_ZH, color: C.mute, marginLeft: 10, fontStyle: 'normal', fontWeight: 400}}>边长</span>
+              </>
+            }
           />
         </div>
 
@@ -136,10 +142,10 @@ const NodeStringSceneOld = ({frame, duration}) => {
               </linearGradient>
             </defs>
 
-            {/* 节点脉冲环 */}
+            {/* 节点脉冲环：上限收在 146，避免扫过 F = 1/τ 文字 */}
             {rings.map(({cyc, k}) => {
-              const r = 44 + cyc * 0.95;
-              const op = Math.max(0, 1 - cyc / 150) * 0.5;
+              const r = 44 + cyc * 0.68;
+              const op = Math.max(0, 1 - cyc / 150) * 0.42;
               return <circle key={k} cx={226} cy={366} r={r} fill="none" stroke={C.orange} strokeWidth={4} opacity={op} />;
             })}
             {/* 缓慢旋转的虚线刻度环 */}
@@ -193,14 +199,16 @@ const NodeStringSceneOld = ({frame, duration}) => {
                 ))
               : null}
 
-            {/* L 括号 */}
+            {/* L 括号：把 L 嵌在尺寸线上，避免孤立成“漂着的字母” */}
             <g opacity={edgeP}>
               <line x1={262} y1={456} x2={832} y2={456} stroke={C.ink} strokeWidth={2.4} opacity={0.55} />
               <line x1={262} y1={444} x2={262} y2={468} stroke={C.ink} strokeWidth={2.4} opacity={0.55} />
               <line x1={832} y1={444} x2={832} y2={468} stroke={C.ink} strokeWidth={2.4} opacity={0.55} />
-              <text x={547} y={522} textAnchor="middle" fontFamily={FONT_MATH} fontStyle="italic" fontSize={50} fill={C.ink}>
+              <rect x={518} y={430} width={58} height={52} rx={12} fill={C.paperHi} />
+              <text x={547} y={472} textAnchor="middle" fontFamily={FONT_MATH} fontStyle="italic" fontSize={50} fill={C.ink}>
                 L
               </text>
+              <text x={547} y={516} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.mute}>边携带长度</text>
             </g>
 
             {/* 标注 */}
@@ -392,11 +400,101 @@ const NodeExtB = ({h}) => {
   );
 };
 
+const NodeExtC = ({h}) => {
+  const cards = [
+    {t: '节点 · 给节律', c: C.orange, sub: 'τ_i → F_i = 1/τ_i', idx: 0},
+    {t: '边 · 给邻接', c: C.teal, sub: '因果先后 → H_ij', idx: 1},
+    {t: '差异 · 给方向', c: C.blue, sub: 'X_ij = (F_i − F_j)²', idx: 2},
+  ];
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 104, top: 128}}>
+        <Kicker color={C.blue}>节点弦 · 最小原料</Kicker>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 178, width: 1712}}>
+        <KineticText text="一条弦，先写下**三个变量**。" f={h} start={8} size={72} weight={800} accent={C.blue} accentBg={C.blueSoft} stagger={2} />
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 300, width: 1712, height: 560}}>
+        <svg width={1712} height={560} viewBox="0 0 1712 560">
+          {cards.map((c, i) => {
+            const x = 96 + i * 568;
+            const pin = easeOutCubic(progress(h, 20 + i * 26, 50 + i * 26));
+            const p = easeOutCubic(progress(h, 30 + i * 26, 150 + i * 26));
+            const t = (h - i * 30) / 60;
+            const col = c.c;
+            return (
+              <g key={c.t} opacity={pin} transform={`translate(${((1 - pin) * 30).toFixed(1)}, 0)`}>
+                <rect x={x} y={120} width={456} height={330} rx={28} fill="rgba(255,252,244,0.78)" stroke="rgba(19,22,28,0.5)" strokeWidth={2.5} />
+                <rect x={x + 34} y={160} width={110} height={16} rx={8} fill={col} opacity={0.85} />
+                <text x={x + 34} y={222} fontFamily={FONT_ZH} fontSize={34} fontWeight={800} fill={C.ink}>{c.t}</text>
+                {/* 每张卡内的持续动画 */}
+                {c.idx === 0 ? (
+                  <g>
+                    {[0, 1, 2].map(k => {
+                      const q = (((h + k * 24) % 72) / 72);
+                      return <circle key={k} cx={x + 235} cy={310} r={36 + q * 70} fill="none" stroke={col} strokeWidth={3.5} opacity={(1 - q) * 0.55} />;
+                    })}
+                    <circle cx={x + 235} cy={310} r={38} fill={col} />
+                    <circle cx={x + 235} cy={310} r={15} fill={C.paperHi} />
+                    <line x1={x + 235} y1={310} x2={x + 235 + 30 * Math.cos(-Math.PI / 2 + t * 3)} y2={310 + 30 * Math.sin(-Math.PI / 2 + t * 3)} stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+                    <text x={x + 235} y={430} textAnchor="middle" fontFamily={FONT_MATH} fontSize={28} fill={C.ink2}>{c.sub}</text>
+                  </g>
+                ) : null}
+                {c.idx === 1 ? (
+                  <g>
+                    <line x1={x + 118} y1={318} x2={x + 262} y2={282} stroke={col} strokeWidth={8} strokeLinecap="round" />
+                    <line x1={x + 262} y1={282} x2={x + 368} y2={318} stroke={col} strokeWidth={5} strokeLinecap="round" opacity={0.65} />
+                    <circle cx={x + 118} cy={318} r={26} fill={C.orange} />
+                    <circle cx={x + 262} cy={282} r={26} fill={col} />
+                    <circle cx={x + 368} cy={318} r={22} fill={C.violet} />
+                    {[0, 1].map(k => {
+                      const q = ((h / 40 + k * 0.5) % 1);
+                      const px = k === 0 ? lerp(x + 118, x + 262, q) : lerp(x + 262, x + 368, q);
+                      const py = k === 0 ? lerp(318, 282, q) : lerp(282, 318, q);
+                      return <circle key={k} cx={px} cy={py} r={8} fill={C.white} stroke={col} strokeWidth={3} />;
+                    })}
+                    <text x={x + 235} y={430} textAnchor="middle" fontFamily={FONT_MATH} fontSize={28} fill={C.ink2}>{c.sub}</text>
+                  </g>
+                ) : null}
+                {c.idx === 2 ? (
+                  <g>
+                    <circle cx={x + 140} cy={310 + 10 * Math.sin(t * 2)} r={24} fill={C.orange} />
+                    <circle cx={x + 330} cy={310 + 10 * Math.sin(t * 4 + 1)} r={24} fill={C.blue} />
+                    <line x1={x + 170} y1={310} x2={x + 170 + 130 * p} y2={310} stroke={col} strokeWidth={5} strokeDasharray="7 7" />
+                    <rect x={x + 170} y={296} width={130 * p} height={24} rx={12} fill={col} opacity={0.2} />
+                    <text x={x + 235} y={268} textAnchor="middle" fontFamily={FONT_MATH} fontSize={28} fill={col}>X_ij {p > 0.6 ? '> 0' : ''}</text>
+                    <text x={x + 235} y={430} textAnchor="middle" fontFamily={FONT_MATH} fontSize={28} fill={C.ink2}>{c.sub}</text>
+                  </g>
+                ) : null}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 860, width: 1712, display: 'flex', gap: 20}}>
+        <Tag f={h} start={230} color={C.orange} rotate={-1.5} size={27}>节点给节律</Tag>
+        <Tag f={h} start={252} color={C.teal} rotate={1} size={27}>边给邻接</Tag>
+        <Tag f={h} start={274} color={C.blue} rotate={-1} size={27}>差异给方向</Tag>
+        <div style={{flex: 1}} />
+        <div style={{opacity: easeOutCubic(progress(h, 300, 350)), display: 'flex', alignItems: 'center', fontFamily: FONT_ZH, fontSize: 30, fontWeight: 700, color: C.ink2}}>
+          其余结构，都是它们长出来的
+        </div>
+      </div>
+      <Footnote>节点弦 = 节点 + 内禀频率 + 因果边 · 三个变量只是最小原料，不预设全局结构 · 下一步：测量为什么不对易</Footnote>
+    </AbsoluteFill>
+  );
+};
+
+const FlowLine = ({d, f, color}) => (
+  <path d={d} fill="none" stroke={color} strokeWidth={3} strokeDasharray="5 11" strokeDashoffset={(-f * 1.8) % 48} opacity={0.5} />
+);
+
 export const NodeStringScene = ({frame}) => {
   const f = frame;
   const oldOp = 1 - easeOutCubic(progress(f, 1248, 1274));
   const extA = beatStyle(f, 1250, 1910, 20, 16, 22);
-  const extB = beatStyle(f, 1900, 2530, 20, 16, 22);
+  const extB = beatStyle(f, 1900, 2516, 20, 14, 22);
+  const extC = beatStyle(f, 2506, 3240, 20, 16, 22);
   return (
     <AbsoluteFill>
       {oldOp > 0 ? (
@@ -412,6 +510,11 @@ export const NodeStringScene = ({frame}) => {
       {extB.opacity > 0 ? (
         <AbsoluteFill style={extB}>
           <NodeExtB h={f - 1900} />
+        </AbsoluteFill>
+      ) : null}
+      {extC.opacity > 0 ? (
+        <AbsoluteFill style={extC}>
+          <NodeExtC h={f - 2506} />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>

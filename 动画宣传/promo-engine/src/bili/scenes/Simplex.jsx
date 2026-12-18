@@ -1,8 +1,9 @@
-import React from 'react';
+﻿import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {C, FONT_ZH, FONT_MATH, FONT_MONO} from '../theme';
-import {progress, easeOutCubic, easeOutQuint, enter, beat, beatStyle, lerp} from '../anim';
+import {clamp01, progress, easeOutCubic, easeOutQuint, easeInOutCubic, enter, beat, beatStyle, lerp} from '../anim';
 import {Footnote, Panel, Kicker, M} from '../components';
+import {KineticText, Tag} from '../vibe';
 
 const CX = 470;
 const CY = 330;
@@ -49,7 +50,7 @@ const MAT = [
 const SimplexSceneOld = ({frame, duration}) => {
   const f = frame;
   const breathe = 1 + 0.024 * Math.sin(f / 34);
-  const vertexIn = i => easeOutQuint(progress(f, 12 + i * 12, 58 + i * 12));
+  const vertexIn = i => easeOutQuint(progress(f, -28 + i * 11, 18 + i * 11));
 
   // 每个简单根边与复合根边的绘制进度
   const simpleP = i => easeOutCubic(progress(f, 70 + i * 26, 150 + i * 26));
@@ -80,10 +81,10 @@ const SimplexSceneOld = ({frame, duration}) => {
       {/* 左侧标题 */}
       <div style={{position: 'absolute', left: 104, top: 148, width: 850}}>
         <Kicker color={C.violet} style={{marginBottom: 12}}>配对几何 · 正四单纯形</Kicker>
-        <div style={{fontSize: 68, fontWeight: 700, lineHeight: 1.12, letterSpacing: '0.01em', ...enter(f, -8, 24, 24)}}>
+        <div style={{fontSize: 68, fontWeight: 700, lineHeight: 1.12, letterSpacing: '0.01em', ...enter(f, -20, 24, 24)}}>
           五个通道，十个配对。
         </div>
-        <div style={{fontSize: 34, color: C.ink2, marginTop: 16, letterSpacing: '0.02em', ...enter(f, 16, 24, 18)}}>
+        <div style={{fontSize: 34, color: C.ink2, marginTop: 16, letterSpacing: '0.02em', ...enter(f, -8, 24, 18)}}>
           十对通道 ＝ 十条边 ＝ <span style={{fontFamily: FONT_MATH, fontSize: 37, color: C.violet}}>A₄</span> 的十个正根
         </div>
       </div>
@@ -234,14 +235,14 @@ const SimplexSceneOld = ({frame, duration}) => {
         </g>
       </svg>
 
-      <div style={{position: 'absolute', left: 104, top: 948, width: 860, display: 'flex', gap: 22, alignItems: 'center', fontSize: 27, color: C.mute, opacity: easeOutCubic(progress(f, 420, 480))}}>
+      <div style={{position: 'absolute', left: 104, top: 932, width: 860, display: 'flex', gap: 18, alignItems: 'center', fontSize: 25, color: C.mute, opacity: easeOutCubic(progress(f, 420, 480))}}>
         <span>二维投影示意</span>
-        <span style={{width: 28, height: 2, background: C.ink, opacity: 0.35}} />
+        <span style={{width: 26, height: 2, background: C.ink, opacity: 0.35}} />
         <span>粗边：4 个单根　·　细边：6 个复合根</span>
       </div>
 
       {/* 右侧：嘉当矩阵与限定 */}
-      <Panel style={{left: 992, top: 156, width: 818, height: 804, transform: `translateY(${(Math.sin(f / 68) * 4).toFixed(2)}px)`}}>
+      <Panel style={{left: 992, top: 156, width: 818, height: 786, transform: `translateY(${(Math.sin(f / 68) * 4).toFixed(2)}px)`}}>
         <div style={{position: 'absolute', inset: 0, padding: '24px 36px'}}>
           <div style={{display: 'flex', alignItems: 'baseline', gap: 16}}>
             <span style={{fontSize: 38, fontWeight: 700, letterSpacing: '0.02em'}}>嘉当矩阵</span>
@@ -508,11 +509,76 @@ const SimplexExtB = ({h}) => {
   );
 };
 
+const SimplexExtC = ({h}) => {
+  const t = h / 60;
+  const p = easeInOutCubic(progress(h, 30, 190));
+  const cx = 480;
+  const cy = 290;
+  const R = 185;
+  const pts = Array.from({length: 5}).map((_, i) => {
+    const a = -Math.PI / 2 + (i / 5) * Math.PI * 2 + t * 0.18;
+    return {x: cx + R * Math.cos(a), y: cy + R * Math.sin(a)};
+  });
+  const chainX = i => 200 + i * 160;
+  const chainY = 500;
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 104, top: 128}}>
+        <Kicker color={C.violet}>从账本到几何 · A₄ 根系</Kicker>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 178, width: 1712}}>
+        <KineticText text="十个配对，收成**四个单根**。" f={h} start={6} size={64} weight={800} accent={C.violet} accentBg={C.violetSoft} stagger={2} />
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 292, width: 1712, height: 640}}>
+        <svg width={1712} height={640} viewBox="0 0 1712 640">
+          {/* 左：完全图 K5（十条边） */}
+          <g opacity={1 - 0.72 * p}>
+            {pts.map((v, i) =>
+              pts.slice(i + 1).map((w, j) => (
+                <line key={`${i}-${j}`} x1={lerp(v.x, cx, p * 0.4)} y1={lerp(v.y, cy, p * 0.4)} x2={lerp(w.x, cx, p * 0.4)} y2={lerp(w.y, cy, p * 0.4)} stroke={[C.orange, C.gold, C.blue, C.teal, C.violet][i]} strokeWidth={3.2} opacity={0.5} />
+              ))
+            )}
+            {pts.map((v, i) => (
+              <g key={i}>
+                <circle cx={lerp(v.x, cx, p * 0.4)} cy={lerp(v.y, cy, p * 0.4)} r={22 + 3 * Math.sin(t * 3 + i)} fill={[C.orange, C.gold, C.blue, C.teal, C.violet][i]} />
+                <text x={lerp(v.x, cx, p * 0.4)} y={lerp(v.y, cy, p * 0.4) - 34} textAnchor="middle" fontFamily={FONT_ZH} fontSize={22} fill={C.ink2}>{NAMES[i]}</text>
+              </g>
+            ))}
+            <text x={cx} y={548} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.ink2}>五通道 · 十对配对（K₅ 完全图）</text>
+          </g>
+          {/* 右：折叠成 A4 Dynkin 链 */}
+          <g opacity={p}>
+            <rect x={1180} y={130} width={480} height={350} rx={26} fill="rgba(255,252,244,0.78)" stroke="rgba(19,22,28,0.5)" strokeWidth={2.5} />
+            <text x={1420} y={184} textAnchor="middle" fontFamily={FONT_ZH} fontSize={26} fontWeight={700} fill={C.ink}>A₄ 根系 · 单根链</text>
+            {[0, 1, 2, 3, 4].map((_, i) => {
+              const x = 1260 + i * 80;
+              return (
+                <g key={i}>
+                  {i < 4 ? <line x1={x + 20} y1={310} x2={x + 60} y2={310} stroke={C.violet} strokeWidth={6} strokeLinecap="round" /> : null}
+                  <circle cx={x} cy={310} r={22 + 3 * Math.sin(t * 3 + i)} fill={i === 0 || i === 4 ? C.paperHi : C.violet} stroke={C.violet} strokeWidth={5} />
+                  <text x={x} y={370} textAnchor="middle" fontFamily={FONT_MATH} fontSize={24} fill={C.violet}>α{i + 1}</text>
+                </g>
+              );
+            })}
+            <text x={1420} y={440} textAnchor="middle" fontFamily={FONT_ZH} fontSize={22} fill={C.mute}>4 个单根 → A₄ 根系 · 配对几何</text>
+          </g>
+        </svg>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 900, width: 1712, display: 'flex', gap: 18, alignItems: 'center'}}>
+        <Tag f={h} start={170} color={C.violet} rotate={-1.5} size={26}>10 对配对 → 4 个单根</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 27, color: C.ink2, opacity: easeOutCubic(progress(h, 205, 255))}}>通道 A₄ 是配对几何，不是物理 A₄</span>
+      </div>
+      <Footnote>同名不同载体 · 通道 A₄（配对几何）≠ 物理节点 A₄（正四单纯形）· C₄ 的物理读法未闭合</Footnote>
+    </AbsoluteFill>
+  );
+};
+
 export const SimplexScene = ({frame}) => {
   const f = frame;
   const oldOp = 1 - easeOutCubic(progress(f, 1968, 1994));
   const extA = beat(f, 1970, 2790, 22, 18);
-  const extB = beat(f, 2780, 3610, 22, 1);
+  const extB = beat(f, 2780, 3596, 22, 14);
+  const extC = easeOutCubic(progress(f, 3588, 3618));
   return (
     <AbsoluteFill>
       {oldOp > 0 ? (
@@ -528,6 +594,11 @@ export const SimplexScene = ({frame}) => {
       {extB > 0 ? (
         <AbsoluteFill style={{opacity: extB}}>
           <SimplexExtB h={f - 2780} />
+        </AbsoluteFill>
+      ) : null}
+      {f >= 3588 ? (
+        <AbsoluteFill style={{opacity: extC}}>
+          <SimplexExtC h={f - 3610} />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>

@@ -1,319 +1,242 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C, FONT_ZH, FONT_MATH, FONT_DISPLAY} from '../theme';
-import {progress, easeOutCubic, easeOutBack, lerp, beat, beatStyle, enter, drift} from '../anim';
-import {Footnote, M} from '../components';
+import {C, FONT_ZH, FONT_DISPLAY, FONT_MATH, FONT_MONO} from '../theme';
+import {progress, easeOutCubic, easeOutBack, smooth, lerp, drift} from '../anim';
+import {Footnote, Kicker, M} from '../components';
+import {KineticText, Tag} from '../vibe';
 
-// 00 · 钩子（0–24 s）：旧 12 s 保持原节奏；后 12 s 把镜头交给“差异”
-const HookSceneOld = ({frame, duration}) => {
-  const f = frame;
-  const nodeIn = easeOutBack(progress(f, -18, 34));
-  const edgeP = easeOutCubic(progress(f, 282, 336));
-  const freqIn = easeOutCubic(progress(f, 140, 178));
+const STEPS = [
+  {k: 'X', name: '差异化', color: C.orange, desc: '频率不同，读数不同'},
+  {k: 'N', name: '扩大化', color: C.blue, desc: '剩余积累，节点增殖'},
+  {k: 'A', name: '平均化', color: C.teal, desc: '差异进入平均与配对'},
+  {k: 'S', name: '危机化', color: C.gold, desc: '增长撞上全局下界'},
+  {k: 'F', name: '相变', color: C.violet, desc: '锁定新序参量'},
+];
 
-  // 节点脉冲环：f≥110 起每 42 帧发出一个
-  const rings = [];
-  for (let k = 0; k < 3; k++) {
-    const age = f - 110 - k * 42;
-    if (age > 0) {
-      const cyc = age % 126;
-      rings.push({cyc, k});
-    }
+const StepIcon = ({i, h, color}) => {
+  // 每个五步节点里的小动画，全部由 h 驱动
+  if (i === 0) {
+    return (
+      <g>
+        {[0, 1, 2].map(k => {
+          const ph = h / 16 + k * 2.1;
+          const y = 0 + Math.sin(ph) * 17;
+          return <circle key={k} cx={-30 + k * 30} cy={y} r={9 + k * 1.4} fill={color} opacity={0.9 - k * 0.15} />;
+        })}
+        <line x1={-48} y1={34} x2={48} y2={34} stroke={color} strokeWidth={4} strokeLinecap="round" opacity={0.45} />
+      </g>
+    );
   }
-  const ringVis = progress(f, 100, 130);
-  const handAngle = (f / 84) * 360;
-
-  // 大标题三连拍
-  const beat1 = beatStyle(f, -14, 150, 10, 10, 24);
-  const beat2 = beatStyle(f, 150, 285, 14, 10, 24);
-  const beat3 = beatStyle(f, 285, 426, 14, 12, 24);
-
-  const finale = easeOutCubic(progress(f, 426, 466));
-  const titleDrift = drift(f, 5, 240, 0.4);
-
-  return (
-    <AbsoluteFill style={{fontFamily: FONT_ZH, color: C.ink}}>
-      {/* 左：从零开始的节点弦图形 */}
-      <svg width={820} height={620} viewBox="0 0 820 620" style={{position: 'absolute', left: 62, top: 232, overflow: 'visible'}}>
-        <defs>
-          <linearGradient id="hookEdge" gradientUnits="userSpaceOnUse" x1={234} x2={762} y1={306} y2={306}>
-            <stop offset="0%" stopColor={C.ink} />
-            <stop offset="100%" stopColor={C.blue} />
-          </linearGradient>
-        </defs>
-        {/* 脉冲环 */}
-        {rings.map(({cyc, k}) => {
-          const r = 32 + cyc * 0.95;
-          const op = Math.max(0, 1 - cyc / 126) * 0.42 * ringVis;
+  if (i === 1) {
+    const p = 0.5 + 0.5 * Math.sin(h / 18);
+    return (
+      <g>
+        <circle cx={-26} cy={0} r={15} fill="none" stroke={color} strokeWidth={5} />
+        {[0, 1, 2].map(k => {
+          const a = -0.7 + k * 0.7;
           return (
-            <circle
-              key={k}
-              cx={206}
-              cy={306}
-              r={r}
-              fill="none"
-              stroke={C.orange}
-              strokeWidth={2.4}
-              opacity={op}
-            />
+            <g key={k}>
+              <line x1={-8} y1={0} x2={-8 + 48 * Math.cos(a)} y2={48 * Math.sin(a)} stroke={color} strokeWidth={4} opacity={0.8} />
+              <circle cx={-8 + 48 * Math.cos(a)} cy={48 * Math.sin(a)} r={9 + p * 2} fill={color} />
+            </g>
           );
         })}
-        {/* 节律刻度 */}
-        <g opacity={freqIn * 0.55} transform={`translate(206,306)`}>
-          {Array.from({length: 12}).map((_, i) => {
-            const a = (i / 12) * Math.PI * 2;
-            const r1 = 64;
-            const r2 = i % 3 === 0 ? 80 : 74;
-            return (
-              <line
-                key={i}
-                x1={Math.cos(a) * r1}
-                y1={Math.sin(a) * r1}
-                x2={Math.cos(a) * r2}
-                y2={Math.sin(a) * r2}
-                stroke={C.ink}
-                strokeWidth={i % 3 === 0 ? 3 : 2}
-                strokeLinecap="round"
-              />
-            );
+      </g>
+    );
+  }
+  if (i === 2) {
+    const p = smooth(h, 0, 36) * 0.6 + 0.2;
+    return (
+      <g>
+        {[-42, -14, 14, 42].map((x, k) => {
+          const hh = 26 + [16, 4, 22, -8][k] * (1 - p * 0.5);
+          return <rect key={k} x={x - 8} y={26 - hh} width={16} height={hh} rx={5} fill={color} opacity={0.66 + k * 0.08} />;
+        })}
+        <line x1={-52} y1={6} x2={52} y2={6} stroke={C.ink} strokeWidth={4} strokeDasharray="8 7" opacity={0.7} />
+      </g>
+    );
+  }
+  if (i === 3) {
+    const p = progress(h % 150, 0, 110);
+    return (
+      <g>
+        <path d="M -50 34 C -16 34, -4 2, 12 -12 S 42 -48, 52 -48" fill="none" stroke={color} strokeWidth={6} strokeLinecap="round" />
+        <circle cx={lerp(12, 52, p)} cy={lerp(-12, -48, p)} r={8} fill={C.ink} />
+        <line x1={-52} y1={-34} x2={52} y2={-34} stroke={C.ink} strokeWidth={4} strokeDasharray="5 8" opacity={0.6} />
+        <path d="M 38 -34 l 12 0 l 0 -12" fill="none" stroke={C.ink} strokeWidth={3} opacity={0.5} />
+      </g>
+    );
+  }
+  const t = (h % 150) / 150;
+  return (
+    <g>
+      {Array.from({length: 9}).map((_, k) => {
+        const a = (k / 9) * Math.PI * 2 + t * 0.3;
+        const x = Math.cos(a) * 38;
+        const y = Math.sin(a) * 38;
+        const on = k % 2 === 0;
+        return <circle key={k} cx={x} cy={y} r={9} fill={on ? color : C.paperHi} stroke={color} strokeWidth={4} />;
+      })}
+      <circle cx={0} cy={0} r={10 + 4 * Math.sin(h / 10)} fill={color} opacity={0.8} />
+    </g>
+  );
+};
+
+const Intro = ({f}) => {
+  const edgeP = easeOutCubic(progress(f, 50, 260));
+  const nodeX = 392;
+  const nodeY = 566;
+  const edgeX = lerp(nodeX + 62, 900, edgeP);
+  const edgeLocalEnd = edgeX - nodeX;
+  const edgeMid = 62 + (edgeLocalEnd - 62) / 2;
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 104, top: 124}}>
+        <Kicker color={C.orange}>节点弦 · 一件东西的三种读法</Kicker>
+      </div>
+
+      <svg width={980} height={820} viewBox="0 0 980 820" style={{position: 'absolute', left: 20, top: 178}}>
+        <g transform="translate(372,388)">
+          {[0, 1, 2].map(i => {
+            const t = ((f + i * 42) % 140) / 140;
+            return <circle key={i} cx={0} cy={0} r={62 + t * 36} fill="none" stroke={C.orange} strokeWidth={3} opacity={(1 - t) * 0.44} />;
           })}
-          <line
-            x1={0}
-            y1={0}
-            x2={0}
-            y2={-52}
-            stroke={C.ink}
-            strokeWidth={4}
-            strokeLinecap="round"
-            transform={`rotate(${handAngle})`}
-          />
-        </g>
-        {/* 因果边 */}
-        <line
-          x1={206 + 28 * nodeIn}
-          y1={306}
-          x2={lerp(206 + 28 * nodeIn, 760, edgeP)}
-          y2={306}
-          stroke="url(#hookEdge)"
-          strokeWidth={7}
-          strokeLinecap="round"
-          opacity={edgeP > 0.001 ? 1 : 0}
-        />
-        {/* 沿边传播的脉冲 */}
-        {edgeP > 0.92
-          ? Array.from({length: 3}).map((_, k) => {
-              const t = (((f + k * 21) % 63) / 63 + 1) % 1;
-              const x = lerp(246, 748, t);
-              return (
-                <circle
-                  key={k}
-                  cx={x}
-                  cy={306}
-                  r={8}
-                  fill={C.blue}
-                  opacity={Math.sin(Math.PI * t) * 0.82}
-                />
-              );
-            })
-          : null}
-        {/* 箭头 */}
-        <path
-          d="M 742 292 L 762 306 L 742 320"
-          fill="none"
-          stroke={C.blue}
-          strokeWidth={6}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          opacity={edgeP}
-        />
-        {/* L 的括号 */}
-        <g opacity={edgeP}>
-          <line x1={245} y1={386} x2={760} y2={386} stroke={C.ink} strokeWidth={2.4} opacity={0.65} />
-          <line x1={245} y1={374} x2={245} y2={398} stroke={C.ink} strokeWidth={2.4} opacity={0.65} />
-          <line x1={760} y1={374} x2={760} y2={398} stroke={C.ink} strokeWidth={2.4} opacity={0.65} />
-          <text x={502} y={444} textAnchor="middle" fontFamily={FONT_MATH} fontStyle="italic" fontSize={48} fill={C.ink}>
-            L
-          </text>
-        </g>
-        {/* 频率标注 */}
-        <g opacity={freqIn}>
-          <text x={206} y={468} textAnchor="middle" fontFamily={FONT_ZH} fontSize={34} fontWeight={700} fill={C.ink}>
-            节点
-          </text>
-          <text x={206} y={526} textAnchor="middle" fontFamily={FONT_MATH} fontSize={46} fill={C.orange}>
-            F = 1/τ
-          </text>
-        </g>
-        {/* 节点本体 */}
-        <g transform={`translate(206,306) scale(${Math.max(0, nodeIn)})`}>
-          <circle cx={0} cy={0} r={34} fill={C.orange} stroke={C.ink} strokeWidth={5} />
-          <circle cx={0} cy={0} r={10} fill={C.paperHi} />
-        </g>
-        {/* 边的中文标注 */}
-        <g opacity={edgeP}>
-          <text x={520} y={252} textAnchor="middle" fontFamily={FONT_ZH} fontSize={34} fontWeight={700} fill={C.ink}>
-            因果边
-          </text>
+          <circle cx={0} cy={0} r={62 + 4 * Math.sin(f / 13)} fill={C.orange} opacity={0.98} />
+          <circle cx={0} cy={0} r={24} fill={C.paperHi} />
+          <text x={0} y={-116} textAnchor="middle" fontFamily={FONT_ZH} fontSize={38} fontWeight={800} fill={C.ink}>节点</text>
+          <rect x={-72} y={112} width={144} height={50} rx={25} fill={C.paperHi} opacity={0.86} />
+          <text x={0} y={147} textAnchor="middle" fontFamily={FONT_MATH} fontSize={31} fill={C.orange} fontStyle="italic">F = 1/τ</text>
+
+          {/* 因果边 */}
+          <line x1={62} y1={0} x2={edgeLocalEnd} y2={0} stroke={C.blue} strokeWidth={11} strokeLinecap="round" opacity={0.2} />
+          <line x1={62} y1={0} x2={edgeLocalEnd} y2={0} stroke={C.blue} strokeWidth={5.5} strokeLinecap="round" strokeDasharray="14 12" strokeDashoffset={(-f * 1.6) % 52} />
+          {edgeP > 0.9 ? (
+            <path d={`M ${edgeLocalEnd - 4} -16 l 22 16 l -22 16`} fill="none" stroke={C.blue} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+          ) : null}
+          {[0, 1, 2, 3].map(k => {
+            const tt = ((f / 64 + k * 0.25) % 1 + 1) % 1;
+            const x = 62 + tt * Math.max(1, edgeLocalEnd - 70);
+            return <circle key={k} cx={x} cy={0} r={9} fill={C.blue} opacity={0.86 * edgeP} />;
+          })}
+          <text x={edgeMid} y={-52} textAnchor="middle" fontFamily={FONT_ZH} fontSize={36} fontWeight={800} fill={C.ink} opacity={edgeP}>因果边</text>
+          <text x={edgeMid} y={-14} textAnchor="middle" fontFamily={FONT_MATH} fontSize={31} fill={C.blue} opacity={edgeP}>长度 L</text>
         </g>
       </svg>
 
-      {/* 右：三连拍 → 片名落定 */}
-      <div style={{position: 'absolute', left: 880, top: 266, width: 940}}>
-        <div style={{position: 'absolute', left: 0, top: 0, ...beat1}}>
-          <div style={{fontSize: 132, fontWeight: 700, lineHeight: 1.08, letterSpacing: '0.01em'}}>一个节点。</div>
-          <div style={{marginTop: 34, fontSize: 42, color: C.ink2, letterSpacing: '0.04em'}}>物质运动的原初形态</div>
-        </div>
-        <div style={{position: 'absolute', left: 0, top: 0, ...beat2}}>
-          <div style={{fontSize: 132, fontWeight: 700, lineHeight: 1.08, letterSpacing: '0.01em'}}>一个频率。</div>
-          <div style={{marginTop: 34, fontSize: 42, color: C.ink2, letterSpacing: '0.04em'}}>
-            内禀节律 <M size={44} color={C.orange} style={{marginLeft: 10}}>F = 1/τ</M>
+      <div style={{position: 'absolute', left: 1000, top: 214, width: 800}}>
+        <KineticText text="一个节点。**一个频率**。一条边。" f={f} start={30} size={54} weight={800} accent={C.orange} stagger={2} style={{marginBottom: 26}} />
+        <div style={{opacity: easeOutCubic(progress(f, 280, 340)), transform: `translateY(${(1 - easeOutCubic(progress(f, 280, 340))) * 26}px)`}}>
+          <div style={{fontFamily: FONT_DISPLAY, fontSize: 156, fontWeight: 800, letterSpacing: '0.03em', lineHeight: 1.05, color: C.ink, textShadow: `7px 7px 0 ${C.orange}2e`}}>节点弦</div>
+          <div style={{width: 120, height: 9, background: C.orange, borderRadius: 5, marginTop: 18, marginBottom: 26}} />
+          <div style={{fontFamily: FONT_ZH, fontSize: 38, fontWeight: 700, color: C.ink2, lineHeight: 1.55}}>
+            从一条因果的弦，<br />推一整套发生学。
           </div>
         </div>
-        <div style={{position: 'absolute', left: 0, top: 0, ...beat3}}>
-          <div style={{fontSize: 132, fontWeight: 700, lineHeight: 1.08, letterSpacing: '0.01em'}}>一条边。</div>
-          <div style={{marginTop: 34, fontSize: 42, color: C.ink2, letterSpacing: '0.04em'}}>
-            因果邻接 <M size={46} color={C.teal} style={{fontStyle: 'italic', marginLeft: 12}}>L</M>
-          </div>
-        </div>
-
-        {/* 片名落定 */}
-        <div style={{position: 'absolute', left: 0, top: -24, opacity: finale, transform: `translateY(${(1 - finale) * 40 + titleDrift}px)`}}>
-          <div style={{fontSize: 30, letterSpacing: '0.24em', color: C.mute, fontWeight: 700, marginBottom: 12}}>CQM · 第一性推演</div>
-          <div style={{position: 'relative', display: 'inline-block'}}>
-            <span style={{fontSize: 204, fontWeight: 700, lineHeight: 1.02, letterSpacing: '0.05em'}}>节点弦</span>
-            <span
-              style={{
-                position: 'absolute',
-                left: 8,
-                bottom: 14,
-                height: 16,
-                width: (530 * easeOutCubic(progress(f, 470, 540))).toFixed(1),
-                background: C.orange,
-                opacity: 0.86,
-              }}
-            />
-          </div>
-          <div style={{marginTop: 28, fontSize: 56, fontWeight: 700, letterSpacing: '0.04em'}}>
-            <span style={{color: C.orange}}>节点</span> + <span style={{color: C.blue}}>内禀频率</span> + <span style={{color: C.teal}}>因果边</span>
-          </div>
-          <div style={{marginTop: 32, fontSize: 44, color: C.ink2, letterSpacing: '0.03em'}}>
-            CQM 的第一性推演，从这里开始。
-          </div>
-          <div style={{marginTop: 22, fontSize: 30, color: C.mute, letterSpacing: '0.04em'}}>
-            构造读法 · 不是弦论的弦
-          </div>
+        <div style={{marginTop: 34, display: 'flex', gap: 14, alignItems: 'center', opacity: easeOutCubic(progress(f, 500, 560))}}>
+          <Tag f={f} start={510} color={C.teal} size={24} rotate={-1.5}>构造 → 推演 → 缺口</Tag>
+          <span style={{fontFamily: FONT_ZH, fontSize: 27, color: C.mute}}>不是讲课，是路线可视化</span>
         </div>
       </div>
 
-      <Footnote style={{opacity: easeOutCubic(progress(f, 40, 100))}}>
-        节点弦＝一个节点＋一条内禀频率 <M size={26}>F = 1/τ</M>＋一条因果边 <M size={26}>L</M> · 构造读法
-      </Footnote>
+      {/* 底部概念带：填满下三分之一，同时把“三种读法”具体化 */}
+      <div style={{position: 'absolute', left: 104, top: 826, width: 1712, display: 'flex', gap: 24}}>
+        {[
+          {k: '节点', t: '一个内禀频率 F', s: '节律 → 固有时 τ = 1/F', c: C.orange},
+          {k: '因果边', t: '一条邻接与长度 L', s: '先支付，再生产', c: C.blue},
+          {k: '发生学', t: '从差异到时空', s: '构造读法 · 缺口留在明处', c: C.teal},
+        ].map((x, i) => {
+          const p = easeOutCubic(progress(f, 300 + i * 35, 380 + i * 35));
+          return (
+            <div key={x.k} style={{width: 554, height: 122, boxSizing: 'border-box', borderRadius: 22, background: 'rgba(255,252,244,0.78)', border: `2px solid ${x.c}55`, boxShadow: '0 10px 24px rgba(19,22,28,0.05)', display: 'flex', alignItems: 'center', gap: 18, padding: '0 26px', opacity: p, transform: `translateY(${(1 - p) * 22}px)`}}>
+              <span style={{width: 84, height: 52, borderRadius: 16, background: `${x.c}1c`, border: `2px solid ${x.c}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT_ZH, fontSize: 20, fontWeight: 800, color: x.c, flexShrink: 0, whiteSpace: 'nowrap'}}>{x.k}</span>
+              <div>
+                <div style={{fontFamily: FONT_ZH, fontSize: 29, fontWeight: 800, color: C.ink}}>{x.t}</div>
+                <div style={{fontFamily: FONT_ZH, fontSize: 22, color: C.ink2, marginTop: 6}}>{x.s}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </AbsoluteFill>
   );
 };
 
-const HOOK_CHAIN = [
-  {label: '差异化', color: C.orange},
-  {label: '扩大化', color: C.blue},
-  {label: '平均化', color: C.teal},
-  {label: '危机化', color: '#C0392B'},
-  {label: '相变', color: C.violet},
-];
-
-const HookPart2 = ({h}) => {
-  const cx = 470;
-  const cy = 520;
-  const baseAng = -Math.PI / 2 + 0.2;
-  const nodes = Array.from({length: 5}).map((_, i) => {
-    const a = baseAng + (i / 5) * Math.PI * 2 + 0.05 * Math.sin(h / 90 + i);
-    return {
-      x: cx + 215 * Math.cos(a),
-      y: cy + 180 * Math.sin(a),
-      r: 30 + 9 * Math.sin(h / (18 + i * 5) + i * 1.3),
-      color: HOOK_CHAIN[i].color,
-      i,
-    };
-  });
-  const edgeIn = i => easeOutCubic(progress(h, 30 + i * 26, 90 + i * 26));
-  const titleIn = easeOutCubic(progress(h, 10, 70));
+const ChainPreview = ({h}) => {
+  const lineP = easeOutCubic(progress(h, 80, 760));
+  const y = 470;
   return (
     <AbsoluteFill>
-      <svg width={880} height={720} viewBox="0 0 880 720" style={{position: 'absolute', left: 54, top: 200}}>
-        <circle cx={cx} cy={cy} r={268} fill="none" stroke="rgba(19,22,28,0.14)" strokeWidth={2.5} strokeDasharray="4 14" transform={`rotate(${(h * 0.12).toFixed(1)} ${cx} ${cy})`} />
-        {nodes.map((nd, i) => {
-          const nx = nodes[(i + 1) % 5];
-          const on = edgeIn(i);
-          const flowT = ((h + i * 20) % 80) / 80;
-          return (
-            <g key={`e${i}`}>
-              <line x1={nd.x} y1={nd.y} x2={lerp(nd.x, nx.x, on)} y2={lerp(nd.y, nx.y, on)} stroke="rgba(19,22,28,0.42)" strokeWidth={4} opacity={0.75} />
-              {on > 0.95 ? (
-                <circle cx={lerp(nd.x, nx.x, flowT)} cy={lerp(nd.y, nx.y, flowT)} r={7} fill={nd.color} opacity={Math.sin(Math.PI * flowT)} />
-              ) : null}
-            </g>
-          );
-        })}
-        {nodes.map((nd, i) => {
-          const op = easeOutCubic(progress(h, i * 14, 40 + i * 14));
-          return (
-            <g key={`n${i}`} opacity={op}>
-              <circle cx={nd.x} cy={nd.y} r={nd.r * 2.1} fill={nd.color} opacity={0.12} />
-              <circle cx={nd.x} cy={nd.y} r={nd.r} fill={nd.color} stroke={C.ink} strokeWidth={3} />
-              <circle cx={nd.x} cy={nd.y} r={9} fill={C.paperHi} />
-              <text x={nd.x} y={nd.y + 62} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.ink2}>{HOOK_CHAIN[i].label}</text>
-            </g>
-          );
-        })}
-        <text x={cx} y={cy - 2} textAnchor="middle" fontFamily={FONT_ZH} fontSize={30} fontWeight={700} fill={C.ink} opacity={titleIn * 0.8}>差异</text>
-        <text x={cx} y={cy + 38} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.mute} opacity={titleIn * 0.8}>让关系流动</text>
-      </svg>
-      <div style={{position: 'absolute', left: 1000, top: 228, width: 820}}>
-        <div style={{opacity: titleIn, transform: `translateY(${((1 - titleIn) * 24).toFixed(1)}px)`}}>
-          <div style={{fontFamily: FONT_ZH, fontSize: 28, fontWeight: 700, letterSpacing: '0.14em', color: C.teal, marginBottom: 20}}>从一条弦，到一条链</div>
-          <div style={{fontFamily: FONT_ZH, fontSize: 86, fontWeight: 800, lineHeight: 1.18, color: C.ink, letterSpacing: '-0.01em'}}>
-            节点不是孤岛。<br />差异才是发动机。
-          </div>
-          <div style={{marginTop: 26, fontFamily: FONT_ZH, fontSize: 34, lineHeight: 1.55, color: C.ink2}}>
-            统一差异动力学，用一条五步链把节点、时空与物质串起来。
-          </div>
-        </div>
-        <div style={{display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 30}}>
-          {HOOK_CHAIN.map((s, i) => {
-            const op = easeOutCubic(progress(h, 110 + i * 26, 142 + i * 26));
-            return (
-              <div key={s.label} style={{opacity: op, transform: `translateY(${((1 - op) * 14).toFixed(1)}px)`, padding: '10px 18px', borderRadius: 14, border: `2px solid ${s.color}`, background: 'rgba(255,253,248,0.7)', fontFamily: FONT_ZH, fontSize: 25, fontWeight: 700, color: C.ink}}>
-                <span style={{color: s.color, marginRight: 8}}>{i + 1}</span>{s.label}
-              </div>
-            );
-          })}
-        </div>
-        <div style={{marginTop: 26, opacity: easeOutCubic(progress(h, 280, 340)), fontFamily: FONT_ZH, fontSize: 28, color: C.mute, letterSpacing: '0.03em'}}>
-          接下来：节点弦 → 时空 → 物质 → 超导
+      <div style={{position: 'absolute', left: 104, top: 122, width: 1712}}>
+        <Kicker color={C.orange}>差异动力学 · 不单独成章</Kicker>
+        <div style={{marginTop: 10}}>
+          <KineticText text="它是一条链，**贯穿全片**。" f={h} start={10} size={70} weight={800} accent={C.orange} accentBg={C.orangeSoft} stagger={2.2} />
         </div>
       </div>
-      <Footnote style={{opacity: easeOutCubic(progress(h, 20, 80))}}>
-        本片是路线可视化，不是讲课 · 五步链在 06 章正式展开 · 所有判据与数值均保留“构造 / 待推 / 待检验”定位
-      </Footnote>
+
+      <svg width={1712} height={520} viewBox="0 0 1712 520" style={{position: 'absolute', left: 104, top: 270}}>
+        <line x1={110} y1={y} x2={1602} y2={y} stroke="rgba(19,22,28,0.16)" strokeWidth={4} strokeLinecap="round" />
+        <line x1={110} y1={y} x2={110 + 1492 * lineP} y2={y} stroke={C.orange} strokeWidth={6} strokeLinecap="round" />
+        {STEPS.map((s, i) => {
+          const x = 180 + i * 340;
+          const pin = easeOutBack(progress(h, 60 + i * 115, 86 + i * 115));
+          const live = smooth(h, 80 + i * 115, 150 + i * 115);
+          return (
+            <g key={s.k} opacity={pin} transform={`translate(${x}, ${y}) scale(${(0.8 + 0.2 * pin).toFixed(3)})`}>
+              <circle cx={0} cy={0} r={82} fill={C.paperHi} opacity={0.78} />
+              <circle cx={0} cy={0} r={66 + 3 * Math.sin(h / 14 + i)} fill={C.paperHi} stroke={s.color} strokeWidth={5} />
+              <g transform="translate(0,-2)">
+                <StepIcon i={i} h={h} color={s.color} />
+              </g>
+              <text x={0} y={122} textAnchor="middle" fontFamily={FONT_MATH} fontSize={30} fontWeight={700} fill={s.color}>{s.k}</text>
+              <text x={0} y={164} textAnchor="middle" fontFamily={FONT_ZH} fontSize={35} fontWeight={800} fill={C.ink}>{s.name}</text>
+              <text x={0} y={203} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.mute} opacity={live}>{s.desc}</text>
+            </g>
+          );
+        })}
+      </svg>
+
+      <div style={{position: 'absolute', left: 104, top: 806, width: 1712}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 16, opacity: easeOutCubic(progress(h, 640, 700))}}>
+          <span style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 800, color: C.ink2, letterSpacing: '0.06em'}}>读到哪，亮到哪：</span>
+          {['节点弦', '原谱 / 涨落谱', '五通道账', 'A₄ 几何', '原初子到时空', '前重子', '质量', '超导'].map((t, i) => (
+            <span
+              key={t}
+              style={{
+                fontFamily: FONT_ZH,
+                fontSize: 23,
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
+                padding: '9px 14px',
+                borderRadius: 10,
+                border: `2px solid ${[C.orange, C.blue, C.teal, C.violet, C.gold, C.orange, C.blue, C.teal][i]}`,
+                color: [C.orange, C.blue, C.teal, C.violet, C.gold, C.orange, C.blue, C.teal][i],
+                background: C.paperHi,
+                opacity: easeOutCubic(progress(h, 650 + i * 22, 700 + i * 22)),
+                transform: `translateY(${(1 - easeOutCubic(progress(h, 650 + i * 22, 700 + i * 22))) * 14}px)`,
+              }}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <div style={{marginTop: 22, fontFamily: FONT_ZH, fontSize: 31, color: C.ink2, opacity: easeOutCubic(progress(h, 900, 970))}}>
+          不单开一章介绍：每一步都在后面的内容里再次出现，顶部五步链全程常驻。
+        </div>
+      </div>
+
+      <Footnote>本片为路线可视化，不是讲课 · 理论不清处以示意 + 文字标注 · 构造 / 待推 / 缺口状态不改</Footnote>
     </AbsoluteFill>
   );
 };
 
 export const HookScene = ({frame}) => {
   const f = frame;
-  const oldOp = 1 - easeOutCubic(progress(f, 704, 730));
-  const newOp = easeOutCubic(progress(f, 704, 734));
+  const introOp = 1 - easeOutCubic(progress(f, 700, 750));
+  const chainOp = easeOutCubic(progress(f, 710, 770));
   return (
     <AbsoluteFill>
-      {oldOp > 0 ? (
-        <AbsoluteFill style={{opacity: oldOp}}>
-          <HookSceneOld frame={f} duration={720} />
-        </AbsoluteFill>
-      ) : null}
-      {f >= 700 ? (
-        <AbsoluteFill style={{opacity: newOp}}>
-          <HookPart2 h={f - 720} />
-        </AbsoluteFill>
-      ) : null}
+      {introOp > 0 ? <AbsoluteFill style={{opacity: introOp}}><Intro f={f} /></AbsoluteFill> : null}
+      {f > 690 ? <AbsoluteFill style={{opacity: chainOp}}><ChainPreview h={f - 710} /></AbsoluteFill> : null}
     </AbsoluteFill>
   );
 };

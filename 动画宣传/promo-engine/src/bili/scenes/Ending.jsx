@@ -3,12 +3,13 @@ import {AbsoluteFill} from 'remotion';
 import {C, FONT_ZH, FONT_DISPLAY, FONT_MONO, FONT_MATH} from '../theme';
 import {progress, easeOutCubic, easeInOutCubic, enter, drift, lerp} from '../anim';
 import {Footnote, Kicker} from '../components';
+import {KineticText, Tag} from '../vibe';
 
-// 结尾（645–660 s，15 s）
-export const EndingScene = ({frame}) => {
+// 结尾（870–894 s，24 s = 主体 15 s + 收束 9 s）
+const EndingCore = ({frame}) => {
   const f = frame;
 
-  const quoteIn = easeOutCubic(progress(f, 0, 28));
+  const quoteIn = easeOutCubic(progress(f, -20, 18));
   const quoteOut = 1 - easeOutCubic(progress(f, 340, 404));
   const quoteVis = Math.min(quoteIn, quoteOut);
   const quoteShift = (1 - quoteIn) * 34 - (1 - quoteOut) * 26;
@@ -147,6 +148,89 @@ export const EndingScene = ({frame}) => {
       <Footnote>
         外部对照：Bombelli–Lee–Meyer–Sorkin 1987, DOI:10.1103/PhysRevLett.59.521 · Heisenberg 1927 · Robertson 1929
       </Footnote>
+    </AbsoluteFill>
+  );
+};
+
+const EndingExt = ({h}) => {
+  const t = h / 60;
+  const cx = 1540;
+  const cy = 250;
+  const nodes = Array.from({length: 5}).map((_, i) => {
+    const a = -Math.PI / 2 + (i / 5) * Math.PI * 2 + t * 0.22;
+    return {x: cx + 145 * Math.cos(a), y: cy + 122 * Math.sin(a), c: [C.orange, C.blue, C.teal, C.gold, C.violet][i]};
+  });
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 104, top: 150}}>
+        <Kicker color={C.orange}>CQM · 构造读法 · 研究记录</Kicker>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 210, width: 1200}}>
+        <KineticText text="从一条**节点弦**开始。" f={h} start={6} size={120} weight={800} accent={C.orange} accentBg={C.orangeSoft} stagger={3} underline />
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 400, width: 1220}}>
+        <KineticText text="把每一个**缺口**，留在明处。" f={h} start={44} size={82} weight={800} accent={C.blue} accentBg={C.blueSoft} stagger={2.4} />
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 590, width: 1220, display: 'flex', flexWrap: 'wrap', gap: 16}}>
+        <Tag f={h} start={120} color={C.orange} rotate={-1.4} size={27}>构造</Tag>
+        <Tag f={h} start={140} color={C.blue} rotate={1.2} size={27}>待推</Tag>
+        <Tag f={h} start={160} color={C.teal} rotate={-1} size={27}>缺口未闭合</Tag>
+        <Tag f={h} start={180} color={C.violet} rotate={1.4} size={27}>都不藏在画面外</Tag>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 720, width: 1250}}>
+        <div style={{fontFamily: FONT_ZH, fontSize: 32, color: C.ink2, lineHeight: 1.55, opacity: easeOutCubic(progress(h, 220, 280))}}>
+          下一步：把涨落谱、阈值与核数值化，让路线接受检验。
+        </div>
+        <div style={{fontFamily: FONT_ZH, fontSize: 28, color: C.mute, lineHeight: 1.55, marginTop: 12, opacity: easeOutCubic(progress(h, 280, 340))}}>
+          节点给节律 · 边给邻接 · 差异是发动机 —— 五步链走到时空、物质与超导，也走到还没闭合的地方。
+        </div>
+      </div>
+      {/* 右侧：旋转五节点链 + 脉冲 */}
+      <svg width={600} height={700} viewBox="0 0 600 700" style={{position: 'absolute', right: 60, top: 180}}>
+        <circle cx={300} cy={250} r={180} fill="none" stroke="rgba(19,22,28,0.14)" strokeWidth={3} strokeDasharray="5 15" transform={`rotate(${(h * 0.2).toFixed(1)} 300 250)`} />
+        {nodes.map((nd, i) => {
+          const nx = nodes[(i + 1) % 5];
+          const q = ((h / 54 + i * 0.2) % 1);
+          return (
+            <g key={i}>
+              <line x1={nd.x - cx + 300} y1={nd.y - cy + 250} x2={nx.x - cx + 300} y2={nx.y - cy + 250} stroke="rgba(19,22,28,0.36)" strokeWidth={4} />
+              <circle cx={lerp(nd.x - cx + 300, nx.x - cx + 300, q)} cy={lerp(nd.y - cy + 250, nx.y - cy + 250, q)} r={7} fill={nd.c} opacity={Math.sin(Math.PI * q)} />
+            </g>
+          );
+        })}
+        {nodes.map((nd, i) => (
+          <g key={`n${i}`}>
+            <circle cx={nd.x - cx + 300} cy={nd.y - cy + 250} r={46 + 4 * Math.sin(t * 4 + i)} fill={nd.c} opacity={0.13} />
+            <circle cx={nd.x - cx + 300} cy={nd.y - cy + 250} r={31 + 2 * Math.sin(t * 4 + i)} fill={nd.c} stroke={C.ink} strokeWidth={3} />
+            <circle cx={nd.x - cx + 300} cy={nd.y - cy + 250} r={9} fill={C.paperHi} />
+          </g>
+        ))}
+        <text x={300} y={462} textAnchor="middle" fontFamily={FONT_MATH} fontStyle="italic" fontSize={52} fill={C.ink}>F = 1/τ</text>
+        <text x={300} y={504} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fill={C.ink2}>节点给节律 · 边给邻接</text>
+        <circle cx={300} cy={610} r={86 + 7 * Math.sin(t * 3)} fill="none" stroke={C.orange} strokeWidth={3} opacity={0.25} />
+        <text x={300} y={623} textAnchor="middle" fontFamily={FONT_ZH} fontSize={30} fontWeight={800} fill={C.orange}>CQM</text>
+      </svg>
+      <Footnote>外部对照：Bombelli–Lee–Meyer–Sorkin 1987, DOI:10.1103/PhysRevLett.59.521 · Heisenberg 1927 · Robertson 1929</Footnote>
+    </AbsoluteFill>
+  );
+};
+
+export const EndingScene = ({frame}) => {
+  const f = frame;
+  const coreOp = 1 - easeOutCubic(progress(f, 892, 914));
+  const extOp = easeOutCubic(progress(f, 892, 918));
+  return (
+    <AbsoluteFill>
+      {coreOp > 0 ? (
+        <AbsoluteFill style={{opacity: coreOp}}>
+          <EndingCore frame={f} />
+        </AbsoluteFill>
+      ) : null}
+      {f >= 890 ? (
+        <AbsoluteFill style={{opacity: extOp}}>
+          <EndingExt h={f - 900} />
+        </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };

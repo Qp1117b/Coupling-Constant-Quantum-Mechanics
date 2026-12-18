@@ -1,133 +1,153 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C, FONT_ZH, FONT_MONO} from '../theme';
-import {progress, easeOutCubic, easeOutBack, enter, beat} from '../anim';
-import {Footnote, Kicker, Panel} from '../components';
+import {C, FONT_ZH, FONT_MATH, FONT_MONO} from '../theme';
+import {progress, easeOutCubic, easeOutBack, smooth, lerp} from '../anim';
+import {Footnote} from '../components';
+import {Tag} from '../vibe';
+import {SCHead, SoftCard} from './scCommon';
 
-const STAGES = [
-  {name: '重子', note: '第 17 阶 · 有限本体', color: C.teal},
-  {name: '元素', note: '第 19 阶 · 构造', color: C.orange},
-  {name: '分子', note: '后续 · 位置登记', color: C.gold},
-  {name: '凝聚态', note: '后续 · 位置登记', color: C.blue},
-  {name: '超导', note: '下一章展开', color: C.violet},
+const TOTAL = 1800;
+
+const STATIONS = [
+  {t: '重子', s: '第 17 阶 · 有限本体', tag: '已写', c: C.teal},
+  {t: '元素', s: '第 19 阶 · 构造', tag: '构造', c: C.orange},
+  {t: '分子 · 凝聚态', s: '后续 · 位置登记', tag: '位置登记', c: C.blue},
+  {t: '超导', s: '下一站 · 完整展开', tag: '下一站', c: C.violet},
 ];
-const X0 = 175;
-const X1 = 1745;
-const STEP = (X1 - X0) / (STAGES.length - 1);
-const CY = 500;
 
-// 11 · 之后③：从重子到超导（540–564 s，24 s）
-export const MatterLaterScene = ({frame}) => {
-  const f = frame;
-  const phaseA = beat(f, 0, 790, 18, 22);
-  const phaseB = beat(f, 780, 1450, 22, 1);
-  const lineP = easeOutCubic(progress(f, 20, 500));
+const SC_CHAPTERS = [
+  {no: '11', t: '27 环与两阶段', s: '72 s', c: C.teal},
+  {no: '12', t: '固有时流速', s: '108 s', c: C.teal},
+  {no: '13', t: '耦合常数涨落', s: '60 s', c: C.blue},
+  {no: '14', t: '配对与质数化', s: '120 s', c: C.violet},
+  {no: '15', t: 'Zeta 与黎曼', s: '120 s', c: C.blue},
+  {no: '16', t: '记忆核与 BCS', s: '96 s', c: C.teal},
+];
 
-  return (
-    <AbsoluteFill style={{fontFamily: FONT_ZH, color: C.ink}}>
-      {/* A：演化链—只画到能被交代的位置 */}
-      <div style={{opacity: phaseA}}>
-        <div style={{position: 'absolute', left: 104, top: 138, width: 1712}}>
-          <Kicker color={C.violet} style={{marginBottom: 12}}>之后 03 · 从重子到超导</Kicker>
-          <div style={{fontSize: 64, fontWeight: 700, lineHeight: 1.1, ...enter(f, 6, 24, 24)}}>
-            先登记位置，再把超导讲完。
-          </div>
-          <div style={{fontSize: 31, color: C.ink2, marginTop: 14, ...enter(f, 24, 24, 16)}}>
-            第 19 阶：重子—元素—分子—凝聚态—超导；只有“重子→元素”一环为构造。
-          </div>
-        </div>
-
-        <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
-          <line x1={X0} y1={CY} x2={X0 + (X1 - X0) * lineP} y2={CY} stroke={C.ink} strokeWidth={3} opacity={0.25} strokeLinecap="round" />
-          <line x1={X0} y1={CY} x2={X0 + (X1 - X0) * lineP} y2={CY} stroke={C.orange} strokeWidth={5} opacity={0.74} strokeLinecap="round" />
-          {(() => {
-            const t = ((f - 360) / 440) % 1;
-            if (f < 360 || t < 0) return null;
-            const x = X0 + (X1 - X0) * t;
+const StationIcon = ({type, c, f}) => {
+  const t = f / 60;
+  if (type === 0) {
+    return (
+      <g>
+        {[0, 1, 2].map(k => {
+          const a = (k / 3) * Math.PI * 2 + t * 0.4;
+          return <circle key={k} cx={Math.cos(a) * 20} cy={Math.sin(a) * 20} r={12} fill={c} opacity={0.9} />;
+        })}
+        <circle cx={0} cy={0} r={7} fill={C.gold} />
+      </g>
+    );
+  }
+  if (type === 1) {
+    return (
+      <g>
+        <ellipse cx={0} cy={0} rx={40} ry={17} fill="none" stroke={c} strokeWidth={3.5} />
+        <ellipse cx={0} cy={0} rx={40} ry={17} fill="none" stroke={c} strokeWidth={3.5} transform="rotate(60)" />
+        <circle cx={0} cy={0} r={14} fill={c} />
+        <circle cx={Math.cos(t * 2) * 40} cy={Math.sin(t * 2) * 17} r={7} fill={C.gold} />
+      </g>
+    );
+  }
+  if (type === 2) {
+    return (
+      <g>
+        {Array.from({length: 3}, (_, r) =>
+          Array.from({length: 3}, (__, q) => {
+            const x = (q - 1) * 26;
+            const y = (r - 1) * 24;
+            const d = Math.hypot(x, y);
+            const wob = 4 * Math.sin(t * 2 + r + q);
             return (
-              <g>
-                <circle cx={x} cy={CY} r={27} fill={C.violet} opacity={0.14} />
-                <circle cx={x} cy={CY} r={10} fill={C.violet} opacity={0.92} />
+              <g key={`${r}-${q}`}>
+                {q < 2 ? <line x1={x} y1={y} x2={x + 26} y2={y} stroke={c} strokeWidth={2.5} opacity={0.45} /> : null}
+                {r < 2 ? <line x1={x} y1={y} x2={x} y2={y + 24} stroke={c} strokeWidth={2.5} opacity={0.45} /> : null}
+                <circle cx={x + wob * 0.3} cy={y} r={9 - d * 0.08} fill={c} opacity={0.78} />
               </g>
             );
-          })()}
-        </svg>
+          })
+        )}
+      </g>
+    );
+  }
+  return (
+    <g>
+      <circle cx={-20} cy={0} r={17} fill="none" stroke={c} strokeWidth={4.5} />
+      <circle cx={20} cy={0} r={17} fill="none" stroke={c} strokeWidth={4.5} />
+      <circle cx={-20} cy={0} r={8} fill={c} />
+      <circle cx={20} cy={0} r={8} fill={c} />
+      <path d={`M -20 -24 q 20 -12 40 0`} fill="none" stroke={C.gold} strokeWidth={3.5} strokeDasharray="4 5" strokeDashoffset={(-f * 0.6) % 18} />
+    </g>
+  );
+};
 
-        {STAGES.map((s, i) => {
-          const x = X0 + i * STEP;
-          const revealAt = 50 + i * 96;
-          const p = easeOutBack(progress(f, revealAt, revealAt + 64));
-          const labelIn = enter(f, revealAt + 22, 20, 16);
+export const MatterLaterScene = ({frame}) => {
+  const f = Math.max(0, Math.min(TOTAL - 1, frame));
+  const h = f;
+  const y = 408;
+  const xs = [238, 690, 1142, 1594];
+  const active = Math.min(3, Math.floor(h / 190));
+  const lineP = easeOutCubic(progress(h, 20, 520));
+  const pulseT = ((h / 150) % 1 + 1) % 1;
+  return (
+    <AbsoluteFill>
+      <SCHead f={h} kicker="10 · 之后 · 从重子到超导" title="不是跳级，是**一站一站**接上。" color={C.violet} badge="位置登记" />
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
+        {/* 轨道 */}
+        <line x1={140} y1={y} x2={1780} y2={y} stroke="rgba(19,22,28,0.15)" strokeWidth={6} strokeDasharray="7 14" />
+        <line x1={140} y1={y} x2={140 + 1640 * lineP} y2={y} stroke={C.violet} strokeWidth={6} strokeLinecap="round" opacity={0.62} />
+        {/* 行进光点 */}
+        <circle cx={140 + 1640 * pulseT} cy={y} r={16} fill={C.violet} opacity={0.14} />
+        <circle cx={140 + 1640 * pulseT} cy={y} r={7} fill={C.violet} opacity={0.85} />
+        {STATIONS.map((st, i) => {
+          const pop = easeOutBack(progress(h, -12 + i * 85, 38 + i * 85));
+          const on = active === i;
+          const pulse = 0.5 + 0.5 * Math.sin(h / 13 + i);
           return (
-            <React.Fragment key={s.name}>
-              <div
-                style={{
-                  position: 'absolute',
-                  left: x - 35,
-                  top: CY - 35,
-                  width: 70,
-                  height: 70,
-                  borderRadius: 99,
-                  background: C.paperHi,
-                  border: `5px solid ${s.color}`,
-                  boxSizing: 'border-box',
-                  transform: `scale(${Math.max(0.001, p)})`,
-                  opacity: Math.min(1, p * 1.4),
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  zIndex: 4,
-                }}
-              >
-                <div style={{width: 38, height: 38, borderRadius: 99, background: s.color}} />
-              </div>
-              <div style={{position: 'absolute', left: x - 150, top: 365, width: 300, textAlign: 'center', ...labelIn}}>
-                <div style={{fontSize: 38, fontWeight: 700}}>{s.name}</div>
-              </div>
-              <div style={{position: 'absolute', left: x - 150, top: 570, width: 300, textAlign: 'center', ...labelIn}}>
-                <div style={{fontSize: 24, color: i <= 1 ? C.ink2 : C.mute, lineHeight: 1.4}}>{s.note}</div>
-              </div>
-            </React.Fragment>
+            <g key={st.t} opacity={Math.min(1, pop * 1.5)}>
+              <g transform={`translate(${xs[i]} ${y}) scale(${(0.7 + 0.3 * pop).toFixed(3)})`}>
+                {on ? <circle r={74 + 6 * pulse} fill={st.c} opacity={0.11} /> : null}
+                <circle r={54} fill={C.paperHi} stroke={st.c} strokeWidth={5} />
+                <circle r={44} fill={st.c} opacity={0.08} />
+                <StationIcon type={i} c={st.c} f={h} />
+              </g>
+              <text x={xs[i]} y={y + 100} textAnchor="middle" fontFamily={FONT_ZH} fontSize={34} fontWeight={800} fill={C.ink}>{st.t}</text>
+              <text x={xs[i]} y={y + 138} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.ink2}>{st.s}</text>
+              <rect x={xs[i] - 58} y={y + 160} width={116} height={38} rx={12} fill={st.c} opacity={on ? 0.16 : 0.07} stroke={st.c} strokeWidth={2} />
+              <text x={xs[i]} y={y + 186} textAnchor="middle" fontFamily={FONT_ZH} fontSize={20} fontWeight={700} fill={st.c}>{st.tag}</text>
+            </g>
           );
         })}
+      </svg>
 
-        <div style={{position: 'absolute', left: 104, top: 748, width: 1712, ...enter(f, 560, 24, 20)}}>
-          <div style={{background: C.violetSoft, border: `2px solid ${C.violet}`, borderRadius: 18, padding: '20px 32px', fontSize: 30, lineHeight: 1.5}}>
-            <strong>边界：</strong>元素之后的中介未给；分子、凝聚态、超导只作位置登记。下一章把超导的机制、锚与边界完整展开。
+      {/* 下一站预告 */}
+      <div style={{position: 'absolute', left: 104, top: 634, width: 1712, height: 252}}>
+        <SoftCard style={{left: 0, top: 0, width: 1712, height: 252, padding: '20px 24px', boxSizing: 'border-box'}}>
+          <div style={{display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 12}}>
+            <span style={{fontFamily: FONT_ZH, fontSize: 25, fontWeight: 800, color: C.violet}}>接下来 9 分 42 秒</span>
+            <span style={{fontFamily: FONT_ZH, fontSize: 21, color: C.ink2}}>超导专章 · 6 章 · 从差异、谱与算术一路走到记忆核</span>
           </div>
-        </div>
-        <Footnote>
-          第 19 阶位置登记 · 重子→元素为构造 · 元素之后中介未给 · 超导进入下一章：差异—记忆核
-        </Footnote>
+          <div style={{display: 'flex', gap: 14}}>
+            {SC_CHAPTERS.map((ch, i) => {
+              const e = easeOutCubic(progress(h, -30 + i * 25, 40 + i * 25));
+              return (
+                <div key={ch.no} style={{width: 267, height: 150, borderRadius: 16, background: C.paperHi, border: `2px solid ${ch.c}55`, borderTop: `6px solid ${ch.c}`, padding: '12px 16px', boxSizing: 'border-box', opacity: e, transform: `translateY(${(1 - e) * 18}px)`}}>
+                  <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                    <span style={{fontFamily: FONT_MONO, fontSize: 21, fontWeight: 700, color: ch.c}}>SC {ch.no}</span>
+                    <span style={{fontFamily: FONT_ZH, fontSize: 18, color: C.mute}}>{ch.s}</span>
+                  </div>
+                  <div style={{marginTop: 10, fontFamily: FONT_ZH, fontSize: 26, fontWeight: 800, color: C.ink}}>{ch.t}</div>
+                </div>
+              );
+            })}
+          </div>
+        </SoftCard>
       </div>
 
-      {/* B：能带走的结论 */}
-      <div style={{opacity: phaseB}}>
-        <div style={{position: 'absolute', left: 104, top: 138, width: 1712}}>
-          <Kicker color={C.teal} style={{marginBottom: 12}}>之后的部分，先守住边界</Kicker>
-          <div style={{fontSize: 64, fontWeight: 700, lineHeight: 1.1}}>后面是问题，不是现成结论。</div>
-        </div>
-        {[
-          {t: '元素', s: '构造', b: '重子到元素的一环有构造入口；更重的核与电子结构不能跳过中介。', c: C.orange},
-          {t: '分子 · 凝聚态', s: '位置登记', b: '分子轨道、凝聚态层级的同步算符与有效理论尚未接入这条链。', c: C.blue},
-          {t: '超导', s: '下一章展开', b: '不是从 A₄ 自动推出的结论；它是差异动力学的实例，也是研究约束。', c: C.violet},
-        ].map((x, i) => (
-          <Panel key={x.t} style={{left: 104 + i * 578, top: 310, width: 546, height: 390, padding: '30px 34px', borderTop: `9px solid ${x.c}`, ...enter(f, 840 + i * 70, 24, 22)}}>
-            <div style={{fontFamily: FONT_MONO, fontSize: 24, color: x.c, fontWeight: 700}}>{String(i + 1).padStart(2, '0')} · {x.s}</div>
-            <div style={{fontSize: 48, fontWeight: 700, marginTop: 14}}>{x.t}</div>
-            <div style={{fontSize: 27, color: C.ink2, lineHeight: 1.55, marginTop: 24}}>{x.b}</div>
-          </Panel>
-        ))}
-        <div style={{position: 'absolute', left: 104, top: 790, width: 1712, textAlign: 'center', fontSize: 40, fontWeight: 700, color: C.ink2, ...enter(f, 1080, 26, 20)}}>
-          让每一环站在它真实的状态上：<span style={{color: C.orange}}>构造</span>、<span style={{color: C.blue}}>待推</span>、<span style={{color: C.violet}}>缺口</span>。
-        </div>
-        <div style={{position: 'absolute', left: 104, top: 892, width: 1712, textAlign: 'center', fontSize: 29, color: C.violet, opacity: easeOutCubic(progress(f, 1190, 1260))}}>
-          接下来 66 秒：把超导讲完 — 先配对，再同步；相变有锚，记忆有谱。
-        </div>
-        <Footnote>
-          缺口状态以权威文本为准 · 动画不新增数值或结论 · 后续环节的中介未给，不作大统一已完成的宣传
-        </Footnote>
+      <div style={{position: 'absolute', left: 104, top: 898, width: 1712, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18}}>
+        <Tag f={h} start={760} color={C.orange} size={21} rotate={-1.2}>元素之后：中介未给</Tag>
+        <Tag f={h} start={830} color={C.violet} size={21} rotate={1}>下一站：超导</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 24, color: C.ink2, opacity: easeOutCubic(progress(h, 900, 970))}}>先配对，再同步；相变有锚，记忆有谱。</span>
       </div>
+      <Footnote size={22}>第 19 阶：重子→元素为构造，元素之后中介未给 · 分子/凝聚态只作登记 · 超导章：27 环 → 两阶段 → 三层锚 → 涨落平均化 → 耦合与质数化 → Zeta 与记忆核</Footnote>
     </AbsoluteFill>
   );
 };

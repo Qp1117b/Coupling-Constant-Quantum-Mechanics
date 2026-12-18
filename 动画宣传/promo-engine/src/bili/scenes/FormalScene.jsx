@@ -3,21 +3,24 @@ import {AbsoluteFill} from 'remotion';
 import {C, FONT_ZH, FONT_MATH, FONT_MONO} from '../theme';
 import {progress, easeOutCubic, easeOutBack, enter, beat} from '../anim';
 import {Footnote, Kicker, Panel} from '../components';
+import {KineticText, Tag} from '../vibe';
 
 const GAPS = [
   {no: '01', title: '涨落谱未给定', body: 'ρᵢ(m) 尚未给出；谱统计不能由 C₄ 单独得到。', color: C.orange},
   {no: '02', title: '阈值与核未数值化', body: '阈值 f₀、增殖率、平均化核与相变核仍待给。', color: C.blue},
   {no: '03', title: '4+1 与能动张量未闭合', body: '4+1 约化与张量—能动张量焊接未闭合；Z15–Z20 另列新桥。', color: C.teal},
-  {no: '04', title: '还不能宣布推出', body: '尚不能宣布推出 A₄ 相变或质子质量半径；SU(5) 读法与质数化未闭合。', color: C.violet},
+  {no: '04', title: '还不能宣布推出', body: '尚不能推出A₄相变或质子质量半径；SU(5)读法、质数化未闭合。', color: C.violet},
 ];
 
-// 13 · 形式化与缺口（630–645 s，15 s）
-export const FormalScene = ({frame}) => {
+// 13 · 形式化与缺口（780–804 s，24 s = 主体 15 s + 扩展 9 s）
+const FormalCore = ({frame}) => {
   const f = frame;
-  const phaseA = beat(f, 0, 400, 14, 18);
+  const phaseA = f < 400
+    ? Math.min(0.55 + 0.45 * easeOutCubic(progress(f, 0, 14)), 1 - easeOutCubic(progress(f, 382, 400)))
+    : 0;
   const phaseB = beat(f, 388, 780, 18, 16);
   const phaseC = beat(f, 768, 910, 16, 1);
-  const checkP = i => easeOutCubic(progress(f, 70 + i * 32, 120 + i * 32));
+  const checkP = i => easeOutCubic(progress(f, -10 + i * 24, 40 + i * 24));
 
   return (
     <AbsoluteFill style={{fontFamily: FONT_ZH, color: C.ink}}>
@@ -25,7 +28,7 @@ export const FormalScene = ({frame}) => {
       <div style={{opacity: phaseA}}>
         <div style={{position: 'absolute', left: 104, top: 138, width: 1712}}>
           <Kicker color={C.teal} style={{marginBottom: 12}}>形式化 · 把话说到能检查</Kicker>
-          <div style={{fontSize: 64, fontWeight: 700, lineHeight: 1.1, ...enter(f, 6, 24, 24)}}>
+          <div style={{fontSize: 64, fontWeight: 700, lineHeight: 1.1, ...enter(f, -12, 24, 24)}}>
             静态骨架进 Lean，动态机制仍留在缺口。
           </div>
         </div>
@@ -73,16 +76,20 @@ export const FormalScene = ({frame}) => {
               top: 300 + Math.floor(i / 2) * 250,
               width: 838,
               height: 220,
-              padding: '22px 30px',
+              padding: '20px 30px',
+              boxSizing: 'border-box',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
               borderTop: `8px solid ${g.color}`,
               ...enter(f, 396 + i * 26, 20, 22),
             }}
           >
-            <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 8}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 10}}>
               <span style={{fontFamily: FONT_MONO, fontSize: 24, color: g.color, fontWeight: 700}}>{g.no}</span>
-              <span style={{fontSize: 32, fontWeight: 700}}>{g.title}</span>
+              <span style={{fontSize: 33, fontWeight: 700}}>{g.title}</span>
             </div>
-            <div style={{fontSize: 25, color: C.ink2, lineHeight: 1.5}}>{g.body}</div>
+            <div style={{fontSize: 26, color: C.ink2, lineHeight: 1.55}}>{g.body}</div>
           </Panel>
         ))}
         <div style={{position: 'absolute', left: 104, top: 820, width: 1712, ...enter(f, 560, 20, 18)}}>
@@ -111,6 +118,92 @@ export const FormalScene = ({frame}) => {
           形式化静态骨架已检查 · 动态机制、数值与物理预言仍待推 · 动画仅作传播，不替代理论文本
         </Footnote>
       </div>
+    </AbsoluteFill>
+  );
+};
+
+const FormalExt = ({h}) => {
+  const t = h / 60;
+  const gaps = ['涨落谱未给定', '阈值与核未数值化', '4+1 与能动张量未闭合', '还不能宣布推出'];
+  const cols = [C.orange, C.blue, C.teal, C.violet];
+  const scan = (h * 1.6) % 360;
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 104, top: 128}}>
+        <Kicker color={C.teal}>形式化 · 检查流水线</Kicker>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 178, width: 1712}}>
+        <KineticText text="静态骨架进 Lean，**动态机制**留在缺口。" f={h} start={-12} size={62} weight={800} accent={C.orange} accentBg={C.orangeSoft} stagger={2} />
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 300, width: 800, height: 580}}>
+        <div style={{position: 'relative', width: '100%', height: '100%', background: '#141A24', borderRadius: 26, padding: '30px 34px', boxSizing: 'border-box', overflow: 'hidden', boxShadow: '10px 10px 0 rgba(19,22,28,0.12)'}}>
+          <div style={{position: 'absolute', left: 0, right: 0, top: scan, height: 100, background: 'linear-gradient(180deg, rgba(11,140,125,0), rgba(11,140,125,0.16), rgba(11,140,125,0))', pointerEvents: 'none'}} />
+          <div style={{fontFamily: FONT_MONO, fontSize: 25, color: '#7FE3D4', letterSpacing: '0.04em'}}>CQMFormal / CausalString.lean</div>
+          <div style={{marginTop: 22, display: 'flex', flexDirection: 'column', gap: 14}}>
+            {[
+              'theorem tensor_ledger_4plus1 : ...',
+              'theorem channel_zero_sum : ...',
+              'theorem order_N_to_2 : ...',
+              '-- no sorry / no axiom / no native_decide',
+            ].map((ln, i) => {
+              const on = easeOutCubic(progress(h, -12 + i * 28, 16 + i * 28));
+              return (
+                <div key={i} style={{display: 'flex', alignItems: 'center', gap: 14, opacity: on, transform: `translateX(${((1 - on) * -18).toFixed(1)}px)`}}>
+                  <span style={{fontFamily: FONT_MONO, fontSize: 22, color: '#5C6B7A'}}>{String(i + 1).padStart(2, '0')}</span>
+                  <span style={{fontFamily: FONT_MONO, fontSize: 23, color: i === 3 ? '#9AA7B4' : '#E8EEF4', whiteSpace: 'nowrap'}}>{ln}</span>
+                  {i < 3 ? <span style={{marginLeft: 'auto', fontFamily: FONT_MONO, fontSize: 22, color: '#3ED6B5', opacity: easeOutCubic(progress(h, 60 + i * 34, 80 + i * 34))}}>✓</span> : null}
+                </div>
+              );
+            })}
+          </div>
+          <div style={{position: 'absolute', left: 34, bottom: 30, display: 'flex', alignItems: 'center', gap: 12}}>
+            <span style={{width: 12, height: 12, borderRadius: 99, background: '#3ED6B5', boxShadow: `0 0 0 ${3 + 2 * Math.sin(t * 4)}px rgba(62,214,181,0.22)`}} />
+            <span style={{fontFamily: FONT_MONO, fontSize: 22, color: '#9AA7B4'}}>static skeleton: checked</span>
+          </div>
+        </div>
+      </div>
+      <div style={{position: 'absolute', left: 960, top: 300, width: 856}}>
+        <div style={{fontFamily: FONT_ZH, fontSize: 28, fontWeight: 800, color: C.ink, marginBottom: 18, opacity: easeOutCubic(progress(h, -8, 42))}}>但下面这些，Lean 还没有验：</div>
+        {gaps.map((g, i) => {
+          const pin = easeOutCubic(progress(h, -18 + i * 26, 16 + i * 26));
+          return (
+            <div key={g} style={{display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16, padding: '17px 22px', borderRadius: 18, background: 'rgba(255,252,244,0.78)', border: `2.5px dashed ${cols[i]}`, opacity: pin, transform: `translateX(${((1 - pin) * 24).toFixed(1)}px)`}}>
+              <span style={{width: 16, height: 16, borderRadius: 99, background: cols[i], flexShrink: 0, boxShadow: `0 0 0 ${3 + 2 * Math.sin(t * 4 + i)}px ${cols[i]}22`}} />
+              <span style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 700, color: C.ink}}>{g}</span>
+              <span style={{marginLeft: 'auto', fontFamily: FONT_ZH, fontSize: 21, color: cols[i], fontWeight: 700}}>待推</span>
+            </div>
+          );
+        })}
+        <div style={{marginTop: 8, fontFamily: FONT_ZH, fontSize: 25, color: C.ink2, lineHeight: 1.5, opacity: easeOutCubic(progress(h, 220, 280))}}>
+          Lean 验的是静态代数恒等式与张量结构；不验相变机制、物理焊接或数值预言。
+        </div>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 900, width: 1712, display: 'flex', gap: 18, alignItems: 'center'}}>
+        <Tag f={h} start={270} color={C.teal} rotate={-1.2} size={27}>静态恒等 ✓</Tag>
+        <Tag f={h} start={292} color={C.orange} rotate={1.3} size={27}>物理闭合 ✗</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 28, color: C.ink2, opacity: easeOutCubic(progress(h, 320, 370))}}>把缺口留在明处，下一步才可计算</span>
+      </div>
+      <Footnote>形式化静态骨架已检查 · 动态机制、数值与物理预言仍待推 · 动画仅作传播，不替代理论文本</Footnote>
+    </AbsoluteFill>
+  );
+};
+
+export const FormalScene = ({frame}) => {
+  const f = frame;
+  const coreOp = 1 - easeOutCubic(progress(f, 892, 914));
+  const extOp = easeOutCubic(progress(f, 886, 908));
+  return (
+    <AbsoluteFill>
+      {coreOp > 0 ? (
+        <AbsoluteFill style={{opacity: coreOp}}>
+          <FormalCore frame={f} />
+        </AbsoluteFill>
+      ) : null}
+      {f >= 890 ? (
+        <AbsoluteFill style={{opacity: extOp}}>
+          <FormalExt h={f - 900} />
+        </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };

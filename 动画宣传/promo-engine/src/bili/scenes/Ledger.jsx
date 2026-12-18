@@ -3,6 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {C, CH_COLORS, CH_SOFT, FONT_ZH, FONT_MATH, FONT_MONO} from '../theme';
 import {progress, easeOutCubic, enter, beat, beatStyle, lerp} from '../anim';
 import {Footnote, Panel, Kicker, M} from '../components';
+import {KineticText, Tag} from '../vibe';
 
 const CHANNELS = [
   {name: '产', symbol: 'L', desc: '自身产出', sign: '+', color: C.orange, soft: C.orangeSoft},
@@ -25,15 +26,6 @@ const LedgerSceneOld = ({frame, duration}) => {
   const f = frame;
   const matrixIn = easeOutCubic(progress(f, 900, 960));
   const splitIn = 1 - easeOutCubic(progress(f, 900, 955));
-
-  // 账本流点：较大光晕 + 横穿账面的流动，给静态账本持续的生命
-  const dots = Array.from({length: 34}).map((_, i) => {
-    const speed = 0.0048 + (i % 5) * 0.0013;
-    const x = 48 + ((((f * speed + i * 0.173) % 1) + 1) % 1) * 900;
-    const y = 314 + ((i * 29) % 340) + Math.sin(f / 52 + i) * 7;
-    const col = [C.orange, C.gold, C.blue, C.teal, C.violet][i % 5];
-    return {x, y, col, op: 0.3 + 0.2 * Math.sin(f / 34 + i)};
-  });
 
   const tracePulse = 0.5 + 0.5 * Math.sin(f / 26);
 
@@ -73,21 +65,15 @@ const LedgerSceneOld = ({frame, duration}) => {
             </g>
           );
         })}
-        {dots.map((d, i) => (
-          <g key={i}>
-            <circle cx={d.x} cy={d.y} r={15} fill={d.col} opacity={d.op * 0.26} />
-            <circle cx={d.x} cy={d.y} r={6.5} fill={d.col} opacity={d.op} />
-          </g>
-        ))}
       </svg>
 
-      {/* 余额恒等式 */}
-      <div style={{position: 'absolute', left: 108, top: 720, width: 925, textAlign: 'center'}}>
-        <div style={{fontSize: 27, color: C.mute, letterSpacing: '0.16em', ...enter(f, 100, 24, 16)}}>余额恒等式 · 五通道零和</div>
-        <div style={{fontFamily: FONT_MATH, fontSize: 74, marginTop: 6, lineHeight: 1.2, ...enter(f, 116, 26, 24)}}>
+      {/* 余额恒等式：略收字号、增加行间呼吸，避免大公式压住下方小字 */}
+      <div style={{position: 'absolute', left: 108, top: 708, width: 925, textAlign: 'center'}}>
+        <div style={{fontSize: 26, color: C.mute, letterSpacing: '0.16em', ...enter(f, 100, 24, 16)}}>余额恒等式 · 五通道零和</div>
+        <div style={{fontFamily: FONT_MATH, fontSize: 66, marginTop: 10, lineHeight: 1.22, ...enter(f, 116, 26, 24)}}>
           L + I = O + m + R
         </div>
-        <div style={{fontFamily: FONT_MATH, fontSize: 38, marginTop: 20, color: C.ink2, ...enter(f, 150, 24, 18)}}>
+        <div style={{fontFamily: FONT_MATH, fontSize: 35, marginTop: 26, color: C.ink2, ...enter(f, 150, 24, 18)}}>
           x = (L, −m, I, −O, −R)<sup style={{fontSize: '0.6em'}}>T</sup> ∈ H，
           Σx = 0
         </div>
@@ -435,11 +421,95 @@ const LedgerExtB = ({h}) => {
   );
 };
 
+const LedgerExtC = ({h}) => {
+  const chans = [
+    {k: '产 L', c: C.orange},
+    {k: '持 −m', c: C.gold},
+    {k: '收 I', c: C.blue},
+    {k: '支 −O', c: C.teal},
+    {k: '余 −R', c: C.violet},
+  ];
+  const t = h / 60;
+  const lit = Math.floor(h / 42) % 5;
+  const ix = 330;
+  const iy = 500;
+  const jx = 1010;
+  const jy = 500;
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 104, top: 128}}>
+        <Kicker color={C.orange}>五通道账 · 连接两个节点</Kicker>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 178, width: 1712}}>
+        <KineticText text="每一笔账，都连着**两个节点**。" f={h} start={6} size={64} weight={800} accent={C.orange} accentBg={C.orangeSoft} stagger={2} />
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 292, width: 1712, height: 640}}>
+        <svg width={1712} height={640} viewBox="0 0 1712 640">
+          {chans.map((ch, i) => {
+            const dy = -50 + i * 25;
+            const dx = Math.sqrt(60 * 60 - dy * dy);
+            const sx = ix + dx;
+            const sy = iy + dy;
+            const ex = jx - dx;
+            const ey = jy + dy;
+            const on = i === lit;
+            const pin = easeOutCubic(progress(h, 20 + i * 18, 50 + i * 18));
+            const mid = 500 + (i - 2) * 36;
+            const apex = mid + 0.25 * (sy - mid);
+            return (
+              <g key={ch.k} opacity={pin}>
+                <path d={`M ${sx} ${sy} C ${ix + 210} ${mid}, ${jx - 210} ${mid}, ${ex} ${ey}`} fill="none" stroke={ch.c} strokeWidth={on ? 7 : 4} opacity={on ? 0.95 : 0.5} strokeDasharray="12 10" strokeDashoffset={(-h * (1.6 + i * 0.2)) % 88} />
+                <text x={670} y={apex - 24} textAnchor="middle" fontFamily={FONT_ZH} fontSize={20} fontWeight={700} fill={ch.c} stroke="rgba(255,252,244,0.94)" strokeWidth={5} style={{paintOrder: 'stroke'}} opacity={on ? 1 : 0.78}>{ch.k}</text>
+                {[0, 1].map(k => {
+                  const q = (((h / 54 + k * 0.5 + i * 0.13) % 1) + 1) % 1;
+                  const u = 1 - q;
+                  const x = u * u * u * sx + 3 * u * u * q * (ix + 210) + 3 * u * q * q * (jx - 210) + q * q * q * ex;
+                  const y = u * u * u * sy + 3 * u * u * q * mid + 3 * u * q * q * mid + q * q * q * ey;
+                  return <circle key={k} cx={x} cy={y} r={8} fill={C.white} stroke={ch.c} strokeWidth={3.5} opacity={on ? 1 : 0.6} />;
+                })}
+              </g>
+            );
+          })}
+          <circle cx={ix} cy={iy} r={60 + 4 * Math.sin(t * 3)} fill={C.paperHi} stroke={C.ink} strokeWidth={5} />
+          <text x={ix} y={iy - 4} textAnchor="middle" fontFamily={FONT_ZH} fontSize={32} fontWeight={800} fill={C.ink}>节点 i</text>
+          <text x={ix} y={iy + 28} textAnchor="middle" fontFamily={FONT_MATH} fontSize={24} fill={C.ink2}>源</text>
+          <circle cx={jx} cy={jy} r={60 + 4 * Math.sin(t * 3 + 1)} fill={C.paperHi} stroke={C.ink} strokeWidth={5} />
+          <text x={jx} y={jy - 4} textAnchor="middle" fontFamily={FONT_ZH} fontSize={32} fontWeight={800} fill={C.ink}>节点 j</text>
+          <text x={jx} y={jy + 28} textAnchor="middle" fontFamily={FONT_MATH} fontSize={24} fill={C.ink2}>汇</text>
+          {/* 右侧：矩阵格 */}
+          <g opacity={easeOutCubic(progress(h, 120, 180))}>
+            <rect x={1200} y={150} width={420} height={420} rx={26} fill="rgba(255,252,244,0.78)" stroke="rgba(19,22,28,0.5)" strokeWidth={2.5} />
+            <text x={1410} y={198} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fontWeight={700} fill={C.ink}>通道 × 节点对 → 账本矩阵</text>
+            {Array.from({length: 5}).map((_, r) =>
+              Array.from({length: 5}).map((__, c) => {
+                const on = r === lit && c === 3;
+                return (
+                  <g key={`${r}-${c}`}>
+                    <rect x={1240 + c * 66} y={232 + r * 54} width={56} height={44} rx={9} fill={chans[r].c} opacity={on ? 0.95 : 0.16} stroke={chans[r].c} strokeWidth={on ? 3 : 1.4} />
+                    <text x={1268 + c * 66} y={260 + r * 54} textAnchor="middle" fontFamily={FONT_MATH} fontSize={18} fill={on ? C.white : C.ink2}>{on ? 'K_ij' : '·'}</text>
+                  </g>
+                );
+              })
+            )}
+            <text x={1410} y={548} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.mute}>每个通道都有 i→j 的一格</text>
+          </g>
+        </svg>
+      </div>
+      <div style={{position: 'absolute', left: 104, top: 900, width: 1712, display: 'flex', gap: 18, alignItems: 'center'}}>
+        <Tag f={h} start={190} color={C.orange} rotate={-1.5} size={26}>账本 = 节点之间的五通道流</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 28, color: C.ink2, opacity: easeOutCubic(progress(h, 230, 280))}}>下一章：把它拆成十个配对</span>
+      </div>
+      <Footnote>五通道账本结构示意 · 4+1 约化与焊接未闭合 · 数值与判据仍待推</Footnote>
+    </AbsoluteFill>
+  );
+};
+
 export const LedgerScene = ({frame}) => {
   const f = frame;
   const oldOp = 1 - easeOutCubic(progress(f, 1968, 1994));
   const extA = beat(f, 1970, 2790, 22, 18);
-  const extB = beat(f, 2780, 3610, 22, 1);
+  const extB = beat(f, 2780, 3596, 22, 14);
+  const extC = easeOutCubic(progress(f, 3588, 3618));
   return (
     <AbsoluteFill>
       {oldOp > 0 ? (
@@ -455,6 +525,11 @@ export const LedgerScene = ({frame}) => {
       {extB > 0 ? (
         <AbsoluteFill style={{opacity: extB}}>
           <LedgerExtB h={f - 2780} />
+        </AbsoluteFill>
+      ) : null}
+      {f >= 3588 ? (
+        <AbsoluteFill style={{opacity: extC}}>
+          <LedgerExtC h={f - 3610} />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>

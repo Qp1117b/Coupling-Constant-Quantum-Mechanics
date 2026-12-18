@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """B 站主片原创配乐生成器（无采样、无外部音源）。
 
-80 BPM / 4/4，每小节 3.0 s，全片 220 小节 = 660.000 s。
-章节边界与画面一致：
-  0 / 24 / 66 / 114 / 162 / 222 / 282 / 330 / 396 / 444 / 492 / 540 / 564 / 630 / 645 / 660 s
-即第 0 / 8 / 22 / 38 / 54 / 74 / 94 / 110 / 132 / 148 / 164 / 180 / 188 / 210 / 215 / 220 小节。
+80 BPM / 4/4，每小节 3.0 s，全片 460 小节 = 1380.000 s。
+章节边界与画面一致（秒）：
+  0 / 36 / 90 / 186 / 240 / 306 / 372 / 540 / 612 / 666 / 720 / 750 / 822 /
+  930 / 990 / 1110 / 1230 / 1326 / 1350 / 1380 s
+即第 0 / 12 / 30 / 62 / 80 / 102 / 124 / 180 / 204 / 222 / 240 / 250 / 274 /
+310 / 330 / 370 / 410 / 442 / 450 / 460 小节。
 
 用法：
   python tools/make_bili_music.py
@@ -25,12 +27,12 @@ import numpy as np
 from scipy import signal
 
 SR = 48000
-DUR = 660.0
+DUR = 1380.0
 N = int(round(SR * DUR))
 BPM = 80.0
 BEAT = 60.0 / BPM          # 0.75 s
 BAR = 4 * BEAT             # 3.0 s
-BARS = int(round(DUR / BAR))  # 220
+BARS = int(round(DUR / BAR))  # 460
 
 # ---------------------------------------------------------------------------
 # 和声材料：D 大调为底，局部借 B 小调 / 挂留制造张力
@@ -53,49 +55,72 @@ CH = {
     'Gmaj7/D': dict(bass=38, pad=[50, 54, 59, 62],     arp=[62, 66, 71, 74, 78, 74, 71, 66]),
 }
 
+BASE_PROG = (
+    ['Dmaj9', 'Bm7', 'Gmaj7', 'Aadd9', 'Dmaj9', 'Bm7', 'Gmaj7', 'Aadd9', 'Dmaj9', 'Aadd9', 'Dmaj9', 'Aadd9']  # 0–11   hook 0–36 s
+    + ['D', 'A/C#', 'Bm7', 'Gmaj7', 'D/F#', 'Em7', 'A6', 'D', 'A/C#', 'Bm7', 'Gmaj7', 'Em7', 'Gmaj7', 'Aadd9', 'D', 'A/C#', 'Bm7', 'Gmaj7']  # 12–29  node 36–90 s
+    + ['Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'G6', 'Em7', 'F#m7', 'F#sus4', 'Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'Aadd9', 'F#sus4', 'Bm7', 'Aadd9',
+       'Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'G6', 'Em7', 'Aadd9', 'Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'Aadd9']  # 30–61 noncommute 90–186 s
+    + ['D', 'A', 'Bm7', 'Gmaj7', 'D', 'A', 'Bm7', 'G6', 'Em7', 'A6', 'D', 'A/C#', 'Bm7', 'Gmaj7', 'Em7', 'Aadd9', 'Em7', 'Aadd9']  # 62–79 readout 186–240 s
+    + ['Gmaj7', 'D/F#', 'Em7', 'A6', 'Gmaj7', 'D/F#', 'Em7', 'A6', 'Bm7', 'G6', 'Aadd9', 'Gmaj7', 'D/F#', 'Em7', 'A6', 'Bm7', 'G6', 'Dadd9', 'A', 'Dadd9', 'A', 'Dadd9']  # 80–101 ledger 240–306 s
+    + ['Bm7', 'G6', 'D', 'A', 'Bm7', 'G6', 'Dadd9', 'A', 'Em7', 'G6', 'Aadd9', 'Bm7', 'G6', 'D', 'A', 'Em7', 'G6', 'Aadd9', 'Dadd9', 'A', 'D', 'A']  # 102–123 simplex 306–372 s
+    + ['Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'G6', 'D', 'A', 'Bm7', 'G6', 'Em7', 'Aadd9', 'Gmaj7', 'D/F#', 'Em7', 'F#sus4',
+       'G6', 'Em7', 'Aadd9', 'D', 'Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'G6', 'D', 'A', 'Em7', 'G6', 'Aadd9', 'Bm7', 'D', 'A/C#', 'Bm7', 'Gmaj7',
+       'Bm7', 'G6', 'D', 'A', 'Em7', 'G6', 'Aadd9', 'D', 'Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'G6', 'D', 'Aadd9', 'Em7', 'G6', 'Aadd9', 'D']  # 124–179 genesis 372–540 s
+    + ['Dmaj9', 'Bm7', 'G6', 'Aadd9', 'Bm7', 'G6', 'D', 'A', 'Bm7', 'G6', 'Em7', 'A6', 'Dadd9', 'A', 'Bm7', 'G6', 'Em7', 'F#sus4', 'D', 'A/C#', 'Bm7', 'Gmaj7', 'D', 'A']  # 180–203 atg 540–612 s
+    + ['Gmaj7', 'D/F#', 'Em7', 'A6', 'Gmaj7', 'D/F#', 'Bm7', 'G6', 'Em7', 'G6', 'Dadd9', 'Aadd9', 'Bm7', 'G6', 'Em7', 'Aadd9', 'Bm7', 'Aadd9']  # 204–221 causal 612–666 s
+    + ['Bm7', 'G6', 'D', 'A', 'Bm7', 'G6', 'Em7', 'F#sus4', 'Dadd9', 'Gmaj7/D', 'Bm7', 'A6', 'D', 'A/C#', 'Bm7', 'Gmaj7', 'Em7', 'Aadd9']  # 222–239 matter 666–720 s
+    + ['Em7', 'G6', 'D/F#', 'A6', 'Bm7', 'G6', 'D', 'Aadd9', 'D', 'Aadd9']  # 240–249 after3 720–750 s
+)
+assert len(BASE_PROG) == 250, len(BASE_PROG)
+
+# 新增 7 个理论章节（23:00 版）：每章用循环和声块铺满，保证小节数与时间轴严格一致
+def _rep(pat, bars):
+    out = [pat[i % len(pat)] for i in range(bars)]
+    return out
+
 PROG = (
-    ['Dmaj9', 'Bm7', 'Gmaj7', 'Aadd9', 'Dmaj9', 'Bm7', 'Gmaj7', 'Aadd9']  # 0–7   hook 0–24 s
-    + ['D', 'A/C#', 'Bm7', 'Gmaj7', 'D/F#', 'Em7', 'A6', 'D', 'A/C#', 'Bm7', 'Gmaj7', 'Em7', 'Gmaj7', 'Aadd9']  # 8–21  node 24–66 s
-    + ['Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'G6', 'Em7', 'F#m7', 'F#sus4', 'Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'Aadd9', 'F#sus4']  # 22–37 noncommute 66–114 s
-    + ['D', 'A', 'Bm7', 'Gmaj7', 'D', 'A', 'Bm7', 'G6', 'Em7', 'A6', 'D', 'A/C#', 'Bm7', 'Gmaj7', 'Em7', 'Aadd9']  # 38–53 readout 114–162 s
-    + ['Gmaj7', 'D/F#', 'Em7', 'A6', 'Gmaj7', 'D/F#', 'Em7', 'A6', 'Bm7', 'G6', 'Aadd9', 'Gmaj7', 'D/F#', 'Em7', 'A6', 'Bm7', 'G6', 'Dadd9', 'A', 'Dadd9']  # 54–73 ledger 162–222 s
-    + ['Bm7', 'G6', 'D', 'A', 'Bm7', 'G6', 'Dadd9', 'A', 'Em7', 'G6', 'Aadd9', 'Bm7', 'G6', 'D', 'A', 'Em7', 'G6', 'Aadd9', 'Dadd9', 'A']  # 74–93 simplex 222–282 s
-    + ['Bm7', 'G6', 'Em7', 'F#sus4', 'Bm7', 'G6', 'D', 'A', 'Bm7', 'G6', 'Em7', 'Aadd9', 'Gmaj7', 'D/F#', 'Em7', 'F#sus4']  # 94–109 diff 282–330 s
-    + ['Dmaj9', 'Bm7', 'G6', 'Aadd9', 'Bm7', 'G6', 'D', 'A', 'Bm7', 'G6', 'Em7', 'A6', 'Dadd9', 'A', 'Bm7', 'G6', 'Em7', 'F#sus4', 'D', 'A/C#', 'Bm7', 'Gmaj7']  # 110–131 atg 330–396 s
-    + ['Gmaj7', 'D/F#', 'Em7', 'A6', 'Gmaj7', 'D/F#', 'Bm7', 'G6', 'Em7', 'G6', 'Dadd9', 'Aadd9', 'Bm7', 'G6', 'Em7', 'Aadd9']  # 132–147 causal 396–444 s
-    + ['Bm7', 'G6', 'D', 'A', 'Bm7', 'G6', 'Em7', 'F#sus4', 'Dadd9', 'Gmaj7/D', 'Bm7', 'A6', 'D', 'A/C#', 'Bm7', 'Gmaj7']  # 148–163 after1 444–492 s
-    + ['D', 'A/C#', 'Bm7', 'Gmaj7', 'D/F#', 'Em7', 'A6', 'Bm7', 'G6', 'Dadd9', 'A', 'Em7', 'Aadd9', 'Gmaj7', 'D/F#', 'A6']  # 164–179 after2 492–540 s
-    + ['Em7', 'G6', 'D/F#', 'A6', 'Bm7', 'G6', 'D', 'Aadd9']  # 180–187 after3 540–564 s
-    + ['Dmaj9', 'Bm7', 'Gmaj7', 'Aadd9', 'Bm7', 'G6', 'Em7', 'F#sus4', 'D', 'A/C#', 'Bm7', 'Gmaj7', 'Em7', 'G6', 'Aadd9', 'Dadd9', 'Bm7', 'G6', 'Em7', 'Aadd9', 'D', 'A6']  # 188–209 sc 564–630 s
-    + ['Bm7', 'G6', 'Em7', 'F#sus4', 'A6']  # 210–214 formal 630–645 s
-    + ['Dadd9', 'Gmaj7/D', 'Dadd9', 'Gmaj7/D', 'Dadd9']  # 215–219 ending 645–660 s
+    BASE_PROG
+    + _rep(['Dmaj9', 'Bm7', 'Gmaj7', 'Aadd9'], 24)                                       # 250–273 sc_overview 750–822 s
+    + _rep(['Bm7', 'G6', 'Em7', 'F#sus4', 'D', 'A/C#', 'Bm7', 'Gmaj7', 'Em7', 'G6', 'Aadd9', 'Dadd9'], 36)  # 274–309 sc_proper 822–930 s
+    + _rep(['D', 'A', 'Bm7', 'G6', 'Em7', 'Aadd9', 'D', 'A/C#', 'Bm7', 'Gmaj7'], 20)      # 310–329 sc_coupling 930–990 s
+    + _rep(['Bm7', 'G6', 'D', 'A', 'Em7', 'G6', 'Aadd9', 'D'], 40)                        # 330–369 sc_prime 990–1110 s
+    + _rep(['Bm7', 'G6', 'Em7', 'F#sus4', 'A6', 'D', 'Bm7', 'Gmaj7', 'Em7', 'F#m7'], 40)  # 370–409 sc_zeta 1110–1230 s
+    + _rep(['D', 'A/C#', 'Bm7', 'Gmaj7', 'Em7', 'G6', 'Aadd9', 'D'], 32)                  # 410–441 sc_kernel 1230–1326 s
+    + ['Bm7', 'G6', 'Em7', 'F#sus4', 'A6', 'D', 'A6', 'Bm7']                               # 442–449 formal 1326–1350 s
+    + _rep(['Dadd9', 'Gmaj7/D'], 10)                                                       # 450–459 ending 1350–1380 s
 )
 assert len(PROG) == BARS, len(PROG)
 
 SECTION_BOUNDS = [
-    (0, 8, 'hook'),
-    (8, 22, 'node'),
-    (22, 38, 'noncommute'),
-    (38, 54, 'readout'),
-    (54, 74, 'ledger'),
-    (74, 94, 'simplex'),
-    (94, 110, 'diff'),
-    (110, 132, 'atg'),
-    (132, 148, 'causal'),
-    (148, 164, 'after1'),
-    (164, 180, 'after2'),
-    (180, 188, 'after3'),
-    (188, 210, 'sc'),
-    (210, 215, 'formal'),
-    (215, 220, 'ending'),
+    (0, 12, 'hook'),
+    (12, 30, 'node'),
+    (30, 62, 'noncommute'),
+    (62, 80, 'readout'),
+    (80, 102, 'ledger'),
+    (102, 124, 'simplex'),
+    (124, 180, 'genesis'),
+    (180, 204, 'atg'),
+    (204, 222, 'causal'),
+    (222, 240, 'matter'),
+    (240, 250, 'after3'),
+    (250, 274, 'sc_overview'),
+    (274, 310, 'sc_proper'),
+    (310, 330, 'sc_coupling'),
+    (330, 370, 'sc_prime'),
+    (370, 410, 'sc_zeta'),
+    (410, 442, 'sc_kernel'),
+    (442, 450, 'formal'),
+    (450, 460, 'ending'),
 ]
 
 # 新章节沿用既有编曲语汇：只映射到编曲风格，小节内条件一律用 local（章节内第几小节）
 STYLE = {
     'hook': 'hook', 'node': 'node', 'noncommute': 'noncommute', 'readout': 'readout',
-    'ledger': 'ledger', 'simplex': 'simplex', 'diff': 'chain', 'atg': 'simplex', 'causal': 'ledger',
-    'after1': 'readout', 'after2': 'chain', 'after3': 'simplex', 'sc': 'chain', 'formal': 'noncommute',
-    'ending': 'ending',
+    'ledger': 'ledger', 'simplex': 'simplex', 'genesis': 'chain', 'atg': 'simplex', 'causal': 'ledger',
+    'matter': 'chain', 'after3': 'simplex',
+    'sc_overview': 'chain', 'sc_proper': 'ledger', 'sc_coupling': 'simplex',
+    'sc_prime': 'chain', 'sc_zeta': 'noncommute', 'sc_kernel': 'chain',
+    'formal': 'noncommute', 'ending': 'ending',
 }
 
 
