@@ -18,7 +18,7 @@ const Head = ({kicker, title, color = C.teal, f, start = -16}) => (
   </>
 );
 
-// 1. 整数 → 模波长
+// 1. 整数 → 能量谱 → 长度像
 const ActOne = ({f}) => {
   const xStart = 340;
   const maxW = 540;
@@ -29,7 +29,7 @@ const ActOne = ({f}) => {
   const formulaIn = easeOutCubic(progress(f, -20, 70));
   return (
     <AbsoluteFill>
-      <Head f={f} kicker="03 · 读出层 · 原谱读数" title="整数是模标签，读出来的是**模波长**。" color={C.teal} />
+      <Head f={f} kicker="03 · 读出层 · 能量谱与长度像" title="产出读能量谱，**长度是它的倒数像**。" color={C.teal} />
       <svg width={1000} height={610} viewBox="0 0 1000 610" style={{position: 'absolute', left: 104, top: 300}}>
         <line x1={xStart} y1={238} x2={xStart + maxW + 40} y2={238} stroke={C.ink} strokeWidth={2.5} opacity={0.45} />
         {[1, 2, 3, 4, 5, 6].map(n => {
@@ -39,39 +39,40 @@ const ActOne = ({f}) => {
           const col = isI ? C.orange : C.blue;
           return (
             <g key={n}>
-              <text x={xStart - 26} y={y + 10} textAnchor="end" fontFamily={FONT_MONO} fontSize={32} fill={C.ink} opacity={isI ? 1 : 0.72}>n = {n}</text>
+              <text x={xStart - 26} y={y + 10} textAnchor="end" fontFamily={FONT_MONO} fontSize={32} fill={C.ink} opacity={isI ? 1 : 0.72}>P = {n}</text>
               <rect x={xStart} y={y - 22} width={Math.max(0, w)} height={42} rx={10} fill={col} opacity={isI ? 0.94 : 0.76 - 0.3 * focus * (isI ? 0 : 1)} />
               {isI ? <rect x={xStart - 5} y={y - 28} width={len(n) + 10} height={54} rx={14} fill="none" stroke={C.orange} strokeWidth={3.5} opacity={focus} /> : null}
-              <text x={endX(n) + 16} y={y + 6} fontFamily={FONT_MATH} fontSize={n === 1 ? 34 : 29} fill={isI ? C.orange : C.ink2} opacity={isI ? 1 : 0.78}>{n === 1 ? 'c' : `c/${n}`}</text>
+              <text x={endX(n) + 16} y={y + 6} fontFamily={FONT_MATH} fontSize={n === 1 ? 34 : 29} fill={isI ? C.orange : C.ink2} opacity={isI ? 1 : 0.78}>{n === 1 ? 'hc' : `hc/${n}`}</text>
             </g>
           );
         })}
         <g opacity={focus}>
           <line x1={endX(2)} y1={rowY(2) - 300 + 24} x2={endX(2)} y2={rowY(2) - 300 + 128} stroke={C.orange} strokeWidth={2.6} strokeDasharray="7 7" strokeDashoffset={-f * 0.6} />
           <rect x={endX(2) + 24} y={rowY(2) - 300 + 64} width={252} height={64} rx={15} fill={C.paperHi} stroke={C.orange} strokeWidth={3} />
-          <text x={endX(2) + 150} y={rowY(2) - 300 + 107} textAnchor="middle" fontFamily={FONT_MATH} fontSize={32} fill={C.orange}>Lᵢ = Cᵢ = c/2</text>
+          <text x={endX(2) + 150} y={rowY(2) - 300 + 107} textAnchor="middle" fontFamily={FONT_MATH} fontSize={32} fill={C.orange}>Lᵢ = hc / Pᵢ</text>
         </g>
-        <text x={500} y={576} textAnchor="middle" fontFamily={FONT_ZH} fontSize={26} fill={C.ink2}>条形长度＝模波长 λ(n)=c/n；n 是读出层模标签</text>
+        <text x={500} y={576} textAnchor="middle" fontFamily={FONT_ZH} fontSize={26} fill={C.ink2}>条形长度＝长度像 L=hc/P；P 取能量本征值（示意）</text>
       </svg>
 
       <div style={{position: 'absolute', left: 1140, top: 310, width: 676, opacity: formulaIn, transform: `translateY(${(1 - formulaIn) * 24}px)`}}>
-        <div style={{fontFamily: FONT_MATH, fontSize: 102, lineHeight: 1.1}}>λ(n) = c / n</div>
-        <div style={{fontFamily: FONT_ZH, fontSize: 34, fontWeight: 700, color: C.ink2, marginTop: 10}}>读出层的模波长读数</div>
+        <div style={{fontFamily: FONT_MATH, fontSize: 102, lineHeight: 1.1}}>L = h c / P</div>
+        <div style={{fontFamily: FONT_ZH, fontSize: 34, fontWeight: 700, color: C.ink2, marginTop: 10}}>能量谱值 P 的固定系数倒数像</div>
         <div style={{marginTop: 32, padding: '20px 24px', borderRadius: 18, background: C.paperHi, border: '2px solid rgba(19,22,28,0.22)', opacity: focus}}>
           <div style={{fontFamily: FONT_ZH, fontSize: 28, fontWeight: 800, color: C.orange}}>节点 i 的固有频率 Fᵢ = 2</div>
           <div style={{fontFamily: FONT_MATH, fontSize: 52, marginTop: 8}}>τᵢ = 1 / Fᵢ = 1/2</div>
-          <div style={{fontFamily: FONT_MATH, fontSize: 52, marginTop: 4, color: C.blue}}>Lᵢ = Cᵢ = c / 2</div>
+          <div style={{fontFamily: FONT_MATH, fontSize: 50, marginTop: 4, color: C.gold}}>Eᵢ = h Fᵢ = 2h</div>
+          <div style={{fontFamily: FONT_MATH, fontSize: 50, marginTop: 4, color: C.blue}}>Lᵢ = hc / Pᵢ</div>
         </div>
         <div style={{fontFamily: FONT_ZH, fontSize: 28, color: C.ink2, marginTop: 24, lineHeight: 1.55}}>
-          是 c-数读数，<span style={{color: C.orange, fontWeight: 800}}>不是算符的精确本征值</span>。
+          L 只是固定系数倒数像，<span style={{color: C.orange, fontWeight: 800}}>不独立成谱</span>；P 取能量本征值，T = 1/F 取倒数成谱。
         </div>
       </div>
 
       <div style={{position: 'absolute', left: 1140, top: 864, display: 'flex', alignItems: 'center', gap: 16, opacity: easeOutCubic(progress(f, 620, 700))}}>
-        <Tag f={f} start={630} color={C.blue} size={24} rotate={-1.2}>L 原谱 = {`{c/n}`}</Tag>
-        <span style={{fontFamily: FONT_ZH, fontSize: 27, color: C.mute}}>同一套整数标签的倒数像</span>
+        <Tag f={f} start={630} color={C.blue} size={24} rotate={-1.2}>独立谱：Spec(F)、Spec(E)</Tag>
+        <span style={{fontFamily: FONT_ZH, fontSize: 27, color: C.mute}}>T = 1/F、L = hc/P 取倒数成谱</span>
       </div>
-      <Footnote>读出层示意（构造）· F 原谱 ℤ₊ → L 模波长原谱 {'{c/n}'} · 读出值是 c-数，不是 L̂ 本征值 · 强读为连续谱</Footnote>
+      <Footnote>读出层示意（构造）· 独立成谱的是 Spec(F) 与 Spec(E) · P 取能量本征值；L=hc/P 与 T=1/F 是固定系数倒数像 · 完整谱结构见缺口 30</Footnote>
     </AbsoluteFill>
   );
 };
@@ -88,7 +89,7 @@ const ActTwo = ({f}) => {
   const gap = 28;
   return (
     <AbsoluteFill>
-      <Head f={h} kicker="03 · 读出层 · 涨落来了" title="涨落大了，读 k，不改 Lᵢ。" color={C.blue} />
+      <Head f={h} kicker="03 · 读出层 · 一步一个读数" title="一步只取一个谱读数：**产出、增殖或连接**。" color={C.blue} />
       <div style={{position: 'absolute', left: 104, top: 294, width: 900, height: 600}}>
         <Panel style={{left: 0, top: 0, width: 900, height: 600}}>
           <svg width={900} height={600} viewBox="0 0 900 600">
@@ -124,22 +125,22 @@ const ActTwo = ({f}) => {
         <div style={{padding: '22px 26px', borderRadius: 20, background: C.orangeSoft, border: `2px solid ${C.orange}`, marginBottom: 20}}>
           <div style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 800, color: C.orange}}>生产支 · m ≤ Fᵢ</div>
           <div style={{fontFamily: FONT_ZH, fontSize: 27, color: C.ink2, marginTop: 8, lineHeight: 1.55}}>
-            只读原谱：Lᵢ = λ(Fᵢ) = c/Fᵢ。<br />产出分布是点质量 Pᵢ(L) = aᵢ δ_{'{L,c/Fᵢ}'}。
+            只读能量谱：Pᵢ ∈ Spec(E)。<br />长度像 Lᵢ = hc/Pᵢ 由固定系数给出，不由 Fᵢ 计算。
           </div>
         </div>
         <div style={{padding: '22px 26px', borderRadius: 20, background: C.blueSoft, border: `2px solid ${C.blue}`, marginBottom: 22}}>
           <div style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 800, color: C.blue}}>增殖支 · m &gt; Fᵢ</div>
           <div style={{fontFamily: FONT_ZH, fontSize: 27, color: C.ink2, marginTop: 8, lineHeight: 1.6}}>
-            只读涨落谱：k = m − Fᵢ。<br />
-            不写 Lᵢ、不改已有频率；<br />
+            只取涨落谱值 m，换算 k = m − Fᵢ。<br />
+            不写 Pᵢ、不改已有频率；<br />
             过阈值 → 新节点 Fⱼ = k；未过 → 不改图。
           </div>
         </div>
         <div style={{fontFamily: FONT_ZH, fontSize: 33, fontWeight: 800, color: C.ink, lineHeight: 1.5, opacity: easeOutCubic(progress(h, 560, 650))}}>
-          原谱管身份，<span style={{color: C.blue}}>涨落谱管长不长出新节点</span>。
+          三事件互斥：<span style={{color: C.blue}}>产出 + 增殖 + 连接 = 1</span>。
         </div>
       </div>
-      <Footnote>读出层示意（构造）· 生产支只读原谱 Lᵢ=c/Fᵢ；增殖支只取 k=m−Fᵢ，不写 Lᵢ · 涨落分布 ρᵢ(m) 与阈值未闭合</Footnote>
+      <Footnote>读出层示意（构造）· 生产支读能量谱值 Pᵢ∈Spec(E)，长度像 Lᵢ=hc/Pᵢ；增殖支取 k=m−Fᵢ，不写 Pᵢ · 三原子事件互斥且概率和为 1 · 分布与阈值未闭合</Footnote>
     </AbsoluteFill>
   );
 };
@@ -148,8 +149,8 @@ const ActTwo = ({f}) => {
 const ActThree = ({f}) => {
   const h = f - 2240;
   const chans = [
-    {t: '产', sym: 'L', c: C.orange, a: -90},
-    {t: '持', sym: '−m', c: C.gold, a: -18},
+    {t: '产', sym: 'P', c: C.orange, a: -90},
+    {t: '持', sym: '−E', c: C.gold, a: -18},
     {t: '收', sym: 'I', c: C.blue, a: 54},
     {t: '支', sym: '−O', c: C.teal, a: 126},
     {t: '余', sym: '−R', c: C.violet, a: 198},
@@ -206,7 +207,7 @@ const ActThree = ({f}) => {
           <div style={{fontFamily: FONT_ZH, fontSize: 27, color: C.mute, marginTop: 16}}>下一章：把产、持、收、支、余记成一笔完整的账。</div>
         </div>
       </div>
-      <Footnote>读数示例（构造）· 五通道：产 L / 持 −m / 收 I / 支 −O / 余 −R · 供需与五通道账见 04 章</Footnote>
+      <Footnote>读数示例（构造）· 五通道：产 P / 持 −E / 收 I / 支 −O / 余 −R · 每步必付维持代价 E · 供需与五通道账见 04 章</Footnote>
     </AbsoluteFill>
   );
 };

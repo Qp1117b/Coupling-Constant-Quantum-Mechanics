@@ -172,7 +172,7 @@ const CausalRouteSceneOld = ({frame}) => {
               >
                 <div style={{fontSize: 70, fontWeight: 700, color: col, textAlign: 'center', lineHeight: 1}}>{ch}</div>
                 <div style={{fontSize: 25, color: C.ink2, textAlign: 'center', marginTop: 24}}>
-                  {['自身产出 L', '自我维持 m', '外部流入 I', '对外支付 O', '留存 R'][i]}
+                  {['自身产出 P', '维持代价 E', '外部流入 I', '对外支付 O', '留存 R'][i]}
                 </div>
               </Panel>
             );
@@ -181,7 +181,7 @@ const CausalRouteSceneOld = ({frame}) => {
         <div style={{position: 'absolute', left: 104, top: 640, width: 1712, ...enter(f, 1020, 26, 22)}}>
           <Panel style={{position: 'relative', width: 1712, padding: '26px 34px', borderColor: C.teal}}>
             <div style={{fontFamily: FONT_MATH, fontSize: 39, lineHeight: 1.55, textAlign: 'center'}}>
-              x = (L, −m, I, −O, −R) ∈ H = {'{'}Σx = 0{'}'} ≅ ℝ⁴ &nbsp;&nbsp;|&nbsp;&nbsp; C₄ = 2I − A<sub>A₄</sub>，det C₄ = 5
+              x = (P, −E, I, −O, −R) ∈ H = {'{'}Σx = 0{'}'} ≅ ℝ⁴ &nbsp;&nbsp;|&nbsp;&nbsp; C₄ = 2I − A<sub>A₄</sub>，det C₄ = 5
             </div>
             <div style={{fontSize: 26, color: C.ink2, textAlign: 'center', marginTop: 12}}>
               十对通道 ＝ A₄ 十个正根；十维配对空间 ≅ Sym²H（4×4 对称张量）

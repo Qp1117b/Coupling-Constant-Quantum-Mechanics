@@ -43,7 +43,7 @@ const BeatOrder = ({f}) => {
   const formIn = easeOutCubic(progress(f, 80, 180));
   return (
     <AbsoluteFill>
-      <Head f={f} kicker="02 · 不对易" title="先量 L，还是先量 F？" color={C.orange} />
+      <Head f={f} kicker="02 · 不对易" title="两对共轭，先读哪一个？" color={C.orange} />
       <div style={{position: 'absolute', left: 104, top: 286, width: 936, height: 620}}>
         <Panel style={{left: 0, top: 0, width: 936, height: 620}}>
           <svg width={936} height={620} viewBox="0 0 936 620">
@@ -76,28 +76,28 @@ const BeatOrder = ({f}) => {
       </div>
 
       <div style={{position: 'absolute', left: 1090, top: 318, width: 726, opacity: formIn, transform: `translateY(${(1 - formIn) * 26}px)`}}>
-        <div style={{fontFamily: FONT_MATH, fontSize: 102, lineHeight: 1.25, color: C.ink, letterSpacing: '0.01em'}}>
-          [ L̂ , F̂ ] ≠ 0
+        <div style={{fontFamily: FONT_MATH, fontSize: 76, lineHeight: 1.25, color: C.ink, letterSpacing: '0.01em'}}>
+          [ Ê , T̂ ] = i ħ<br />[ L̂ , F̂ ] = i c
         </div>
-        <div style={{fontFamily: FONT_MATH, fontSize: 54, marginTop: 8, color: C.ink2}}>
-          = i c <span style={{fontFamily: FONT_ZH, fontSize: 28, color: C.mute, marginLeft: 8}}>（构造）</span>
+        <div style={{fontFamily: FONT_ZH, fontSize: 28, marginTop: 10, color: C.ink2}}>
+          两对共轭 · 同进同出<span style={{color: C.mute, marginLeft: 8}}>（构造）</span>
         </div>
         <div style={{width: 92, height: 7, background: C.orange, borderRadius: 4, marginTop: 32, marginBottom: 26}} />
         <div style={{fontFamily: FONT_ZH, fontSize: 40, fontWeight: 800, lineHeight: 1.5}}>
-          量的是边，还是节点节律？<br />两条路，不能交换着读。
+          量的是代价与节律，还是长度与频率？<br />两对共轭，都不能交换着读。
         </div>
         <div style={{fontFamily: FONT_ZH, fontSize: 30, color: C.ink2, marginTop: 26, lineHeight: 1.6}}>
-          量纲是速度：<M size={34}>[L̂, F̂] ~ c</M><br />
-          算符次序、系数与实现未给。
+          量纲：<M size={34}>[L̂, F̂] ~ c</M>，<M size={34}>[Ê, T̂] ~ ħ</M><br />
+          T = 1/F，L = hc/P；算符实现、次序与无量纲宽度系数未给。
         </div>
       </div>
 
-      <Footnote>不对易与 c 的标度是构造：只有量纲论证 · 算符实现、算符次序、系数未给 · 读出层不是同时本征值</Footnote>
+      <Footnote>两对共轭的不对易按 c、ħ 定标是构造：仅量纲论证 · 算符实现、算符次序与无量纲宽度系数未给 · 不能同时取定共轭双方</Footnote>
     </AbsoluteFill>
   );
 };
 
-// ---------------- 2. 原谱：F 正整数，L 倒正整数 ----------------
+// ---------------- 2. 独立谱：F 频率谱正本征值，E 能量谱与长度像 ----------------
 const BeatPrimordial = ({f}) => {
   const h = f - 1040;
   const nList = [1, 2, 3, 4, 5, 6, 7];
@@ -107,12 +107,12 @@ const BeatPrimordial = ({f}) => {
   const mapP = easeOutCubic(progress(h, 430, 900));
   return (
     <AbsoluteFill>
-      <Head f={h} kicker="02 · 谱 · 原谱" title="一套整数，两种读法。" color={C.blue} />
+      <Head f={h} kicker="02 · 谱 · 独立谱与倒数像" title="独立成谱的，只有 F 与 E。" color={C.blue} />
       <svg width={1712} height={540} viewBox="0 0 1712 540" style={{position: 'absolute', left: 104, top: 292}}>
-        <text x={0} y={30} fontFamily={FONT_ZH} fontSize={34} fontWeight={800} fill={C.orange}>F 的原谱</text>
-        <text x={0} y={64} fontFamily={FONT_ZH} fontSize={25} fill={C.ink2}>节点固有频率标签：正整数</text>
-        <text x={980} y={30} fontFamily={FONT_ZH} fontSize={34} fontWeight={800} fill={C.blue}>L 的模波长原谱</text>
-        <text x={980} y={64} fontFamily={FONT_ZH} fontSize={25} fill={C.ink2}>倒正整数：λ(n) = c / n</text>
+        <text x={0} y={30} fontFamily={FONT_ZH} fontSize={34} fontWeight={800} fill={C.orange}>F 的频率谱 Spec(F)</text>
+        <text x={0} y={64} fontFamily={FONT_ZH} fontSize={25} fill={C.ink2}>节点固有频率本征值：正整数</text>
+        <text x={980} y={30} fontFamily={FONT_ZH} fontSize={34} fontWeight={800} fill={C.blue}>长度像 L = hc / P</text>
+        <text x={980} y={64} fontFamily={FONT_ZH} fontSize={25} fill={C.ink2}>产出 P 取能量谱值，长度取其倒数像</text>
 
         {/* F ladder */}
         <line x1={40} y1={228} x2={660} y2={228} stroke={C.ink} strokeWidth={3} opacity={0.55} />
@@ -133,8 +133,8 @@ const BeatPrimordial = ({f}) => {
         {/* λ mapping arrow */}
         <path d={`M 668 228 C 770 120, 880 120, 980 248`} fill="none" stroke={C.ink2} strokeWidth={3.5} strokeDasharray="10 9" opacity={0.45 + 0.5 * mapP} />
         <g opacity={mapP}>
-          <text x={824} y={150} textAnchor="middle" fontFamily={FONT_MATH} fontSize={38} fontWeight={700} fill={C.ink}>λ(n) = c / n</text>
-          <text x={824} y={186} textAnchor="middle" fontFamily={FONT_ZH} fontSize={23} fill={C.mute}>同一套整数标签的像</text>
+          <text x={824} y={150} textAnchor="middle" fontFamily={FONT_MATH} fontSize={38} fontWeight={700} fill={C.ink}>L = h c / P</text>
+          <text x={824} y={186} textAnchor="middle" fontFamily={FONT_ZH} fontSize={23} fill={C.mute}>能量谱值 P 的固定系数倒数像</text>
         </g>
 
         {/* L reciprocal bars */}
@@ -146,20 +146,20 @@ const BeatPrimordial = ({f}) => {
           return (
             <g key={n}>
               <rect x={x} y={barBase - hgt} width={w} height={hgt} rx={10} fill={i === 0 ? C.blue : i % 2 ? C.blue : C.teal} opacity={0.86} />
-              <text x={x + w / 2} y={barBase + 32} textAnchor="middle" fontFamily={FONT_MATH} fontSize={22} fill={C.ink2}>{n === 1 ? 'c' : `c/${n}`}</text>
+              <text x={x + w / 2} y={barBase + 32} textAnchor="middle" fontFamily={FONT_MATH} fontSize={22} fill={C.ink2}>{n === 1 ? 'hc' : `hc/${n}`}</text>
             </g>
           );
         })}
-        <text x={1290} y={barBase + 76} textAnchor="middle" fontFamily={FONT_ZH} fontSize={26} fill={C.ink2}>以 c 为最大元，向 0 聚拢</text>
+        <text x={1290} y={barBase + 76} textAnchor="middle" fontFamily={FONT_ZH} fontSize={26} fill={C.ink2}>以 P 为谱值：能量越大，长度像越小</text>
       </svg>
 
       <div style={{position: 'absolute', left: 104, top: 858, width: 1712, display: 'flex', alignItems: 'center', gap: 22, opacity: easeOutCubic(progress(h, 720, 800))}}>
-        <Tag f={h} start={730} color={C.orange} size={25} rotate={-1.5}>不是两套标签</Tag>
+        <Tag f={h} start={730} color={C.orange} size={25} rotate={-1.5}>不是独立谱</Tag>
         <span style={{fontFamily: FONT_ZH, fontSize: 32, fontWeight: 700, color: C.ink2}}>
-          L 原谱是 F 原谱经 λ 的像；不是另一组独立标签，也不是算符本征谱。
+          频率谱 Spec(F) 与代价能量谱 Spec(E) 是两套独立谱；产出 P ∈ Spec(E)，固有时 T = 1/F 与长度像 L = hc/P 只取倒数构成，不独立成谱。
         </span>
       </div>
-      <Footnote>L 的模波长原谱：读出层谱集，以 c 为最大元、0 为聚点 · 不是 L̂ 的离散本征谱 · 强读为连续谱 · 缺口 30 未闭合</Footnote>
+      <Footnote>独立成谱的是频率谱 Spec(F) 与能量谱 Spec(E) · T = 1/F、L = hc/P 为固定系数倒数像，不独立成谱 · 完整谱结构见缺口 30</Footnote>
     </AbsoluteFill>
   );
 };
@@ -201,7 +201,7 @@ const BeatFluct = ({f}) => {
               );
             })}
             <line x1={x0 + 110 + 2 * (barW + gap) + barW / 2} y1={base - 20} x2={x0 + 110 + 2 * (barW + gap) + barW / 2} y2={base - 300} stroke={C.orange} strokeWidth={2.5} strokeDasharray="6 6" />
-            <text x={x0 + 110 + 2 * (barW + gap) + barW / 2} y={base - 340} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fontWeight={700} fill={C.orange}>原谱 Fᵢ</text>
+            <text x={x0 + 110 + 2 * (barW + gap) + barW / 2} y={base - 340} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fontWeight={700} fill={C.orange}>固有 Fᵢ</text>
             <text x={x0 + 110 + 5.5 * (barW + gap)} y={base - 210} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.blue} opacity={focus}>涨落标签 m</text>
 
             <g opacity={kIn}>
@@ -215,8 +215,8 @@ const BeatFluct = ({f}) => {
 
       <div style={{position: 'absolute', left: 1110, top: 300, width: 706}}>
         <div style={{padding: '22px 26px', borderRadius: 20, background: C.orangeSoft, border: `2px solid ${C.orange}`, marginBottom: 20}}>
-          <div style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 800, color: C.orange}}>原谱 · 定身份</div>
-          <div style={{fontFamily: FONT_ZH, fontSize: 27, color: C.ink2, marginTop: 8, lineHeight: 1.5}}>Fᵢ ∈ ℤ₊ 出生后固定；τᵢ = 1/Fᵢ；生产支读 Lᵢ = c/Fᵢ。</div>
+          <div style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 800, color: C.orange}}>频率谱 · 定身份</div>
+          <div style={{fontFamily: FONT_ZH, fontSize: 27, color: C.ink2, marginTop: 8, lineHeight: 1.5}}>Fᵢ ∈ ℤ₊ 出生后固定；τᵢ = 1/Fᵢ；Eᵢ = hFᵢ；生产支读能量谱值 Pᵢ ∈ Spec(E)，长度像 Lᵢ = hc/Pᵢ。</div>
         </div>
         <div style={{padding: '22px 26px', borderRadius: 20, background: C.blueSoft, border: `2px solid ${C.blue}`, marginBottom: 20}}>
           <div style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 800, color: C.blue}}>涨落谱 · 给新节点</div>
@@ -227,10 +227,10 @@ const BeatFluct = ({f}) => {
           </div>
         </div>
         <div style={{fontFamily: FONT_ZH, fontSize: 28, fontWeight: 700, color: C.ink, lineHeight: 1.55, opacity: easeOutCubic(progress(h, 760, 850))}}>
-          原谱是身份，<span style={{color: C.blue}}>涨落谱</span>才决定长不长出新节点。
+          频率谱定身份，<span style={{color: C.blue}}>涨落谱</span>决定涨落值，三原子事件才决定这一步走哪一支。
         </div>
       </div>
-      <Footnote>读出层示意（构造）· 原谱 Fᵢ 固定；涨落谱 ρᵢ(m) 是分布，不是第二套固定标签 · 分布、阈值与分支概率未闭合</Footnote>
+      <Footnote>读出层示意（构造）· Fᵢ 固定；涨落谱只定义在频率与固有时上，ρᵢ(m) 是分布 · 分布、阈值与分支概率未闭合</Footnote>
     </AbsoluteFill>
   );
 };
@@ -255,29 +255,29 @@ const BeatUncertain = ({f}) => {
         <path d={pathL} fill="none" stroke={C.blue} strokeWidth={7} strokeLinecap="round" />
         <line x1={860} y1={200} x2={860} y2={494} stroke="rgba(19,22,28,0.2)" strokeWidth={2.5} strokeDasharray="8 10" />
         <text x={450} y={126} textAnchor="middle" fontFamily={FONT_ZH} fontSize={33} fontWeight={800} fill={C.orange} opacity={in2}>F 谱峰：钉得越窄</text>
-        <text x={1370} y={126} textAnchor="middle" fontFamily={FONT_ZH} fontSize={33} fontWeight={800} fill={C.blue} opacity={in2}>L 谱包：摊得越开</text>
-        <text x={450} y={506} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fill={C.ink2} opacity={in2}>原谱标签越确定</text>
-        <text x={1370} y={506} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fill={C.ink2} opacity={in2}>模波长越没有确定值</text>
+        <text x={1370} y={126} textAnchor="middle" fontFamily={FONT_ZH} fontSize={33} fontWeight={800} fill={C.blue} opacity={in2}>L 像包：摊得越开</text>
+        <text x={450} y={506} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fill={C.ink2} opacity={in2}>F 谱峰越确定</text>
+        <text x={1370} y={506} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fill={C.ink2} opacity={in2}>L 越没有确定值</text>
       </svg>
 
       <div style={{position: 'absolute', left: 104, top: 806, width: 1712, opacity: in3, transform: `translateY(${(1 - in3) * 20}px)`}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 34}}>
-          <div style={{fontFamily: FONT_MATH, fontSize: 76, lineHeight: 1.2, color: C.ink, whiteSpace: 'nowrap'}}>
-            ΔL · ΔF ≳ c
+          <div style={{fontFamily: FONT_MATH, fontSize: 62, lineHeight: 1.2, color: C.ink, whiteSpace: 'nowrap'}}>
+            ΔL · ΔF ≳ c<br />ΔE · ΔT ≳ ħ
           </div>
           <div style={{width: 3, height: 92, background: 'rgba(19,22,28,0.25)'}} />
           <div style={{fontFamily: FONT_ZH, fontSize: 31, fontWeight: 700, color: C.ink2, lineHeight: 1.55}}>
-            不是算符等式 L̂ = c/F̂；<br />
+            L 取 hc/P、T 取 1/F 的倒数像；<br />
             <span style={{color: C.violet}}>不对易 ⇒ 没有同时本征态。</span>
           </div>
         </div>
         <div style={{marginTop: 14, display: 'flex', alignItems: 'center', gap: 16}}>
-          <Tag f={h} start={520} color={C.orange} size={24} rotate={-1}>F = n 可写成模标签</Tag>
-          <Tag f={h} start={560} color={C.blue} size={24} rotate={1.2}>L = c/n 只是读出读数</Tag>
-          <span style={{fontFamily: FONT_ZH, fontSize: 27, color: C.mute}}>强读下 L̂ 为连续谱</span>
+          <Tag f={h} start={520} color={C.orange} size={24} rotate={-1}>F 有独立频率谱</Tag>
+          <Tag f={h} start={560} color={C.blue} size={24} rotate={1.2}>E 有独立能量谱</Tag>
+          <span style={{fontFamily: FONT_ZH, fontSize: 27, color: C.mute}}>T = 1/F、L = hc/P 取倒数成谱</span>
         </div>
       </div>
-      <Footnote>宽度系数与 2π 约定仍待推 · 这里只表达量级关系 · 整数标签属读出层，不是 L̂ 的离散本征值</Footnote>
+      <Footnote>宽度系数与 2π 约定仍待推 · 这里只表达量级关系 · 独立谱为 Spec(F) 与 Spec(E)；T 与 L 取倒数构成</Footnote>
     </AbsoluteFill>
   );
 };
@@ -286,13 +286,13 @@ const BeatUncertain = ({f}) => {
 const BeatSummary = ({f}) => {
   const h = f - 4680;
   const rows = [
-    {c: C.orange, n: 'F', t: '原谱是正整数；涨落谱是围绕它的分布 ρᵢ(m)。'},
-    {c: C.blue, n: 'L', t: '原谱是倒正整数谱 c/n：同一套标签经 λ 的像。'},
-    {c: C.violet, n: '≠', t: '不对易说：不能同时把 F=n 与 L=c/n 都钉成确定值。'},
+    {c: C.orange, n: 'F', t: '频率谱 Spec(F)：固有频率 Fᵢ 取正整数；涨落谱只定义在频率与固有时上。'},
+    {c: C.blue, n: 'E', t: '能量谱 Spec(E)：代价 Eᵢ = hFᵢ；产出 P 取能量本征值，长度像 L = hc/P。'},
+    {c: C.violet, n: '≠', t: '两组不对易：[Ê,T̂]=iħ、[L̂,F̂]=ic；T = 1/F，L = hc/P 取倒数成谱。'},
   ];
   return (
     <AbsoluteFill>
-      <Head f={h} kicker="02 · 三句话带走" title="先有谱的分层，才有不对易的读数。" color={C.orange} />
+      <Head f={h} kicker="02 · 三句话带走" title="两套独立谱，两对共轭，一步只取一个读数。" color={C.orange} />
       <div style={{position: 'absolute', left: 104, top: 318, width: 1712}}>
         {rows.map((r, i) => {
           const pin = easeOutCubic(progress(h, -20 + i * 110, 50 + i * 110));
@@ -305,14 +305,14 @@ const BeatSummary = ({f}) => {
         })}
       </div>
       <div style={{position: 'absolute', left: 104, top: 796, width: 1712, display: 'flex', alignItems: 'center', gap: 26, opacity: easeOutCubic(progress(h, 520, 600))}}>
-        <div style={{fontFamily: FONT_MATH, fontSize: 68, color: C.ink, whiteSpace: 'nowrap'}}>[ L̂ , F̂ ] = i c</div>
+        <div style={{fontFamily: FONT_MATH, fontSize: 52, color: C.ink, whiteSpace: 'nowrap'}}>[ Ê , T̂ ] = i ħ<br />[ L̂ , F̂ ] = i c</div>
         <div style={{width: 3, height: 68, background: 'rgba(19,22,28,0.25)'}} />
-        <div style={{fontFamily: FONT_ZH, fontSize: 31, fontWeight: 700, color: C.ink2}}>
-          L̂ ≠ c/F̂ · c/F 只是读出层的模波长读数
+        <div style={{fontFamily: FONT_ZH, fontSize: 29, fontWeight: 700, color: C.ink2}}>
+          E 是代价能量，F 是固有频率<br />T = 1/F、L = hc/P 只取倒数成谱
         </div>
         <Tag f={h} start={600} color={C.gold} size={23} rotate={-1.2} style={{marginLeft: 'auto'}}>构造 · 待推</Tag>
       </div>
-      <Footnote>算符实现、算符次序、系数与 2π 约定未定 · 涨落分布 ρᵢ(m) 未给 · 不闭合任何缺口，状态不变</Footnote>
+      <Footnote>算符实现、算符次序、系数与 2π 约定未定 · 涨落分布 ρᵢ(m) 未给 · 三原子事件概率只给出互斥归一（构造）· 状态不变</Footnote>
     </AbsoluteFill>
   );
 };

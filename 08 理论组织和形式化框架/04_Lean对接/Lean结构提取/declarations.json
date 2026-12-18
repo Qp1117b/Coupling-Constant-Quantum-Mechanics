@@ -2,665 +2,868 @@
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 41,
+  "line": 43,
   "kind": "inductive",
   "name": "Channel"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 55,
+  "line": 57,
   "kind": "abbrev",
   "name": "Vec5"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 57,
+  "line": 59,
   "kind": "abbrev",
   "name": "Vec4"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 60,
+  "line": 62,
   "kind": "abbrev",
   "name": "Tensor"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 63,
+  "line": 65,
   "kind": "structure",
   "name": "LayerLedger"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 79,
+  "line": 81,
   "kind": "def",
   "name": "value"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 87,
+  "line": 89,
   "kind": "def",
   "name": "signedCoord"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 91,
+  "line": 93,
   "kind": "theorem",
   "name": "signedCoord_sum_zero"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 98,
+  "line": 100,
   "kind": "theorem",
   "name": "remain_eq"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 107,
+  "line": 109,
   "kind": "def",
   "name": "properTime"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 110,
+  "line": 112,
   "kind": "def",
-  "name": "capacity"
+  "name": "costEnergy"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 112,
+  "line": 115,
+  "kind": "def",
+  "name": "lengthImage"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 117,
   "kind": "theorem",
   "name": "properTime_pos"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 116,
+  "line": 120,
+  "kind": "theorem",
+  "name": "costEnergy_pos"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 124,
+  "kind": "theorem",
+  "name": "lengthImage_pos"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 128,
+  "kind": "theorem",
+  "name": "lengthImage_eq_mul_inv"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 133,
   "kind": "structure",
-  "name": "NodeState"
+  "name": "NodeParams"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 126,
-  "kind": "structure",
-  "name": "HistoryState"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 132,
+  "line": 146,
   "kind": "def",
-  "name": "prefixRemain"
+  "name": "cost"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 135,
-  "kind": "theorem",
-  "name": "prefixRemain_zero"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 138,
-  "kind": "theorem",
-  "name": "prefixRemain_succ"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 142,
-  "kind": "theorem",
-  "name": "prefixRemain_nonneg"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 150,
-  "kind": "theorem",
-  "name": "prefixRemain_mono"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 158,
+  "line": 149,
   "kind": "def",
-  "name": "Payable"
+  "name": "tau"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 152,
+  "kind": "def",
+  "name": "ell"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 154,
+  "kind": "theorem",
+  "name": "cost_pos"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 157,
+  "kind": "theorem",
+  "name": "tau_pos"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
   "line": 160,
   "kind": "theorem",
-  "name": "payable_mono"
+  "name": "ell_pos"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 166,
-  "kind": "def",
-  "name": "C4"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 173,
-  "kind": "def",
-  "name": "mulC4"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 179,
+  "line": 163,
   "kind": "theorem",
-  "name": "C4_mulVec_eq"
+  "name": "cost_eq"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 165,
+  "kind": "theorem",
+  "name": "tau_eq_inv"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 167,
+  "kind": "theorem",
+  "name": "ell_eq"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 174,
+  "kind": "inductive",
+  "name": "AtomicEvent"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 181,
+  "kind": "theorem",
+  "name": "atomicEvent_produce_ne_proliferate"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
   "line": 184,
-  "kind": "def",
-  "name": "simpleRootCoord"
+  "kind": "theorem",
+  "name": "atomicEvent_produce_ne_connect"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 187,
+  "kind": "theorem",
+  "name": "atomicEvent_proliferate_ne_connect"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
   "line": 191,
-  "kind": "def",
-  "name": "dynkinLabel"
+  "kind": "structure",
+  "name": "StepProbability"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 197,
+  "line": 202,
   "kind": "theorem",
-  "name": "mulC4_simpleRootCoord"
+  "name": "produce_le_one"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 203,
+  "line": 205,
   "kind": "theorem",
-  "name": "C4_mulVec_simpleRootCoord"
+  "name": "proliferate_le_one"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
   "line": 208,
   "kind": "theorem",
-  "name": "C4_trace"
+  "name": "connect_le_one"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 214,
+  "line": 212,
   "kind": "theorem",
-  "name": "C4_det"
+  "name": "produce_add_proliferate_le_one"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 224,
-  "kind": "abbrev",
-  "name": "GlobalEventTensor"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 228,
-  "kind": "abbrev",
-  "name": "NodeTensor"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 231,
-  "kind": "def",
-  "name": "nodeSlice"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 237,
-  "kind": "def",
-  "name": "legBalance"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 245,
-  "kind": "def",
-  "name": "BalancedTensor"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 248,
-  "kind": "def",
-  "name": "zeroTensor"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 250,
+  "line": 217,
   "kind": "theorem",
-  "name": "zeroTensor_legBalance"
+  "name": "produce_add_connect_le_one"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 254,
+  "line": 222,
+  "kind": "theorem",
+  "name": "proliferate_add_connect_le_one"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 227,
+  "kind": "theorem",
+  "name": "produce_eq_one_sub"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 234,
   "kind": "def",
-  "name": "zeroBalanced"
+  "name": "afterCost"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 258,
+  "line": 236,
   "kind": "theorem",
-  "name": "legBalance_add"
+  "name": "afterCost_le"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 266,
-  "kind": "abbrev",
-  "name": "VecActive"
+  "line": 240,
+  "kind": "theorem",
+  "name": "afterCost_nonneg_iff"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 269,
-  "kind": "abbrev",
-  "name": "Tensor4"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 272,
-  "kind": "abbrev",
-  "name": "SecondOrder4"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 277,
+  "line": 247,
   "kind": "def",
-  "name": "activeSignedCoord"
+  "name": "Payable"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 281,
+  "line": 249,
   "kind": "theorem",
-  "name": "activeSignedCoord_sum_eq_remain"
+  "name": "payable_mono"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 290,
+  "line": 253,
   "kind": "def",
-  "name": "embedActiveToFive"
+  "name": "ProliferationAffordable"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 293,
+  "line": 256,
   "kind": "theorem",
-  "name": "embedActiveToFive_sum_zero"
+  "name": "proliferationAffordable_imp_cost_payable"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 299,
+  "line": 263,
   "kind": "theorem",
-  "name": "signedCoord_eq_embed_active"
+  "name": "proliferationAffordable_imp_new_cost_payable"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 306,
-  "kind": "def",
-  "name": "projectActiveFromFive"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 309,
+  "line": 270,
   "kind": "theorem",
-  "name": "projectActive_embedActiveToFive"
+  "name": "proliferationAffordable_mono_k"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 314,
-  "kind": "theorem",
-  "name": "embedActiveToFive_projectActive"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 323,
-  "kind": "def",
-  "name": "zeroSumEquivActive"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 332,
-  "kind": "theorem",
-  "name": "remain_eq_active"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 337,
-  "kind": "def",
-  "name": "prefixCoord"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 341,
-  "kind": "theorem",
-  "name": "simpleRootCoord_eq_prefix_active"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 348,
-  "kind": "def",
-  "name": "pairTensorToMatrix"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 351,
-  "kind": "def",
-  "name": "matrixToPairTensor"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 354,
-  "kind": "theorem",
-  "name": "pairTensorToMatrix_matrixToPairTensor"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 359,
-  "kind": "theorem",
-  "name": "matrixToPairTensor_pairTensorToMatrix"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 368,
-  "kind": "def",
-  "name": "pairTransfer"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 372,
-  "kind": "theorem",
-  "name": "pairTransfer_spend_receive"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 379,
+  "line": 280,
   "kind": "structure",
-  "name": "LayerFlow"
+  "name": "HistoryState"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 392,
-  "kind": "def",
-  "name": "remain"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 396,
-  "kind": "def",
-  "name": "activeSignedCoord"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 399,
-  "kind": "theorem",
-  "name": "activeSignedCoord_sum_eq_remain"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 406,
-  "kind": "def",
-  "name": "signedCoord"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 409,
-  "kind": "theorem",
-  "name": "signedCoord_sum_zero"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 414,
-  "kind": "def",
-  "name": "survivesWith"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 417,
-  "kind": "theorem",
-  "name": "survivesWith_iff"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 424,
-  "kind": "def",
-  "name": "denominator"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 427,
-  "kind": "def",
-  "name": "profitRate"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 429,
-  "kind": "theorem",
-  "name": "profitRate_eq_active"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 440,
-  "kind": "def",
-  "name": "activeTranslate"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 443,
-  "kind": "theorem",
-  "name": "activeTranslate_sum"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 448,
-  "kind": "def",
-  "name": "activeStepVector"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 451,
-  "kind": "def",
-  "name": "productionOffset"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 452,
-  "kind": "def",
-  "name": "holdOffset"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 453,
-  "kind": "def",
-  "name": "receiveOffset"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 454,
-  "kind": "def",
-  "name": "spendOffset"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 456,
-  "kind": "theorem",
-  "name": "productionOffset_sum"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 461,
-  "kind": "theorem",
-  "name": "holdOffset_sum"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 466,
-  "kind": "theorem",
-  "name": "receiveOffset_sum"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 471,
-  "kind": "theorem",
-  "name": "spendOffset_sum"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 477,
-  "kind": "theorem",
-  "name": "embed_productionOffset"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 483,
-  "kind": "theorem",
-  "name": "embed_holdOffset"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 489,
-  "kind": "theorem",
-  "name": "embed_receiveOffset"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 495,
-  "kind": "theorem",
-  "name": "embed_spendOffset"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 501,
-  "kind": "theorem",
-  "name": "payable_buffer_nonneg"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 507,
-  "kind": "structure",
-  "name": "FlowHistory"
- },
- {
-  "module": "CQMFormal.CausalString.CausalString",
-  "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 513,
+  "line": 286,
   "kind": "def",
   "name": "prefixRemain"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 516,
+  "line": 289,
   "kind": "theorem",
   "name": "prefixRemain_zero"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 519,
+  "line": 292,
   "kind": "theorem",
   "name": "prefixRemain_succ"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 524,
+  "line": 296,
+  "kind": "theorem",
+  "name": "prefixRemain_nonneg"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 304,
+  "kind": "theorem",
+  "name": "prefixRemain_mono"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 312,
+  "kind": "theorem",
+  "name": "payable_buffer_nonneg"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 320,
+  "kind": "def",
+  "name": "C4"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 327,
+  "kind": "def",
+  "name": "mulC4"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 333,
+  "kind": "theorem",
+  "name": "C4_mulVec_eq"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 338,
+  "kind": "def",
+  "name": "simpleRootCoord"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 345,
+  "kind": "def",
+  "name": "dynkinLabel"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 351,
+  "kind": "theorem",
+  "name": "mulC4_simpleRootCoord"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 357,
+  "kind": "theorem",
+  "name": "C4_mulVec_simpleRootCoord"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 362,
+  "kind": "theorem",
+  "name": "C4_trace"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 368,
+  "kind": "theorem",
+  "name": "C4_det"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 378,
+  "kind": "abbrev",
+  "name": "GlobalEventTensor"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 382,
+  "kind": "abbrev",
+  "name": "NodeTensor"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 385,
+  "kind": "def",
+  "name": "nodeSlice"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 391,
+  "kind": "def",
+  "name": "legBalance"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 399,
+  "kind": "def",
+  "name": "BalancedTensor"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 402,
+  "kind": "def",
+  "name": "zeroTensor"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 404,
+  "kind": "theorem",
+  "name": "zeroTensor_legBalance"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 408,
+  "kind": "def",
+  "name": "zeroBalanced"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 412,
+  "kind": "theorem",
+  "name": "legBalance_add"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 420,
+  "kind": "abbrev",
+  "name": "VecActive"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 423,
+  "kind": "abbrev",
+  "name": "Tensor4"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 426,
+  "kind": "abbrev",
+  "name": "SecondOrder4"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 431,
+  "kind": "def",
+  "name": "activeSignedCoord"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 435,
+  "kind": "theorem",
+  "name": "activeSignedCoord_sum_eq_remain"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 444,
+  "kind": "def",
+  "name": "embedActiveToFive"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 447,
+  "kind": "theorem",
+  "name": "embedActiveToFive_sum_zero"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 453,
+  "kind": "theorem",
+  "name": "signedCoord_eq_embed_active"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 460,
+  "kind": "def",
+  "name": "projectActiveFromFive"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 463,
+  "kind": "theorem",
+  "name": "projectActive_embedActiveToFive"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 468,
+  "kind": "theorem",
+  "name": "embedActiveToFive_projectActive"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 477,
+  "kind": "def",
+  "name": "zeroSumEquivActive"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 486,
+  "kind": "theorem",
+  "name": "remain_eq_active"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 491,
+  "kind": "def",
+  "name": "prefixCoord"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 495,
+  "kind": "theorem",
+  "name": "simpleRootCoord_eq_prefix_active"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 502,
+  "kind": "def",
+  "name": "pairTensorToMatrix"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 505,
+  "kind": "def",
+  "name": "matrixToPairTensor"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 508,
+  "kind": "theorem",
+  "name": "pairTensorToMatrix_matrixToPairTensor"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 513,
+  "kind": "theorem",
+  "name": "matrixToPairTensor_pairTensorToMatrix"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 522,
+  "kind": "def",
+  "name": "pairTransfer"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 526,
+  "kind": "theorem",
+  "name": "pairTransfer_spend_receive"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 533,
+  "kind": "structure",
+  "name": "LayerFlow"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 546,
+  "kind": "def",
+  "name": "remain"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 550,
+  "kind": "def",
+  "name": "activeSignedCoord"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 553,
+  "kind": "theorem",
+  "name": "activeSignedCoord_sum_eq_remain"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 560,
+  "kind": "def",
+  "name": "signedCoord"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 563,
+  "kind": "theorem",
+  "name": "signedCoord_sum_zero"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 568,
+  "kind": "def",
+  "name": "survivesWith"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 571,
+  "kind": "theorem",
+  "name": "survivesWith_iff"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 580,
+  "kind": "def",
+  "name": "activeTranslate"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 583,
+  "kind": "theorem",
+  "name": "activeTranslate_sum"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 588,
+  "kind": "def",
+  "name": "activeStepVector"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 591,
+  "kind": "def",
+  "name": "productionOffset"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 592,
+  "kind": "def",
+  "name": "holdOffset"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 593,
+  "kind": "def",
+  "name": "receiveOffset"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 594,
+  "kind": "def",
+  "name": "spendOffset"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 596,
+  "kind": "theorem",
+  "name": "productionOffset_sum"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 601,
+  "kind": "theorem",
+  "name": "holdOffset_sum"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 606,
+  "kind": "theorem",
+  "name": "receiveOffset_sum"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 611,
+  "kind": "theorem",
+  "name": "spendOffset_sum"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 617,
+  "kind": "theorem",
+  "name": "embed_productionOffset"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 623,
+  "kind": "theorem",
+  "name": "embed_holdOffset"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 629,
+  "kind": "theorem",
+  "name": "embed_receiveOffset"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 635,
+  "kind": "theorem",
+  "name": "embed_spendOffset"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 641,
+  "kind": "structure",
+  "name": "FlowHistory"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 647,
+  "kind": "def",
+  "name": "prefixRemain"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 650,
+  "kind": "theorem",
+  "name": "prefixRemain_zero"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 653,
+  "kind": "theorem",
+  "name": "prefixRemain_succ"
+ },
+ {
+  "module": "CQMFormal.CausalString.CausalString",
+  "file": "CQMFormal/CausalString/CausalString.lean",
+  "line": 658,
   "kind": "def",
   "name": "SurvivesAt"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 527,
+  "line": 661,
   "kind": "theorem",
   "name": "survivesAt_iff"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 536,
+  "line": 670,
   "kind": "abbrev",
   "name": "HistoryField"
  },
  {
   "module": "CQMFormal.CausalString.CausalString",
   "file": "CQMFormal/CausalString/CausalString.lean",
-  "line": 539,
+  "line": 673,
   "kind": "structure",
   "name": "NodeTensor41"
  },

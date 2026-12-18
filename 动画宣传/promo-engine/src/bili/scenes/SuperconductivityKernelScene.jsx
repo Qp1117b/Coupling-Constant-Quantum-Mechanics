@@ -214,7 +214,7 @@ const K2 = ({f}) => {
 // 3/3 · 从一条节点弦，到超导锁定
 // ===========================================================================
 const MILESTONES = [
-  {t: '节点弦', s: 'F 原谱与涨落谱', c: C.orange, icon: 'node'},
+  {t: '节点弦', s: 'F 频率谱与涨落谱', c: C.orange, icon: 'node'},
   {t: '谱与不对易', s: 'θ 非平凡', c: C.orange, icon: 'bars'},
   {t: '差异五步', s: 'X→N→平均→危机→相变', c: C.gold, icon: 'chain'},
   {t: '发生学', s: '原初子→时空→前重子', c: C.blue, icon: 'origin'},

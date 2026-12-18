@@ -123,7 +123,8 @@ def main():
     # 2026-12-17：新增 CQMFormal/CausalString/CausalString.lean（因果弦静态形式化与 4+1 分解），
     # 抽取结果为 70 声明 / 3 模块；补充 4+1 等价、前缀坐标变换并清理字段复述后为 73 声明 / 3 模块；
     # 随后补入带符号层流量、事件根步、累计存活、利润率读出与二元转移张量，抽取结果为 108 声明 / 3 模块。
-    check("Lean 声明 108 / 模块 3（CQMFormal）", (len(decls), len(mods)) == (108, 3),
+    # 2026-12-18：CausalString.lean 按能量代价、三原子事件互斥概率与增殖支付门槛重写，抽取结果为 137 声明 / 3 模块。
+    check("Lean 声明 137 / 模块 3（CQMFormal）", (len(decls), len(mods)) == (137, 3),
           f"{len(decls)}/{len(mods)}")
     lmap = rd(os.path.join(ROOT, "04_Lean对接", "Lean↔概念映射.csv"))
     bad = []

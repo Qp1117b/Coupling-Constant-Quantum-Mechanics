@@ -10,18 +10,18 @@ project:
     - name: CQMFormal
   modules:
     - {module: "CQMFormal", file: "CQMFormal.lean", theorem_like: 0, def_like: 0, axiom: 0, total_decl: 0}
-    - {module: "CQMFormal.CausalString.CausalString", file: "CQMFormal/CausalString/CausalString.lean", theorem_like: 42, def_like: 46, axiom: 0, total_decl: 95}
+    - {module: "CQMFormal.CausalString.CausalString", file: "CQMFormal/CausalString/CausalString.lean", theorem_like: 65, def_like: 50, axiom: 0, total_decl: 124}
     - {module: "CQMFormal.FGfromSR", file: "CQMFormal/FGfromSR.lean", theorem_like: 10, def_like: 3, axiom: 0, total_decl: 13}
   declaration_histogram:
-    theorem: 52
-    def: 40
+    theorem: 75
+    def: 44
     abbrev: 9
-    structure: 6
-    inductive: 1
+    structure: 7
+    inductive: 2
   totals:
     modules: 3
-    declarations: 108
-    theorem_like: 52
+    declarations: 137
+    theorem_like: 75
     axioms: 0
   authoritative_status:
-    note: "08 不再保留 Lean 库（原 SuperconductivityChain 12 模块已移除）；当前形式化载体见 04_Lean对接/Lean源码/CQMFormal（FGfromSR.lean）；原研究侧工作台路径不再保留。"
+    note: "08 不再保留 Lean 库（原 SuperconductivityChain 12 模块已移除）；当前形式化载体见 04_Lean对接/Lean源码/CQMFormal（FGfromSR.lean、CausalString/CausalString.lean）；原研究侧工作台路径不再保留。"

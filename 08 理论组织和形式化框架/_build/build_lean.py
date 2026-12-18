@@ -155,7 +155,7 @@ def main():
     yaml.append(f"    theorem_like: {kinds_total['theorem'] + kinds_total['lemma'] + kinds_total['example']}")
     yaml.append(f"    axioms: {kinds_total['axiom']}")
     yaml.append("  authoritative_status:")
-    yaml.append('    note: "08 不再保留 Lean 库（原 SuperconductivityChain 12 模块已移除）；当前形式化载体见 04_Lean对接/Lean源码/CQMFormal（FGfromSR.lean）；原研究侧工作台路径不再保留。"')
+    yaml.append('    note: "08 不再保留 Lean 库（原 SuperconductivityChain 12 模块已移除）；当前形式化载体见 04_Lean对接/Lean源码/CQMFormal（FGfromSR.lean、CausalString/CausalString.lean）；原研究侧工作台路径不再保留。"')
     with open(os.path.join(S04, "lean代码路径.yaml"), "w", encoding="utf-8") as f:
         f.write("\n".join(yaml) + "\n")
 

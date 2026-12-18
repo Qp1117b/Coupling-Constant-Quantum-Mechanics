@@ -6,16 +6,16 @@ import {Footnote, Panel, Kicker, M} from '../components';
 import {KineticText, Tag} from '../vibe';
 
 const CHANNELS = [
-  {name: '产', symbol: 'L', desc: '自身产出', sign: '+', color: C.orange, soft: C.orangeSoft},
-  {name: '持', symbol: '−m', desc: '自我维持', sign: '−', color: C.gold, soft: C.goldSoft},
+  {name: '产', symbol: 'P', desc: '自身产出', sign: '+', color: C.orange, soft: C.orangeSoft},
+  {name: '持', symbol: '−E', desc: '维持代价 E', sign: '−', color: C.gold, soft: C.goldSoft},
   {name: '收', symbol: 'I', desc: '外部流入', sign: '+', color: C.blue, soft: C.blueSoft},
   {name: '支', symbol: '−O', desc: '对外支付', sign: '−', color: C.teal, soft: C.tealSoft},
   {name: '余', symbol: '−R', desc: '留存余量', sign: '−', color: C.violet, soft: C.violetSoft},
 ];
 
 const DIAG = [
-  {t: 'L', color: C.orange, soft: C.orangeSoft},
-  {t: '−m', color: C.gold, soft: C.goldSoft},
+  {t: 'P', color: C.orange, soft: C.orangeSoft},
+  {t: '−E', color: C.gold, soft: C.goldSoft},
   {t: 'I', color: C.blue, soft: C.blueSoft},
   {t: '−O', color: C.teal, soft: C.tealSoft},
   {t: '−R', color: C.violet, soft: C.violetSoft},
@@ -71,10 +71,10 @@ const LedgerSceneOld = ({frame, duration}) => {
       <div style={{position: 'absolute', left: 108, top: 708, width: 925, textAlign: 'center'}}>
         <div style={{fontSize: 26, color: C.mute, letterSpacing: '0.16em', ...enter(f, 100, 24, 16)}}>余额恒等式 · 五通道零和</div>
         <div style={{fontFamily: FONT_MATH, fontSize: 66, marginTop: 10, lineHeight: 1.22, ...enter(f, 116, 26, 24)}}>
-          L + I = O + m + R
+          P + I = O + E + R
         </div>
         <div style={{fontFamily: FONT_MATH, fontSize: 35, marginTop: 26, color: C.ink2, ...enter(f, 150, 24, 18)}}>
-          x = (L, −m, I, −O, −R)<sup style={{fontSize: '0.6em'}}>T</sup> ∈ H，
+          x = (P, −E, I, −O, −R)<sup style={{fontSize: '0.6em'}}>T</sup> ∈ H，
           Σx = 0
         </div>
       </div>
@@ -113,10 +113,10 @@ const LedgerSceneOld = ({frame, duration}) => {
           </div>
 
           <div style={{fontFamily: FONT_MATH, fontSize: 36, marginTop: 16, lineHeight: 1.25, ...enter(f, 170, 24, 16)}}>
-            u = (L, −m, I, −O)<sup style={{fontSize: '0.58em'}}>T</sup> ∈ ℝ⁴
+            u = (P, −E, I, −O)<sup style={{fontSize: '0.58em'}}>T</sup> ∈ ℝ⁴
           </div>
           <div style={{fontFamily: FONT_MATH, fontSize: 34, marginTop: 8, color: C.ink2, lineHeight: 1.3, ...enter(f, 210, 24, 16)}}>
-            R<sup style={{fontSize: '0.56em'}}>(n)</sup> = L − m + I − O
+            R<sup style={{fontSize: '0.56em'}}>(n)</sup> = P − E + I − O
             <span style={{fontFamily: FONT_ZH, fontSize: 25, color: C.mute, marginLeft: 14}}>单层余量</span>
           </div>
 
@@ -224,7 +224,7 @@ const LedgerSceneOld = ({frame, duration}) => {
           </div>
 
           <div style={{marginTop: 2, textAlign: 'center', fontFamily: FONT_MATH, fontSize: 34, lineHeight: 1.3}}>
-            tr H = L − m + I − O − R = 0
+            tr H = P − E + I − O − R = 0
           </div>
           <div style={{textAlign: 'center', fontSize: 28, fontWeight: 700, marginTop: 6, color: C.ink2}}>
             无迹对角矩阵 ↔ Cartan(sl₅)
@@ -352,7 +352,7 @@ const LedgerExtB = ({h}) => {
                 <rect x={x} y={82 + i * 88} width={276} height={66} rx={16} fill={c.c} opacity={0.15} stroke={c.c} strokeWidth={3} />
                 <text x={x + 26} y={82 + i * 88 + 44} fontFamily={FONT_ZH} fontSize={30} fontWeight={700} fill={c.c}>{c.k}</text>
                 <text x={x + 246} y={82 + i * 88 + 43} textAnchor="end" fontFamily={FONT_MATH} fontSize={27} fill={C.ink2}>
-                  {i === 0 ? 'L' : i === 1 ? '−m' : i === 2 ? 'I' : i === 3 ? '−O' : '−R'}
+                  {i === 0 ? 'P' : i === 1 ? '−E' : i === 2 ? 'I' : i === 3 ? '−O' : '−R'}
                 </text>
               </g>
             );
@@ -423,8 +423,8 @@ const LedgerExtB = ({h}) => {
 
 const LedgerExtC = ({h}) => {
   const chans = [
-    {k: '产 L', c: C.orange},
-    {k: '持 −m', c: C.gold},
+    {k: '产 P', c: C.orange},
+    {k: '持 −E', c: C.gold},
     {k: '收 I', c: C.blue},
     {k: '支 −O', c: C.teal},
     {k: '余 −R', c: C.violet},

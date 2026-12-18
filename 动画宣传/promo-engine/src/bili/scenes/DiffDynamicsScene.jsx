@@ -33,11 +33,11 @@ const STEPS = [
     color: C.blue,
     big: '差异推动节点**向外增殖**。',
     body: '谁先积累剩余，谁先支付新节点；节点数扩大，关系网变密。',
-    note: '构造：增殖受支付门槛 C_j ≤ R_i 约束；无全局容量预设。',
+    note: '构造：增殖受支付门槛 E_j ≤ R_i 约束；无全局容量预设。',
     deepTitle: '谁在为新节点买单？',
     deepLine: '剩余 → 支付 → 新节点 → 新关系。',
     formula: 'N_ij ∝ 事件密度 × 因果边权',
-    formulaSub: '支付门槛：C_j ≤ R_i · 剩余驱动增殖',
+    formulaSub: '支付门槛：E_j ≤ R_i · 剩余驱动增殖',
     points: ['节点数 N ↑，关系网变密', '增殖可正可负，但不会凭空归零', '除非差异本身消失'],
     tag: '构造 · 支付门槛',
     gap: '待推：f₀、增殖率、ν 的闭合',
@@ -388,7 +388,7 @@ const ExpandVisual = ({lf, color}) => {
       <text x={734} y={78} fontFamily={FONT_ZH} fontSize={22} fill={C.mute}>节点数 N</text>
       <text x={734} y={118} fontFamily={FONT_MONO} fontSize={40} fill={color}>{String(nShow).padStart(2, '0')} ↑</text>
       <rect x={64} y={480} width={360} height={58} rx={16} fill={C.orangeSoft} stroke={C.orange} strokeWidth={2} opacity={0.95} />
-      <text x={88} y={517} fontFamily={FONT_ZH} fontSize={24} fill={C.ink}>每个新节点：C<tspan baselineShift="sub" fontSize={17}>j</tspan> ≤ R<tspan baselineShift="sub" fontSize={17}>i</tspan></text>
+      <text x={88} y={517} fontFamily={FONT_ZH} fontSize={24} fill={C.ink}>每个新节点：E<tspan baselineShift="sub" fontSize={17}>j</tspan> ≤ R<tspan baselineShift="sub" fontSize={17}>i</tspan></text>
       <text x={500} y={570} textAnchor="middle" fontFamily={FONT_ZH} fontSize={25} fill={C.ink2}>剩余驱动增殖 · 节点数扩大 · 关系网变密</text>
     </svg>
   );
@@ -620,8 +620,8 @@ const DeepVisual = ({idx, lf, color}) => {
         <text x={96} y={130} fontFamily={FONT_ZH} fontSize={22} fill={C.ink2}>节点 i 的剩余 R_i</text>
         <rect x={560} y={150} width={260} height={44} rx={22} fill="rgba(19,22,28,0.10)" />
         <rect x={560} y={150} width={260 * clamp01(0.4 + 0.4 * Math.sin(t * 1.6 + 1))} height={44} rx={22} fill={C.blue} opacity={0.85} />
-        <text x={576} y={130} fontFamily={FONT_ZH} fontSize={22} fill={C.ink2}>新节点成本 C_j</text>
-        <text x={480} y={140} textAnchor="middle" fontFamily={FONT_MATH} fontSize={26} fill={C.ink2}>C_j ≤ R_i ?</text>
+        <text x={576} y={130} fontFamily={FONT_ZH} fontSize={22} fill={C.ink2}>新节点代价 E_j</text>
+        <text x={480} y={140} textAnchor="middle" fontFamily={FONT_MATH} fontSize={26} fill={C.ink2}>E_j ≤ R_i ?</text>
         {chain.slice(1).map((k, i) => {
           const on = clamp01(grow * 3 - i * 0.34);
           const x = 90 + i * 108;

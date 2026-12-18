@@ -198,7 +198,7 @@ const ChainPreview = ({h}) => {
       <div style={{position: 'absolute', left: 104, top: 806, width: 1712}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 16, opacity: easeOutCubic(progress(h, 640, 700))}}>
           <span style={{fontFamily: FONT_ZH, fontSize: 30, fontWeight: 800, color: C.ink2, letterSpacing: '0.06em'}}>读到哪，亮到哪：</span>
-          {['节点弦', '原谱 / 涨落谱', '五通道账', 'A₄ 几何', '原初子到时空', '前重子', '质量', '超导'].map((t, i) => (
+          {['节点弦', '频率谱 / 涨落谱', '五通道账', 'A₄ 几何', '原初子到时空', '前重子', '质量', '超导'].map((t, i) => (
             <span
               key={t}
               style={{

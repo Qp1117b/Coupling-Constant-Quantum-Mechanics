@@ -43,19 +43,18 @@ const NodeStringSceneOld = ({frame, duration}) => {
     <AbsoluteFill style={{fontFamily: FONT_ZH, color: C.ink}}>
       {/* 左：定义与两句话 */}
       <div style={{position: 'absolute', left: 104, top: 150, width: 710}}>
-        <Kicker style={{marginBottom: 14}}>节点弦 · 三元结构</Kicker>
+        <Kicker style={{marginBottom: 14}}>节点弦 · 连接形态</Kicker>
         <div style={{fontSize: 86, fontWeight: 700, lineHeight: 1.08, letterSpacing: '0.02em', ...enter(f, -8, 26, 28)}}>
           什么是节点弦？
         </div>
 
         <div style={{marginTop: 30, fontSize: 39, fontWeight: 700, lineHeight: 1.4, ...enter(f, 18, 24, 24)}}>
           节点弦 <span style={{color: C.mute, fontWeight: 400}}>=</span>{' '}
-          <span style={{color: C.orange}}>节点</span> <span style={{color: C.mute, fontWeight: 400}}>+</span>{' '}
-          <span style={{color: C.blue}}>内禀频率</span> <span style={{color: C.mute, fontWeight: 400}}>+</span>{' '}
+          <span style={{color: C.orange}}>因果节点</span> <span style={{color: C.mute, fontWeight: 400}}>+</span>{' '}
           <span style={{color: C.teal}}>因果边</span>
         </div>
         <div style={{marginTop: 10, fontSize: 28, color: C.mute, letterSpacing: '0.03em', ...enter(f, 34, 22, 18)}}>
-          单节点 + 单边：开弦型形态；不是弦论的弦。
+          因果节点的连接形态；不是弦论的弦。
         </div>
 
         <div style={{position: 'absolute', left: 0, top: 272, width: 710, height: 330}}>
@@ -70,7 +69,7 @@ const NodeStringSceneOld = ({frame, duration}) => {
                 <circle cx={29} cy={29} r={5} fill={C.paperHi} />
               </svg>
             }
-            title="节点"
+            title="因果节点"
             sub="给节律 · 物质运动的原初形态"
             formula="F = 1/τ"
           />
@@ -101,11 +100,11 @@ const NodeStringSceneOld = ({frame, duration}) => {
               </svg>
             }
             title="因果边"
-            sub="给邻接 · 边携带长度 L"
+            sub="给邻接 · 长度像 L = hc/P"
             formula={
               <>
                 <span>L</span>
-                <span style={{fontSize: 24, fontFamily: FONT_ZH, color: C.mute, marginLeft: 10, fontStyle: 'normal', fontWeight: 400}}>边长</span>
+                <span style={{fontSize: 24, fontFamily: FONT_ZH, color: C.mute, marginLeft: 10, fontStyle: 'normal', fontWeight: 400}}>长度像</span>
               </>
             }
           />
@@ -116,7 +115,7 @@ const NodeStringSceneOld = ({frame, duration}) => {
           <div style={{position: 'absolute', left: 0, top: 0, ...beatStyle(f, 430, 790, 20, 16, 26)}}>
             <div style={{fontSize: 56, fontWeight: 700, lineHeight: 1.22}}>节点给节律，</div>
             <div style={{fontSize: 56, fontWeight: 700, lineHeight: 1.22, marginBottom: 14}}>边给邻接。</div>
-            <div style={{fontSize: 32, color: C.ink2, lineHeight: 1.5}}>单端开弦，是它的形态（构造读法）。</div>
+            <div style={{fontSize: 32, color: C.ink2, lineHeight: 1.5}}>因果节点的连接形态（构造读法）。</div>
           </div>
           <div style={{position: 'absolute', left: 0, top: 0, ...beatStyle(f, 790, 1240, 22, 18, 26)}}>
             <div style={{fontSize: 76, fontWeight: 700, lineHeight: 1.15, letterSpacing: '0.01em'}}>
@@ -208,12 +207,12 @@ const NodeStringSceneOld = ({frame, duration}) => {
               <text x={547} y={472} textAnchor="middle" fontFamily={FONT_MATH} fontStyle="italic" fontSize={50} fill={C.ink}>
                 L
               </text>
-              <text x={547} y={516} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.mute}>边携带长度</text>
+              <text x={547} y={516} textAnchor="middle" fontFamily={FONT_ZH} fontSize={21} fill={C.mute}>长度像</text>
             </g>
 
             {/* 标注 */}
             <text x={226} y={128} textAnchor="middle" fontFamily={FONT_ZH} fontSize={37} fontWeight={700} fill={C.ink}>
-              节点
+              因果节点
             </text>
             <text x={226} y={184} textAnchor="middle" fontFamily={FONT_MATH} fontSize={45} fill={C.orange}>
               F = 1/τ
@@ -222,7 +221,7 @@ const NodeStringSceneOld = ({frame, duration}) => {
               因果边
             </text>
             <text x={574} y={342} textAnchor="middle" fontFamily={FONT_ZH} fontSize={27} fill={C.ink2}>
-              给邻接 · 边携带长度 L
+              给邻接 · 长度像 L = hc/P
             </text>
 
             {/* 节点 */}
@@ -233,7 +232,7 @@ const NodeStringSceneOld = ({frame, duration}) => {
           </svg>
 
           <div style={{position: 'absolute', left: 0, right: 0, top: 642, textAlign: 'center', fontFamily: FONT_ZH, fontSize: 31, color: C.ink2, letterSpacing: '0.06em'}}>
-            单端开弦形态 <span style={{color: C.mute}}>（构造读法）</span>
+            因果节点的连接形态 <span style={{color: C.mute}}>（构造读法）</span>
           </div>
           <div style={{position: 'absolute', left: 0, right: 0, top: 690, textAlign: 'center', fontFamily: FONT_ZH, fontSize: 27, color: C.mute, letterSpacing: '0.08em'}}>
             节点给节律 · 边给邻接
@@ -241,7 +240,7 @@ const NodeStringSceneOld = ({frame, duration}) => {
         </div>
       </Panel>
 
-      <Footnote>构造读法 · 不是弦论的弦 · 外部弦论只作形态对照，不取本体论</Footnote>
+      <Footnote>构造读法 · 因果节点的连接形态 · 不是弦论的弦 · 外部弦论只作形态对照，不取本体论</Footnote>
     </AbsoluteFill>
   );
 };
@@ -307,7 +306,7 @@ const NodeExtA = ({h}) => {
         <g opacity={easeOutCubic(progress(h, 140, 200))}>
           <rect x={620} y={438} width={310} height={88} rx={18} fill={C.white} stroke={C.orange} strokeWidth={2.5} />
           <text x={646} y={478} fontFamily={FONT_ZH} fontSize={25} fill={C.ink}>边可多条 · 先画支付门槛</text>
-          <text x={646} y={512} fontFamily={FONT_MATH} fontSize={28} fill={C.orange}>C<tspan baselineShift="sub" fontSize={17}>j</tspan> ≤ R<tspan baselineShift="sub" fontSize={17}>i</tspan></text>
+          <text x={646} y={512} fontFamily={FONT_MATH} fontSize={28} fill={C.orange}>E<tspan baselineShift="sub" fontSize={17}>j</tspan> ≤ R<tspan baselineShift="sub" fontSize={17}>i</tspan></text>
         </g>
         <text x={500} y={634} textAnchor="middle" fontFamily={FONT_ZH} fontSize={24} fill={C.ink2}>一个节点同时承受多条供需边：不能用两两矩阵压扁</text>
       </svg>
@@ -322,10 +321,10 @@ const NodeExtA = ({h}) => {
           节点先把自己生产出来，留下剩余；剩余够支付，才点亮下一条因果边。
         </div>
         <div style={{marginTop: 24, padding: '16px 20px', borderRadius: 18, border: '2px solid rgba(19,22,28,0.16)', background: 'rgba(255,253,248,0.75)', fontFamily: FONT_ZH, fontSize: 23, lineHeight: 1.55, color: C.mute}}>
-          完整多体供需由 N 阶五维张量承载；04 章展开。支付门槛 C_j ≤ R_i；无全局容量预设。
+          完整多体供需由 N 阶五维张量承载；04 章展开。支付门槛 E_j ≤ R_i；无全局容量预设。
         </div>
       </div>
-      <Footnote>构造 · 主动边可多条 · 支付门槛 C_j ≤ R_i · 完整五维张量与 4+1 约化仍待形式化</Footnote>
+      <Footnote>构造 · 主动边可多条 · 支付门槛 E_j ≤ R_i · 完整五维张量与 4+1 约化仍待形式化</Footnote>
     </AbsoluteFill>
   );
 };
@@ -392,7 +391,7 @@ const NodeExtB = ({h}) => {
           新节点带来新的供需关系；网络开始有差异，也开始有历史。
         </div>
         <div style={{marginTop: 24, padding: '16px 20px', borderRadius: 18, border: '2px solid rgba(19,22,28,0.16)', background: 'rgba(255,253,248,0.75)', fontFamily: FONT_ZH, fontSize: 23, lineHeight: 1.55, color: C.mute}}>
-          涨落分支：F_fl &gt; F_i 增殖，F_fl ≤ F_i 进入产出支；剩余须容纳已有节点身份（待形式化）。
+          分支：1 ≤ m ≤ F_i 走产出支（读能量谱 Pᵢ），m &gt; F_i 走增殖支（k = m − F_i）；另有连接事件。三事件互斥，概率和为 1。
         </div>
       </div>
       <Footnote>构造 · 增殖需先支付、剩余须能容纳已有节点身份 · 下一章：为什么测量的先后会改变读出？</Footnote>
@@ -412,7 +411,7 @@ const NodeExtC = ({h}) => {
         <Kicker color={C.blue}>节点弦 · 最小原料</Kicker>
       </div>
       <div style={{position: 'absolute', left: 104, top: 178, width: 1712}}>
-        <KineticText text="一条弦，先写下**三个变量**。" f={h} start={8} size={72} weight={800} accent={C.blue} accentBg={C.blueSoft} stagger={2} />
+        <KineticText text="节点弦，先写下**三个变量**。" f={h} start={8} size={72} weight={800} accent={C.blue} accentBg={C.blueSoft} stagger={2} />
       </div>
       <div style={{position: 'absolute', left: 104, top: 300, width: 1712, height: 560}}>
         <svg width={1712} height={560} viewBox="0 0 1712 560">
@@ -480,7 +479,7 @@ const NodeExtC = ({h}) => {
           其余结构，都是它们长出来的
         </div>
       </div>
-      <Footnote>节点弦 = 节点 + 内禀频率 + 因果边 · 三个变量只是最小原料，不预设全局结构 · 下一步：测量为什么不对易</Footnote>
+      <Footnote>节点弦是因果节点的连接形态 · 三个变量只是最小原料，不预设全局结构 · 下一步：测量为什么不对易</Footnote>
     </AbsoluteFill>
   );
 };

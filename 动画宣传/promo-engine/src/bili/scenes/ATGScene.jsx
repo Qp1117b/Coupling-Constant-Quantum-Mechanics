@@ -228,8 +228,8 @@ const ATGSceneOld = ({frame}) => {
         {[
           {
             tag: 'Z3 / Z16',
-            title: 'price ≠ Cᵢ = c/Fᵢ',
-            body: '价格是张量复杂度下界（长度 × bit）；Cᵢ 是节点读出长度；两者量纲、角色不同。节点增殖还会改变站点集。',
+            title: 'price ≠ Eᵢ = hFᵢ',
+            body: '价格是张量复杂度下界（长度 × bit）；Eᵢ = hFᵢ 是维持代价能量，产出 P 取能量本征值、长度像 L = hc/P；两者量纲、角色不同，增殖还改变站点集。',
             color: C.orange,
           },
           {
@@ -268,7 +268,7 @@ const ATGSceneOld = ({frame}) => {
                   <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
                     <span style={{fontFamily: FONT_ZH, fontSize: 21, fontWeight: 700, color: C.orange, background: C.orangeSoft, borderRadius: 12, padding: '8px 13px'}}>price · 长度 × bit</span>
                     <span style={{fontFamily: FONT_MATH, fontSize: 30, color: C.ink2}}>≠</span>
-                    <span style={{fontFamily: FONT_ZH, fontSize: 21, fontWeight: 700, color: C.blue, background: C.blueSoft, borderRadius: 12, padding: '8px 13px'}}>Cᵢ · 读出长度</span>
+                    <span style={{fontFamily: FONT_ZH, fontSize: 21, fontWeight: 700, color: C.blue, background: C.blueSoft, borderRadius: 12, padding: '8px 13px'}}>Eᵢ · 代价能量</span>
                   </div>
                   <div style={{fontFamily: FONT_ZH, fontSize: 20, color: C.mute, marginTop: 12}}>量纲 / 角色 / 站点集都不同</div>
                 </>
@@ -422,10 +422,10 @@ const ATGExtA = ({h}) => {
           共享数据给出全局价码，节点在约束内选择可行点；全局最小化挑出总代价最小的结构。
         </div>
         <div style={{marginTop: 20, padding: '14px 18px', borderRadius: 16, border: '2px solid rgba(19,22,28,0.16)', background: 'rgba(255,253,248,0.75)', fontFamily: FONT_ZH, fontSize: 22, lineHeight: 1.55, color: C.mute}}>
-          price ≠ C_i = c/F_i；全局代价是外部数学下界，不是 CQM 物理作用量。
+          price ≠ E_i = hF_i；全局代价是外部数学下界，不是 CQM 物理作用量。
         </div>
       </div>
-      <Footnote>外部数学参照 · 全局代价最小化不是 CQM 作用量 · price ≠ C_i = c/F_i · 桥 B1–B5 未闭合</Footnote>
+      <Footnote>外部数学参照 · 全局代价最小化不是 CQM 作用量 · price ≠ E_i = hF_i · 桥 B1–B5 未闭合</Footnote>
     </AbsoluteFill>
   );
 };
