@@ -150,7 +150,7 @@ const ActThree = ({f}) => {
   const h = f - 2240;
   const chans = [
     {t: '产', sym: 'P', c: C.orange, a: -90},
-    {t: '持', sym: '−E', c: C.gold, a: -18},
+    {t: '持', sym: '−m', c: C.gold, a: -18},
     {t: '收', sym: 'I', c: C.blue, a: 54},
     {t: '支', sym: '−O', c: C.teal, a: 126},
     {t: '余', sym: '−R', c: C.violet, a: 198},
@@ -207,7 +207,7 @@ const ActThree = ({f}) => {
           <div style={{fontFamily: FONT_ZH, fontSize: 27, color: C.mute, marginTop: 16}}>下一章：把产、持、收、支、余记成一笔完整的账。</div>
         </div>
       </div>
-      <Footnote>读数示例（构造）· 五通道：产 P / 持 −E / 收 I / 支 −O / 余 −R · 每步必付维持代价 E · 供需与五通道账见 04 章</Footnote>
+      <Footnote>读数示例（构造）· 五通道：产 P / 持 −m / 收 I / 支 −O / 余 −R · 每步必付维持代价 m（≡E） · 供需与五通道账见 04 章</Footnote>
     </AbsoluteFill>
   );
 };

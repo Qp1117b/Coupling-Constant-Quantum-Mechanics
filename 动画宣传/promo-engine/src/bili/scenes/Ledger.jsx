@@ -7,7 +7,7 @@ import {KineticText, Tag} from '../vibe';
 
 const CHANNELS = [
   {name: '产', symbol: 'P', desc: '自身产出', sign: '+', color: C.orange, soft: C.orangeSoft},
-  {name: '持', symbol: '−E', desc: '维持代价 E', sign: '−', color: C.gold, soft: C.goldSoft},
+  {name: '持', symbol: '−m', desc: '维持代价 m（≡E）', sign: '−', color: C.gold, soft: C.goldSoft},
   {name: '收', symbol: 'I', desc: '外部流入', sign: '+', color: C.blue, soft: C.blueSoft},
   {name: '支', symbol: '−O', desc: '对外支付', sign: '−', color: C.teal, soft: C.tealSoft},
   {name: '余', symbol: '−R', desc: '留存余量', sign: '−', color: C.violet, soft: C.violetSoft},
@@ -15,7 +15,7 @@ const CHANNELS = [
 
 const DIAG = [
   {t: 'P', color: C.orange, soft: C.orangeSoft},
-  {t: '−E', color: C.gold, soft: C.goldSoft},
+  {t: '−m', color: C.gold, soft: C.goldSoft},
   {t: 'I', color: C.blue, soft: C.blueSoft},
   {t: '−O', color: C.teal, soft: C.tealSoft},
   {t: '−R', color: C.violet, soft: C.violetSoft},
@@ -74,7 +74,7 @@ const LedgerSceneOld = ({frame, duration}) => {
           P + I = O + E + R
         </div>
         <div style={{fontFamily: FONT_MATH, fontSize: 35, marginTop: 26, color: C.ink2, ...enter(f, 150, 24, 18)}}>
-          x = (P, −E, I, −O, −R)<sup style={{fontSize: '0.6em'}}>T</sup> ∈ H，
+          x = (P, −m, I, −O, −R)<sup style={{fontSize: '0.6em'}}>T</sup> ∈ H，
           Σx = 0
         </div>
       </div>
@@ -113,7 +113,7 @@ const LedgerSceneOld = ({frame, duration}) => {
           </div>
 
           <div style={{fontFamily: FONT_MATH, fontSize: 36, marginTop: 16, lineHeight: 1.25, ...enter(f, 170, 24, 16)}}>
-            u = (P, −E, I, −O)<sup style={{fontSize: '0.58em'}}>T</sup> ∈ ℝ⁴
+            u = (P, −m, I, −O)<sup style={{fontSize: '0.58em'}}>T</sup> ∈ ℝ⁴
           </div>
           <div style={{fontFamily: FONT_MATH, fontSize: 34, marginTop: 8, color: C.ink2, lineHeight: 1.3, ...enter(f, 210, 24, 16)}}>
             R<sup style={{fontSize: '0.56em'}}>(n)</sup> = P − E + I − O
@@ -351,7 +351,7 @@ const LedgerExtB = ({h}) => {
                 <rect x={x} y={82 + i * 88} width={276} height={66} rx={16} fill={c.c} opacity={0.15} stroke={c.c} strokeWidth={3} />
                 <text x={x + 26} y={82 + i * 88 + 44} fontFamily={FONT_ZH} fontSize={30} fontWeight={700} fill={c.c}>{c.k}</text>
                 <text x={x + 246} y={82 + i * 88 + 43} textAnchor="end" fontFamily={FONT_MATH} fontSize={27} fill={C.ink2}>
-                  {i === 0 ? 'P' : i === 1 ? '−E' : i === 2 ? 'I' : i === 3 ? '−O' : '−R'}
+                  {i === 0 ? 'P' : i === 1 ? '−m' : i === 2 ? 'I' : i === 3 ? '−O' : '−R'}
                 </text>
               </g>
             );
@@ -423,7 +423,7 @@ const LedgerExtB = ({h}) => {
 const LedgerExtC = ({h}) => {
   const chans = [
     {k: '产 P', c: C.orange},
-    {k: '持 −E', c: C.gold},
+    {k: '持 −m', c: C.gold},
     {k: '收 I', c: C.blue},
     {k: '支 −O', c: C.teal},
     {k: '余 −R', c: C.violet},

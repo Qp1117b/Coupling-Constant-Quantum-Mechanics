@@ -54,20 +54,20 @@ $$
 
 $$
 x_i^{(n)}
-=(P_i^{(n)},-E_i,I_i^{(n)},-O_i^{(n)},-R_i^{(n)})^{\top}\in H
+=(P_i^{(n)},-m_i,I_i^{(n)},-O_i^{(n)},-R_i^{(n)})^{\top}\in H
 :=\left\{x\in\mathbb R^5:\mathbf 1_5^{\top}x=0\right\},
 $$
 
 其零和条件就是事件层余额恒等式
 
 $$
-P_i^{(n)}+I_i^{(n)}=E_i+O_i^{(n)}+R_i^{(n)},
+P_i^{(n)}+I_i^{(n)}=m_i+O_i^{(n)}+R_i^{(n)},
 $$
 
 亦即事件层余量为
 
 $$
-R_i^{(n)}=P_i^{(n)}-E_i+I_i^{(n)}-O_i^{(n)}.
+R_i^{(n)}=P_i^{(n)}-m_i+I_i^{(n)}-O_i^{(n)}.
 $$
 
 节点的初始层 $n=0$ 单独记：$R_i^{(0)}=R_i^{\rm in}=E_i$、$u_i^{(0)}=E_i\hat e_{\rm 收}$、$x_i^{(0)}=E_i(e_{\rm 收}-e_{\rm 余})$；初始层不执行事件、不扣维持代价，只接收原初存在配额（根）或前向出生供给（非根），故首次事件前可动用余额 $\widetilde R_i=R_i^{\rm in}-E_i=0$。
@@ -75,14 +75,14 @@ $$
 把前四个活性通道写成四维活性向量
 
 $$
-u_i^{(n)}=(P_i^{(n)},-E_i,I_i^{(n)},-O_i^{(n)})^{\top}\in\mathbb R^4,
+u_i^{(n)}=(P_i^{(n)},-m_i,I_i^{(n)},-O_i^{(n)})^{\top}\in\mathbb R^4,
 $$
 
 则第 $n$ 层的平衡余量由同层活性部分的带符号和读出：
 
 $$
 R_i^{(n)}=\mathbf 1_4^{\top}u_i^{(n)}
-=P_i^{(n)}-E_i+I_i^{(n)}-O_i^{(n)}.
+=P_i^{(n)}-m_i+I_i^{(n)}-O_i^{(n)}.
 $$
 
 这里必须区分两个对象：
@@ -134,7 +134,7 @@ $$
 
 第五行的**单层余量** $R_i^{(n)}$ 不是独立的第五个标准张量指标，而是前四行同层活性部分的带符号和；**历史累积余量** $R_i^{(≤n)}$ 与完整多步历史不能由当前四维活性向量给出，而由历史—积累—剩余/记忆核扇区 $\mathcal H_i$ 承载。给定完整逐层四通道演化时，$R_i^{(≤n)}$ 可由逐层求和推出，故它不是独立于活性历史的额外自由度；但在当前层状态的马尔可夫描述中必须另存历史扇区。4+1 分解中的“1”指这个历史记忆/增广扇区，不是指单层余量这一个已由四通道决定的标量，也不是新的独立动力学变量。
 
-“持”通道的流量大小就是节点的维持代价 $E_i$，并带固有频率本征值 $F_i$。频率不是新的第五个数值通道，而是挂在持通道纤维上的身份量；维持代价每步必付、与通道无关，不是自由量，恒等于节点固有代价
+“持”通道的流量大小记 $m_i\equiv E_i=hF_i$（即节点的维持代价），并带固有频率本征值 $F_i$。频率不是新的第五个数值通道，而是挂在持通道纤维上的身份量；维持代价每步必付、与通道无关，不是自由量，恒等于节点固有代价
 
 $$
 E_i=hF_i.
@@ -168,7 +168,7 @@ $$
 | 事件（改变量 $\Delta>0$） | 活性四维变化 $\Delta u_i^{(n)}$ | 五通道变化 $\Delta x_i^{(n)}$ |
 |:---|:---|:---|
 | 产出 $\Delta P$ | $+\Delta\hat e_{\rm 产}$ | $\Delta(e_{\rm 产}-e_{\rm 余})$ |
-| 维持代价 $\Delta E$ | $-\Delta\hat e_{\rm 持}$ | $\Delta(e_{\rm 余}-e_{\rm 持})$ |
+| 维持代价 $\Delta m$（$\equiv\Delta E$） | $-\Delta\hat e_{\rm 持}$ | $\Delta(e_{\rm 余}-e_{\rm 持})$ |
 | 收入 $\Delta I$ | $+\Delta\hat e_{\rm 收}$ | $\Delta(e_{\rm 收}-e_{\rm 余})$ |
 | 支出 $\Delta O$ | $-\Delta\hat e_{\rm 支}$ | $\Delta(e_{\rm 余}-e_{\rm 支})$ |
 
@@ -204,8 +204,8 @@ $$
 产出 $\Delta P$ 沿 $\Delta(\alpha_1+\alpha_2+\alpha_3+\alpha_4)$ 移动；维持代价 $\Delta E$ 沿 $-\Delta(\alpha_2+\alpha_3+\alpha_4)$ 移动；收入 $\Delta I$ 沿 $\Delta(\alpha_3+\alpha_4)$ 移动；支出 $\Delta O$ 沿 $-\Delta\alpha_4$ 移动。活性向量 $u_i$ 与简单根坐标
 
 $$
-c_i=(P_i,\ P_i-E_i,\ P_i-E_i+I_i,\ P_i-E_i+I_i-O_i)
-=(P_i,\ P_i-E_i,\ P_i-E_i+I_i,\ R_i)
+c_i=(P_i,\ P_i-m_i,\ P_i-m_i+I_i,\ P_i-m_i+I_i-O_i)
+=(P_i,\ P_i-m_i,\ P_i-m_i+I_i,\ R_i)
 $$
 
 之间由前缀和矩阵连接：
@@ -288,7 +288,7 @@ $$
 
 $$
 u_i^{(n)}:=\mathcal S_i^{(1;n)}
-=(P_i^{(n)},-E_i,I_i^{(n)},-O_i^{(n)})^{\top}.
+=(P_i^{(n)},-m_i,I_i^{(n)},-O_i^{(n)})^{\top}.
 $$
 
 更高阶 $N\ge2$ 的分量保留同一节点参与多条因果边时的多体关联；它们不代替一阶账目读出，除非另行规定明确的缩并映射。当前试验公式只显式使用一阶活性账目；完整 $N$ 阶事件核与一般缩并列为待推项。
@@ -371,17 +371,17 @@ $$
   $$
   本层活性账目更新为
   $$
-  u_i^{(n)\prime}=u_i^{(n)}-E_i\hat e_{\rm 持}+P_i\hat e_{\rm 产},
+  u_i^{(n)\prime}=u_i^{(n)}-m_i\hat e_{\rm 持}+P_i\hat e_{\rm 产},
   \qquad
-  R_i^{(n)\prime}=P_i-E_i+I_i^{(n)}-O_i^{(n)} .
+  R_i^{(n)\prime}=P_i-m_i+I_i^{(n)}-O_i^{(n)} .
   $$
   不改图，不产生新节点。维持代价每步必付（每步支付 $E_i$），余量零点在 $P_i=E_i$（即 $P_i=hF_i$）；盈余按能量刻度判：$P_i>E_i$ 贡献正余量，$P_i<E_i$ 为负，须由历史剩余吸收（缺口 30）。
 
 - 增殖失败结果（增殖失败段）：$k=m-F_i$ 满足 $1\le k\le f_0-1$（不成节）或 $k>K_i$（付不起 $E_j=hk$）。已取涨落谱谱值 $m$，未成功：不支付前向边、不改图、不改频率本征值、不改记产出；按层记维持代价（每步支付 $E_i$），本层活性账目更新为
   $$
-  u_i^{(n)\prime}=u_i^{(n)}-E_i\hat e_{\rm 持},
+  u_i^{(n)\prime}=u_i^{(n)}-m_i\hat e_{\rm 持},
   \qquad
-  R_i^{(n)\prime}=-E_i+I_i^{(n)}-O_i^{(n)} .
+  R_i^{(n)\prime}=-m_i+I_i^{(n)}-O_i^{(n)} .
   $$
   失败层推进层号并占去一次事件机会；不得在同一步重抽 $m$。
 
@@ -391,9 +391,9 @@ $$
   $$
   上界 $K_i$ 已含余额支付门槛 $E_j=hk\le\widetilde R_i$（本步维持代价先扣），下界 $f_0$ 给出成节条件 $F_j\ge f_0$；连接可支付条件（$t\in\mathcal E_i^\circ$）由连接操作另行判定，不进增殖上界。达标后父节点支付
   $$
-  u_i^{(n)\prime}=u_i^{(n)}-E_j\hat e_{\rm 支}-E_i\hat e_{\rm 持},
+  u_i^{(n)\prime}=u_i^{(n)}-E_j\hat e_{\rm 支}-m_i\hat e_{\rm 持},
   \qquad
-  R_i^{(n)\prime}=-E_j-E_i+I_i^{(n)}-O_i^{(n)},
+  R_i^{(n)\prime}=-E_j-m_i+I_i^{(n)}-O_i^{(n)},
   $$
   新节点同时收到被动边收入，其初始活性向量取
   $$
@@ -461,30 +461,30 @@ u_i^{(n)}
 =
 \begin{pmatrix}
 P_i^{(n)}\\[2pt]
--E_i\\[2pt]
+-m_i\\[2pt]
 I_i^{(n)}\\[2pt]
 -O_i^{(n)}
 \end{pmatrix}
 =
-(P_i^{(n)},-E_i,I_i^{(n)},-O_i^{(n)})^{\top}.
+(P_i^{(n)},-m_i,I_i^{(n)},-O_i^{(n)})^{\top}.
 $$
 
-其中 $P_i^{(n)}$ 为产出，$I_i^{(n)}$ 为被动边收入，$O_i^{(n)}$ 为主动边支出，$E_i$ 为维持代价。本层平衡余量为
+其中 $P_i^{(n)}$ 为产出，$I_i^{(n)}$ 为被动边收入，$O_i^{(n)}$ 为主动边支出，$m_i\equiv E_i$ 为持通道流量（维持代价）。本层平衡余量为
 
 $$
 R_i^{(n)}
 =\mathbf 1_4^{\top}u_i^{(n)}
-=P_i^{(n)}-E_i+I_i^{(n)}-O_i^{(n)}.
+=P_i^{(n)}-m_i+I_i^{(n)}-O_i^{(n)}.
 $$
 
 五个通道的带符号零和坐标写成
 
 $$
 x_i^{(n)}=\iota(u_i^{(n)})
-=(P_i^{(n)},-E_i,I_i^{(n)},-O_i^{(n)},-R_i^{(n)})^{\top},
+=(P_i^{(n)},-m_i,I_i^{(n)},-O_i^{(n)},-R_i^{(n)})^{\top},
 $$
 
-满足 $P_i^{(n)}+I_i^{(n)}=E_i+O_i^{(n)}+R_i^{(n)}$。当 $R_i^{(n)}<0$ 时，本层为赤字层，账面平衡仍成立，但本层余量读出为负，由历史前缀覆盖。
+满足 $P_i^{(n)}+I_i^{(n)}=m_i+O_i^{(n)}+R_i^{(n)}$。当 $R_i^{(n)}<0$ 时，本层为赤字层，账面平衡仍成立，但本层余量读出为负，由历史前缀覆盖。
 
 全部节点在该层并列为
 
@@ -571,7 +571,7 @@ a_i\big(f(\mathcal X_i^{\rm prod})-f(\mathcal X)\big)
 \end{aligned}
 $$
 
-这里状态 $\mathcal X$ 包含节点的 $N$ 阶活性张量状态、多步历史场 $\{\mathcal H_i\}$、累计前缀 $\{R_i^{(≤n)}\}$、图与主动边；$\widetilde R_i=R_i^{(-)}-E_i$ 为可动用余额，$K_i=\lfloor(\widetilde R_i)_+/h\rfloor$，候选目标集 $\mathcal E_i^{\rm c}=\{t\ne i:E_t\le P_i\}$，余额可行目标集 $\mathcal E_i^\circ=\{t\in\mathcal E_i^{\rm c}:E_t\le\widetilde R_i\}$，目标选择核 $\mu_{i\to t}$ 在 $\mathcal E_i^{\rm c}$ 上归一（$\mathcal E_i^{\rm c}=\varnothing$ 时求和项为零）。连接条件成功概率 $\chi_i=\sum_{t\in\mathcal E_i^\circ}\mu_{i\to t}$，故 $p_{\text{连}}^{\text{成}}(i\mid\mathcal X)=p_{\text{连}}(i\mid\mathcal X)\chi_i$、$p_{\text{连}}^{\text{败}}(i\mid\mathcal X)=p_{\text{连}}(i\mid\mathcal X)(1-\chi_i)$，二者之和为 $p_{\text{连}}(i\mid\mathcal X)$。更新按 4+1 账目执行：产出通道按 §1 产出根步更新 $u_i$（读能量谱值 $P_i$，长度像 $L_i=hc/P_i$）；增殖通道再由 $\rho_i$ 取 $m=F_i+k$，增殖成功结果（$f_0\le k\le K_i$）按 §1 成功增殖根步只更新父节点、新节点、频率本征值与前向边，不建回边，增殖失败结果（$k<f_0$ 或 $k>K_i$）只记维持代价 $-E_i\hat e_{\rm 持}$，不改图、不支付、不增节点、不改记为产出；连接成功只在 $t\in\mathcal E_i^\circ$ 时发生，在 $i$ 与既有 $t$ 之间建一条回边并支付 $E_{i\to t}=E_t$，不建节点；连接失败（候选集为空或选中不可支付目标）只记维持代价 $-E_i\hat e_{\rm 持}$，不建边、不支付、不增收入。五种结果都占一次事件机会并推进层号。非连接分支内部权重 $a_i+\varphi_i+b_i=1$，三原子操作总概率为 $1$；$p_{\text{连}}$ 与 $\mu_{i\to t}$ 的具体形式未给（缺口 31）。
+这里状态 $\mathcal X$ 包含节点的 $N$ 阶活性张量状态、多步历史场 $\{\mathcal H_i\}$、累计前缀 $\{R_i^{(≤n)}\}$、图与主动边；$\widetilde R_i=R_i^{(-)}-E_i$ 为可动用余额，$K_i=\lfloor(\widetilde R_i)_+/h\rfloor$，候选目标集 $\mathcal E_i^{\rm c}=\{t\ne i:E_t\le P_i\}$，余额可行目标集 $\mathcal E_i^\circ=\{t\in\mathcal E_i^{\rm c}:E_t\le\widetilde R_i\}$，目标选择核 $\mu_{i\to t}$ 在 $\mathcal E_i^{\rm c}$ 上归一（$\mathcal E_i^{\rm c}=\varnothing$ 时求和项为零）。连接条件成功概率 $\chi_i=\sum_{t\in\mathcal E_i^\circ}\mu_{i\to t}$，故 $p_{\text{连}}^{\text{成}}(i\mid\mathcal X)=p_{\text{连}}(i\mid\mathcal X)\chi_i$、$p_{\text{连}}^{\text{败}}(i\mid\mathcal X)=p_{\text{连}}(i\mid\mathcal X)(1-\chi_i)$，二者之和为 $p_{\text{连}}(i\mid\mathcal X)$。更新按 4+1 账目执行：产出通道按 §1 产出根步更新 $u_i$（读能量谱值 $P_i$，长度像 $L_i=hc/P_i$）；增殖通道再由 $\rho_i$ 取 $m=F_i+k$，增殖成功结果（$f_0\le k\le K_i$）按 §1 成功增殖根步只更新父节点、新节点、频率本征值与前向边，不建回边，增殖失败结果（$k<f_0$ 或 $k>K_i$）只记维持代价 $-m_i\hat e_{\rm 持}$，不改图、不支付、不增节点、不改记为产出；连接成功只在 $t\in\mathcal E_i^\circ$ 时发生，在 $i$ 与既有 $t$ 之间建一条回边并支付 $E_{i\to t}=E_t$，不建节点；连接失败（候选集为空或选中不可支付目标）只记维持代价 $-m_i\hat e_{\rm 持}$，不建边、不支付、不增收入。五种结果都占一次事件机会并推进层号。非连接分支内部权重 $a_i+\varphi_i+b_i=1$，三原子操作总概率为 $1$；$p_{\text{连}}$ 与 $\mu_{i\to t}$ 的具体形式未给（缺口 31）。
 
 “第 $n$ 层每节点一次事件”只是局部事件层，不是统一原初参考时间；严格的时间推进用上述生成元，或在每个原初周期内让频率为 $F_i$ 的节点平均发生 $F_i$ 次事件。
 
@@ -739,9 +739,9 @@ $$
 其中：
 
 - $K_i=\lfloor(\widetilde R_i)_+/h\rfloor$ 是增殖上界，可动用余额 $\widetilde R_i=R_i^{(-)}-E_i$（事件前累计前缀剩余减去本步必付的维持代价），$\widetilde R_i<hf_0$ 时 $K_i<f_0$；连接可支付条件不进上界，由连接操作的成功条件单独判定（§5.2）；
-- $\Phi_{i,k}$ 是 $N$ 阶活性张量状态、历史场与图的更新映射：父节点活性向量增加 $-E_j\hat e_{\rm 支}$（并扣本层维持代价 $-E_i\hat e_{\rm 持}$），新节点初始活性向量取 $+E_j\hat e_{\rm 收}$，并写入频率本征值 $F_j=k$、代价 $E_j=hk$、能量谱值 $P_j$ 与长度像 $L_j=hc/P_j$、坐标 $x_j$（按 §3.2 由前向边给出）与相应前向边；本事件不建回边。
+- $\Phi_{i,k}$ 是 $N$ 阶活性张量状态、历史场与图的更新映射：父节点活性向量增加 $-E_j\hat e_{\rm 支}$（并扣本层维持代价 $-m_i\hat e_{\rm 持}$），新节点初始活性向量取 $+E_j\hat e_{\rm 收}$，并写入频率本征值 $F_j=k$、代价 $E_j=hk$、能量谱值 $P_j$ 与长度像 $L_j=hc/P_j$、坐标 $x_j$（按 §3.2 由前向边给出）与相应前向边；本事件不建回边。
 
-增殖失败结果（$1\le k<f_0$ 或 $k>K_i$）的更新映射为 $\Phi^{\rm fail}_{i,k}$：只写本层维持代价 $-E_i\hat e_{\rm 持}$，不改图、不支付、不写入新节点、不改记为产出；其条件强度为
+增殖失败结果（$1\le k<f_0$ 或 $k>K_i$）的更新映射为 $\Phi^{\rm fail}_{i,k}$：只写本层维持代价 $-m_i\hat e_{\rm 持}$，不改图、不支付、不写入新节点、不改记为产出；其条件强度为
 
 $$
 \mathcal K_{\rm fail}(d\mathcal X';t\mid\mathcal X)
@@ -790,7 +790,7 @@ $$
 \delta_{\mathcal X'-\Phi^{\rm con,fail}_i\mathcal X}\Bigg],
 \end{aligned}
 $$
-其中 $\mathcal E_i^{\rm c}=\varnothing$ 时内层求和为零、全部连接归入失败项；$\Phi^{\rm con}_{i\to t'}$ 只加回边 $i\to t'$ 并按 $E_{i\to t'}=E_{t'}$ 记源侧支出、目标侧收入；$\Phi^{\rm con,fail}_i$ 只记本层维持代价 $-E_i\hat e_{\rm 持}$，不建边、不支付、不增收入。不得把连接并入增殖操作或增殖失败结果。
+其中 $\mathcal E_i^{\rm c}=\varnothing$ 时内层求和为零、全部连接归入失败项；$\Phi^{\rm con}_{i\to t'}$ 只加回边 $i\to t'$ 并按 $E_{i\to t'}=E_{t'}$ 记源侧支出、目标侧收入；$\Phi^{\rm con,fail}_i$ 只记本层维持代价 $-m_i\hat e_{\rm 持}$，不建边、不支付、不增收入。不得把连接并入增殖操作或增殖失败结果。
 
 ### 5.3 全局首环唯一
 
@@ -942,7 +942,7 @@ $$
 \frac{E_i+\sum_{\tau\in A}\mathbf 1_4^{\top}u_i^{(\tau)}}
 {\sum_{\tau\in A}\left[-\left(\hat e_{\rm 持}+\hat e_{\rm 支}\right)^{\top}u_i^{(\tau)}\right]}
 =
-\frac{E_i+\sum_{\tau\in A}(P_i^{(\tau)}+I_i^{(\tau)}-E_i-O_i^{(\tau)})}
+\frac{E_i+\sum_{\tau\in A}(P_i^{(\tau)}+I_i^{(\tau)}-m_i-O_i^{(\tau)})}
 {\sum_{\tau\in A}(E_i+O_i^{(\tau)})},
 $$
 

@@ -13,7 +13,8 @@
 | $f_0$ | 成节阈值（正整数）；$F_j\ge f_0$ 才成节 |
 | $c$ | 归一化常数与不对易标度；代价 $E_i=hF_i$ 的长度像为 $c/F_i$（$E_i\cdot c/F_i=hc$）；$L$ 与 $F$ 之间只有 $[\hat L_e,\hat F_v]=ic$，不写逐点乘积 $L_iF_i=c$ |
 | $\tau_i$ | 节点固有时；$\tau_i=1/F_i$ |
-| $E_i$ | 能量刻度下的固有代价：$E_i:=hF_i$；每个事件步必付的维持代价，亦为前向边供给额与被回边支付额；持通道流量即 $E_i$，不随通道变；长度像 $c\tau_i=c/F_i$ 只在几何／量纲讨论里用，不进账目 |
+| $E_i$ | 能量刻度下的固有代价：$E_i:=hF_i$；每个事件步必付的维持代价，亦为前向边供给额与被回边支付额；长度像 $c\tau_i=c/F_i$ 只在几何／量纲讨论里用，不进账目 |
+| $m_i$、$m_i^{(\tau)}$ | 五通道账目的持分量（持通道流量）：$m_i\equiv E_i=hF_i$，每步必付、不随通道变（失败层亦记）；逐层 $m_i^{(\tau)}:=E_i\mathbf 1_{\{i\in A_\tau\}}$（出生层为 $0$）。$E$ 用于代价、支付、预算与比较（$E_i=hF_i$、$E_{i\to j}$、$P_i\ge E_i$），$m$ 用于五通道账目及其导出的向量（$R_i=P_i+I_i-O_i-m_i$ 等）；不带下标的 $m$ 是涨落频率本征值 $F_{\rm fl}$，与带下标的 $m_i$ 按有无下标区分 |
 | $F_{\rm fl}^{(i)}$（简写 $F_{\rm fl}$） | 节点 $i$ 自己那次涨落的频率本征值（正整数），即涨落谱 $\rho_i(m)$ 的谱值 $m$；$F_{\rm fl}^{(i)}\le F_i$ 属产出段（走产出操作，取能量谱），$F_{\rm fl}^{(i)}>F_i$ 属增殖段（走增殖事件；由偏离 $k=F_{\rm fl}^{(i)}-F_i$ 与上界 $K_i$ 判成功或失败；$k$ 不是涨落谱谱值） |
 | $\rho_i(m)$ | 节点 $i$ 的涨落频率概率质量（分布在正整数谱值上）：$\rho_i(m)\ge0$、$\sum_{m\ge1}\rho_i(m)=1$；$m$ 是涨落频率本征值本身，不是偏离值 |
 | $L_i$ | 产出的长度像，$L_i=hc/P_i$（固定系数倒数，已确定数据时直接算出）；$P_i\in\operatorname{Spec}(E)$ 是产出操作读到的能量本征值，产通道流量按能量刻度记 $P_i$，$L$ 不独立成谱、不进账目；下标只标节点；只在产出操作写入 |
@@ -31,7 +32,7 @@
 | $P_i$、$P_i^{(\tau)}$ | 产出操作读取的能量谱本征值 $P_i\in\operatorname{Spec}(E)$；第 $\tau$ 层记 $P_i^{(\tau)}$，历史向量 $\mathbf P_i=(P_i^{(\tau)})_\tau$ |
 | $I_i^{(\tau)}$ | 第 $\tau$ 层的收入：回边获得；若节点 $i$ 在该层出生，另含前向边出生供给 $E_i$ |
 | $O_i^{(\tau)}$ | 第 $\tau$ 层的支出（前向支付＋回边支付） |
-| $R_i^{(\tau)}$ | 第 $\tau$ 层剩余；对执行事件的节点 $R_i^{(\tau)}=P_i^{(\tau)}+I_i^{(\tau)}-O_i^{(\tau)}-E_i$（每个事件层维持代价均为 $E_i$，失败层亦记）；仅在出生层接收出生供给的节点该层不执行事件、不扣维持代价，取 $R_i^{(\tau_i)}=E_i$ |
+| $R_i^{(\tau)}$ | 第 $\tau$ 层剩余；对执行事件的节点 $R_i^{(\tau)}=P_i^{(\tau)}+I_i^{(\tau)}-O_i^{(\tau)}-m_i$（$m_i\equiv E_i$，每个事件层维持代价均为 $E_i$，失败层亦记）；仅在出生层接收出生供给的节点该层不执行事件、不扣维持代价，取 $R_i^{(\tau_i)}=E_i$ |
 | $R_i^{\rm in}$ | 初始存在配额 $E_i$：原初节点为原初存在配额（构造），非根节点为出生层获得的前向出生供给；它只覆盖首个事件步的存在权，首事件前可动用余额 $\widetilde R_i=0$（§2） |
 | $R_i$ | 剩余历史总和；$R_i=\sum_{\tau\ge 0}R_i^{(\tau)}$（根的初始层 $R_{\rm root}^{(0)}=E_{\rm root}$，其余为各事件层与出生层之和） |
 | $R_i^{(-)}$、$\widetilde R_i$ | 事件前持有的历史剩余 $R_i^{(-)}=R_i^{\rm in}+\sum_{\text{既往事件层}}R_i^{(\tau)}$；可动用余额 $\widetilde R_i:=R_i^{(-)}-E_i$（本步维持代价先扣）；$\widetilde R_i<0$ 时节点付不起维持代价而消亡；增殖上界与连接可支付目标均以 $\widetilde R_i$ 为界 |
@@ -54,13 +55,13 @@
 | $\kappa$、$\kappa'$ | 系数 |
 | $\psi_i$、$\sigma_i$ | 净流 $\psi_i=R_i-P_i$；节点源 $\sigma_i=\psi_i/D_i$ |
 | $\mathcal K(t)$、$\lambda$ | 全局共享记忆核（$\int_0^\infty \mathcal K=1$）与平均化率 |
-| $T^{(\tau)}_{ij}$ | 收支张量（层 $\tau$）：毛额 $i\to j$（$i\ne j$）；对角仅在节点 $i$ 于该层执行事件时取 $T^{(\tau)}_{ii}=E_i$，仅接收出生供给的出生层取 $0$（§7.5） |
+| $T^{(\tau)}_{ij}$ | 收支张量（层 $\tau$）：毛额 $i\to j$（$i\ne j$）；对角仅在节点 $i$ 于该层执行事件时取 $T^{(\tau)}_{ii}=m_i$，仅接收出生供给的出生层取 $0$（§7.5） |
 | $S^{(\tau)}_{ab}$ | 往来张量（对称）；$S^{(\tau)}=T^{(\tau)}+T^{(\tau)\top}$，$S^{(\tau)}_{ii}=2T^{(\tau)}_{ii}$ |
 | $J^{(\tau)}_{ab}$ | 净流张量（反对称）；$J^{(\tau)}=T^{(\tau)\top}-T^{(\tau)}$，边 $a\to b$ 权 $E_e$：$J^{(\tau)}_{ab}=-E_e$，$J^{(\tau)}_{ba}=+E_e$ |
 | $G_{ab}$ | 耦合矩阵；$G_{ab}=T_{ab}+T_{ba}$（$a\ne b$），$G_{aa}=0$；单向时 $=\lvert J_{ab}\rvert$ |
 | $B^{(\tau)}_{ab}$、$\star$ | 闭合平衡收支张量（$\hat V=V\cup\{\star\}$）与储层顶点 |
 | $\mathcal T_{a_1\cdots a_N}$ | $N$ 腿张量化；$u^{(r)}(e)$ 为交易 $e$ 在第 $r$ 腿的标签 |
-| $H$、$e_a$ | 五通道零和流空间 $H=\{x\in\mathbb R^5:\sum_ax_a=0\}\cong\mathbb R^4$；通道按 产、持、收、支、余 排列（持＝维持代价流量 $E$）；$e_a$ 为 $\mathbb R^5$ 标准基：产、持、余对应单位向量（无方向），收、支对应有向向量（支为流出、收为流入，净流沿 $e_收-e_支$） |
+| $H$、$e_a$ | 五通道零和流空间 $H=\{x\in\mathbb R^5:\sum_ax_a=0\}\cong\mathbb R^4$；通道按 产、持、收、支、余 排列（持＝维持代价流量 $m$，$m_i\equiv E_i=hF_i$）；$e_a$ 为 $\mathbb R^5$ 标准基：产、持、余对应单位向量（无方向），收、支对应有向向量（支为流出、收为流入，净流沿 $e_收-e_支$） |
 | $\alpha_{ab}$、$\alpha_r$ | 配对向量／正根 $e_a-e_b\in H$（10 个）与单根（4 个） |
 | $\Pi_{ab}$、$\Theta_{\mu\nu}$ | 配对张量 $(e_a-e_b)^{\otimes2}$；$\Theta=\sum_{a<b}w_{ab}\Pi_{ab}\in\mathrm{Sym}^2H$（$4\times4$ 对称）；十分量 $\leftrightarrow$ 十类配对，见 §7.6 |
 | $C_4$ | A4 嘉当矩阵（$4\times4$）；$C_4=(\alpha_r\cdot\alpha_s)=2I-A_{A_4}$，$\det C_4=5$ |
@@ -239,16 +240,16 @@ $$
   $$
   本层活性账目更新为
   $$
-  u_i^{(n)\prime}=u_i^{(n)}+P_i\hat e_{\rm 产}-E_i\hat e_{\rm 持},
+  u_i^{(n)\prime}=u_i^{(n)}+P_i\hat e_{\rm 产}-m_i\hat e_{\rm 持},
   \qquad
-  R_i^{(n)\prime}=P_i-E_i+I_i^{(n)}-O_i^{(n)},
+  R_i^{(n)\prime}=P_i-m_i+I_i^{(n)}-O_i^{(n)},
   $$
   不改图，不产生新节点。产通道记的是产出 $P_i$（能量刻度），不是代价 $E_i=hF_i$。维持代价每步必付且恒为 $E_i$，余量零点在 $P_i=E_i$（即 $P_i=hF_i$）；盈余按能量刻度判：$P_i>E_i$ 该层贡献正余量，$P_i<E_i$ 该层为负，须由历史剩余吸收（缺口 30）。$P_i-E_i$ 的符号是利润率分布的来源（§5）。
 - 增殖失败结果（增殖失败段）：$k=m-F_i$ 满足 $1\le k\le f_0-1$（不成节）或 $k>K_i$（付不起 $E_j=hk$）。已取涨落谱值 $m$，未成功：不支付前向边、不改图、不改频率本征值、不改记产出；按层记维持代价（每步支付 $E_i$），本层活性账目更新为
   $$
-  u_i^{(n)\prime}=u_i^{(n)}-E_i\hat e_{\rm 持},
+  u_i^{(n)\prime}=u_i^{(n)}-m_i\hat e_{\rm 持},
   \qquad
-  R_i^{(n)\prime}=-E_i+I_i^{(n)}-O_i^{(n)} .
+  R_i^{(n)\prime}=-m_i+I_i^{(n)}-O_i^{(n)} .
   $$
   失败层同属一次事件，推进层号并占去一次事件机会；不得在同一步重抽 $m$。
 - 增殖成功结果（增殖成功段）：$f_0\le k\le K_i$，$k=m-F_i$，取 $F_j=k$ 为后节点固有频率，前向边代价
@@ -257,9 +258,9 @@ $$
   $$
   上界 $K_i$ 已含 $E_j\le\widetilde R_i$（本步维持代价先扣），下界 $f_0$ 给出 $F_j\ge f_0$；新节点出生时只有出生供给 $E_j\hat e_{\rm 收}$，这笔预付覆盖它一步的存在权，故下一步自然存在、不需再为它做连接；它不带任何回边，若它要供养别的既有节点，须另用一次连接操作且成功（须同时满足余额可支付与目标选择，§4）。达标后父节点支付
   $$
-  u_i^{(n)\prime}=u_i^{(n)}-E_j\hat e_{\rm 支}-E_i\hat e_{\rm 持},
+  u_i^{(n)\prime}=u_i^{(n)}-E_j\hat e_{\rm 支}-m_i\hat e_{\rm 持},
   \qquad
-  R_i^{(n)\prime}=-E_j-E_i+I_i^{(n)}-O_i^{(n)},
+  R_i^{(n)\prime}=-E_j-m_i+I_i^{(n)}-O_i^{(n)},
   $$
   新节点 $j$ 初始活性向量取
   $$
@@ -328,7 +329,7 @@ $P_{k+1}>E_k\iff F_{k+1}>F_k$ 只在同值近似 $P_{k+1}\simeq E_{k+1}=hF_{k+1}
 
 **归一化（$c$-数取值）**：$E_i=hF_i$ 是代价的能量刻度；代价的长度像写作 $c/F_i=c\tau_i$，乘积 $E_i\cdot(c/F_i)=hc$ 是数值对应（构造），不是算符恒等式。$L_iF_i=c$ 不一般成立：$L=hc/P$ 是产出的固定系数倒数像，$L_iF_i=c$ 只在零利润点 $P_i=hF_i$ 成立。两对之间只有 $[\hat L_e,\hat F_v]=ic$ 与 $\Delta L\,\Delta F\ge c/2$，没有逐点乘积。涨落谱只属于频率与固有时，其谱值是频率本征值 $m=F_{\rm fl}$，偏离 $k=F_{\rm fl}-F_i$ 量纲为频率（$T^{-1}$），与 $K_i$、$F_j$ 同量纲；只有增殖成功结果把 $k$ 作为新节点的频率本征值。
 
-**能量刻度账目**【约定】：§2 起五通道账目一律按能量刻度：产 $P$、持 $E=hF$、收 $I$、支 $O$、余 $R$ 同为能量，可直接加减、逐项配对；存活与盈余同判：$P_i\ge E_i=hF_i$ 为自足，$P_i>E_i$ 为正余量。长度像 $L_i=hc/P_i$、$c/F_i$ 不进账目。
+**能量刻度账目**【约定】：§2 起五通道账目一律按能量刻度：产 $P$、持 $m$（$m_i\equiv E_i=hF_i$）、收 $I$、支 $O$、余 $R$ 同为能量，可直接加减、逐项配对；存活与盈余同判：$P_i\ge E_i=hF_i$ 为自足，$P_i>E_i$ 为正余量。长度像 $L_i=hc/P_i$、$c/F_i$ 不进账目。
 
 **回边代价序**【构造】：回边支付被回节点的固有代价 $E_t=hF_t$，可接目标须先由支付方的产出容纳：
 
@@ -429,7 +430,7 @@ $$
 **剩余：历史总和**【定义】：
 
 $$
-R_i^{(\tau)}=P_i^{(\tau)}+I_i^{(\tau)}-O_i^{(\tau)}-E_i\mathbf 1_{\{i\in A_\tau\}}\qquad(\tau\ge1),
+R_i^{(\tau)}=P_i^{(\tau)}+I_i^{(\tau)}-O_i^{(\tau)}-m_i\mathbf 1_{\{i\in A_\tau\}}\qquad(\tau\ge1),
 \qquad R_{\rm root}^{(0)}=E_{\rm root},
 \qquad \boxed{\ R_i=\sum_{\tau\ge0}R_i^{(\tau)}\ }
 $$
@@ -439,7 +440,7 @@ $$
 **闭式**【恒等】：逐层求和并逐边配对，
 
 $$
-R_i=E_i+\sum_{k:\,i\in T(k)}E_{k\to i}-\sum_{j\in{\rm ch}(i)}E_j-\sum_{t\in T(i)}E_{i\to t}+\sum_{\tau\in A}\big(P_i^{(\tau)}-E_i\big).
+R_i=E_i+\sum_{k:\,i\in T(k)}E_{k\to i}-\sum_{j\in{\rm ch}(i)}E_j-\sum_{t\in T(i)}E_{i\to t}+\sum_{\tau\in A}\big(P_i^{(\tau)}-m_i\big).
 $$
 
 其中首项 $E_i$ 为初始配额：根为原初存在配额（构造），非根为出生供给。产出层 $P_i^{(\tau)}=E_i$（零利润）时该事件层贡献为零。
@@ -448,7 +449,7 @@ $$
 
 $$
 \sum_i\sum_{k:\,i\in T(k)}E_{k\to i}=\sum_i\sum_{t\in T(i)}E_{i\to t},\qquad
-\boxed{\ \sum_iR_i=E_{\rm root}+\sum_i\sum_{\tau\in A}\big(P_i^{(\tau)}-E_i\big)\ }
+\boxed{\ \sum_iR_i=E_{\rm root}+\sum_i\sum_{\tau\in A}\big(P_i^{(\tau)}-m_i\big)\ }
 $$
 
 全图剩余总和等于原初存在配额 $E_{\rm root}$ 加上各事件层产出之和、减去各事件层维持代价之和（每个事件层维持代价均为固定的 $E_i$，$P_i^{(\tau)}$ 为该层产通道流量）。产出层零利润点是 $P_i^{(\tau)}=E_i$（即 $P_i^{(\tau)}=hF_i$）；$P_i^{(\tau)}>E_i$ 的层给出正余量；失败层无产出、只记维持代价，对 $\sum_iR_i$ 贡献 $-E_i$，由此前产出层的正余量覆盖。
@@ -487,9 +488,9 @@ $$
 $$
 r_{ij}:=\frac{E_{i\to j}}{B_i}\qquad(B_i>0).
 $$
-由 $R_i=B_i-O_i-E_i$ 与 $O_i=\sum_{j\in{\rm out}(i)}E_{i\to j}$，有
+由 $R_i=B_i-O_i-m_i$ 与 $O_i=\sum_{j\in{\rm out}(i)}E_{i\to j}$，有
 $$
-\sum_{j\in{\rm out}(i)}r_{ij}+\frac{E_i}{B_i}+\frac{R_i}{B_i}=1 .
+\sum_{j\in{\rm out}(i)}r_{ij}+\frac{m_i}{B_i}+\frac{R_i}{B_i}=1 .
 $$
 $R_i<0$ 时 $R_i/B_i$ 为负，须单列赤字渠道或改用 $D_i$ 归一（§8）；$r_{ij}$ 本身是支付额与可分配额之比；它与频率谱权 $p^{-s}$ 的校准是 §7.4 的构造，不由记账自动给出。
 
@@ -846,27 +847,27 @@ $$
 **收支张量（分层）**【定义】：层 $\tau$ 记的每笔交易 $e:i\to j$ 带权 $E_e$：前向边 $i\to j$ 记 $E_e=E_j$ 于层 $\tau_j$，回边 $i\to t$ 记 $E_e=E_{i\to t}$ 于层 $\tau_i$；同一权同时给主动边分配比 $r_e=E_e/B_i$（$B_i=P_i+I_i$，§5–§6）。定义
 
 $$
-T^{(\tau)}_{ij}:=\sum_{e:\,i\to j,\ \tau(e)=\tau}E_e\quad(i\ne j),\qquad T^{(\tau)}_{ii}:=E_i^{(\tau)}:=E_i\mathbf 1_{\{i\in A_\tau\}},\qquad T^{(\tau)}\in\mathbb R^V\otimes\mathbb R^V .
+T^{(\tau)}_{ij}:=\sum_{e:\,i\to j,\ \tau(e)=\tau}E_e\quad(i\ne j),\qquad T^{(\tau)}_{ii}:=m_i^{(\tau)}:=E_i\mathbf 1_{\{i\in A_\tau\}},\qquad T^{(\tau)}\in\mathbb R^V\otimes\mathbb R^V .
 $$
 
-行指标 $i$ 为付出方、列指标 $j$ 为获得方（两类指标不同）。产出为节点向量 $P^{(\tau)}\in\mathbb R^V$。记 $\mathbf 1\in\mathbb R^V$ 为全 1 向量，$\mathrm{diag}\,T^{(\tau)}$ 为对角向量；$E_i^{(\tau)}$ 是节点 $i$ 在层 $\tau$ 实际支付的维持代价（执行事件时为 $E_i$，仅在出生层接收出生供给时为 $0$）。
+行指标 $i$ 为付出方、列指标 $j$ 为获得方（两类指标不同）。产出为节点向量 $P^{(\tau)}\in\mathbb R^V$。记 $\mathbf 1\in\mathbb R^V$ 为全 1 向量，$\mathrm{diag}\,T^{(\tau)}$ 为对角向量；$m_i^{(\tau)}$ 是节点 $i$ 在层 $\tau$ 的持通道流量（实际支付的维持代价；执行事件时为 $E_i$，仅在出生层接收出生供给时为 $0$）。
 
 **账目即缩并**【恒等】：
 
 $$
 O^{(\tau)}=T^{(\tau)}\mathbf 1-\mathrm{diag}\,T^{(\tau)},\qquad
 I^{(\tau)}=\mathbf 1^\top T^{(\tau)}-\mathrm{diag}\,T^{(\tau)},\qquad
-\mathbf E^{(\tau)}=\mathrm{diag}\,T^{(\tau)},
+\mathbf m^{(\tau)}=\mathrm{diag}\,T^{(\tau)},
 $$
 
 $$
-\boxed{\ R^{(\tau)}=P^{(\tau)}+\mathbf 1^\top T^{(\tau)}-T^{(\tau)}\mathbf 1-\mathrm{diag}\,T^{(\tau)}\ },\qquad R=E_{\rm root}e_{\rm root}+\sum_{\tau\ge1}R^{(\tau)},\qquad \sum_iR_i=E_{\rm root}+\sum_{\tau\ge1}\sum_i\big(P_i^{(\tau)}-E_i^{(\tau)}\big).
+\boxed{\ R^{(\tau)}=P^{(\tau)}+\mathbf 1^\top T^{(\tau)}-T^{(\tau)}\mathbf 1-\mathrm{diag}\,T^{(\tau)}\ },\qquad R=E_{\rm root}e_{\rm root}+\sum_{\tau\ge1}R^{(\tau)},\qquad \sum_iR_i=E_{\rm root}+\sum_{\tau\ge1}\sum_i\big(P_i^{(\tau)}-m_i^{(\tau)}\big).
 $$
 
-逐分量即 $R_i^{(\tau)}=P_i^{(\tau)}+\sum_jT^{(\tau)}_{ji}-\sum_jT^{(\tau)}_{ij}-E_i^{(\tau)}$，与 §5 的逐层定义一致；根初始层 $R_{\rm root}^{(0)}=E_{\rm root}$ 以边界项保留。非根出生层中 $T^{(\tau)}_{ii}=0$、列和第 $i$ 分量为出生供给 $E_i$、行和第 $i$ 分量为 $0$，故 $R_i^{(\tau_i)}=E_i$。毛周转（收＋持＝支＋持的总尺度）：
+逐分量即 $R_i^{(\tau)}=P_i^{(\tau)}+\sum_jT^{(\tau)}_{ji}-\sum_jT^{(\tau)}_{ij}-m_i^{(\tau)}$，与 §5 的逐层定义一致；根初始层 $R_{\rm root}^{(0)}=E_{\rm root}$ 以边界项保留。非根出生层中 $T^{(\tau)}_{ii}=0$、列和第 $i$ 分量为出生供给 $E_i$、行和第 $i$ 分量为 $0$，故 $R_i^{(\tau_i)}=E_i$。毛周转（收＋持＝支＋持的总尺度）：
 
 $$
-\mathbf 1^\top T^{(\tau)}\mathbf 1=\sum_i\big(O_i^{(\tau)}+E_i^{(\tau)}\big)=\sum_i\big(I_i^{(\tau)}+E_i^{(\tau)}\big).
+\mathbf 1^\top T^{(\tau)}\mathbf 1=\sum_i\big(O_i^{(\tau)}+m_i^{(\tau)}\big)=\sum_i\big(I_i^{(\tau)}+m_i^{(\tau)}\big).
 $$
 
 **对称—反对称分解（毛往来与净流）**【定义】：
@@ -878,7 +879,7 @@ $$
 $S$ 对称：$S^{(\tau)}_{ii}=2T^{(\tau)}_{ii}$，$S^{(\tau)}_{ij}=T^{(\tau)}_{ij}+T^{(\tau)}_{ji}$ 是 $i,j$ 间双向毛流量和；$J$ 反对称：$J_{ij}=T_{ji}-T_{ij}$，源侧负、汇侧正。于是
 
 $$
-\sum_bJ^{(\tau)}_{ib}=I_i^{(\tau)}-O_i^{(\tau)},\qquad R_i^{(\tau)}=P_i^{(\tau)}-E_i^{(\tau)}+\sum_bJ^{(\tau)}_{ib}.
+\sum_bJ^{(\tau)}_{ib}=I_i^{(\tau)}-O_i^{(\tau)},\qquad R_i^{(\tau)}=P_i^{(\tau)}-m_i^{(\tau)}+\sum_bJ^{(\tau)}_{ib}.
 $$
 
 $S_{ij}\ge\lvert J_{ij}\rvert$，等号当且仅当该节点对之间只有单向边；只用 $J$ 会把互逆的两笔流量相消。耦合矩阵取毛往来：$G_{ab}:=S_{ab}$（$a\ne b$）、$G_{aa}=0$，即 $G_{ab}=T_{ab}+T_{ba}$；度 $d_a=\sum_bG_{ab}$，图拉普拉斯 $L_{\rm gr}=\mathrm{diag}(d)-G$ 对称半正定。
@@ -888,7 +889,7 @@ $S_{ij}\ge\lvert J_{ij}\rvert$，等号当且仅当该节点对之间只有单�
 $$
 B^{(\tau)}_{ij}=T^{(\tau)}_{ij}\ (i\ne j\in V),\quad B^{(\tau)}_{ii}=0,\qquad
 B^{(\tau)}_{\star i}=P_i^{(\tau)}+\big(-R_i^{(\tau)}\big)_+,\qquad
-B^{(\tau)}_{i\star}=E_i^{(\tau)}+\big(R_i^{(\tau)}\big)_+ .
+B^{(\tau)}_{i\star}=m_i^{(\tau)}+\big(R_i^{(\tau)}\big)_+ .
 $$
 
 则每个顶点收支平衡：
@@ -897,7 +898,7 @@ $$
 \sum_{b\in\hat V}B^{(\tau)}_{ab}=\sum_{b\in\hat V}B^{(\tau)}_{ba}\qquad(\forall a\in\hat V).
 $$
 
-对 $\tau\ge1$ 的每一层，节点 $i$：出 $(E_i^{(\tau)}+(R_i^{(\tau)})_+)+O_i^{(\tau)}$，入 $(P_i^{(\tau)}+(-R_i^{(\tau)})_+)+I_i^{(\tau)}$，由 $R_i^{(\tau)}=P_i^{(\tau)}+I_i^{(\tau)}-O_i^{(\tau)}-E_i^{(\tau)}$ 相等；储层：入 $\sum_i(E_i^{(\tau)}+(R_i^{(\tau)})_+)$，出 $\sum_i(P_i^{(\tau)}+(-R_i^{(\tau)})_+)$，由 $\sum_iR_i^{(\tau)}=\sum_i(P_i^{(\tau)}-E_i^{(\tau)})$ 相等。块读法：$B_{\star V}$ 承载产与赤字补入，$B_{VV}$ 承载节点间收/支毛额，$B_{V\star}$ 承载持与结余回流；产、持、收、支、余同属一张量，守恒就是平衡张量的行和等于列和。对称部分 $(B+B^\top)/2$ 的行和等于吞吐量 $q_a=\sum_bB_{ab}$，反对称部分 $(B-B^\top)/2$ 的行和为零（无散净流）。
+对 $\tau\ge1$ 的每一层，节点 $i$：出 $(m_i^{(\tau)}+(R_i^{(\tau)})_+)+O_i^{(\tau)}$，入 $(P_i^{(\tau)}+(-R_i^{(\tau)})_+)+I_i^{(\tau)}$，由 $R_i^{(\tau)}=P_i^{(\tau)}+I_i^{(\tau)}-O_i^{(\tau)}-m_i^{(\tau)}$ 相等；储层：入 $\sum_i(m_i^{(\tau)}+(R_i^{(\tau)})_+)$，出 $\sum_i(P_i^{(\tau)}+(-R_i^{(\tau)})_+)$，由 $\sum_iR_i^{(\tau)}=\sum_i(P_i^{(\tau)}-m_i^{(\tau)})$ 相等。块读法：$B_{\star V}$ 承载产与赤字补入，$B_{VV}$ 承载节点间收/支毛额，$B_{V\star}$ 承载持与结余回流；产、持、收、支、余同属一张量，守恒就是平衡张量的行和等于列和。对称部分 $(B+B^\top)/2$ 的行和等于吞吐量 $q_a=\sum_bB_{ab}$，反对称部分 $(B-B^\top)/2$ 的行和为零（无散净流）。
 
 **分层与 N 腿扩展**【构造】：分层收支张量记 $\mathsf T_{ij}^{\ \ \tau}$（源、汇、层三指标）。每笔交易 $e$ 看成带若干指标腿：第 1 腿源节点、第 2 腿汇节点、第 3 腿层、第 $r\ge4$ 腿内部标签（通道、方向、分量）。统一写法
 
@@ -907,23 +908,23 @@ $$
 
 $u^{(r)}(e)$ 是交易 $e$ 在第 $r$ 腿的标签向量。缩并规则：汇腿缩 $\mathbf 1$ 减对角＝支出；源腿缩 $\mathbf 1$ 减对角＝收入；节点双腿同缩＝毛周转；层腿缩 $\mathbf 1_\tau$＝历史总账（$R=\sum_\tau R^{(\tau)}$）。$N=2$ 是层合并的 $T=\sum_\tau T^{(\tau)}$，$N=3$ 为 $\mathsf T_{ij}^{\ \ \tau}$。内部腿例：通道腿 $c\in\{\text{产、持、收、支、余}\}$ 把单层五通道账并成一个高阶阵列（五通道零和结构与配对几何见 §7.6）；配对腿 $a,b\in\{1,\dots,5\}$ 把对称部分嵌入 $4\times4$ 张量 $\Theta$。
 
-**概率侧**：$T^{(\tau)}$ 在已实现层是 $\mathcal F_t$-可测的确定值，写入后不被未来改写；未实现层取条件期望 $\mathbb E[T^{(\tau)}\mid\mathcal F_t]$。线性恒等式（$J,S$ 与 $R$ 的关系、$\sum_iR_i=E_{\rm root}+\sum_i\sum_\tau(P_i^{(\tau)}-E_i^{(\tau)})$）逐路径成立，故对条件期望仍成立；闭合块 $B$ 含 $(R_i)_\pm$ 非线性项，逐路径平衡但取期望不必平衡，概率侧以 $T$（或正负部分列）为准。
+**概率侧**：$T^{(\tau)}$ 在已实现层是 $\mathcal F_t$-可测的确定值，写入后不被未来改写；未实现层取条件期望 $\mathbb E[T^{(\tau)}\mid\mathcal F_t]$。线性恒等式（$J,S$ 与 $R$ 的关系、$\sum_iR_i=E_{\rm root}+\sum_i\sum_\tau(P_i^{(\tau)}-m_i^{(\tau)})$）逐路径成立，故对条件期望仍成立；闭合块 $B$ 含 $(R_i)_\pm$ 非线性项，逐路径平衡但取期望不必平衡，概率侧以 $T$（或正负部分列）为准。
 
-**与能动张量的衔接**：对称部分 $S$（或 $B$ 的对称部分）给出耦合／应力入口，反对称部分 $J$ 给出无散净流，对角与源项给出能量入口；节点对层面可写 $\Xi_{ab}=G_{ab}+\delta_{ab}E_a$（$E_a=D_a$ 或 $R_a$）；通道层的 $4\times4$ 张量 $\Theta$ 见 §7.6，两者载体的焊接未给。账目按能量刻度书写后，$T^{(\tau)}$ 的每笔权 $E_e$、对角 $E_i$、源项 $P_i$ 与 $\Theta$ 的十个分量 $w_{ab}$ 同为能量量纲，$\Theta$ 与能动张量的焊接由此有了量纲入口，守恒方程 $\nabla^\mu\Theta_{\mu\nu}=0$ 仍未给（§8）。
+**与能动张量的衔接**：对称部分 $S$（或 $B$ 的对称部分）给出耦合／应力入口，反对称部分 $J$ 给出无散净流，对角与源项给出能量入口；节点对层面可写 $\Xi_{ab}=G_{ab}+\delta_{ab}E_a$（$E_a=D_a$ 或 $R_a$）；通道层的 $4\times4$ 张量 $\Theta$ 见 §7.6，两者载体的焊接未给。账目按能量刻度书写后，$T^{(\tau)}$ 的每笔权 $E_e$、对角 $m_i$、源项 $P_i$ 与 $\Theta$ 的十个分量 $w_{ab}$ 同为能量量纲，$\Theta$ 与能动张量的焊接由此有了量纲入口，守恒方程 $\nabla^\mu\Theta_{\mu\nu}=0$ 仍未给（§8）。
 
 ### 7.6 五通道配对几何：正四单纯形、A4 与 $C_4$
 
-**五通道零和流**【恒等】：按单层口径（层标 $(\tau)$ 从简），由 §5 定义，$R_i=P_i+I_i-O_i-E_i$，即
+**五通道零和流**【恒等】：按单层口径（层标 $(\tau)$ 从简），由 §5 定义，$R_i=P_i+I_i-O_i-m_i$，即
 
 $$
-P_i+I_i=O_i+E_i+R_i .
+P_i+I_i=O_i+m_i+R_i .
 $$
 
-完整账单按 **产、持、收、支、余** 排列：产 $P$（产出值）、持 $E$（维持代价流量，$E_i=hF_i$）、收 $I$（外部流入）、支 $O$（对外支付）、余 $R$（留存）；五项同为能量量纲。五通道各带标准基向量 $e_{\rm 产},e_{\rm 持},e_{\rm 收},e_{\rm 支},e_{\rm 余}$（$\mathbb R^5$ 标准基）：产、持、余为单位向量（无方向），只取标量分量；收、支为有向向量，支为流出、收为流入，净流 $I_i-O_i$ 沿 $e_{\rm 收}-e_{\rm 支}$。节点记账流量是五通道零和向量
+完整账单按 **产、持、收、支、余** 排列：产 $P$（产出值）、持 $m$（维持代价流量，$m_i\equiv E_i=hF_i$）、收 $I$（外部流入）、支 $O$（对外支付）、余 $R$（留存）；五项同为能量量纲。五通道各带标准基向量 $e_{\rm 产},e_{\rm 持},e_{\rm 收},e_{\rm 支},e_{\rm 余}$（$\mathbb R^5$ 标准基）：产、持、余为单位向量（无方向），只取标量分量；收、支为有向向量，支为流出、收为流入，净流 $I_i-O_i$ 沿 $e_{\rm 收}-e_{\rm 支}$。节点记账流量是五通道零和向量
 
 $$
-x_i=P_i\,e_{\rm 产}-E_i\,e_{\rm 持}+I_i\,e_{\rm 收}-O_i\,e_{\rm 支}-R_i\,e_{\rm 余}
-=(P_i,\,-E_i,\,I_i,\,-O_i,\,-R_i)\in H:=\Big\{x\in\mathbb R^5:\ \sum_{a=1}^{5}x_a=0\Big\}\cong\mathbb R^4 .
+x_i=P_i\,e_{\rm 产}-m_i\,e_{\rm 持}+I_i\,e_{\rm 收}-O_i\,e_{\rm 支}-R_i\,e_{\rm 余}
+=(P_i,\,-m_i,\,I_i,\,-O_i,\,-R_i)\in H:=\Big\{x\in\mathbb R^5:\ \sum_{a=1}^{5}x_a=0\Big\}\cong\mathbb R^4 .
 $$
 
 余额关系是一条线性约束，故 $\dim H=5-1=4$。这里的 $5$ 是账户通道数，与节点数 $V$ 无关；$V$ 不由本节固定。
@@ -992,7 +993,7 @@ $$
 | 层 | 内容 | 例 |
 | :--- | :--- | :--- |
 | 结构性趋势 | 对所有实现路径成立的恒等式与序关系 | 代价序 $E_t\le P_i$（同值近似 $F_t\le F_i$）；余额门槛 $E_t\le\widetilde R_i$；$\beta_1=N_{\rm back}$；$V_s$ 判据 $\mathcal E_i^{\rm c}=\varnothing$；定理 A/B |
-| 方程 | 逐层记账、流张量、平均化的闭式 | $R_i=\sum_{\tau\ge0}R_i^{(\tau)}=E_i+\sum_{\tau\in A}(P_i^{(\tau)}-E_i)+\sum_{\text{回边入}}-\sum_{\text{前向出}}-\sum_{\text{回边出}}$；$\sum_iR_i=E_{\rm root}+\sum_i\sum_{\tau\in A}(P_i^{(\tau)}-E_i)$；$\pi_i=R_i/D_i$；$\sum_iD_i\dot\pi_i=0$ |
+| 方程 | 逐层记账、流张量、平均化的闭式 | $R_i=\sum_{\tau\ge0}R_i^{(\tau)}=E_i+\sum_{\tau\in A}(P_i^{(\tau)}-m_i)+\sum_{\text{回边入}}-\sum_{\text{前向出}}-\sum_{\text{回边出}}$；$\sum_iR_i=E_{\rm root}+\sum_i\sum_{\tau\in A}(P_i^{(\tau)}-m_i)$；$\pi_i=R_i/D_i$；$\sum_iD_i\dot\pi_i=0$ |
 | 概率 | 条件分布与条件期望 | $\rho_i(m)$、$\mu_{i\to t}$、$\chi_i$；$P(G_{t+\Delta}\mid\mathcal F_t)$；$E[\beta_1(t+\Delta)\mid\mathcal F_t]$ |
 
 **历史不可改写**：$R_i(t)=\sum_{\tau\le t}R_i^{(\tau)}$ 是已实现层的积分，写入后不被未来改写，未来只新增层 $R_i^{(t+1)}$。实验只给一条实现路径；可检验的是对所有路径成立的条件恒等式与条件分布预测。
