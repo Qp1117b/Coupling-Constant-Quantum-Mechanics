@@ -46,11 +46,13 @@ export const STATUS = {
 // 分部主色（章节级强调，全片共六部）
 export const PART = {
   序: C.gold,
+  节点弦: C.cyan,
   读法: C.gold,
   发生学: C.gold,
   动力学: C.cyan,
   细节: C.violet,
   超导: C.green,
+  目标: C.green,
   收束: C.gold,
 };
 

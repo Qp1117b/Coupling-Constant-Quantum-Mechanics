@@ -33,11 +33,13 @@ CH = {
 }
 PROG = {
     '序':   ['Am9', 'Fmaj7', 'Cmaj7', 'G6'],
+    '节点弦': ['Fmaj7', 'Am9', 'Dm9', 'G6'],
     '读法': ['Am9', 'Fmaj7', 'Cmaj7', 'G6'],
     '发生学': ['Am9', 'Fmaj7', 'Dm9', 'Em7'],
     '动力学': ['Em9', 'Cmaj7', 'G6', 'Dsus4'],
     '细节': ['Fmaj7', 'Am9', 'Dm9', 'G6'],
     '超导': ['Cmaj7', 'G6', 'Am9', 'Fmaj7'],
+    '目标': ['Cmaj7', 'G6', 'Am9', 'Fmaj7'],
     '收束': ['Am9', 'Fmaj7', 'Cmaj7', 'Cmaj7'],
 }
 
@@ -178,7 +180,7 @@ def render_chapter(beats, part):
     # ---------- 音效层 ----------
     for b in beats:
         ts = (b['from'] - f0) / FPS
-        ty = b['t']
+        ty = b.get('sfx') or b['t']
         if ty == 'title':
             add(buf, sub_boom(), ts, 0.30)
             add(buf, noise_sweep(0.9, 300, 5200, 0.5), ts - 0.35, 0.10, 0.0)
