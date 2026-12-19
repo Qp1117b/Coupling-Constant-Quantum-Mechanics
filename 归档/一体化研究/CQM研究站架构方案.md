@@ -163,7 +163,7 @@ CQM 研究站（阅读站）
 | 降级 | 站点 `assets/cqm-enhance.js` 的 `probeService()` 软探测 `api/status`：服务在场才亮"服务已连接"徽标，`file://` 或服务缺席时静默无徽标 |
 | 构建 | 项目内 `settings.xml` 把中央仓库镜像到阿里云（本机直连 central 不通）；`启动.bat` 一键起 |
 
-**踩坑记录（三条，均已解决）**：①自定义静态资源位置不会把 `/` 映射到 `index.html`，需 `HomeController` 显式 `forward:`；②资源路径含 `..` 时 `toUri()` 不归一化导致 404，需 `toAbsolutePath().normalize()`；③Windows 下**运行中的服务会锁住 jar**，`mvn package` 的 repackage 阶段失败——改构建前须先停服务。
+**踩坑记录（三条）**：①自定义静态资源位置不会把 `/` 映射到 `index.html`，需 `HomeController` 显式 `forward:`；②资源路径含 `..` 时 `toUri()` 不归一化导致 404，需 `toAbsolutePath().normalize()`；③Windows 下**运行中的服务会锁住 jar**，`mvn package` 的 repackage 阶段失败——改构建前须先停服务。
 
 **验收**：端到端脚本 `.workbuddy/tools/verify_station.py` **27/27 通过**（静态站点 4 / status 9 / 检索 2 / SPARQL 3 / 条目 4 / 复核写回 5；写回测试产生的 `复核结果.csv` 已清理，仓库无残留）。
 

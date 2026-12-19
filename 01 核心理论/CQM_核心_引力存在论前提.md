@@ -347,7 +347,7 @@ $$\boxed{\text{FG 不受 } G_N \text{ 限制，与 GR 同源但不同层}}$$
 | 质量差 | 1.293 MeV | 实验输入 |
 | 单形内部时间和空间组织谱参数 | $☯, \mathfrak{c}_1$ | 解析数论（`08 理论组织和形式化框架/04_Lean对接/Lean源码/GN/TripleIdentity.lean`） |
 | $G_N$ | 可能公式 | 框架内构造后验数字校验，偏差约 −3 ppm，待第三方独立复现 |
-| FG Regge 曲率 | $\varepsilon$ | LQG 亏角 $2\pi-\sum\theta$（原形式化见 `MolecularGeometry.deficitAngleDensity`，已随旧口径簇删除） |
+| FG Regge 曲率 | $\varepsilon$ | LQG 亏角 $2\pi-\sum\theta$ |
 | FG 联络 | $\mathcal{A}_{\text{FG}}$（由 $\varepsilon$ 分步生成） | 框架定义（未形式化） |
 | FG 伴丛曲率 | $F = d\mathcal{A}+\mathcal{A}\wedge\mathcal{A}$，$W_v=\exp(i\varepsilon\hat T)$ | 框架定义（未形式化） |
 | FG 伴丛运动方程 | $D*F=*J_\Phi$ | 框架性（机制待展开） |
