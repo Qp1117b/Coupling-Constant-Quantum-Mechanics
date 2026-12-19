@@ -1627,8 +1627,8 @@
 
 <owl:NamedIndividual rdf:about="#H001">
   <rdf:type rdf:resource="#Hyperedge"/>
-  <hasPremise rdf:resource="#C002"/>
   <hasPremise rdf:resource="#C003"/>
+  <hasPremise rdf:resource="#C002"/>
   <hasConclusion rdf:resource="#C007"/>
   <derivedFrom rdf:resource="#EV_H001"/>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">物质先在;再生产幂等$\mu^2=\mu$ ⇒ 物质自组织</rdfs:label>
@@ -1796,11 +1796,11 @@
 
 <owl:NamedIndividual rdf:about="#H016">
   <rdf:type rdf:resource="#Hyperedge"/>
+  <hasPremise rdf:resource="#C057"/>
   <hasPremise rdf:resource="#C056"/>
+  <hasPremise rdf:resource="#C058"/>
   <hasPremise rdf:resource="#C047"/>
   <hasPremise rdf:resource="#C048"/>
-  <hasPremise rdf:resource="#C057"/>
-  <hasPremise rdf:resource="#C058"/>
   <hasConclusion rdf:resource="#C081"/>
   <derivedFrom rdf:resource="#EV_H016"/>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">$I$;$\lambda_c$;$☯^2$;$\mathfrak c_1$;$\exp(-2/☯)$;$(1+\kappa☯)$ ⇒ $G_N$</rdfs:label>
