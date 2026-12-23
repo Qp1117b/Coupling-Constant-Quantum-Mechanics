@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>CQM · 从节点弦开始 · 封面</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #F4EFE3;
+    color: #13161C;
+    font-family: "Microsoft YaHei", "DengXian", "PingFang SC", sans-serif;
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(19,22,28,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(19,22,28,0.045) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 85% 85% at 55% 45%, #000 35%, transparent 100%);
+  }
+  .glow-a, .glow-b {
+    position: absolute; border-radius: 999px; filter: blur(10px);
+  }
+  .glow-a { right: -160px; top: -180px; width: 760px; height: 760px; background: radial-gradient(circle, rgba(36,80,240,0.10), transparent 68%); }
+  .glow-b { left: -180px; bottom: -260px; width: 820px; height: 820px; background: radial-gradient(circle, rgba(240,83,43,0.11), transparent 68%); }
+  .frame {
+    position: absolute; inset: 44px; border: 2px solid rgba(19,22,28,0.16); border-radius: 26px;
+  }
+  .brand {
+    position: absolute; left: 108px; top: 94px; display: flex; align-items: center; gap: 18px;
+  }
+  .brand .dot { width: 22px; height: 22px; border-radius: 999px; background: #F0532B; }
+  .brand .name { font-family: "DengXian", "Microsoft YaHei", sans-serif; font-size: 42px; font-weight: 700; letter-spacing: 0.16em; }
+  .brand .sub { font-size: 28px; color: #757C86; letter-spacing: 0.14em; margin-left: 6px; }
+
+  .copy { position: absolute; left: 108px; top: 262px; width: 1150px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 34px; font-weight: 700; letter-spacing: 0.22em; color: #444D59; margin-bottom: 22px;
+  }
+  .kicker i { display: inline-block; width: 44px; height: 6px; background: #0B8C7D; border-radius: 3px; }
+  h1 {
+    font-size: 184px; line-height: 1.02; font-weight: 700; letter-spacing: 0.012em; white-space: nowrap;
+  }
+  h1 .accent { color: #F0532B; }
+  .title-rule { display: flex; height: 17px; width: 900px; margin-top: 28px; border-radius: 4px; overflow: hidden; }
+  .title-rule b:nth-child(1) { width: 42%; background: #F0532B; }
+  .title-rule b:nth-child(2) { width: 34%; background: #2450F0; }
+  .title-rule b:nth-child(3) { width: 24%; background: #0B8C7D; }
+  .triad {
+    margin-top: 34px; font-size: 58px; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap;
+  }
+  .triad em { font-style: normal; color: #757C86; font-weight: 400; margin: 0 12px; }
+  .triad .o { color: #F0532B; } .triad .b { color: #2450F0; } .triad .t { color: #0B8C7D; }
+  .tagline {
+    margin-top: 24px; font-size: 38px; color: #444D59; letter-spacing: 0.04em; line-height: 1.5;
+  }
+  .note {
+    margin-top: 14px; font-size: 27px; color: #757C86; letter-spacing: 0.05em;
+  }
+
+  .diagram { position: absolute; right: 64px; top: 214px; width: 576px; height: 600px; }
+  .chips {
+    position: absolute; left: 108px; bottom: 102px; display: flex; align-items: center; gap: 14px;
+  }
+  .chips .label { font-size: 27px; color: #757C86; letter-spacing: 0.14em; margin-right: 10px; }
+  .chip {
+    width: 92px; height: 64px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 700; border: 2.5px solid;
+  }
+  .chip.c1 { color: #F0532B; border-color: #F0532B; background: rgba(240,83,43,0.10); }
+  .chip.c2 { color: #B27A05; border-color: #E3A21A; background: rgba(227,162,26,0.15); }
+  .chip.c3 { color: #2450F0; border-color: #2450F0; background: rgba(36,80,240,0.09); }
+  .chip.c4 { color: #0B8C7D; border-color: #0B8C7D; background: rgba(11,140,125,0.10); }
+  .chip.c5 { color: #7C4DE0; border-color: #7C4DE0; background: rgba(124,77,224,0.10); }
+  .duration {
+    position: absolute; right: 108px; bottom: 96px; width: 920px; text-align: right; font-size: 24px; color: #757C86; letter-spacing: 0.03em; line-height: 1.55;
+  }
+  .duration strong { display: block; font-size: 34px; color: #13161C; letter-spacing: 0.05em; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+  <div class="bg-grid"></div>
+  <div class="frame"></div>
+
+  <div class="brand">
+    <span class="dot"></span>
+    <span class="name">CQM</span>
+    <span class="sub">第一性推演 · 研究记录</span>
+  </div>
+
+  <div class="copy">
+    <div class="kicker"><i></i>19 章 · 23 分 00 秒</div>
+    <h1>从<span class="accent">节点弦</span>开始</h1>
+    <div class="title-rule"><b></b><b></b><b></b></div>
+    <div class="triad">
+      <span class="o">节点</span><em>+</em><span class="b">内禀频率</span><em>+</em><span class="t">因果边</span>
+    </div>
+    <div class="tagline">一条还没走完的研究路线，<br />把每一个缺口留在明处。</div>
+    <div class="note">构造读法 · 不是弦论的弦 · 无旁白动画</div>
+  </div>
+
+  <svg class="diagram" viewBox="0 0 660 660">
+    <defs>
+      <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="150" x2="600" y1="330" y2="330">
+        <stop offset="0%" stop-color="#0B8C7D" />
+        <stop offset="100%" stop-color="#2450F0" />
+      </linearGradient>
+    </defs>
+    <!-- pulse rings -->
+    <circle cx="150" cy="330" r="150" fill="none" stroke="#F0532B" stroke-width="3" opacity="0.14" />
+    <circle cx="150" cy="330" r="112" fill="none" stroke="#F0532B" stroke-width="4" opacity="0.26" />
+    <circle cx="150" cy="330" r="78" fill="none" stroke="#F0532B" stroke-width="5" opacity="0.42" />
+    <!-- rhythm ticks -->
+    <g opacity="0.5" transform="translate(150,330)">
+      <g id="ticks">
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(0)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(30)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(60)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(90)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(120)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(150)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(180)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(210)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(240)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(270)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(300)" />
+        <line x1="0" y1="-62" x2="0" y2="-78" stroke="#13161C" stroke-width="4" transform="rotate(330)" />
+      </g>
+    </g>
+    <!-- edge -->
+    <line x1="150" y1="330" x2="590" y2="330" stroke="url(#edge)" stroke-width="11" stroke-linecap="round" />
+    <path d="M 566 308 L 598 330 L 566 352" fill="none" stroke="#2450F0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- L bracket -->
+    <line x1="206" y1="432" x2="590" y2="432" stroke="#13161C" stroke-width="3.5" opacity="0.55" />
+    <line x1="206" y1="414" x2="206" y2="450" stroke="#13161C" stroke-width="3.5" opacity="0.55" />
+    <line x1="590" y1="414" x2="590" y2="450" stroke="#13161C" stroke-width="3.5" opacity="0.55" />
+    <text x="398" y="506" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-style="italic" font-size="58" fill="#13161C">L</text>
+    <!-- labels -->
+    <text x="150" y="92" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="42" font-weight="700" fill="#13161C">节点</text>
+    <text x="150" y="146" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-size="42" fill="#F0532B">F = 1/τ</text>
+    <text x="392" y="230" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="42" font-weight="700" fill="#13161C">因果边</text>
+    <text x="392" y="280" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" fill="#444D59">给邻接 · 携带长度 L</text>
+    <!-- node -->
+    <circle cx="150" cy="330" r="48" fill="#F0532B" stroke="#13161C" stroke-width="7" />
+    <circle cx="150" cy="330" r="14" fill="#FBF8F0" />
+  </svg>
+
+  <div class="chips">
+    <span class="label">五通道账</span>
+    <span class="chip c1">产</span>
+    <span class="chip c2">持</span>
+    <span class="chip c3">收</span>
+    <span class="chip c4">支</span>
+    <span class="chip c5">余</span>
+  </div>
+
+  <div class="duration">
+    <strong>23 分 00 秒 · 1080p60</strong>
+    节点弦 / 不对易与谱 / 发生学 / 超导六章<br />固有时 · 耦合 · 质数 · Zeta · 因果集 · 形式化
+  </div>
+</body>
+</html>

@@ -1,0 +1,541 @@
+{
+  "note": "4D A4 residual is computed from Helmert-reconstructed 5-channel flow vectors in the zero-sum hyperplane H; layout3d_dist describes only the diagnostic force-directed 3D positions used for visualization, not physical space.",
+  "seeds": [
+    {
+      "seed": 24161279,
+      "params": {
+        "sigma": 4.0,
+        "s_E": 2.05,
+        "eps": 0.25,
+        "lam": 0.2,
+        "steps": 3000
+      },
+      "long_run_summary": {
+        "snapshot_clique_evaluations": 22493,
+        "unique_5node_cliques": 69,
+        "a4_residual_min": 0.7261187640450337,
+        "a4_residual_median": 0.8626861331050931,
+        "a4_residual_le_0.20": 0,
+        "a4_residual_le_0.10": 0,
+        "a4_flow_dist_cv_median": 0.5652479271004472,
+        "layout3d_dist_cv_median": 0.3582181915486054,
+        "frames_total": 3000,
+        "frames_with_k5": 1760,
+        "k5_step_range": [
+          421,
+          3000
+        ],
+        "capped_at_20_frames": 984,
+        "equal_freq_snapshot_cliques": 22483,
+        "simulation_summary": {
+          "V_final": 33,
+          "max_V": 38,
+          "N_back_final": 215,
+          "N_dead": 537,
+          "first_k5_step": 421,
+          "first_k5_cliques": [
+            [
+              0,
+              38,
+              55,
+              65,
+              74
+            ]
+          ],
+          "first_equal_k5_step": 1251,
+          "a4_best_residual": 0.7208362487933703,
+          "first_k5_freqs": [
+            1,
+            3,
+            1,
+            1,
+            2
+          ],
+          "k5_sums_seen": [
+            5,
+            8
+          ],
+          "peak_v_step": 2970,
+          "peak_v": 38
+        },
+        "key_steps": {
+          "before_k5": 409,
+          "first_k5": 421,
+          "during_k5": 425,
+          "last_k5": 3000,
+          "after_k5": 3000,
+          "max_k5": 2017,
+          "first_equal_k5": 1251,
+          "peak_v": 2970,
+          "final": 3000
+        }
+      },
+      "first_k5_step": 421,
+      "first_k5_cliques": [
+        {
+          "step": 421,
+          "clique": [
+            0,
+            38,
+            55,
+            65,
+            74
+          ],
+          "freqs": [
+            1,
+            3,
+            1,
+            1,
+            2
+          ],
+          "equal_freq": false,
+          "freq_sum": 8,
+          "a4_residual": 0.7261187640450337,
+          "a4_rank4": true,
+          "a4_det_norm": 1.8371079440097572e-08,
+          "a4_flow_dist_cv": 0.47612804047615637,
+          "layout3d_dist": {
+            "mean": 2.478075371830907,
+            "std": 0.7268895043437554,
+            "cv": 0.2933282468348405,
+            "min": 1.5879645650958334,
+            "max": 3.844135765032239,
+            "max_over_min": 2.420794424213267,
+            "distances": [
+              1.7286616036691507,
+              1.8664458738468683,
+              1.5879645650958334,
+              2.559167962444044,
+              2.1614862710644265,
+              2.8906269700533826,
+              3.2927662504344273,
+              3.0343152868480887,
+              1.8151831698206105,
+              3.844135765032239
+            ]
+          },
+          "clique_undirected_pairs": 10,
+          "clique_forward_pairs": 4,
+          "clique_back_unique_pairs": 10,
+          "clique_back_multiplicity": 27
+        }
+      ],
+      "first_equal_k5_step": 1251,
+      "first_equal_k5_cliques": [
+        {
+          "step": 1251,
+          "clique": [
+            0,
+            55,
+            159,
+            227,
+            233
+          ],
+          "freqs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "equal_freq": true,
+          "freq_sum": 5,
+          "a4_residual": 0.9178390918826798,
+          "a4_rank4": true,
+          "a4_det_norm": 5.99971974935131e-11,
+          "a4_flow_dist_cv": 0.5381601435132174,
+          "layout3d_dist": {
+            "mean": 2.2655855072519238,
+            "std": 0.6845708285707499,
+            "cv": 0.3021606672445175,
+            "min": 1.4251149602751354,
+            "max": 3.5173239344706366,
+            "max_over_min": 2.468098386807739,
+            "distances": [
+              1.6489001334222761,
+              1.8340436581499362,
+              2.4122049436148663,
+              2.236852384490313,
+              2.5331816417304145,
+              1.6337423664703075,
+              3.5173239344706366,
+              2.013228340253534,
+              1.4251149602751354,
+              3.4012627096418178
+            ]
+          },
+          "clique_undirected_pairs": 10,
+          "clique_forward_pairs": 4,
+          "clique_back_unique_pairs": 9,
+          "clique_back_multiplicity": 61
+        }
+      ],
+      "max_k5_step": 2017,
+      "max_k5_cliques_shown": 20,
+      "max_k5_first_record": {
+        "step": 2017,
+        "clique": [
+          0,
+          55,
+          159,
+          228,
+          233
+        ],
+        "freqs": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "equal_freq": true,
+        "freq_sum": 5,
+        "a4_residual": 0.8805337886631454,
+        "a4_rank4": true,
+        "a4_det_norm": 9.636634652738994e-13,
+        "a4_flow_dist_cv": 0.5564150073834551,
+        "layout3d_dist": {
+          "mean": 2.565322132550439,
+          "std": 1.1105401515689861,
+          "cv": 0.4329047558892297,
+          "min": 1.1548692869758033,
+          "max": 4.913015104800717,
+          "max_over_min": 4.254174182487939,
+          "distances": [
+            1.2741270070130373,
+            1.777658473948244,
+            2.3990594240243404,
+            2.688552350243529,
+            2.3543066962483885,
+            1.1548692869758033,
+            3.819841500638476,
+            3.2966601720529214,
+            1.9751313095589367,
+            4.913015104800717
+          ]
+        },
+        "clique_undirected_pairs": 10,
+        "clique_forward_pairs": 4,
+        "clique_back_unique_pairs": 10,
+        "clique_back_multiplicity": 91
+      },
+      "final_step": 3000,
+      "final_k5_cliques_shown": 20,
+      "final_k5_first_record": {
+        "step": 3000,
+        "clique": [
+          0,
+          55,
+          159,
+          228,
+          233
+        ],
+        "freqs": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "equal_freq": true,
+        "freq_sum": 5,
+        "a4_residual": 0.8821988029386576,
+        "a4_rank4": true,
+        "a4_det_norm": 6.071301984752271e-12,
+        "a4_flow_dist_cv": 0.5529432445264495,
+        "layout3d_dist": {
+          "mean": 2.34052458008495,
+          "std": 0.9114202334917569,
+          "cv": 0.38940852886008853,
+          "min": 1.2164221800016637,
+          "max": 4.2537877685657985,
+          "max_over_min": 3.4969666276226405,
+          "distances": [
+            1.2164221800016637,
+            1.77847380076289,
+            2.0450466229404163,
+            2.2148968260395336,
+            2.059013321957874,
+            1.357353752711503,
+            3.2032079592183833,
+            3.3442110953108206,
+            1.932832473340615,
+            4.2537877685657985
+          ]
+        },
+        "clique_undirected_pairs": 10,
+        "clique_forward_pairs": 4,
+        "clique_back_unique_pairs": 10,
+        "clique_back_multiplicity": 101
+      }
+    },
+    {
+      "seed": 23161235,
+      "params": {
+        "sigma": 3.5,
+        "s_E": 2.05,
+        "eps": 0.5,
+        "lam": 0.05,
+        "steps": 3000
+      },
+      "long_run_summary": {
+        "snapshot_clique_evaluations": 40738,
+        "unique_5node_cliques": 111,
+        "a4_residual_min": 0.6430099675351572,
+        "a4_residual_median": 0.9011240516964227,
+        "a4_residual_le_0.20": 0,
+        "a4_residual_le_0.10": 0,
+        "a4_flow_dist_cv_median": 1.0724375333993965,
+        "layout3d_dist_cv_median": 0.2861532974292074,
+        "frames_total": 3000,
+        "frames_with_k5": 2755,
+        "k5_step_range": [
+          246,
+          3000
+        ],
+        "capped_at_20_frames": 1404,
+        "equal_freq_snapshot_cliques": 32937,
+        "simulation_summary": {
+          "V_final": 26,
+          "max_V": 39,
+          "N_back_final": 306,
+          "N_dead": 383,
+          "first_k5_step": 246,
+          "first_k5_cliques": [
+            [
+              0,
+              7,
+              8,
+              18,
+              22
+            ]
+          ],
+          "first_equal_k5_step": 246,
+          "a4_best_residual": 0.6435321847830218,
+          "first_k5_freqs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "k5_sums_seen": [
+            5,
+            6
+          ],
+          "peak_v_step": 2168,
+          "peak_v": 39
+        },
+        "key_steps": {
+          "before_k5": 234,
+          "first_k5": 246,
+          "during_k5": 250,
+          "last_k5": 3000,
+          "after_k5": 3000,
+          "max_k5": 657,
+          "first_equal_k5": 246,
+          "peak_v": 2168,
+          "final": 3000
+        }
+      },
+      "first_k5_step": 246,
+      "first_k5_cliques": [
+        {
+          "step": 246,
+          "clique": [
+            0,
+            7,
+            8,
+            18,
+            22
+          ],
+          "freqs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "equal_freq": true,
+          "freq_sum": 5,
+          "a4_residual": 0.9130503674627377,
+          "a4_rank4": true,
+          "a4_det_norm": 1.1013601681312137e-13,
+          "a4_flow_dist_cv": 1.1202191059597995,
+          "layout3d_dist": {
+            "mean": 2.0825951726567298,
+            "std": 0.5372944470463896,
+            "cv": 0.257992745830181,
+            "min": 1.4542752868697177,
+            "max": 3.0231207468442274,
+            "max_over_min": 2.0787816269307586,
+            "distances": [
+              1.6527127215581057,
+              1.4542752868697177,
+              1.5873804269928493,
+              1.6810518373922914,
+              2.8144034270161056,
+              2.0552411488679376,
+              2.1365799540386967,
+              2.6818852082070928,
+              3.0231207468442274,
+              1.739300968780274
+            ]
+          },
+          "clique_undirected_pairs": 10,
+          "clique_forward_pairs": 4,
+          "clique_back_unique_pairs": 8,
+          "clique_back_multiplicity": 39
+        }
+      ],
+      "first_equal_k5_step": 246,
+      "first_equal_k5_cliques": [
+        {
+          "step": 246,
+          "clique": [
+            0,
+            7,
+            8,
+            18,
+            22
+          ],
+          "freqs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "equal_freq": true,
+          "freq_sum": 5,
+          "a4_residual": 0.9130503674627377,
+          "a4_rank4": true,
+          "a4_det_norm": 1.1013601681312137e-13,
+          "a4_flow_dist_cv": 1.1202191059597995,
+          "layout3d_dist": {
+            "mean": 2.0825951726567298,
+            "std": 0.5372944470463896,
+            "cv": 0.257992745830181,
+            "min": 1.4542752868697177,
+            "max": 3.0231207468442274,
+            "max_over_min": 2.0787816269307586,
+            "distances": [
+              1.6527127215581057,
+              1.4542752868697177,
+              1.5873804269928493,
+              1.6810518373922914,
+              2.8144034270161056,
+              2.0552411488679376,
+              2.1365799540386967,
+              2.6818852082070928,
+              3.0231207468442274,
+              1.739300968780274
+            ]
+          },
+          "clique_undirected_pairs": 10,
+          "clique_forward_pairs": 4,
+          "clique_back_unique_pairs": 8,
+          "clique_back_multiplicity": 39
+        }
+      ],
+      "max_k5_step": 657,
+      "max_k5_cliques_shown": 20,
+      "max_k5_first_record": {
+        "step": 657,
+        "clique": [
+          0,
+          7,
+          8,
+          18,
+          22
+        ],
+        "freqs": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "equal_freq": true,
+        "freq_sum": 5,
+        "a4_residual": 0.8969494753325912,
+        "a4_rank4": true,
+        "a4_det_norm": 5.3131663474178396e-14,
+        "a4_flow_dist_cv": 1.0601345680316867,
+        "layout3d_dist": {
+          "mean": 2.239874737060147,
+          "std": 0.5581766461253436,
+          "cv": 0.24919993823313297,
+          "min": 1.4935928662122084,
+          "max": 3.3012465842466234,
+          "max_over_min": 2.210272062037008,
+          "distances": [
+            1.7869760854583365,
+            1.4935928662122084,
+            1.6234020112097927,
+            1.8935493656094629,
+            2.8119145470657534,
+            2.460129077914409,
+            2.114901182088657,
+            2.8042529379497854,
+            3.3012465842466234,
+            2.108782712846442
+          ]
+        },
+        "clique_undirected_pairs": 10,
+        "clique_forward_pairs": 4,
+        "clique_back_unique_pairs": 10,
+        "clique_back_multiplicity": 143
+      },
+      "final_step": 3000,
+      "final_k5_cliques_shown": 20,
+      "final_k5_first_record": {
+        "step": 3000,
+        "clique": [
+          0,
+          7,
+          8,
+          18,
+          22
+        ],
+        "freqs": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "equal_freq": true,
+        "freq_sum": 5,
+        "a4_residual": 0.8501796360059054,
+        "a4_rank4": true,
+        "a4_det_norm": 2.9729472359959093e-16,
+        "a4_flow_dist_cv": 0.911756887188338,
+        "layout3d_dist": {
+          "mean": 2.093623624463369,
+          "std": 0.545485262027185,
+          "cv": 0.26054600055776594,
+          "min": 1.5202838879630345,
+          "max": 3.2840468480215077,
+          "max_over_min": 2.1601536884151726,
+          "distances": [
+            1.7703203467169437,
+            1.7795190642417968,
+            1.6922374803791578,
+            1.5202838879630345,
+            1.8672948213927014,
+            1.6462674813042988,
+            2.8315863910536088,
+            2.2194346870318125,
+            3.2840468480215077,
+            2.325245236528827
+          ]
+        },
+        "clique_undirected_pairs": 10,
+        "clique_forward_pairs": 4,
+        "clique_back_unique_pairs": 10,
+        "clique_back_multiplicity": 208
+      }
+    }
+  ]
+}

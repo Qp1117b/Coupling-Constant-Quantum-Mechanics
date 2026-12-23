@@ -1,0 +1,22 @@
+{
+  "name": "vibe-knowledge-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CQM vibe 知识工程：发生学 → 差异动力学 → 细节 → 超导",
+  "scripts": {
+    "studio": "remotion studio src/index.js"
+  },
+  "dependencies": {
+    "remotion": "4.0.543",
+    "@remotion/cli": "4.0.543",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "katex": "0.16.11"
+  },
+  "overrides": {
+    "cross-spawn@7": "7.1.2",
+    "semver@7": "7.8.6",
+    "terser@5": "5.51.4",
+    "ws@8": "8.23.3"
+  }
+}

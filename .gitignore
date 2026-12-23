@@ -1,0 +1,60 @@
+__pycache__/
+*.pyc
+.codeartsdoer/
+.arts/
+
+提示词.md
+
+# 本地工作目录（审校留痕、修订前快照、工作日志，不入库）
+.workbuddy/
+
+# MCP 文件系统临时日志
+mcp_filesystem.log
+.github/
+
+# MkDocs 阅读站构建中间物与缓存（由 _build/build_reader_site.py 重建，不入库）
+**/.cache/
+**/_build/mkdocs_src/
+**/_build/mkdocs.yml
+**/_build/cqm_user_dict.txt
+
+# 编辑器与工具的本地状态
+.obsidian/
+.trae-html-share-packages/
+
+# Godot 编辑器缓存、导入状态与运行日志（由 Godot 自动重建，不入库）
+06 超导/超导材料设计器/godot_project/.godot/
+06 超导/超导材料设计器/godot_project/godot_*.txt
+06 超导/超导材料设计器/godot_project/import.log
+
+# CQM 研究站服务（Spring Boot）：构建产物与运行日志不入库
+09 研究站服务/target/
+09 研究站服务/*.log
+09 研究站服务/station-run.log
+.trae/
+
+# VitePress 阅读站（10_展示可视化/阅读站VitePress）：依赖、构建缓存与 stage 中间物不入库；dist 为产品，入库
+08 理论组织和形式化框架/10_展示可视化/阅读站VitePress/node_modules/
+08 理论组织和形式化框架/10_展示可视化/阅读站VitePress/.vitepress/cache/
+08 理论组织和形式化框架/10_展示可视化/阅读站VitePress/docs/
+09 研究站服务/upload-ftp.ps1
+.vitepress
+
+# Netlify CLI 本地站点缓存与自动生成的 netlify.toml（含本机绝对路径）不入库
+.netlify/
+
+# 动画宣传：成片 mp4 与音频母带不入库（体积大、可由片源重渲）；方案文档、脚本、封面与预览帧入库
+# 引擎依赖（node_modules/）与渲染中间物（out/）由 动画宣传/promo-engine/.gitignore 自行忽略
+动画宣传/**/*.mp4
+动画宣传/**/*.wav
+
+# 结构重构前快照（合并/切分前的原文备份，仅供本地回滚）
+**/.merge_bak/
+
+# 探索期数值脚本（本地临时产物，不入库；关键参数记录于对应探索文档附录）
+**/.calc/
+
+# 知乎转换产物（本地生成的中间稿、表格截图与预览，不入库）
+**/*_知乎版_*
+**/知乎版_表格/
+**/知乎版_预览/

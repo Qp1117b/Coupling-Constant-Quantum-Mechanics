@@ -1,0 +1,49 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+  # 统一按 UTF-8 收发，并强制写进响应头（Content-Type: text/html;charset=UTF-8）。
+  # 静态资源（.html/.js/.json）默认只回 text/html，不带 charset；页面虽有自己的
+  # <meta charset>，但响应头 charset 优先级更高，显式声明可避免个别浏览器/嵌入
+  # 场景回落 GBK 造成中文乱码。
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          # 静态资源一律协商缓存（no-cache = 每次都带 ETag/Last-Modified 回源校验）。
+          # 研究站的增强脚本（cqm-enhance-vp.js 等）与 vp-math.js 文件名不带哈希，
+          # 若让浏览器启发式缓存，重建后用户仍会跑旧脚本——现象是「明明修好了却还是坏的」。
+          no-cache: true
+
+cqm:
+  # 项目根目录（相对本模块的工作目录；默认上一级，即 CQMFormal 仓库根）
+  root: ${CQM_ROOT:..}
+  # 默认站点 = VitePress 版阅读站（生成器 VitePress v1.6.4）
+  site-dir: 08 理论组织和形式化框架/10_展示可视化/阅读站VitePress/.vitepress/dist
+  kg-file: 08 理论组织和形式化框架/03_超图与理论图/知识图谱.ttl
+  data-dir: 08 理论组织和形式化框架/01_结构化数据
+  bridge-dir: 08 理论组织和形式化框架/09_桥接与翻译
+  evidence-file: 08 理论组织和形式化框架/00_外部引用/证据映射.csv
+  review-file: 08 理论组织和形式化框架/00_外部引用/复核结果.csv
+  chain-file: 08 理论组织和形式化框架/10_展示可视化/阅读站VitePress/.vitepress/dist/cqm-glossary.js
+  sparql:
+    # 默认只读：拒绝 INSERT/DELETE/UPDATE/LOAD/CLEAR/DROP
+    allow-update: false
+  rebuild:
+    # 是否允许 POST /api/rebuild 触发阅读站重建（默认关闭，需显式开启）
+    enabled: false
+  lean:
+    # Lean 源码目录（相对 cqm.root）；编译（lake build）已按裁定移除，
+    # 本地可用 elan 工具链手工执行
+    dir: 08 理论组织和形式化框架/04_Lean对接/Lean源码
+
+logging:
+  level:
+    cqm.station: INFO
