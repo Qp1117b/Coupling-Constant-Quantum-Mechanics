@@ -1176,6 +1176,226 @@ check("X10 族导数闭式（3+2: 5 sqrt(2pi)(k33 - k32)；4+1: 15 sqrt(2pi)(k44
       _ok10, "；".join(_msg10))
 
 print("")
+print("=== Y 等权处的 Hessian 与权重单纯形上的边界极大 ===")
+
+EDGES10 = [(a, b) for a in range(5) for b in range(a + 1, 5)]
+
+
+def theta_vec(wv, n=5):
+    T = [[0.0] * n for _ in range(n)]
+    for (a, b), ww in zip(EDGES10, wv):
+        T[a][a] += ww
+        T[b][b] += ww
+        T[a][b] -= ww
+        T[b][a] -= ww
+    return T
+
+
+def grad_vec(wv):
+    g, _ = grad_all(theta_vec(wv))
+    return [g[e] for e in EDGES10]
+
+
+def hess_grid(w0, h=1e-4):
+    """H_ij = d g_i / d w_j，对精确梯度做中心差分。"""
+    n = 10
+    H = [[0.0] * n for _ in range(n)]
+    for j in range(n):
+        wp = list(w0)
+        wm = list(w0)
+        wp[j] += h
+        wm[j] -= h
+        gp = grad_vec(wp)
+        gm = grad_vec(wm)
+        for i in range(n):
+            H[i][j] = (gp[i] - gm[i]) / (2.0 * h)
+    return H
+
+
+def jacobi_eig(H):
+    n = len(H)
+    A = [row[:] for row in H]
+    V = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    for _ in range(100):
+        off = sum(A[i][j] ** 2 for i in range(n) for j in range(i + 1, n))
+        if off < 1e-30:
+            break
+        for p in range(n):
+            for q in range(p + 1, n):
+                if abs(A[p][q]) < 1e-18:
+                    continue
+                th = 0.5 * math.atan2(2.0 * A[p][q], A[q][q] - A[p][p])
+                c = math.cos(th)
+                s = math.sin(th)
+                for k in range(n):
+                    akp = A[k][p]
+                    akq = A[k][q]
+                    A[k][p] = c * akp - s * akq
+                    A[k][q] = s * akp + c * akq
+                for k in range(n):
+                    apk = A[p][k]
+                    aqk = A[q][k]
+                    A[p][k] = c * apk - s * aqk
+                    A[q][k] = s * apk + c * aqk
+                for k in range(n):
+                    vkp = V[k][p]
+                    vkq = V[k][q]
+                    V[k][p] = c * vkp - s * vkq
+                    V[k][q] = s * vkp + c * vkq
+    ev = [(A[i][i], [V[k][i] for k in range(n)]) for i in range(n)]
+    ev.sort(key=lambda r: -r[0])
+    return ev
+
+
+def quad(H, v):
+    """v^T H v（不归一化）。"""
+    return sum(H[i][j] * v[i] * v[j] for i in range(10) for j in range(10))
+
+
+def vsum_vec(wv):
+    """顶点触边和 s_a = sum_{b != a} w_ab 的 10 维线性映射（返回 s 向量作用于 wv）。"""
+    s = [0.0] * 5
+    for (a, b), ww in zip(EDGES10, wv):
+        s[a] += ww
+        s[b] += ww
+    return s
+
+
+H_eq = hess_grid([1.0] * 10, 1e-4)
+_asym = max(abs(H_eq[i][j] - H_eq[j][i]) for i in range(10) for j in range(10))
+_ev_eq = jacobi_eig(H_eq)
+_eval = [e[0] for e in _ev_eq]
+# 聚类：四舍五入到 1e-6
+_groups = {}
+for val, vec in _ev_eq:
+    key = round(val, 6)
+    _groups.setdefault(key, []).append((val, vec))
+_mults = sorted(len(v) for v in _groups.values())
+check("Y1 等权处 Hessian：对称（max|H_ij - H_ji| < 1e-9），特征值重数为 1、4、5",
+      _asym < 1e-9 and _mults == [1, 4, 5],
+      "不对称 %.1e；重数 %s；特征值 %s"
+      % (_asym, _mults, "，".join("%+.9f" % v for v in _eval)))
+
+_lam_triv = min(_eval)
+_ok2 = abs(_lam_triv + W_eq_closed / 40.0) < 1e-8 and max(_eval) < 0.0
+check("Y2 三个特征值全负（严格局部极大），且最小者等于 -W/40（1/2 次齐次性的 Euler 推论）",
+      _ok2,
+      "最小 %+.9f 对 -W/40 %+.9f；最大 %+.9f"
+      % (_lam_triv, -W_eq_closed / 40.0, max(_eval)))
+
+# Y3 特征子空间归属：重数 1 的向量 ∝ 1；重数 4 落在 {y_ab = x_a + x_b, sum x = 0}；重数 5 落在 {触边和全零}
+_ok3 = True
+_msg3 = []
+for key, grp in sorted(_groups.items(), key=lambda kv: len(kv[1])):
+    for val, vec in grp:
+        nn = math.sqrt(sum(x * x for x in vec))
+        if len(grp) == 1:
+            _dev = max(abs(vec[i] / nn - 1.0 / math.sqrt(10.0)) for i in range(10))
+            _ok3 = _ok3 and _dev < 1e-9
+            _msg3.append("重数 1: 对 1/sqrt(10) 的偏差 %.1e" % _dev)
+        elif len(grp) == 4:
+            s = vsum_vec(vec)
+            x = [s[a] / 3.0 for a in range(5)]
+            _dev = max(abs(vec[i] - (x[a] + x[b])) for i, (a, b) in enumerate(EDGES10))
+            _ok3 = _ok3 and _dev < 1e-9 and abs(sum(x)) < 1e-9
+            _msg3.append("重数 4: 对 x_a+x_b 形式的偏差 %.1e" % _dev)
+        else:
+            s = vsum_vec(vec)
+            _dev = max(abs(t) for t in s)
+            _ok3 = _ok3 and _dev < 1e-9
+            _msg3.append("重数 5: 触边和的最大绝对值 %.1e" % _dev)
+check("Y3 特征子空间 = S_5 在边空间上的分解 10 = 1 ⊕ 4 ⊕ 5（常数 ⊕ {x_a+x_b, sum x = 0} ⊕ {触边和全零}）",
+      _ok3, "；".join(_msg3[:3]) + "（其余同类）")
+
+# Y4 两族方向上的二次型与 X5/X6 的差分斜率一致
+_v32 = [0.0] * 10
+for i, (a, b) in enumerate(EDGES10):
+    if a in I3 and b in I3:
+        _v32[i] = 1.0
+    elif a in I2 and b in I2:
+        _v32[i] = 1.0
+    else:
+        _v32[i] = -4.0 / 6.0
+_v41 = [0.0] * 10
+for i, (a, b) in enumerate(EDGES10):
+    _v41[i] = 1.0 if b != 4 else -1.5
+_q32 = quad(H_eq, _v32)
+_q41 = quad(H_eq, _v41)
+_dd32 = (dWdt_32(1.05)[0] - dWdt_32(0.95)[0]) / 0.1
+_dd41 = (dWdt_41(1.05)[0] - dWdt_41(0.95)[0]) / 0.1
+check("Y4 两族方向上的二次型：3+2 给 -0.10619、4+1 给 -0.05504，与差分斜率一致",
+      abs(_q32 + 0.106194) < 2e-4 and abs(_q41 + 0.055036) < 2e-3
+      and abs(_dd32 - _q32) < 2e-3 and abs(_dd41 - _q41) < 2e-3,
+      "3+2: 二次型 %+.6f / 斜率 %+.6f；4+1: 二次型 %+.6f / 斜率 %+.6f"
+      % (_q32, _dd32, _q41, _dd41))
+
+# Y5 S_5 协变性：H 与生成置换 (0 1) 对易
+_perm = {0: 1, 1: 0, 2: 2, 3: 3, 4: 4}
+_eidx = {e: i for i, e in enumerate(EDGES10)}
+_pmap = [_eidx[(min(_perm[a], _perm[b]), max(_perm[a], _perm[b]))] for (a, b) in EDGES10]
+_ok5 = all(abs(H_eq[i][j] - H_eq[_pmap[i]][_pmap[j]]) < 1e-9 for i in range(10) for j in range(10))
+check("Y5 S_5 协变性：H 与边置换 (0 1) 对易（故各不可约块上为标量）", _ok5, "最大偏差 %.1e" % max(
+    abs(H_eq[i][j] - H_eq[_pmap[i]][_pmap[j]]) for i in range(10) for j in range(10)))
+
+# Y6 退化边界：三角形面（3 条边各 10/3）的均宽闭式 = 3 sqrt(5)
+_W_tri = [0.0] * 10
+for i, e in enumerate(EDGES10):
+    if e in ((0, 1), (0, 2), (1, 2)):
+        _W_tri[i] = 10.0 / 3.0
+_T_tri = theta_vec(_W_tri)
+_ell2_tri = [edge2_f(_T_tri, a, b) for (a, b) in ((0, 1), (0, 2), (1, 2))]
+_W_tri_closed = math.sqrt(2.0 * math.pi) * math.sqrt(10.0) * mu_closed(3)
+check("Y6 三角形面（三边各 10/3）：三对距离平方均为 20，W = sqrt(2 pi) sqrt(10) mu_3 = 3 sqrt(5)",
+      max(abs(x - 20.0) for x in _ell2_tri) < 1e-12 and abs(_W_tri_closed - 3.0 * math.sqrt(5.0)) < 1e-12,
+      "ℓ² = %.12f, %.12f, %.12f；W = %.9f 对 3sqrt5 = %.9f"
+      % (_ell2_tri[0], _ell2_tri[1], _ell2_tri[2], _W_tri_closed, 3.0 * math.sqrt(5.0)))
+
+# Y7 排序：3 sqrt5 > K4 面 > 等权 > 单边
+_W_k4 = math.sqrt(2.0 * math.pi) * math.sqrt(20.0 / 3.0) * mu_closed(4)
+_W_one = 2.0 * math.sqrt(10.0)
+check("Y7 固定总权重下的排序：三角形面 3√5 > K4 面 > 等权 > 单边（故等权不是全局极大）",
+      3.0 * math.sqrt(5.0) > _W_k4 > W_eq_closed > _W_one,
+      "3√5=%.6f；K4=%.6f；等权=%.6f；单边=%.6f"
+      % (3.0 * math.sqrt(5.0), _W_k4, W_eq_closed, _W_one))
+
+# Y8 三角形面的 KKT 检验（配对蒙特卡洛差分）：把 eps 权重从三角形移到面外一条边，W 必降
+
+
+def _lcg_xi(seed, nsample, m=10):
+    rng = LCG(seed)
+    return [[rng.norm() for _ in range(m)] for _ in range(nsample)]
+
+
+def _mc_edge_mean(wv, xis):
+    sw = [math.sqrt(max(x, 0.0)) for x in wv]
+    tot = 0.0
+    for xi in xis:
+        h = [0.0] * 5
+        for e, (a, b) in enumerate(EDGES10):
+            t = sw[e] * xi[e]
+            h[a] += t
+            h[b] -= t
+        tot += max(h)
+    return tot / len(xis)
+
+
+_xis = _lcg_xi(31415926, 60000)
+_ok8 = True
+_msg8 = []
+_m0 = _mc_edge_mean(_W_tri, _xis)
+for _eps in (0.05, 0.1):
+    _w1 = [0.0] * 10
+    for i, e in enumerate(EDGES10):
+        _w1[i] = _W_tri[i] * (10.0 - _eps) / 10.0
+    _w1[2] = _eps  # 边 (0,3)
+    _d = math.sqrt(2.0 * math.pi) * (_mc_edge_mean(_w1, _xis) - _m0)
+    _msg8.append("eps=%.2f: ΔW=%+.5f" % (_eps, _d))
+    if _d >= 0.0:
+        _ok8 = False
+check("Y8 三角形面是 KKT 点：把 eps 权重从三角形移到面外边 (0,3)，W 下降（配对采样 60000）",
+      _ok8, "；".join(_msg8))
+
+print("")
 print("核对项 %d，全部通过 %d，失败 %d" % (PASS + FAIL, PASS, FAIL))
 if FAIL:
     print("失败项：")
