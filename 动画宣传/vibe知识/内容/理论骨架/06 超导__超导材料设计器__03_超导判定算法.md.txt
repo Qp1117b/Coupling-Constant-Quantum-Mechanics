@@ -1,0 +1,39 @@
+# 06 超导\超导材料设计器\03_超导判定算法.md
+- 行数 97 字符 2559
+
+### 11 ## 判定流水线
+  [13] ```
+  [14] 分子结构 → Step 1 嘉当矩阵组装 → Step 2 谱分析 → Step 3 固有时流速与亏角涨落
+
+### 18 ## Step 1: 嘉当矩阵组装
+  [20] $$A_4 = \begin{pmatrix} 2 & -1 & 0 & 0 \\ -1 & 2 & -1 & 0 \\ 0 & -1 & 2 & -1 \\ 0 & 0 & -1 & 2 \end{pmatrix}, \quad \mathcal{C}_{\text{element}} = \left(\bigoplus_{i=1}^{Z} A_4\right) \oplus \left(\bigoplus_{j=1}^{N} C_n(\delta_j)\right)$$
+  [22] - 质子扇区：Z 个 A₄ 块对角（每个 4×4）
+
+### 26 ## Step 2: 谱分析（已撤除）
+  [28] 原“A4 嘉当谱”与态密度步骤已撤除（4-单纯形边-面谱 $\{9,4,1\}$ 另算，保留）。该步待用 $A_4$ 的表示论／根系统重新给出；在重建前，判定链在此处不闭合。
+  [30] **口径**：撤除的是谱反推，不是嘉当矩阵；嘉当矩阵作为 $A_4$ 简单根 Gram 矩阵保留。
+
+### 32 ## Step 3: 固有时流速与亏角涨落
+  [34] $$v_\tau = \sqrt{1 - \varepsilon/(2\pi)}$$
+  [36] 亏角涨落 $\Delta\varepsilon$ 由晶胞振荡（声子 = 底空间Regge曲率量子）携带。
+
+### 38 ## Step 4: 主丛曲率判定
+  [40] $$\psi(\mathbf{r}, T) = \int_{\text{BZ}} d^3k \; \mathcal{D}_{\text{lattice}} \cdot \mathcal{P}_{\text{electron}} \cdot \mathcal{C}_{\text{triple}} \cdot \mathcal{K}_{\text{causal}} \cdot e^{-\Gamma_\phi|\tau|}$$
+  [42] | 因子 | 含义 |
+  [44] | $\mathcal{D}_{\text{lattice}}$ | 晶格传播子（表示论／根系统构造，待重建） |
+
+### 49 ## Step 5: 临界温度 T_c
+  [51] **BCS 公式（CQM 修正）**：
+  [53] $$k_B T_c = \frac{2e^\gamma}{\pi} \cdot \hbar\Omega_0 \cdot \exp\left(-\frac{1}{N(0)\cdot V_{\text{pair}}}\right)$$
+
+### 79 ## Step 6: 序参量张量正性
+  [81] $$\text{原以 A4 嘉当谱 } \lambda_k \text{ 构造的序参量张量公式已撤除；4-单纯形边-面谱 } \{9,4,1\} \text{ 另算，保留；本步待重建}$$
+  [83] 超导判定归结为序参量张量的正性：正定→超导，非正定→正常态。
+
+### 85 ## Step 7: 超导判定
+  [87] | 条件 | 判定 |
+  [88] |:---|:---|
+
+### 93 ## BCS 退化
+  [95] 退化为纯 BCS 形式：
+  [97] $$T_c = \frac{2e^\gamma}{\pi} \cdot \Omega_0 \cdot \exp\left(-\frac{1}{N(0)V_{\text{pair}}}\right)$$

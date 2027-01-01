@@ -1,0 +1,2172 @@
+// Copyright 2026 CQMFormal
+// SPDX-License-Identifier: Apache-2.0
+//
+// Node-string Monte Carlo prototype in Rattle's Rust dialect.
+//
+// This is a finite-step screening port of `../node_string_sim.py`:
+//   - root node F=1, R_in=1, q=(1/3,1/3,1/3), P=h*n sampled from n^{-s_E};
+//   - frequency spectrum rho_i(f) = f^{-sigma} / zeta(sigma, F_i+1), f > F_i;
+//   - production / proliferation / connection operations, maintenance cost,
+//     proliferation bound K, connection candidate set and forgetting term;
+//   - R1 subtree deletion and actual K4/K5 clique screening.
+//
+// Differences from the Python prototype (intentional, documented):
+//   - PRNG is SplitMix64 instead of Python's Mersenne Twister;
+//   - the R2 edge-transfer / path-product audit is not implemented in either
+//     program (see the Python simulator and screening report);
+//   - this program is written in the unverified Rust dialect, so passing the
+//     Rattle build proves memory safety only, not the model's physical claims.
+//
+// Usage:
+//   bazel run //:node_string_rattle -- [steps] [sigma] [s_e] [eps] [lam] [seed]
+//       [--trace] [--history-trace] [--graph-trace]
+//
+//   --trace          output the step-by-step evolution trajectory
+//   --history-trace  output step-by-step pi_i and H_ij aggregate history
+//   --graph-trace    output K5 induced digraph events and final graph
+
+#![dialect(Rust)]
+
+const MAX_F: usize = 20_000;
+const B2K: [f64; 6] = [
+    1.0 / 6.0,
+    -1.0 / 30.0,
+    1.0 / 42.0,
+    -1.0 / 30.0,
+    5.0 / 66.0,
+    -691.0 / 2730.0,
+];
+
+fn hurwitz_zeta(s: f64, a: f64) -> f64 {
+    let n_terms: usize = 80;
+    let mut total = 0.0;
+    for n in 0..n_terms {
+        let x = (n as f64) + a;
+        total += x.powf(-s);
+    }
+    let x = (n_terms as f64) + a;
+    total += x.powf(1.0 - s) / (s - 1.0) + 0.5 * x.powf(-s);
+    for k in 1..=6 {
+        let m = 2 * k - 1;
+        let mut poch = 1.0;
+        for j in 0..m {
+            poch *= s + (j as f64);
+        }
+        let mut fact = 1.0;
+        for j in 1..=(2 * k) {
+            fact *= j as f64;
+        }
+        total += B2K[k - 1] / fact * poch * x.powf(-s - (m as f64));
+    }
+    total
+}
+
+struct Rng {
+    state: u64,
+}
+
+impl Rng {
+    fn new(seed: u64) -> Rng {
+        Rng { state: seed }
+    }
+
+    fn next_u64(&mut self) -> u64 {
+        self.state = self.state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = self.state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
+    }
+
+    fn next_f64(&mut self) -> f64 {
+        let x = self.next_u64() >> 11;
+        (x as f64) * (1.0 / 9_007_199_254_740_992.0)
+    }
+
+    fn next_index(&mut self, n: usize) -> usize {
+        if n == 0 {
+            0
+        } else {
+            (self.next_u64() % (n as u64)) as usize
+        }
+    }
+}
+
+fn cumulative_table(s: f64, max_f: usize, zeta_s: f64) -> Vec<f64> {
+    let mut h = vec![0.0; max_f + 1];
+    let mut acc = 0.0;
+    for n in 1..=max_f {
+        acc += (n as f64).powf(-s);
+        h[n] = acc;
+    }
+    if acc > zeta_s {
+        h[max_f] = zeta_s;
+    }
+    h
+}
+
+struct Spectrum {
+    sigma: f64,
+    s_e: f64,
+    zeta_sigma: f64,
+    zeta_s_e: f64,
+    h_sigma: Vec<f64>,
+    h_e: Vec<f64>,
+}
+
+impl Spectrum {
+    fn new(sigma: f64, s_e: f64) -> Spectrum {
+        let zeta_sigma = hurwitz_zeta(sigma, 1.0);
+        let zeta_s_e = hurwitz_zeta(s_e, 1.0);
+        let h_sigma = cumulative_table(sigma, MAX_F, zeta_sigma);
+        let h_e = cumulative_table(s_e, MAX_F, zeta_s_e);
+        Spectrum {
+            sigma,
+            s_e,
+            zeta_sigma,
+            zeta_s_e,
+            h_sigma,
+            h_e,
+        }
+    }
+
+    fn sample_energy_n(&self, rng: &mut Rng) -> u64 {
+        let u = rng.next_f64() * self.zeta_s_e;
+        let last = self.h_e[MAX_F];
+        if u <= last {
+            let mut lo = 1usize;
+            let mut hi = MAX_F;
+            while lo < hi {
+                let mid = (lo + hi) / 2;
+                if self.h_e[mid] < u {
+                    lo = mid + 1;
+                } else {
+                    hi = mid;
+                }
+            }
+            return lo as u64;
+        }
+        let mut rem = self.zeta_s_e - last;
+        if rem < 1e-300 {
+            rem = 1e-300;
+        }
+        let u2 = (u - last) / rem;
+        let x0 = (MAX_F as f64) + 0.5;
+        let val = x0 * (1.0 - u2).powf(-1.0 / (self.s_e - 1.0));
+        let iv = val.floor() as u64;
+        if iv < (MAX_F as u64) + 1 {
+            (MAX_F as u64) + 1
+        } else {
+            iv
+        }
+    }
+
+    fn sample_k(&self, fi: u64, rng: &mut Rng) -> u64 {
+        if fi < (MAX_F as u64) {
+            let fi_idx = fi as usize;
+            let mut zeta_at = self.zeta_sigma - self.h_sigma[fi_idx];
+            if zeta_at <= 0.0 {
+                zeta_at = hurwitz_zeta(self.sigma, (fi as f64) + 1.0);
+            }
+            let u = rng.next_f64() * zeta_at;
+            let target = self.h_sigma[fi_idx] + u;
+            if target <= self.h_sigma[MAX_F] {
+                let mut lo = fi_idx + 1;
+                let mut hi = MAX_F;
+                while lo < hi {
+                    let mid = (lo + hi) / 2;
+                    if self.h_sigma[mid] < target {
+                        lo = mid + 1;
+                    } else {
+                        hi = mid;
+                    }
+                }
+                return (lo as u64) - fi;
+            }
+            let mut rem = self.zeta_sigma - self.h_sigma[MAX_F];
+            if rem < 1e-300 {
+                rem = 1e-300;
+            }
+            let u2 = (target - self.h_sigma[MAX_F]) / rem;
+            let x0 = (MAX_F as f64) + 0.5;
+            let fval = (x0 * (1.0 - u2).powf(-1.0 / (self.sigma - 1.0))).floor() as u64;
+            let fval = if fval < (MAX_F as u64) + 1 {
+                (MAX_F as u64) + 1
+            } else {
+                fval
+            };
+            return fval - fi;
+        }
+        let x0 = (fi as f64) + 0.5;
+        let u = rng.next_f64();
+        let mut fval = (x0 * (1.0 - u).powf(-1.0 / (self.sigma - 1.0))).floor() as u64;
+        if fval < fi + 1 {
+            fval = fi + 1;
+        }
+        fval - fi
+    }
+}
+
+#[derive(Clone)]
+struct Node {
+    idx: usize,
+    f: u64,
+    e: f64,
+    p: f64,
+    n_val: u64,
+    r: f64,
+    d: f64,
+    q_prod: f64,
+    q_prol: f64,
+    q_conn: f64,
+    parent: Option<usize>,
+    alive: bool,
+    cum_p: f64,
+    cum_m: f64,
+    cum_i: f64,
+    cum_o: f64,
+}
+
+impl Node {
+    fn flow_x(&self) -> [f64; 5] {
+        let r_cum = self.cum_p - self.cum_m + self.cum_i - self.cum_o;
+        [self.cum_p, -self.cum_m, self.cum_i, -self.cum_o, -r_cum]
+    }
+}
+
+// Operation codes for update_q:
+// 0 = prod, 1 = prol_success, 2 = prol_fail, 3 = conn_success, 4 = conn_fail
+fn update_q(node: &mut Node, operation: i32, delta: i32, eps: f64, lam: f64) {
+    let qp = node.q_prod;
+    let ql = node.q_prol;
+    let qc = node.q_conn;
+    let mut qp_new = qp;
+    let mut ql_new = ql;
+    let mut qc_new = qc;
+    if operation == 0 {
+        if delta > 0 {
+            qp_new = qp + eps * (1.0 - qp);
+            ql_new = (1.0 - eps) * ql;
+            qc_new = (1.0 - eps) * qc;
+        } else if delta < 0 {
+            qp_new = (1.0 - eps) * qp;
+            let denom = ql + qc;
+            if denom > 1e-15 {
+                ql_new = ql + eps * qp * ql / denom;
+                qc_new = qc + eps * qp * qc / denom;
+            }
+        }
+    } else if operation == 1 {
+        ql_new = ql + eps * (1.0 - ql);
+        qp_new = (1.0 - eps) * qp;
+        qc_new = (1.0 - eps) * qc;
+    } else if operation == 2 {
+        ql_new = (1.0 - eps) * ql;
+        qp_new = qp + eps * ql;
+        qc_new = qc;
+    } else if operation == 3 {
+        qc_new = qc + eps * (1.0 - qc);
+        qp_new = (1.0 - eps) * qp;
+        ql_new = (1.0 - eps) * ql;
+    } else if operation == 4 {
+        qc_new = (1.0 - eps) * qc;
+        qp_new = qp + eps * qc;
+        ql_new = ql;
+    }
+    if lam > 0.0 {
+        let one_third = 1.0 / 3.0;
+        qp_new += lam * (one_third - qp_new);
+        ql_new += lam * (one_third - ql_new);
+        qc_new += lam * (one_third - qc_new);
+    }
+    let s = qp_new + ql_new + qc_new;
+    if s > 0.0 {
+        qp_new /= s;
+        ql_new /= s;
+        qc_new /= s;
+    }
+    node.q_prod = qp_new;
+    node.q_prol = ql_new;
+    node.q_conn = qc_new;
+}
+
+#[derive(Default, Clone, Copy)]
+struct Counts {
+    prod: usize,
+    prol_attempt: usize,
+    prol_success: usize,
+    prol_fail: usize,
+    conn_attempt: usize,
+    conn_success: usize,
+    conn_fail: usize,
+    deletions: usize,
+}
+
+#[derive(Clone)]
+struct NodeSnapshot {
+    id: usize,
+    f: u64,
+    e: f64,
+    p: f64,
+    r: f64,
+    d: f64,
+    parent: Option<usize>,
+    q_prod: f64,
+    q_prol: f64,
+    q_conn: f64,
+    flow: [f64; 5],
+}
+
+#[derive(Clone)]
+struct StepTrace {
+    step: usize,
+    event: String,
+    active: Vec<usize>,
+    dead_count: usize,
+    w_absorbed: f64,
+    nodes: Vec<NodeSnapshot>,
+    forward_edges: Vec<(usize, usize)>,
+    back_edges: Vec<(usize, usize)>,
+}
+
+fn contains_u64(items: &[u64], value: u64) -> bool {
+    for &x in items {
+        if x == value {
+            return true;
+        }
+    }
+    false
+}
+
+fn push_unique_u64(items: &mut Vec<u64>, value: u64) {
+    if !contains_u64(items, value) {
+        items.push(value);
+    }
+}
+
+fn clique_rec(
+    cands: &[usize],
+    need: usize,
+    chosen: &mut Vec<usize>,
+    adj: &[Vec<bool>],
+    results: &mut Vec<Vec<usize>>,
+    cap: usize,
+) {
+    if results.len() >= cap {
+        return;
+    }
+    if need == 0 {
+        results.push(chosen.clone());
+        return;
+    }
+    if cands.len() < need {
+        return;
+    }
+    for idx in 0..cands.len() {
+        if results.len() >= cap {
+            return;
+        }
+        if cands.len() - idx < need {
+            return;
+        }
+        let v = cands[idx];
+        chosen.push(v);
+        let mut next = Vec::new();
+        for j in (idx + 1)..cands.len() {
+            let u = cands[j];
+            if adj[v][u] {
+                next.push(u);
+            }
+        }
+        clique_rec(&next, need - 1, chosen, adj, results, cap);
+        chosen.pop();
+    }
+}
+
+fn find_cliques(adj: &[Vec<bool>], size: usize, cap: usize) -> Vec<Vec<usize>> {
+    let n = adj.len();
+    if n < size {
+        return Vec::new();
+    }
+    let mut cands = Vec::new();
+    for i in 0..n {
+        cands.push(i);
+    }
+    let mut chosen = Vec::new();
+    let mut results = Vec::new();
+    clique_rec(&cands, size, &mut chosen, adj, &mut results, cap);
+    results
+}
+
+// ---------------------------------------------------------------------------
+// A4 geometry, history aggregates and graph-audit records
+// ---------------------------------------------------------------------------
+
+const C4: [[f64; 4]; 4] = [
+    [2.0, -1.0, 0.0, 0.0],
+    [-1.0, 2.0, -1.0, 0.0],
+    [0.0, -1.0, 2.0, -1.0],
+    [0.0, 0.0, -1.0, 2.0],
+];
+
+#[derive(Clone)]
+struct A4Geometry {
+    residual: Option<f64>,
+    scale: f64,
+    rank4: bool,
+    gram: [[f64; 4]; 4],
+    det_norm: f64,
+    dist_cv: Option<f64>,
+}
+
+fn dot5(a: &[f64; 5], b: &[f64; 5]) -> f64 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] + a[4] * b[4]
+}
+
+fn det3_rows(a: &[[f64; 4]; 4], skipped_col: usize) -> f64 {
+    let cols: Vec<usize> = (0..4).filter(|&c| c != skipped_col).collect();
+    let a00 = a[1][cols[0]];
+    let a01 = a[1][cols[1]];
+    let a02 = a[1][cols[2]];
+    let a10 = a[2][cols[0]];
+    let a11 = a[2][cols[1]];
+    let a12 = a[2][cols[2]];
+    let a20 = a[3][cols[0]];
+    let a21 = a[3][cols[1]];
+    let a22 = a[3][cols[2]];
+    a00 * (a11 * a22 - a12 * a21) - a01 * (a10 * a22 - a12 * a20)
+        + a02 * (a10 * a21 - a11 * a20)
+}
+
+fn det4(m: &[[f64; 4]; 4]) -> f64 {
+    let mut total = 0.0;
+    for j in 0..4usize {
+        let sign = if j % 2 == 0 { 1.0 } else { -1.0 };
+        total += sign * m[0][j] * det3_rows(m, j);
+    }
+    total
+}
+
+fn a4_geometry(xs: &[[f64; 5]; 5]) -> A4Geometry {
+    let mut alphas = [[0.0; 5]; 4];
+    for r in 0..4 {
+        for k in 0..5 {
+            alphas[r][k] = xs[r][k] - xs[r + 1][k];
+        }
+    }
+    let mut gram = [[0.0; 4]; 4];
+    for r in 0..4 {
+        for s in 0..4 {
+            gram[r][s] = dot5(&alphas[r], &alphas[s]);
+        }
+    }
+    let mut norm_g_sq = 0.0;
+    let mut c4_den = 0.0;
+    let mut scale_num = 0.0;
+    for r in 0..4 {
+        for s in 0..4 {
+            norm_g_sq += gram[r][s] * gram[r][s];
+            c4_den += C4[r][s] * C4[r][s];
+            scale_num += gram[r][s] * C4[r][s];
+        }
+    }
+    let norm_g = norm_g_sq.sqrt();
+    let scale = scale_num / c4_den;
+    let residual = if norm_g > 1e-15 {
+        let mut res_sq = 0.0;
+        for r in 0..4 {
+            for s in 0..4 {
+                let d = gram[r][s] - scale * C4[r][s];
+                res_sq += d * d;
+            }
+        }
+        Some(res_sq.sqrt() / norm_g)
+    } else {
+        None
+    };
+    let mut trace_g = 0.0;
+    for r in 0..4 {
+        trace_g += gram[r][r];
+    }
+    let det_g = det4(&gram);
+    let rank4 = if trace_g > 0.0 {
+        det_g.abs() > 1e-18 * (1.0f64).max(trace_g * trace_g * trace_g * trace_g)
+    } else {
+        false
+    };
+    let mut dists = Vec::new();
+    for i in 0..5usize {
+        for j in (i + 1)..5usize {
+            let mut sq = 0.0;
+            for k in 0..5 {
+                let d = xs[i][k] - xs[j][k];
+                sq += d * d;
+            }
+            dists.push(sq.sqrt());
+        }
+    }
+    let mut mean_d = 0.0;
+    for &d in &dists {
+        mean_d += d;
+    }
+    mean_d /= dists.len() as f64;
+    let dist_cv = if mean_d > 1e-15 {
+        let mut var = 0.0;
+        for &d in &dists {
+            let e = d - mean_d;
+            var += e * e;
+        }
+        Some((var / dists.len() as f64).sqrt() / mean_d)
+    } else {
+        None
+    };
+    let det_norm = if trace_g > 0.0 {
+        det_g / (trace_g * trace_g * trace_g * trace_g)
+    } else {
+        0.0
+    };
+    A4Geometry {
+        residual,
+        scale,
+        rank4,
+        gram,
+        det_norm,
+        dist_cv,
+    }
+}
+
+#[derive(Clone)]
+struct HistoryTrace {
+    step: usize,
+    h_l2: Option<f64>,
+    h_abs_mean: Option<f64>,
+    pi: Vec<(usize, f64)>,
+}
+
+#[derive(Clone)]
+struct K5GraphEvent {
+    step: usize,
+    clique: Vec<usize>,
+    freqs: Vec<u64>,
+    v_active: usize,
+    n_back_total: usize,
+    support_pairs_covered: usize,
+    is_k5_support: bool,
+    internal_forward_edges: Vec<(usize, usize)>,
+    internal_back_edges: Vec<(usize, usize)>,
+    internal_forward_count: usize,
+    internal_back_count: usize,
+    distinct_directed_edges: usize,
+    back_multiplicity_excess: usize,
+    bidirectional_pairs: Vec<String>,
+    simple_one_edge_per_pair: bool,
+    is_tournament_orientation: bool,
+    forward_spanning_tree_on_clique: bool,
+    forward_tree_components: usize,
+    internal_cycle_rank_multigraph: usize,
+    in_degree_multiset: Vec<usize>,
+    out_degree_multiset: Vec<usize>,
+    scc_sizes: Vec<usize>,
+    pair_directions: Vec<(String, Vec<String>)>,
+    total_forward_tree_edges: usize,
+    total_back_edges_multigraph: usize,
+}
+
+#[derive(Clone)]
+struct FinalGraphNode {
+    id: usize,
+    f: u64,
+    parent: Option<usize>,
+    r: f64,
+    d: f64,
+    flow: [f64; 5],
+}
+
+#[derive(Clone)]
+struct FinalGraph {
+    v: usize,
+    nodes: Vec<FinalGraphNode>,
+    forward_edges: Vec<(usize, usize)>,
+    back_edges: Vec<(usize, usize)>,
+    k5_final_cliques: Vec<Vec<usize>>,
+    a4_best_nodes: Option<Vec<usize>>,
+    a4_all5_best_nodes: Option<Vec<usize>>,
+}
+
+struct Simulator {
+    spec: Spectrum,
+    eps: f64,
+    lam: f64,
+    nodes: Vec<Node>,
+    active: Vec<bool>,
+    children: Vec<Vec<usize>>,
+    forward_edges: Vec<(usize, usize)>,
+    back_edges: Vec<(usize, usize)>,
+    next_id: usize,
+    counts: Counts,
+    max_v: usize,
+    max_back: usize,
+    dead_count: usize,
+    w_absorbed: f64,
+    first_k4_step: Option<usize>,
+    first_k5_step: Option<usize>,
+    first_k5_freqs: Option<Vec<u64>>,
+    first_equal_k5_step: Option<usize>,
+    ever_equal_freq_k5: bool,
+    equal_freq_k5_freqs: Vec<u64>,
+    k5_sums_seen: Vec<u64>,
+    equal_k5_sums_seen: Vec<u64>,
+    evolution: Vec<StepTrace>,
+    root_n: u64,
+    a4_best_residual: Option<f64>,
+    a4_best_step: Option<usize>,
+    a4_best_freqs: Option<Vec<u64>>,
+    a4_best_dist_cv: Option<f64>,
+    a4_best_scale: Option<f64>,
+    a4_best_gram: Option<[[f64; 4]; 4]>,
+    a4_best_nodes: Option<Vec<usize>>,
+    a4_best_rank4: Option<bool>,
+    a4_best_det_norm: Option<f64>,
+    a4_min_residual_any: Option<f64>,
+    a4_hits_005: usize,
+    a4_hits_010: usize,
+    a4_hits_020: usize,
+    first_a4_step_010: Option<usize>,
+    first_a4_step_020: Option<usize>,
+    pair_hist: Vec<(usize, usize, f64)>,
+    h_l2_max: Option<f64>,
+    h_l2_final: Option<f64>,
+    h_abs_mean_max: Option<f64>,
+    h_abs_mean_final: Option<f64>,
+    h_final_pi_pairs_abs_mean: Option<f64>,
+    h_final_pairs: Option<Vec<(usize, usize, f64)>>,
+    h_trace: Vec<HistoryTrace>,
+    k5_graph_events: Vec<K5GraphEvent>,
+    seen_k5_graph_keys: Vec<(usize, Vec<usize>)>,
+    final_graph: Option<FinalGraph>,
+    trace_graph: bool,
+}
+
+impl Simulator {
+    fn new(spec: Spectrum, eps: f64, lam: f64, seed: u64) -> Simulator {
+        let mut rng = Rng::new(seed);
+        let root_n = spec.sample_energy_n(&mut rng);
+        let root = Node {
+            idx: 0,
+            f: 1,
+            e: 1.0,
+            p: root_n as f64,
+            n_val: root_n,
+            r: 1.0,
+            d: 0.0,
+            q_prod: 1.0 / 3.0,
+            q_prol: 1.0 / 3.0,
+            q_conn: 1.0 / 3.0,
+            parent: None,
+            alive: true,
+            cum_p: 0.0,
+            cum_m: 0.0,
+            cum_i: 1.0,
+            cum_o: 0.0,
+        };
+        Simulator {
+            spec,
+            eps,
+            lam,
+            nodes: vec![root],
+            active: vec![true],
+            children: vec![Vec::new()],
+            forward_edges: Vec::new(),
+            back_edges: Vec::new(),
+            next_id: 1,
+            counts: Counts::default(),
+            max_v: 1,
+            max_back: 0,
+            dead_count: 0,
+            w_absorbed: 0.0,
+            first_k4_step: None,
+            first_k5_step: None,
+            first_k5_freqs: None,
+            first_equal_k5_step: None,
+            ever_equal_freq_k5: false,
+            equal_freq_k5_freqs: Vec::new(),
+            k5_sums_seen: Vec::new(),
+            equal_k5_sums_seen: Vec::new(),
+            evolution: Vec::new(),
+            root_n,
+            a4_best_residual: None,
+            a4_best_step: None,
+            a4_best_freqs: None,
+            a4_best_dist_cv: None,
+            a4_best_scale: None,
+            a4_best_gram: None,
+            a4_best_nodes: None,
+            a4_best_rank4: None,
+            a4_best_det_norm: None,
+            a4_min_residual_any: None,
+            a4_hits_005: 0,
+            a4_hits_010: 0,
+            a4_hits_020: 0,
+            first_a4_step_010: None,
+            first_a4_step_020: None,
+            pair_hist: Vec::new(),
+            h_l2_max: None,
+            h_l2_final: None,
+            h_abs_mean_max: None,
+            h_abs_mean_final: None,
+            h_final_pi_pairs_abs_mean: None,
+            h_final_pairs: None,
+            h_trace: Vec::new(),
+            k5_graph_events: Vec::new(),
+            seen_k5_graph_keys: Vec::new(),
+            final_graph: None,
+            trace_graph: false,
+        }
+    }
+
+    fn update_pair_history(&mut self, step: usize, trace_history: bool) {
+        let active_ids = self.active_list();
+        let mut defined = Vec::new();
+        for &v in &active_ids {
+            if self.nodes[v].d > 0.0 {
+                defined.push(v);
+            }
+        }
+        let mut pi = Vec::new();
+        for &v in &defined {
+            pi.push((v, self.nodes[v].r / self.nodes[v].d));
+        }
+        let mut next_hist = Vec::new();
+        for ia in 0..defined.len() {
+            let a = defined[ia];
+            let pia = pi[ia].1;
+            for ib in (ia + 1)..defined.len() {
+                let b = defined[ib];
+                let diff = pia - pi[ib].1;
+                let mut old = 0.0;
+                for &(ha, hb, hv) in &self.pair_hist {
+                    if ha == a && hb == b {
+                        old = hv;
+                        break;
+                    }
+                }
+                next_hist.push((a, b, old + diff));
+            }
+        }
+        self.pair_hist = next_hist;
+        if !self.pair_hist.is_empty() {
+            let mut l2_sq = 0.0;
+            let mut abs_sum = 0.0;
+            for &(_, _, v) in &self.pair_hist {
+                l2_sq += v * v;
+                abs_sum += v.abs();
+            }
+            let l2 = l2_sq.sqrt();
+            let abs_mean = abs_sum / (self.pair_hist.len() as f64);
+            if self.h_l2_max.is_none() || l2 > self.h_l2_max.unwrap() {
+                self.h_l2_max = Some(l2);
+            }
+            if self.h_abs_mean_max.is_none() || abs_mean > self.h_abs_mean_max.unwrap() {
+                self.h_abs_mean_max = Some(abs_mean);
+            }
+            self.h_l2_final = Some(l2);
+            self.h_abs_mean_final = Some(abs_mean);
+            self.h_final_pairs = Some(self.pair_hist.clone());
+            if defined.len() >= 2 {
+                let mut diff_sum = 0.0;
+                let mut count = 0usize;
+                for x in 0..pi.len() {
+                    for y in (x + 1)..pi.len() {
+                        diff_sum += (pi[x].1 - pi[y].1).abs();
+                        count += 1;
+                    }
+                }
+                self.h_final_pi_pairs_abs_mean = Some(diff_sum / (count as f64));
+            } else {
+                self.h_final_pi_pairs_abs_mean = None;
+            }
+        } else {
+            self.h_l2_final = None;
+            self.h_abs_mean_final = None;
+            self.h_final_pairs = Some(Vec::new());
+            self.h_final_pi_pairs_abs_mean = None;
+        }
+        if trace_history {
+            let (l2, abs_mean) = if self.pair_hist.is_empty() {
+                (None, None)
+            } else {
+                (self.h_l2_final, self.h_abs_mean_final)
+            };
+            self.h_trace.push(HistoryTrace {
+                step,
+                h_l2: l2,
+                h_abs_mean: abs_mean,
+                pi,
+            });
+        }
+    }
+
+    fn record_a4(&mut self, clique: &[usize], step: usize) {
+        let mut xs = [[0.0; 5]; 5];
+        for i in 0..5usize {
+            xs[i] = self.nodes[clique[i]].flow_x();
+        }
+        let geom = a4_geometry(&xs);
+        let resid = match geom.residual {
+            Some(v) => v,
+            None => return,
+        };
+        if self.a4_min_residual_any.is_none() || resid < self.a4_min_residual_any.unwrap() {
+            self.a4_min_residual_any = Some(resid);
+        }
+        if geom.rank4 {
+            if resid <= 0.05 {
+                self.a4_hits_005 += 1;
+            }
+            if resid <= 0.10 {
+                self.a4_hits_010 += 1;
+                if self.first_a4_step_010.is_none() {
+                    self.first_a4_step_010 = Some(step);
+                }
+            }
+            if resid <= 0.20 {
+                self.a4_hits_020 += 1;
+                if self.first_a4_step_020.is_none() {
+                    self.first_a4_step_020 = Some(step);
+                }
+            }
+        }
+        if self.a4_best_residual.is_none() || resid < self.a4_best_residual.unwrap() {
+            self.a4_best_residual = Some(resid);
+            self.a4_best_step = Some(step);
+            let mut freqs = Vec::new();
+            for i in 0..5usize {
+                freqs.push(self.nodes[clique[i]].f);
+            }
+            self.a4_best_freqs = Some(freqs);
+            self.a4_best_dist_cv = geom.dist_cv;
+            self.a4_best_scale = Some(geom.scale);
+            self.a4_best_gram = Some(geom.gram);
+            let mut sorted_nodes = clique.to_vec();
+            sorted_nodes.sort();
+            self.a4_best_nodes = Some(sorted_nodes);
+            self.a4_best_rank4 = Some(geom.rank4);
+            self.a4_best_det_norm = Some(geom.det_norm);
+        }
+    }
+
+    fn capture_k5_graph(&mut self, clique: &[usize], step: usize) {
+        if !self.trace_graph {
+            return;
+        }
+        let mut clq = clique.to_vec();
+        clq.sort();
+        for (ks, kv) in &self.seen_k5_graph_keys {
+            if *ks == step && *kv == clq {
+                return;
+            }
+        }
+        if self.k5_graph_events.len() >= 500 {
+            return;
+        }
+        self.seen_k5_graph_keys.push((step, clq.clone()));
+        let mut cset = vec![false; self.nodes.len()];
+        for &v in &clq {
+            cset[v] = true;
+        }
+        let mut internal_fwd = Vec::new();
+        for &(u, v) in &self.forward_edges {
+            if u < cset.len() && v < cset.len() && cset[u] && cset[v] {
+                internal_fwd.push((u, v));
+            }
+        }
+        internal_fwd.sort();
+        let mut internal_back = Vec::new();
+        for &(u, v) in &self.back_edges {
+            if u < cset.len() && v < cset.len() && cset[u] && cset[v] {
+                internal_back.push((u, v));
+            }
+        }
+        let mut directed = Vec::new();
+        for &e in &internal_fwd {
+            if !directed.contains(&e) {
+                directed.push(e);
+            }
+        }
+        for &e in &internal_back {
+            if !directed.contains(&e) {
+                directed.push(e);
+            }
+        }
+        let mut covered: Vec<(usize, usize)> = Vec::new();
+        for &(u, v) in &directed {
+            let pair = if u < v { (u, v) } else { (v, u) };
+            if !covered.contains(&pair) {
+                covered.push(pair);
+            }
+        }
+        let mut pair_directions = Vec::new();
+        let mut bidirectional = Vec::new();
+        let mut simple_one = true;
+        for ia in 0..5usize {
+            for ib in (ia + 1)..5usize {
+                let a = clq[ia];
+                let b = clq[ib];
+                let mut dirs = Vec::new();
+                if directed.contains(&(a, b)) {
+                    dirs.push(format!("{a}->{b}"));
+                }
+                if directed.contains(&(b, a)) {
+                    dirs.push(format!("{b}->{a}"));
+                }
+                if dirs.len() != 1 {
+                    simple_one = false;
+                }
+                let key = format!("{a}-{b}");
+                if dirs.len() == 2 {
+                    bidirectional.push(key.clone());
+                }
+                pair_directions.push((key, dirs));
+            }
+        }
+        let mut in_deg = vec![0usize; self.nodes.len()];
+        let mut out_deg = vec![0usize; self.nodes.len()];
+        for &(u, v) in &internal_fwd {
+            out_deg[u] += 1;
+            in_deg[v] += 1;
+        }
+        for &(u, v) in &internal_back {
+            out_deg[u] += 1;
+            in_deg[v] += 1;
+        }
+        let mut in_multiset = Vec::new();
+        let mut out_multiset = Vec::new();
+        for &v in &clq {
+            in_multiset.push(in_deg[v]);
+            out_multiset.push(out_deg[v]);
+        }
+        in_multiset.sort();
+        out_multiset.sort();
+        // Undirected connectivity of the forward subgraph on clique.
+        let mut fwd_adj: Vec<Vec<usize>> = Vec::new();
+        for _ in 0..self.nodes.len() {
+            fwd_adj.push(Vec::new());
+        }
+        for &(u, v) in &internal_fwd {
+            fwd_adj[u].push(v);
+            fwd_adj[v].push(u);
+        }
+        let mut fwd_seen = vec![false; self.nodes.len()];
+        let mut stack = vec![clq[0]];
+        let mut fwd_seen_count = 0usize;
+        while let Some(x) = stack.pop() {
+            if fwd_seen[x] {
+                continue;
+            }
+            fwd_seen[x] = true;
+            fwd_seen_count += 1;
+            for &y in &fwd_adj[x] {
+                if !fwd_seen[y] {
+                    stack.push(y);
+                }
+            }
+        }
+        // Reachability in the directed clique graph and SCC sizes.
+        let mut reach = vec![vec![false; self.nodes.len()]; self.nodes.len()];
+        for &s in &clq {
+            reach[s][s] = true;
+            let mut st = vec![s];
+            while let Some(x) = st.pop() {
+                for &(u, v) in &directed {
+                    if u == x && !reach[s][v] {
+                        reach[s][v] = true;
+                        st.push(v);
+                    }
+                }
+            }
+        }
+        let mut assigned = vec![false; self.nodes.len()];
+        let mut scc_sizes = Vec::new();
+        for &s0 in &clq {
+            if assigned[s0] {
+                continue;
+            }
+            let mut size = 0usize;
+            for &v in &clq {
+                if reach[s0][v] && reach[v][s0] {
+                    assigned[v] = true;
+                    size += 1;
+                }
+            }
+            if size > 0 {
+                scc_sizes.push(size);
+            }
+        }
+        scc_sizes.sort_by(|a, b| b.cmp(a));
+        let mut freqs = Vec::new();
+        for &v in &clq {
+            freqs.push(self.nodes[v].f);
+        }
+        let forward_tree_components = if internal_fwd.len() < 4 {
+            5 - internal_fwd.len()
+        } else if fwd_seen_count == 5 {
+            1
+        } else {
+            2
+        };
+        let event = K5GraphEvent {
+            step,
+            clique: clq.clone(),
+            freqs,
+            v_active: self.active_list().len(),
+            n_back_total: self.back_edges.len(),
+            support_pairs_covered: covered.len(),
+            is_k5_support: covered.len() == 10,
+            internal_forward_edges: internal_fwd.clone(),
+            internal_back_edges: internal_back.clone(),
+            internal_forward_count: internal_fwd.len(),
+            internal_back_count: internal_back.len(),
+            distinct_directed_edges: directed.len(),
+            back_multiplicity_excess: {
+                let mut used_back: Vec<(usize, usize)> = Vec::new();
+                for &e in &internal_back {
+                    if !used_back.contains(&e) {
+                        used_back.push(e);
+                    }
+                }
+                internal_back.len() - used_back.len()
+            },
+            bidirectional_pairs: bidirectional,
+            simple_one_edge_per_pair: simple_one,
+            is_tournament_orientation: covered.len() == 10
+                && directed.len() == 10
+                && simple_one,
+            forward_spanning_tree_on_clique: internal_fwd.len() == 4 && fwd_seen_count == 5,
+            forward_tree_components,
+            internal_cycle_rank_multigraph: internal_fwd.len() + internal_back.len() - 4,
+            in_degree_multiset: in_multiset,
+            out_degree_multiset: out_multiset,
+            scc_sizes,
+            pair_directions,
+            total_forward_tree_edges: self.forward_edges.len(),
+            total_back_edges_multigraph: self.back_edges.len(),
+        };
+        self.k5_graph_events.push(event);
+    }
+
+    fn active_list(&self) -> Vec<usize> {
+        let mut ids = Vec::new();
+        for i in 0..self.nodes.len() {
+            if self.active[i] {
+                ids.push(i);
+            }
+        }
+        ids
+    }
+
+    fn snapshot(&self, step: usize, event: &str) -> StepTrace {
+        let active_ids = self.active_list();
+        let mut nodes = Vec::new();
+        for &id in &active_ids {
+            let node = &self.nodes[id];
+            nodes.push(NodeSnapshot {
+                id,
+                f: node.f,
+                e: node.e,
+                p: node.p,
+                r: node.r,
+                d: node.d,
+                parent: node.parent,
+                q_prod: node.q_prod,
+                q_prol: node.q_prol,
+                q_conn: node.q_conn,
+                flow: node.flow_x(),
+            });
+        }
+        StepTrace {
+            step,
+            event: event.to_string(),
+            active: active_ids,
+            dead_count: self.dead_count,
+            w_absorbed: self.w_absorbed,
+            nodes,
+            forward_edges: self.forward_edges.clone(),
+            back_edges: self.back_edges.clone(),
+        }
+    }
+
+    fn build_adj(&self, active_ids: &[usize]) -> Vec<Vec<bool>> {
+        let n = active_ids.len();
+        let mut pos = vec![n; self.nodes.len()];
+        for (p, &id) in active_ids.iter().enumerate() {
+            pos[id] = p;
+        }
+        let mut adj = vec![vec![false; n]; n];
+        for &(a, b) in &self.forward_edges {
+            if a < pos.len() && b < pos.len() {
+                let pa = pos[a];
+                let pb = pos[b];
+                if pa < n && pb < n {
+                    adj[pa][pb] = true;
+                    adj[pb][pa] = true;
+                }
+            }
+        }
+        for &(a, b) in &self.back_edges {
+            if a < pos.len() && b < pos.len() {
+                let pa = pos[a];
+                let pb = pos[b];
+                if pa < n && pb < n {
+                    adj[pa][pb] = true;
+                    adj[pb][pa] = true;
+                }
+            }
+        }
+        adj
+    }
+
+    fn check_cliques(&mut self, step: usize, force_k5: bool) {
+        let active_ids = self.active_list();
+        if active_ids.len() < 4 {
+            return;
+        }
+        let adj = self.build_adj(&active_ids);
+        if self.first_k4_step.is_none() {
+            let k4 = find_cliques(&adj, 4, 1);
+            if !k4.is_empty() {
+                self.first_k4_step = Some(step);
+            }
+        }
+        if (force_k5 || active_ids.len() >= 5) && (self.first_k5_step.is_none() || force_k5) {
+            let cliques = find_cliques(&adj, 5, 50);
+            if !cliques.is_empty() {
+                let first_freqs: Vec<u64> = cliques[0]
+                    .iter()
+                    .map(|&p| self.nodes[active_ids[p]].f)
+                    .collect();
+                if self.first_k5_step.is_none() {
+                    self.first_k5_step = Some(step);
+                    self.first_k5_freqs = Some(first_freqs);
+                }
+                for clq in &cliques {
+                    let mut freqs = Vec::new();
+                    let mut sum = 0u64;
+                    let mut actual = Vec::new();
+                    for &p in clq {
+                        let id = active_ids[p];
+                        actual.push(id);
+                        let f = self.nodes[id].f;
+                        freqs.push(f);
+                        sum += f;
+                    }
+                    push_unique_u64(&mut self.k5_sums_seen, sum);
+                    self.capture_k5_graph(&actual, step);
+                    self.record_a4(&actual, step);
+                    let mut all_equal = true;
+                    let f0 = freqs[0];
+                    for &f in &freqs {
+                        if f != f0 {
+                            all_equal = false;
+                        }
+                    }
+                    if all_equal {
+                        self.ever_equal_freq_k5 = true;
+                        if self.first_equal_k5_step.is_none() {
+                            self.first_equal_k5_step = Some(step);
+                        }
+                        push_unique_u64(&mut self.equal_k5_sums_seen, 5 * f0);
+                        if self.equal_freq_k5_freqs.len() < 100 {
+                            push_unique_u64(&mut self.equal_freq_k5_freqs, f0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    fn delete_subtree(&mut self, start: usize) {
+        let mut in_sub = vec![false; self.nodes.len()];
+        let mut stack = vec![start];
+        let mut sub = Vec::new();
+        while let Some(v) = stack.pop() {
+            if v >= self.nodes.len() || !self.active[v] || in_sub[v] {
+                continue;
+            }
+            in_sub[v] = true;
+            sub.push(v);
+            let ch = self.children[v].clone();
+            for c in ch {
+                if c < self.active.len() && self.active[c] {
+                    stack.push(c);
+                }
+            }
+        }
+        if sub.is_empty() {
+            return;
+        }
+        let mut total_w = 0.0;
+        for &v in &sub {
+            total_w += self.nodes[v].r;
+        }
+        self.w_absorbed += total_w;
+        self.dead_count += sub.len();
+        for &v in &sub {
+            self.active[v] = false;
+            self.nodes[v].alive = false;
+            self.children[v].clear();
+        }
+        for &v in &sub {
+            if let Some(p) = self.nodes[v].parent {
+                if p < self.children.len() {
+                    self.children[p].retain(|&x| x != v);
+                }
+            }
+        }
+        self.back_edges
+            .retain(|&(a, b)| !in_sub[a] && !in_sub[b]);
+        self.forward_edges
+            .retain(|&(a, b)| !in_sub[a] && !in_sub[b]);
+        self.counts.deletions += 1;
+    }
+
+    fn simulate(
+        &mut self,
+        steps: usize,
+        seed: u64,
+        trace: bool,
+        trace_history: bool,
+        trace_graph: bool,
+    ) -> Option<usize> {
+        let mut rng = Rng::new(seed.wrapping_add(0x517C_C1B7_2722_0A95));
+        let mut absorption_step = None;
+        let h = 1.0;
+        self.trace_graph = trace_graph;
+        if trace {
+            let init = self.snapshot(0, "init");
+            self.evolution.push(init);
+        }
+        for step in 1..=steps {
+            let active_ids = self.active_list();
+            if active_ids.is_empty() {
+                absorption_step = Some(step - 1);
+                self.update_pair_history(step - 1, trace_history);
+                break;
+            }
+            let i = active_ids[rng.next_index(active_ids.len())];
+            let r_i = self.nodes[i].r;
+            let e_i = self.nodes[i].e;
+            let tilde = r_i - e_i;
+            let mut event = "";
+            if tilde < -1e-12 {
+                self.delete_subtree(i);
+                event = "delete";
+                let active_now = self.active_list().len();
+                if active_now > self.max_v {
+                    self.max_v = active_now;
+                }
+                if self.back_edges.len() > self.max_back {
+                    self.max_back = self.back_edges.len();
+                }
+                self.update_pair_history(step, trace_history);
+                if trace {
+                    let snap = self.snapshot(step, event);
+                    self.evolution.push(snap);
+                }
+                continue;
+            }
+            let mut k_bound = ((tilde / h) + 1e-12).floor();
+            if k_bound < 0.0 {
+                k_bound = 0.0;
+            }
+            let k_bound_u = k_bound as u64;
+            let q_prod = self.nodes[i].q_prod;
+            let q_prol = self.nodes[i].q_prol;
+            let u = rng.next_f64();
+            if u < q_prod {
+                event = "prod";
+                let p_i = self.nodes[i].p;
+                let delta_r = p_i - e_i;
+                self.nodes[i].r += delta_r;
+                self.nodes[i].d += e_i;
+                self.nodes[i].cum_p += p_i;
+                self.nodes[i].cum_m += e_i;
+                let n_val = self.nodes[i].n_val;
+                let f_i = self.nodes[i].f;
+                let delta = if n_val > f_i {
+                    1
+                } else if n_val < f_i {
+                    -1
+                } else {
+                    0
+                };
+                let eps = self.eps;
+                let lam = self.lam;
+                update_q(&mut self.nodes[i], 0, delta, eps, lam);
+                self.counts.prod += 1;
+            } else if u < q_prod + q_prol {
+                self.counts.prol_attempt += 1;
+                let f_i = self.nodes[i].f;
+                let k = self.spec.sample_k(f_i, &mut rng);
+                if k <= k_bound_u {
+                    event = "prol_success";
+                    self.counts.prol_success += 1;
+                    let child_id = self.next_id;
+                    self.next_id += 1;
+                    let n_child = self.spec.sample_energy_n(&mut rng);
+                    let child_e = h * (k as f64);
+                    self.nodes[i].r -= e_i + child_e;
+                    self.nodes[i].d += e_i + child_e;
+                    self.nodes[i].cum_m += e_i;
+                    self.nodes[i].cum_o += child_e;
+                    let eps = self.eps;
+                    let lam = self.lam;
+                    update_q(&mut self.nodes[i], 1, 0, eps, lam);
+                    let child = Node {
+                        idx: child_id,
+                        f: k,
+                        e: child_e,
+                        p: h * (n_child as f64),
+                        n_val: n_child,
+                        r: child_e,
+                        d: 0.0,
+                        q_prod: 1.0 / 3.0,
+                        q_prol: 1.0 / 3.0,
+                        q_conn: 1.0 / 3.0,
+                        parent: Some(i),
+                        alive: true,
+                        cum_p: 0.0,
+                        cum_m: 0.0,
+                        cum_i: child_e,
+                        cum_o: 0.0,
+                    };
+                    self.nodes.push(child);
+                    self.active.push(true);
+                    self.children.push(Vec::new());
+                    self.children[i].push(child_id);
+                    self.forward_edges.push((i, child_id));
+                    self.check_cliques(step, false);
+                } else {
+                    event = "prol_fail";
+                    self.counts.prol_fail += 1;
+                    self.nodes[i].r -= e_i;
+                    self.nodes[i].d += e_i;
+                    self.nodes[i].cum_m += e_i;
+                    let eps = self.eps;
+                    let lam = self.lam;
+                    update_q(&mut self.nodes[i], 2, 0, eps, lam);
+                }
+            } else {
+                self.counts.conn_attempt += 1;
+                let active_now = self.active_list();
+                let p_i = self.nodes[i].p;
+                let mut candidates = Vec::new();
+                for t in active_now {
+                    if t != i && self.nodes[t].e <= p_i + 1e-12 {
+                        candidates.push(t);
+                    }
+                }
+                if candidates.is_empty() {
+                    event = "conn_fail";
+                    self.counts.conn_fail += 1;
+                    self.nodes[i].r -= e_i;
+                    self.nodes[i].d += e_i;
+                    self.nodes[i].cum_m += e_i;
+                    let eps = self.eps;
+                    let lam = self.lam;
+                    update_q(&mut self.nodes[i], 4, 0, eps, lam);
+                } else {
+                    let target = candidates[rng.next_index(candidates.len())];
+                    let target_e = self.nodes[target].e;
+                    if target_e <= tilde + 1e-12 {
+                        event = "conn_success";
+                        self.counts.conn_success += 1;
+                        self.nodes[i].r -= e_i + target_e;
+                        self.nodes[i].d += e_i + target_e;
+                        self.nodes[i].cum_m += e_i;
+                        self.nodes[i].cum_o += target_e;
+                        self.nodes[target].r += target_e;
+                        self.nodes[target].cum_i += target_e;
+                        self.back_edges.push((i, target));
+                        let eps = self.eps;
+                        let lam = self.lam;
+                        update_q(&mut self.nodes[i], 3, 0, eps, lam);
+                        self.check_cliques(step, true);
+                    } else {
+                        event = "conn_fail";
+                        self.counts.conn_fail += 1;
+                        self.nodes[i].r -= e_i;
+                        self.nodes[i].d += e_i;
+                        self.nodes[i].cum_m += e_i;
+                        let eps = self.eps;
+                        let lam = self.lam;
+                        update_q(&mut self.nodes[i], 4, 0, eps, lam);
+                    }
+                }
+            }
+            let active_len = self.active_list().len();
+            if active_len > self.max_v {
+                self.max_v = active_len;
+            }
+            if self.back_edges.len() > self.max_back {
+                self.max_back = self.back_edges.len();
+            }
+            self.update_pair_history(step, trace_history);
+            if trace {
+                let snap = self.snapshot(step, event);
+                self.evolution.push(snap);
+            }
+        }
+        if !self.active_list().is_empty() {
+            self.check_cliques(steps, true);
+            let active_final = self.active_list();
+            let adj_final = self.build_adj(&active_final);
+            let k5_final_pos = if active_final.len() >= 5 {
+                find_cliques(&adj_final, 5, 200)
+            } else {
+                Vec::new()
+            };
+            for clq in &k5_final_pos {
+                let mut actual = Vec::new();
+                for &p in clq {
+                    actual.push(active_final[p]);
+                }
+                self.capture_k5_graph(&actual, steps);
+                self.record_a4(&actual, steps);
+            }
+        }
+        absorption_step
+    }
+}
+
+fn json_usize_array(items: &[usize]) -> String {
+    let mut s = String::from("[");
+    for (i, x) in items.iter().enumerate() {
+        if i > 0 {
+            s.push_str(", ");
+        }
+        s.push_str(&format!("{x}"));
+    }
+    s.push(']');
+    s
+}
+
+fn json_edges(edges: &[(usize, usize)]) -> String {
+    let mut s = String::from("[");
+    for (i, &(a, b)) in edges.iter().enumerate() {
+        if i > 0 {
+            s.push_str(", ");
+        }
+        s.push_str(&format!("[{a}, {b}]"));
+    }
+    s.push(']');
+    s
+}
+
+fn json_opt_usize(value: Option<usize>) -> String {
+    match value {
+        Some(v) => format!("{v}"),
+        None => "null".to_string(),
+    }
+}
+
+fn json_node(node: &NodeSnapshot) -> String {
+    let parent = json_opt_usize(node.parent);
+    let flow = {
+        let mut s = String::from("[");
+        for (i, x) in node.flow.iter().enumerate() {
+            if i > 0 {
+                s.push_str(", ");
+            }
+            s.push_str(&format!("{x}"));
+        }
+        s.push(']');
+        s
+    };
+    format!(
+        "{{\"id\": {}, \"F\": {}, \"E\": {}, \"P\": {}, \"R\": {}, \"D\": {}, \"parent\": {}, \"q_prod\": {}, \"q_prol\": {}, \"q_conn\": {}, \"flow_x\": {}}}",
+        node.id, node.f, node.e, node.p, node.r, node.d, parent, node.q_prod, node.q_prol, node.q_conn, flow
+    )
+}
+
+fn json_opt_f64(value: Option<f64>) -> String {
+    match value {
+        Some(v) => format!("{v}"),
+        None => "null".to_string(),
+    }
+}
+
+fn json_opt_bool(value: Option<bool>) -> String {
+    match value {
+        Some(v) => {
+            if v {
+                "true".to_string()
+            } else {
+                "false".to_string()
+            }
+        }
+        None => "null".to_string(),
+    }
+}
+
+fn json_u64_array(items: &[u64]) -> String {
+    let mut s = String::from("[");
+    for (i, x) in items.iter().enumerate() {
+        if i > 0 {
+            s.push_str(", ");
+        }
+        s.push_str(&format!("{x}"));
+    }
+    s.push(']');
+    s
+}
+
+fn json_opt_usize_vec(value: &Option<Vec<usize>>) -> String {
+    match value {
+        Some(v) => json_usize_array(v),
+        None => "null".to_string(),
+    }
+}
+
+fn json_opt_u64_vec(value: &Option<Vec<u64>>) -> String {
+    match value {
+        Some(v) => json_u64_array(v),
+        None => "null".to_string(),
+    }
+}
+
+fn json_matrix4(m: &[[f64; 4]; 4]) -> String {
+    let mut s = String::from("[");
+    for r in 0..4usize {
+        if r > 0 {
+            s.push_str(", ");
+        }
+        s.push('[');
+        for c in 0..4usize {
+            if c > 0 {
+                s.push_str(", ");
+            }
+            s.push_str(&format!("{}", m[r][c]));
+        }
+        s.push(']');
+    }
+    s.push(']');
+    s
+}
+
+fn json_opt_matrix4(value: &Option<[[f64; 4]; 4]>) -> String {
+    match value {
+        Some(m) => json_matrix4(m),
+        None => "null".to_string(),
+    }
+}
+
+fn json_pair_hist(pairs: &[(usize, usize, f64)]) -> String {
+    let mut s = String::from("[");
+    for (i, &(a, b, v)) in pairs.iter().enumerate() {
+        if i > 0 {
+            s.push_str(", ");
+        }
+        s.push_str(&format!("[{a}, {b}, {v}]"));
+    }
+    s.push(']');
+    s
+}
+
+fn json_opt_pair_hist(value: &Option<Vec<(usize, usize, f64)>>) -> String {
+    match value {
+        Some(v) => json_pair_hist(v),
+        None => "null".to_string(),
+    }
+}
+
+fn json_history_trace(trace: &[HistoryTrace]) -> String {
+    let mut s = String::from("[");
+    for (ti, item) in trace.iter().enumerate() {
+        if ti > 0 {
+            s.push_str(", ");
+        }
+        s.push_str(&format!(
+            "{{\"step\": {}, \"H_l2\": {}, \"H_abs_mean\": {}, \"pi\": {{",
+            item.step,
+            json_opt_f64(item.h_l2),
+            json_opt_f64(item.h_abs_mean)
+        ));
+        for (pi_idx, &(v, pv)) in item.pi.iter().enumerate() {
+            if pi_idx > 0 {
+                s.push_str(", ");
+            }
+            s.push_str(&format!("\"{v}\": {pv}"));
+        }
+        s.push_str("}}");
+    }
+    s.push(']');
+    s
+}
+
+fn json_k5_graph_event(e: &K5GraphEvent) -> String {
+    let mut pair_dirs = String::from("{");
+    for (i, (key, dirs)) in e.pair_directions.iter().enumerate() {
+        if i > 0 {
+            pair_dirs.push_str(", ");
+        }
+        pair_dirs.push_str(&format!("\"{key}\": ["));
+        for (j, d) in dirs.iter().enumerate() {
+            if j > 0 {
+                pair_dirs.push_str(", ");
+            }
+            pair_dirs.push_str(&format!("\"{d}\""));
+        }
+        pair_dirs.push(']');
+    }
+    pair_dirs.push('}');
+    let mut bidir = String::from("[");
+    for (i, b) in e.bidirectional_pairs.iter().enumerate() {
+        if i > 0 {
+            bidir.push_str(", ");
+        }
+        bidir.push_str(&format!("\"{b}\""));
+    }
+    bidir.push(']');
+    format!(
+        "{{\"step\": {}, \"clique\": {}, \"freqs\": {}, \"V_active\": {}, \"N_back_total\": {}, \"support_pairs_covered\": {}, \"is_k5_support\": {}, \"internal_forward_edges\": {}, \"internal_back_edges\": {}, \"internal_forward_count\": {}, \"internal_back_count\": {}, \"distinct_directed_edges\": {}, \"back_multiplicity_excess\": {}, \"bidirectional_pairs\": {bidir}, \"simple_one_edge_per_pair\": {}, \"is_tournament_orientation\": {}, \"forward_spanning_tree_on_clique\": {}, \"forward_tree_components\": {}, \"internal_cycle_rank_multigraph\": {}, \"in_degree_multiset\": {}, \"out_degree_multiset\": {}, \"scc_sizes\": {}, \"pair_directions\": {pair_dirs}, \"total_forward_tree_edges\": {}, \"total_back_edges_multigraph\": {}}}",
+        e.step,
+        json_usize_array(&e.clique),
+        json_u64_array(&e.freqs),
+        e.v_active,
+        e.n_back_total,
+        e.support_pairs_covered,
+        e.is_k5_support,
+        json_edges(&e.internal_forward_edges),
+        json_edges(&e.internal_back_edges),
+        e.internal_forward_count,
+        e.internal_back_count,
+        e.distinct_directed_edges,
+        e.back_multiplicity_excess,
+        e.simple_one_edge_per_pair,
+        e.is_tournament_orientation,
+        e.forward_spanning_tree_on_clique,
+        e.forward_tree_components,
+        e.internal_cycle_rank_multigraph,
+        json_usize_array(&e.in_degree_multiset),
+        json_usize_array(&e.out_degree_multiset),
+        json_usize_array(&e.scc_sizes),
+        e.total_forward_tree_edges,
+        e.total_back_edges_multigraph
+    )
+}
+
+fn json_final_graph(g: &FinalGraph) -> String {
+    let mut s = String::from("{");
+    s.push_str(&format!("\"V\": {}, \"nodes\": [", g.v));
+    for (i, n) in g.nodes.iter().enumerate() {
+        if i > 0 {
+            s.push_str(", ");
+        }
+        let mut flow = String::from("[");
+        for (fi, x) in n.flow.iter().enumerate() {
+            if fi > 0 {
+                flow.push_str(", ");
+            }
+            flow.push_str(&format!("{x}"));
+        }
+        flow.push(']');
+        s.push_str(&format!(
+            "{{\"id\": {}, \"F\": {}, \"parent\": {}, \"R\": {}, \"D\": {}, \"flow_x\": {flow}}}",
+            n.id,
+            n.f,
+            json_opt_usize(n.parent),
+            n.r,
+            n.d
+        ));
+    }
+    s.push_str(&format!(
+        "], \"forward_edges\": {}, \"back_edges\": {}, \"k5_final_cliques\": [",
+        json_edges(&g.forward_edges),
+        json_edges(&g.back_edges)
+    ));
+    for (i, clq) in g.k5_final_cliques.iter().enumerate() {
+        if i > 0 {
+            s.push_str(", ");
+        }
+        s.push_str(&json_usize_array(clq));
+    }
+    s.push_str(&format!(
+        "], \"a4_best_nodes\": {}, \"a4_all5_best_nodes\": {}}}",
+        json_opt_usize_vec(&g.a4_best_nodes),
+        json_opt_usize_vec(&g.a4_all5_best_nodes)
+    ));
+    s
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let mut positional: Vec<String> = Vec::new();
+    let mut trace = false;
+    let mut trace_history = false;
+    let mut trace_graph = false;
+    for arg in args.iter().skip(1) {
+        if arg == "--trace" {
+            trace = true;
+        } else if arg == "--history-trace" {
+            trace_history = true;
+        } else if arg == "--graph-trace" {
+            trace_graph = true;
+        } else {
+            positional.push(arg.clone());
+        }
+    }
+    let steps: usize = if positional.len() > 0 {
+        positional[0].parse().unwrap()
+    } else {
+        600
+    };
+    let sigma: f64 = if positional.len() > 1 {
+        positional[1].parse().unwrap()
+    } else {
+        2.5
+    };
+    let s_e: f64 = if positional.len() > 2 {
+        positional[2].parse().unwrap()
+    } else {
+        2.05
+    };
+    let eps: f64 = if positional.len() > 3 {
+        positional[3].parse().unwrap()
+    } else {
+        0.25
+    };
+    let lam: f64 = if positional.len() > 4 {
+        positional[4].parse().unwrap()
+    } else {
+        0.05
+    };
+    let seed: u64 = if positional.len() > 5 {
+        positional[5].parse().unwrap()
+    } else {
+        1
+    };
+
+    let spec = Spectrum::new(sigma, s_e);
+    let mut sim = Simulator::new(spec, eps, lam, seed);
+    let absorption_step = sim.simulate(steps, seed, trace, trace_history, trace_graph);
+
+    let active_ids = sim.active_list();
+    let adj = sim.build_adj(&active_ids);
+    let k5_final = if active_ids.len() >= 5 {
+        find_cliques(&adj, 5, 200)
+    } else {
+        Vec::new()
+    };
+    let k4_final = if active_ids.len() >= 4 {
+        find_cliques(&adj, 4, 1)
+    } else {
+        Vec::new()
+    };
+    let mut max_clique_final = 0usize;
+    for size in [5usize, 4, 3, 2] {
+        if active_ids.len() >= size && !find_cliques(&adj, size, 1).is_empty() {
+            max_clique_final = size;
+            break;
+        }
+    }
+
+    let mut k5_final_sum = 0u64;
+    let mut k5_final_sums: Vec<u64> = Vec::new();
+    let mut k5_final_equal = 0usize;
+    let mut k5_final_equal_freqs: Vec<u64> = Vec::new();
+    for clq in &k5_final {
+        let mut freqs = Vec::new();
+        let mut sum = 0u64;
+        for &p in clq {
+            let f = sim.nodes[active_ids[p]].f;
+            freqs.push(f);
+            sum += f;
+        }
+        k5_final_sum += sum;
+        k5_final_sums.push(sum);
+        let f0 = freqs[0];
+        let mut all_equal = true;
+        for &f in &freqs {
+            if f != f0 {
+                all_equal = false;
+            }
+        }
+        if all_equal {
+            k5_final_equal += 1;
+            push_unique_u64(&mut k5_final_equal_freqs, f0);
+        }
+    }
+
+    // Final-state all-five-node subsets in H≅R^4 (not requiring graph K5).
+    let mut a4_all5_best_residual: Option<f64> = None;
+    let mut a4_all5_best_freqs: Option<Vec<u64>> = None;
+    let mut a4_all5_best_nodes: Option<Vec<usize>> = None;
+    let mut a4_all5_best_rank4: Option<bool> = None;
+    let mut a4_all5_best_det_norm: Option<f64> = None;
+    let mut a4_all5_best_dist_cv: Option<f64> = None;
+    let mut a4_all5_best_gram: Option<[[f64; 4]; 4]> = None;
+    let mut a4_all5_evaluated = 0usize;
+    let mut a4_all5_rank4_count = 0usize;
+    let n_active_now = active_ids.len();
+    if n_active_now >= 5 {
+        for a in 0..n_active_now {
+            for b in (a + 1)..n_active_now {
+                for c in (b + 1)..n_active_now {
+                    for d in (c + 1)..n_active_now {
+                        for e in (d + 1)..n_active_now {
+                            let comb = [
+                                active_ids[a],
+                                active_ids[b],
+                                active_ids[c],
+                                active_ids[d],
+                                active_ids[e],
+                            ];
+                            a4_all5_evaluated += 1;
+                            let mut xs = [[0.0; 5]; 5];
+                            for k in 0..5usize {
+                                xs[k] = sim.nodes[comb[k]].flow_x();
+                            }
+                            let geom = a4_geometry(&xs);
+                            if geom.rank4 {
+                                a4_all5_rank4_count += 1;
+                            }
+                            if let Some(resid) = geom.residual {
+                                if a4_all5_best_residual.is_none()
+                                    || resid < a4_all5_best_residual.unwrap()
+                                {
+                                    a4_all5_best_residual = Some(resid);
+                                    let mut fs = Vec::new();
+                                    for &id in &comb {
+                                        fs.push(sim.nodes[id].f);
+                                    }
+                                    a4_all5_best_freqs = Some(fs);
+                                    a4_all5_best_nodes = Some(comb.to_vec());
+                                    a4_all5_best_rank4 = Some(geom.rank4);
+                                    a4_all5_best_det_norm = Some(geom.det_norm);
+                                    a4_all5_best_dist_cv = geom.dist_cv;
+                                    a4_all5_best_gram = Some(geom.gram);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if trace_graph {
+        let mut fg_nodes = Vec::new();
+        for &v in &active_ids {
+            let node = &sim.nodes[v];
+            fg_nodes.push(FinalGraphNode {
+                id: v,
+                f: node.f,
+                parent: node.parent,
+                r: node.r,
+                d: node.d,
+                flow: node.flow_x(),
+            });
+        }
+        let mut k5_cliques_ids = Vec::new();
+        for clq in &k5_final {
+            let mut ids = Vec::new();
+            for &p in clq {
+                ids.push(active_ids[p]);
+            }
+            k5_cliques_ids.push(ids);
+        }
+        sim.final_graph = Some(FinalGraph {
+            v: active_ids.len(),
+            nodes: fg_nodes,
+            forward_edges: sim.forward_edges.clone(),
+            back_edges: sim.back_edges.clone(),
+            k5_final_cliques: k5_cliques_ids,
+            a4_best_nodes: sim.a4_best_nodes.clone(),
+            a4_all5_best_nodes: a4_all5_best_nodes.clone(),
+        });
+    }
+
+    let mut total_r = 0.0;
+    let mut total_f_active = 0u64;
+    let mut max_f_active = 0u64;
+    let mut sum_q_prod = 0.0;
+    let mut sum_q_prol = 0.0;
+    let mut sum_q_conn = 0.0;
+    for &v in &active_ids {
+        total_r += sim.nodes[v].r;
+        total_f_active += sim.nodes[v].f;
+        if sim.nodes[v].f > max_f_active {
+            max_f_active = sim.nodes[v].f;
+        }
+        sum_q_prod += sim.nodes[v].q_prod;
+        sum_q_prol += sim.nodes[v].q_prol;
+        sum_q_conn += sim.nodes[v].q_conn;
+    }
+    let n_active = active_ids.len();
+    let mean_q_prod = if n_active > 0 {
+        sum_q_prod / (n_active as f64)
+    } else {
+        0.0
+    };
+    let mean_q_prol = if n_active > 0 {
+        sum_q_prol / (n_active as f64)
+    } else {
+        0.0
+    };
+    let mean_q_conn = if n_active > 0 {
+        sum_q_conn / (n_active as f64)
+    } else {
+        0.0
+    };
+
+    let absorbed_text = if n_active == 0 { "true" } else { "false" };
+    let absorption_text = match absorption_step {
+        Some(s) => format!("{s}"),
+        None => "null".to_string(),
+    };
+    let first_k4_text = match sim.first_k4_step {
+        Some(s) => format!("{s}"),
+        None => "null".to_string(),
+    };
+    let first_k5_text = match sim.first_k5_step {
+        Some(s) => format!("{s}"),
+        None => "null".to_string(),
+    };
+    let first_eq_text = match sim.first_equal_k5_step {
+        Some(s) => format!("{s}"),
+        None => "null".to_string(),
+    };
+
+    println!("{{");
+    println!("  \"program\": \"node_string_rattle\",");
+    println!("  \"steps\": {steps},");
+    println!("  \"sigma\": {sigma},");
+    println!("  \"s_e\": {s_e},");
+    println!("  \"eps\": {eps},");
+    println!("  \"lam\": {lam},");
+    println!("  \"seed\": {seed},");
+    println!("  \"absorbed\": {absorbed_text},");
+    println!("  \"absorption_step\": {absorption_text},");
+    println!("  \"V_final\": {n_active},");
+    println!("  \"max_V\": {},", sim.max_v);
+    println!("  \"N_back_final\": {},", sim.back_edges.len());
+    println!("  \"max_back\": {},", sim.max_back);
+    println!("  \"N_dead\": {},", sim.dead_count);
+    println!("  \"W_absorbed\": {},", sim.w_absorbed);
+    println!("  \"total_R\": {total_r},");
+    println!("  \"total_F_active\": {total_f_active},");
+    println!("  \"max_F_active\": {max_f_active},");
+    println!("  \"prod\": {},", sim.counts.prod);
+    println!("  \"prol_attempt\": {},", sim.counts.prol_attempt);
+    println!("  \"prol_success\": {},", sim.counts.prol_success);
+    println!("  \"prol_fail\": {},", sim.counts.prol_fail);
+    println!("  \"conn_attempt\": {},", sim.counts.conn_attempt);
+    println!("  \"conn_success\": {},", sim.counts.conn_success);
+    println!("  \"conn_fail\": {},", sim.counts.conn_fail);
+    println!("  \"deletions\": {},", sim.counts.deletions);
+    println!("  \"first_k4_step\": {first_k4_text},");
+    println!("  \"first_k5_step\": {first_k5_text},");
+    let first_k5_freqs_text = match &sim.first_k5_freqs {
+        Some(v) => {
+            let mut s = String::from("[");
+            for (idx, f) in v.iter().enumerate() {
+                if idx > 0 {
+                    s.push_str(", ");
+                }
+                s.push_str(&format!("{f}"));
+            }
+            s.push(']');
+            s
+        }
+        None => "null".to_string(),
+    };
+    println!("  \"first_k5_freqs\": {first_k5_freqs_text},");
+    println!("  \"first_equal_k5_step\": {first_eq_text},");
+    let ever_eq_text = if sim.ever_equal_freq_k5 {
+        "true"
+    } else {
+        "false"
+    };
+    println!("  \"ever_equal_freq_k5\": {ever_eq_text},");
+    let eq_freqs_text = {
+        let mut s = String::from("[");
+        for (idx, f) in sim.equal_freq_k5_freqs.iter().enumerate() {
+            if idx > 0 {
+                s.push_str(", ");
+            }
+            s.push_str(&format!("{f}"));
+        }
+        s.push(']');
+        s
+    };
+    println!("  \"equal_freq_k5_freqs\": {eq_freqs_text},");
+    let mut k5_sums_seen_sorted = sim.k5_sums_seen.clone();
+    k5_sums_seen_sorted.sort();
+    let mut equal_k5_sums_seen_sorted = sim.equal_k5_sums_seen.clone();
+    equal_k5_sums_seen_sorted.sort();
+    println!("  \"k5_final_count\": {},", k5_final.len());
+    println!("  \"k5_final_sums\": {},", json_u64_array(&k5_final_sums));
+    println!("  \"k5_final_sum_total\": {k5_final_sum},");
+    println!("  \"k5_final_equal_count\": {k5_final_equal},");
+    println!(
+        "  \"k5_final_equal_freqs\": {},",
+        json_u64_array(&k5_final_equal_freqs)
+    );
+    println!(
+        "  \"k5_sums_seen\": {},",
+        json_u64_array(&k5_sums_seen_sorted)
+    );
+    println!(
+        "  \"equal_k5_sums_seen\": {},",
+        json_u64_array(&equal_k5_sums_seen_sorted)
+    );
+    println!("  \"root_energy_n\": {},", sim.root_n);
+    let survived_text = if n_active > 0 { "true" } else { "false" };
+    println!("  \"survived_to_horizon\": {survived_text},");
+    let k4_final_text = if k4_final.is_empty() { "false" } else { "true" };
+    println!("  \"k4_final_present\": {k4_final_text},");
+    println!("  \"max_clique_final\": {max_clique_final},");
+    println!(
+        "  \"a4_best_residual\": {},",
+        json_opt_f64(sim.a4_best_residual)
+    );
+    println!("  \"a4_best_step\": {},", json_opt_usize(sim.a4_best_step));
+    println!(
+        "  \"a4_best_freqs\": {},",
+        json_opt_u64_vec(&sim.a4_best_freqs)
+    );
+    println!(
+        "  \"a4_best_nodes\": {},",
+        json_opt_usize_vec(&sim.a4_best_nodes)
+    );
+    println!(
+        "  \"a4_best_dist_cv\": {},",
+        json_opt_f64(sim.a4_best_dist_cv)
+    );
+    println!(
+        "  \"a4_best_scale\": {},",
+        json_opt_f64(sim.a4_best_scale)
+    );
+    println!(
+        "  \"a4_best_gram\": {},",
+        json_opt_matrix4(&sim.a4_best_gram)
+    );
+    println!(
+        "  \"a4_best_rank4\": {},",
+        json_opt_bool(sim.a4_best_rank4)
+    );
+    println!(
+        "  \"a4_best_det_norm\": {},",
+        json_opt_f64(sim.a4_best_det_norm)
+    );
+    println!(
+        "  \"a4_min_residual_any\": {},",
+        json_opt_f64(sim.a4_min_residual_any)
+    );
+    println!("  \"a4_hits_005\": {},", sim.a4_hits_005);
+    println!("  \"a4_hits_010\": {},", sim.a4_hits_010);
+    println!("  \"a4_hits_020\": {},", sim.a4_hits_020);
+    println!(
+        "  \"first_a4_step_010\": {},",
+        json_opt_usize(sim.first_a4_step_010)
+    );
+    println!(
+        "  \"first_a4_step_020\": {},",
+        json_opt_usize(sim.first_a4_step_020)
+    );
+    println!("  \"a4_all5_evaluated\": {a4_all5_evaluated},");
+    println!("  \"a4_all5_rank4_count\": {a4_all5_rank4_count},");
+    println!(
+        "  \"a4_all5_best_residual\": {},",
+        json_opt_f64(a4_all5_best_residual)
+    );
+    println!(
+        "  \"a4_all5_best_freqs\": {},",
+        json_opt_u64_vec(&a4_all5_best_freqs)
+    );
+    println!(
+        "  \"a4_all5_best_nodes\": {},",
+        json_opt_usize_vec(&a4_all5_best_nodes)
+    );
+    println!(
+        "  \"a4_all5_best_rank4\": {},",
+        json_opt_bool(a4_all5_best_rank4)
+    );
+    println!(
+        "  \"a4_all5_best_det_norm\": {},",
+        json_opt_f64(a4_all5_best_det_norm)
+    );
+    println!(
+        "  \"a4_all5_best_dist_cv\": {},",
+        json_opt_f64(a4_all5_best_dist_cv)
+    );
+    println!(
+        "  \"a4_all5_best_gram\": {},",
+        json_opt_matrix4(&a4_all5_best_gram)
+    );
+    println!("  \"H_l2_max\": {},", json_opt_f64(sim.h_l2_max));
+    println!("  \"H_l2_final\": {},", json_opt_f64(sim.h_l2_final));
+    println!("  \"H_abs_mean_max\": {},", json_opt_f64(sim.h_abs_mean_max));
+    println!(
+        "  \"H_abs_mean_final\": {},",
+        json_opt_f64(sim.h_abs_mean_final)
+    );
+    println!("  \"H_final_pairs\": {},", json_opt_pair_hist(&sim.h_final_pairs));
+    println!(
+        "  \"H_final_pi_pairs_abs_mean\": {},",
+        json_opt_f64(sim.h_final_pi_pairs_abs_mean)
+    );
+    if trace_history {
+        println!("  \"H_trace\": {},", json_history_trace(&sim.h_trace));
+    } else {
+        println!("  \"H_trace\": null,");
+    }
+    println!("  \"mean_q_prod\": {mean_q_prod},");
+    println!("  \"mean_q_prol\": {mean_q_prol},");
+    println!("  \"mean_q_conn\": {mean_q_conn},");
+    println!("  \"trace_steps\": {},", sim.evolution.len());
+    print!("  \"evolution\": [");
+    for (si, st) in sim.evolution.iter().enumerate() {
+        if si > 0 {
+            print!(",");
+        }
+        println!();
+        println!("    {{");
+        println!("      \"step\": {},", st.step);
+        println!("      \"event\": \"{}\",", st.event);
+        println!("      \"active\": {},", json_usize_array(&st.active));
+        println!("      \"dead_count\": {},", st.dead_count);
+        println!("      \"w_absorbed\": {},", st.w_absorbed);
+        print!("      \"nodes\": [");
+        for (ni, node) in st.nodes.iter().enumerate() {
+            if ni > 0 {
+                print!(", ");
+            }
+            print!("{}", json_node(node));
+        }
+        println!("],");
+        println!("      \"forward_edges\": {},", json_edges(&st.forward_edges));
+        println!("      \"back_edges\": {}", json_edges(&st.back_edges));
+        print!("    }}");
+    }
+    if !sim.evolution.is_empty() {
+        println!();
+    }
+    println!("  ]");
+    if trace_graph {
+        let mut events = String::from("[");
+        for (i, ev) in sim.k5_graph_events.iter().enumerate() {
+            if i > 0 {
+                events.push_str(", ");
+            }
+            events.push_str(&json_k5_graph_event(ev));
+        }
+        events.push(']');
+        println!("  ,\"k5_graph_events\": {events}");
+        match &sim.final_graph {
+            Some(fg) => println!("  ,\"final_graph\": {}", json_final_graph(fg)),
+            None => println!("  ,\"final_graph\": null"),
+        }
+    }
+    println!("}}");
+}

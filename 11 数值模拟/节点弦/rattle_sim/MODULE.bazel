@@ -1,0 +1,14 @@
+# Copyright 2026 CQMFormal
+# SPDX-License-Identifier: Apache-2.0
+
+"""A standalone Rattle crate for the node-string simulation.
+
+`rattle` is symlinked into `11 数值模拟/rattle`; the Bazel module root is the
+inner `rattle/` directory of the Anthropic repository.
+"""
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "../../rattle/rattle",
+)

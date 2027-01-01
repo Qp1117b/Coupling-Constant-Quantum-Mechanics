@@ -1,0 +1,31 @@
+{
+  "name": "cqm-promo-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CQM 理论宣传动画 · BiliPromo Remotion 工程",
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "bili:music": "C:/Users/13649/miniconda3/python.exe tools/make_bili_music.py --normalize public/bili-music.wav",
+    "bili:probe": "node tools/bili_probe.mjs",
+    "bili:segments": "node tools/bili_segments.mjs",
+    "bili:segments:list": "node tools/bili_segments.mjs --list",
+    "bili:assemble": "node tools/bili_segments.mjs --assemble-only",
+    "bili:render": "node tools/bili_segments.mjs",
+    "bili:render:full": "remotion render src/index.js BiliPromo out/bili-promo-1080p60.mp4 --browser-executable=\"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe\" --concurrency=2 --codec h264 --crf=16 --audio-codec aac --audio-bitrate=320k --color-space=bt709 --image-format=jpeg --jpeg-quality=95 --overwrite --log=error",
+    "bili:verify": "C:/Users/13649/miniconda3/python.exe tools/bili_verify.py",
+    "bili:trailer": "C:/Users/13649/miniconda3/python.exe tools/bili_trailer.py",
+    "bili:release": "node tools/bili_segments.mjs --verify"
+  },
+  "dependencies": {
+    "remotion": "4.0.543",
+    "@remotion/cli": "4.0.543",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "overrides": {
+    "cross-spawn@7": "7.1.2",
+    "semver@7": "7.8.6",
+    "terser@5": "5.51.4",
+    "ws@8": "8.23.3"
+  }
+}

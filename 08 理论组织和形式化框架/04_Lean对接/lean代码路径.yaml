@@ -1,0 +1,18 @@
+# CQM Lean 4 形式化项目路径与结构记录
+# 由 _build/build_lean.py 自动生成；权威状态见 08 理论组织和形式化框架/04_Lean对接/Lean源码/README.md
+project:
+  name: CQMFormal
+  root: "08 理论组织和形式化框架/04_Lean对接/Lean源码"
+  version: ""
+  toolchain: ""
+  build_command: lake build
+  libraries:
+  modules:
+  declaration_histogram:
+  totals:
+    modules: 0
+    declarations: 0
+    theorem_like: 0
+    axioms: 0
+  authoritative_status:
+    note: "08 当前不含 Lean 源码，本目录抽取为空集；缺口状态与理论口径不由此目录替代。"

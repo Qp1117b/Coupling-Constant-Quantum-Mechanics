@@ -1,0 +1,5 @@
+# Copyright 2026 CQMFormal
+# SPDX-License-Identifier: Apache-2.0
+
+# Take options and the local Rattle path from the rattle checkout.
+try-import %workspace%/../../rattle/rattle/user.bazelrc

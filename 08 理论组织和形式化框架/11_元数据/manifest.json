@@ -1,0 +1,4062 @@
+{
+  "project": "CQMFormal",
+  "unit": "08 理论组织和形式化框架",
+  "generated_at": "2026-12-30 05:20:31",
+  "totals": {
+    "files": 496,
+    "bytes": 52523445
+  },
+  "by_directory": {
+    ".cache": {
+      "files": 3,
+      "bytes": 3574052
+    },
+    "00_外部引用": {
+      "files": 9,
+      "bytes": 4289815
+    },
+    "01_结构化数据": {
+      "files": 10,
+      "bytes": 66949
+    },
+    "02_概念本体": {
+      "files": 8,
+      "bytes": 590754
+    },
+    "03_超图与理论图": {
+      "files": 10,
+      "bytes": 1071923
+    },
+    "04_Lean对接": {
+      "files": 10,
+      "bytes": 13990
+    },
+    "05_机器学习数据准备": {
+      "files": 19,
+      "bytes": 371076
+    },
+    "06_动态机制": {
+      "files": 10,
+      "bytes": 86180
+    },
+    "07_经验检验": {
+      "files": 10,
+      "bytes": 15282
+    },
+    "08_元理论反思": {
+      "files": 6,
+      "bytes": 17776
+    },
+    "09_桥接与翻译": {
+      "files": 5,
+      "bytes": 13384
+    },
+    "10_展示可视化": {
+      "files": 387,
+      "bytes": 41521033
+    },
+    "11_元数据": {
+      "files": 4,
+      "bytes": 827410
+    },
+    ".": {
+      "files": 3,
+      "bytes": 40985
+    },
+    "附录": {
+      "files": 2,
+      "bytes": 22836
+    }
+  },
+  "build_scripts": [
+    "_build/build_base.py",
+    "_build/build_bridge.py",
+    "_build/build_causal.py",
+    "_build/build_claims.py",
+    "_build/build_dynamics.py",
+    "_build/build_evidence.py",
+    "_build/build_extract.py",
+    "_build/build_kg.py",
+    "_build/build_lean.py",
+    "_build/build_meta.py",
+    "_build/build_ml.py",
+    "_build/build_ontology.py",
+    "_build/build_reader_site.py",
+    "_build/build_search.py",
+    "_build/build_site.py",
+    "_build/build_vitepress_site.py",
+    "_build/check_consistency.py",
+    "_build/check_provenance.py",
+    "_build/fix_csv.py",
+    "_build/lecture_order.py",
+    "_build/llm_extract.py"
+  ],
+  "files": [
+    {
+      "path": ".cache/plugin/privacy/assets/external/unpkg.com/iframe-worker/shim",
+      "dir": ".cache",
+      "ext": "",
+      "bytes": 0,
+      "mtime": "2026-10-13 03:22:42",
+      "sha256": "e3b0c44298fc1c14"
+    },
+    {
+      "path": ".cache/plugin/privacy/assets/external/unpkg.com/iframe-worker/shim.js",
+      "dir": ".cache",
+      "ext": ".js",
+      "bytes": 1391,
+      "mtime": "2026-10-13 03:22:42",
+      "sha256": "e8e412dbcfea9b7e"
+    },
+    {
+      "path": ".cache/plugin/privacy/assets/external/unpkg.com/mermaid@11/dist/mermaid.min.js",
+      "dir": ".cache",
+      "ext": ".js",
+      "bytes": 3572661,
+      "mtime": "2026-10-13 03:22:32",
+      "sha256": "581ed7d74bd9048d"
+    },
+    {
+      "path": "00_外部引用/README.md",
+      "dir": "00_外部引用",
+      "ext": ".md",
+      "bytes": 3713,
+      "mtime": "2026-12-10 16:19:18",
+      "sha256": "bb61c9cf47055c73"
+    },
+    {
+      "path": "00_外部引用/句索引/句索引.jsonl",
+      "dir": "00_外部引用",
+      "ext": ".jsonl",
+      "bytes": 3734926,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "a7c0d1f129f28842"
+    },
+    {
+      "path": "00_外部引用/引用清单.yaml",
+      "dir": "00_外部引用",
+      "ext": ".yaml",
+      "bytes": 8650,
+      "mtime": "2026-12-10 21:20:48",
+      "sha256": "6bdd5ea185947cf0"
+    },
+    {
+      "path": "00_外部引用/文献摘要.json",
+      "dir": "00_外部引用",
+      "ext": ".json",
+      "bytes": 13870,
+      "mtime": "2026-10-23 01:57:52",
+      "sha256": "abda666016eaa860"
+    },
+    {
+      "path": "00_外部引用/章节索引.csv",
+      "dir": "00_外部引用",
+      "ext": ".csv",
+      "bytes": 125636,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "a7c938e6bcbebc55"
+    },
+    {
+      "path": "00_外部引用/证据映射.csv",
+      "dir": "00_外部引用",
+      "ext": ".csv",
+      "bytes": 86839,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "b76a51055931a3e8"
+    },
+    {
+      "path": "00_外部引用/证据映射.json",
+      "dir": "00_外部引用",
+      "ext": ".json",
+      "bytes": 307161,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "a51aee594923cbdc"
+    },
+    {
+      "path": "00_外部引用/语料清单.csv",
+      "dir": "00_外部引用",
+      "ext": ".csv",
+      "bytes": 7027,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "e28532d241388de1"
+    },
+    {
+      "path": "00_外部引用/锚点映射.csv",
+      "dir": "00_外部引用",
+      "ext": ".csv",
+      "bytes": 1993,
+      "mtime": "2026-11-14 11:04:21",
+      "sha256": "4fc436aa149c6e14"
+    },
+    {
+      "path": "01_结构化数据/README.md",
+      "dir": "01_结构化数据",
+      "ext": ".md",
+      "bytes": 2605,
+      "mtime": "2026-12-05 00:41:17",
+      "sha256": "5448460637db8a26"
+    },
+    {
+      "path": "01_结构化数据/命题依赖.csv",
+      "dir": "01_结构化数据",
+      "ext": ".csv",
+      "bytes": 15737,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "988b91c702f4e072"
+    },
+    {
+      "path": "01_结构化数据/命题表.csv",
+      "dir": "01_结构化数据",
+      "ext": ".csv",
+      "bytes": 6271,
+      "mtime": "2026-12-12 23:04:58",
+      "sha256": "003079133860b3b7"
+    },
+    {
+      "path": "01_结构化数据/概念别名表.csv",
+      "dir": "01_结构化数据",
+      "ext": ".csv",
+      "bytes": 3245,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "540da158e372fbdd"
+    },
+    {
+      "path": "01_结构化数据/概念表.csv",
+      "dir": "01_结构化数据",
+      "ext": ".csv",
+      "bytes": 8888,
+      "mtime": "2026-12-30 05:19:06",
+      "sha256": "f7ada1c4f1806aba"
+    },
+    {
+      "path": "01_结构化数据/缺口依赖.csv",
+      "dir": "01_结构化数据",
+      "ext": ".csv",
+      "bytes": 237,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "ed352dfe66e2a80c"
+    },
+    {
+      "path": "01_结构化数据/缺口依赖闭包.md",
+      "dir": "01_结构化数据",
+      "ext": ".md",
+      "bytes": 11109,
+      "mtime": "2026-12-12 23:04:58",
+      "sha256": "5e9db881eed1ffd4"
+    },
+    {
+      "path": "01_结构化数据/缺口编号对照.csv",
+      "dir": "01_结构化数据",
+      "ext": ".csv",
+      "bytes": 5859,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "f1001d089e8ff84d"
+    },
+    {
+      "path": "01_结构化数据/论证对齐.csv",
+      "dir": "01_结构化数据",
+      "ext": ".csv",
+      "bytes": 7768,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "9d91c823c39df068"
+    },
+    {
+      "path": "01_结构化数据/论证表.csv",
+      "dir": "01_结构化数据",
+      "ext": ".csv",
+      "bytes": 5230,
+      "mtime": "2026-12-30 05:19:06",
+      "sha256": "4d1c5311322faf64"
+    },
+    {
+      "path": "02_概念本体/README.md",
+      "dir": "02_概念本体",
+      "ext": ".md",
+      "bytes": 725,
+      "mtime": "2026-11-28 00:50:56",
+      "sha256": "529bb29ecddacf25"
+    },
+    {
+      "path": "02_概念本体/shapes.shacl.ttl",
+      "dir": "02_概念本体",
+      "ext": ".ttl",
+      "bytes": 3099,
+      "mtime": "2026-12-30 05:19:44",
+      "sha256": "1662cb5262b9cbd2"
+    },
+    {
+      "path": "02_概念本体/本体.owl",
+      "dir": "02_概念本体",
+      "ext": ".owl",
+      "bytes": 344114,
+      "mtime": "2026-12-30 05:19:40",
+      "sha256": "cb2b018266aa942b"
+    },
+    {
+      "path": "02_概念本体/本体文档.md",
+      "dir": "02_概念本体",
+      "ext": ".md",
+      "bytes": 6802,
+      "mtime": "2026-12-05 08:30:35",
+      "sha256": "257054c7e7539e38"
+    },
+    {
+      "path": "02_概念本体/本体校验报告.json",
+      "dir": "02_概念本体",
+      "ext": ".json",
+      "bytes": 12585,
+      "mtime": "2026-12-30 05:19:46",
+      "sha256": "56940f17cb398cc1"
+    },
+    {
+      "path": "02_概念本体/本体统计.json",
+      "dir": "02_概念本体",
+      "ext": ".json",
+      "bytes": 1629,
+      "mtime": "2026-12-30 05:19:42",
+      "sha256": "4a01c8f4739948b7"
+    },
+    {
+      "path": "02_概念本体/术语符号一致清单.md",
+      "dir": "02_概念本体",
+      "ext": ".md",
+      "bytes": 10189,
+      "mtime": "2026-12-28 01:00:41",
+      "sha256": "b5949f901edc2b2e"
+    },
+    {
+      "path": "02_概念本体/概念关系图.png",
+      "dir": "02_概念本体",
+      "ext": ".png",
+      "bytes": 211611,
+      "mtime": "2026-12-30 05:19:42"
+    },
+    {
+      "path": "03_超图与理论图/CQM_概念关系超图.dot",
+      "dir": "03_超图与理论图",
+      "ext": ".dot",
+      "bytes": 7602,
+      "mtime": "2026-12-05 08:30:35",
+      "sha256": "3930c2dc47002ca8"
+    },
+    {
+      "path": "03_超图与理论图/CQM_概念关系超图.md",
+      "dir": "03_超图与理论图",
+      "ext": ".md",
+      "bytes": 11890,
+      "mtime": "2026-12-05 12:58:16",
+      "sha256": "2c8c6464e44a116a"
+    },
+    {
+      "path": "03_超图与理论图/CQM_概念关系超图.png",
+      "dir": "03_超图与理论图",
+      "ext": ".png",
+      "bytes": 379216,
+      "mtime": "2026-10-07 10:00:21"
+    },
+    {
+      "path": "03_超图与理论图/CQM_概念关系超图.svg",
+      "dir": "03_超图与理论图",
+      "ext": ".svg",
+      "bytes": 259153,
+      "mtime": "2026-12-05 08:30:35",
+      "sha256": "2754c225cead0300"
+    },
+    {
+      "path": "03_超图与理论图/README.md",
+      "dir": "03_超图与理论图",
+      "ext": ".md",
+      "bytes": 959,
+      "mtime": "2026-11-28 00:50:56",
+      "sha256": "c1994f353c3305ce"
+    },
+    {
+      "path": "03_超图与理论图/SPARQL问答.json",
+      "dir": "03_超图与理论图",
+      "ext": ".json",
+      "bytes": 6209,
+      "mtime": "2026-12-30 05:19:46",
+      "sha256": "1a84a953084cae0e"
+    },
+    {
+      "path": "03_超图与理论图/理论依赖图.md",
+      "dir": "03_超图与理论图",
+      "ext": ".md",
+      "bytes": 12591,
+      "mtime": "2026-12-11 12:39:34",
+      "sha256": "e95816a34e0ace3d"
+    },
+    {
+      "path": "03_超图与理论图/知识图谱.json",
+      "dir": "03_超图与理论图",
+      "ext": ".json",
+      "bytes": 86903,
+      "mtime": "2026-12-30 05:19:36",
+      "sha256": "cb7054c0c7de303e"
+    },
+    {
+      "path": "03_超图与理论图/知识图谱.ttl",
+      "dir": "03_超图与理论图",
+      "ext": ".ttl",
+      "bytes": 262680,
+      "mtime": "2026-12-30 05:19:44",
+      "sha256": "8ced6fb5b892ce34"
+    },
+    {
+      "path": "03_超图与理论图/超图数据.json",
+      "dir": "03_超图与理论图",
+      "ext": ".json",
+      "bytes": 44720,
+      "mtime": "2026-12-30 05:19:06",
+      "sha256": "8ce8381b1c5f43a6"
+    },
+    {
+      "path": "04_Lean对接/Lean↔概念映射.csv",
+      "dir": "04_Lean对接",
+      "ext": ".csv",
+      "bytes": 65,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "cae1a5dd98243b44"
+    },
+    {
+      "path": "04_Lean对接/Lean结构提取/declarations.csv",
+      "dir": "04_Lean对接",
+      "ext": ".csv",
+      "bytes": 31,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "66e1ed91eb2fd7d0"
+    },
+    {
+      "path": "04_Lean对接/Lean结构提取/declarations.json",
+      "dir": "04_Lean对接",
+      "ext": ".json",
+      "bytes": 2,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "4f53cda18c2baa0c"
+    },
+    {
+      "path": "04_Lean对接/Lean结构提取/导入依赖.csv",
+      "dir": "04_Lean对接",
+      "ext": ".csv",
+      "bytes": 12,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "c012423c0fec8386"
+    },
+    {
+      "path": "04_Lean对接/Lean结构提取/导入依赖.dot",
+      "dir": "04_Lean对接",
+      "ext": ".dot",
+      "bytes": 107,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "26df3b1182a98816"
+    },
+    {
+      "path": "04_Lean对接/Lean结构提取/模块清单.csv",
+      "dir": "04_Lean对接",
+      "ext": ".csv",
+      "bytes": 84,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "cb3574d5d53180ee"
+    },
+    {
+      "path": "04_Lean对接/lean代码路径.yaml",
+      "dir": "04_Lean对接",
+      "ext": ".yaml",
+      "bytes": 622,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "e2019c426bb2e2a0"
+    },
+    {
+      "path": "04_Lean对接/蓝图/index.html",
+      "dir": "04_Lean对接",
+      "ext": ".html",
+      "bytes": 11400,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "929aa39122f23c6f"
+    },
+    {
+      "path": "04_Lean对接/蓝图/leanblueprint_source.md",
+      "dir": "04_Lean对接",
+      "ext": ".md",
+      "bytes": 822,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "d6bdc38c6676cfe5"
+    },
+    {
+      "path": "04_Lean对接/蓝图/蓝图.md",
+      "dir": "04_Lean对接",
+      "ext": ".md",
+      "bytes": 845,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "df30ec8b0e4b196f"
+    },
+    {
+      "path": "05_机器学习数据准备/README.md",
+      "dir": "05_机器学习数据准备",
+      "ext": ".md",
+      "bytes": 1116,
+      "mtime": "2026-11-28 00:50:56",
+      "sha256": "711e0a44b7459dfa"
+    },
+    {
+      "path": "05_机器学习数据准备/关系抽取/候选关系.csv",
+      "dir": "05_机器学习数据准备",
+      "ext": ".csv",
+      "bytes": 99632,
+      "mtime": "2026-12-30 05:19:52",
+      "sha256": "b2dcc54c297a08cf"
+    },
+    {
+      "path": "05_机器学习数据准备/关系抽取/抽取评测.json",
+      "dir": "05_机器学习数据准备",
+      "ext": ".json",
+      "bytes": 1411,
+      "mtime": "2026-12-30 05:19:52",
+      "sha256": "2860c5a968f7ca57"
+    },
+    {
+      "path": "05_机器学习数据准备/嵌入就绪/README.md",
+      "dir": "05_机器学习数据准备",
+      "ext": ".md",
+      "bytes": 2222,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "bf6fa7bfbca38701"
+    },
+    {
+      "path": "05_机器学习数据准备/嵌入就绪/节点特征矩阵.csv",
+      "dir": "05_机器学习数据准备",
+      "ext": ".csv",
+      "bytes": 3379,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "50a33302aa9ba85f"
+    },
+    {
+      "path": "05_机器学习数据准备/嵌入就绪/语义特征.csv",
+      "dir": "05_机器学习数据准备",
+      "ext": ".csv",
+      "bytes": 20680,
+      "mtime": "2026-12-30 05:19:54",
+      "sha256": "306be9a0c2a48630"
+    },
+    {
+      "path": "05_机器学习数据准备/嵌入就绪/语义近邻.csv",
+      "dir": "05_机器学习数据准备",
+      "ext": ".csv",
+      "bytes": 8492,
+      "mtime": "2026-12-30 05:19:54",
+      "sha256": "00f964caec54fb62"
+    },
+    {
+      "path": "05_机器学习数据准备/术语候选/术语候选.csv",
+      "dir": "05_机器学习数据准备",
+      "ext": ".csv",
+      "bytes": 47915,
+      "mtime": "2026-12-30 05:19:52",
+      "sha256": "8ed43b90005fb50b"
+    },
+    {
+      "path": "05_机器学习数据准备/术语候选/术语候选统计.json",
+      "dir": "05_机器学习数据准备",
+      "ext": ".json",
+      "bytes": 944,
+      "mtime": "2026-12-30 05:19:53",
+      "sha256": "a6215f83afbe2d26"
+    },
+    {
+      "path": "05_机器学习数据准备/术语候选/零覆盖语料候选.csv",
+      "dir": "05_机器学习数据准备",
+      "ext": ".csv",
+      "bytes": 137098,
+      "mtime": "2026-12-30 05:19:53",
+      "sha256": "a49d55879eb6c9f8"
+    },
+    {
+      "path": "05_机器学习数据准备/证明数据集/lean声明.jsonl",
+      "dir": "05_机器学习数据准备",
+      "ext": ".jsonl",
+      "bytes": 0,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "e3b0c44298fc1c14"
+    },
+    {
+      "path": "05_机器学习数据准备/证明数据集/前提-结论对.jsonl",
+      "dir": "05_机器学习数据准备",
+      "ext": ".jsonl",
+      "bytes": 16294,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "30dbe104bc19ace2"
+    },
+    {
+      "path": "05_机器学习数据准备/证明数据集/命题-证明对.jsonl",
+      "dir": "05_机器学习数据准备",
+      "ext": ".jsonl",
+      "bytes": 13551,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "f67e19ffb748beb2"
+    },
+    {
+      "path": "05_机器学习数据准备/超图导出/build_pyg.py",
+      "dir": "05_机器学习数据准备",
+      "ext": ".py",
+      "bytes": 1198,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "3080618c63c22197"
+    },
+    {
+      "path": "05_机器学习数据准备/超图导出/directed_edge_index.csv",
+      "dir": "05_机器学习数据准备",
+      "ext": ".csv",
+      "bytes": 370,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "2b7dd2461a85854d"
+    },
+    {
+      "path": "05_机器学习数据准备/超图导出/heterodata.json",
+      "dir": "05_机器学习数据准备",
+      "ext": ".json",
+      "bytes": 2826,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "29e4cb6b2c9037ac"
+    },
+    {
+      "path": "05_机器学习数据准备/超图导出/hyperedge_index.csv",
+      "dir": "05_机器学习数据准备",
+      "ext": ".csv",
+      "bytes": 326,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "2592739dca6f2719"
+    },
+    {
+      "path": "05_机器学习数据准备/超图导出/hypergraph_index.npz",
+      "dir": "05_机器学习数据准备",
+      "ext": ".npz",
+      "bytes": 8210,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "8f6d0f10d5e4a3b7"
+    },
+    {
+      "path": "05_机器学习数据准备/超图导出/node_features.csv",
+      "dir": "05_机器学习数据准备",
+      "ext": ".csv",
+      "bytes": 5412,
+      "mtime": "2026-12-30 05:19:47",
+      "sha256": "c716f83dd96b920e"
+    },
+    {
+      "path": "06_动态机制/README.md",
+      "dir": "06_动态机制",
+      "ext": ".md",
+      "bytes": 967,
+      "mtime": "2026-10-16 10:39:06",
+      "sha256": "5c9e38a909565d6d"
+    },
+    {
+      "path": "06_动态机制/仿真/README.md",
+      "dir": "06_动态机制",
+      "ext": ".md",
+      "bytes": 1011,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "e014cd9bf17b6a86"
+    },
+    {
+      "path": "06_动态机制/仿真/derivation_order.csv",
+      "dir": "06_动态机制",
+      "ext": ".csv",
+      "bytes": 2211,
+      "mtime": "2026-12-30 05:19:54",
+      "sha256": "1eab794d364863b8"
+    },
+    {
+      "path": "06_动态机制/仿真/derivation_trace.csv",
+      "dir": "06_动态机制",
+      "ext": ".csv",
+      "bytes": 2589,
+      "mtime": "2026-12-30 05:19:54",
+      "sha256": "63564ed471592895"
+    },
+    {
+      "path": "06_动态机制/仿真/dynamic_hypergraph.json",
+      "dir": "06_动态机制",
+      "ext": ".json",
+      "bytes": 50913,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "ede07cbed96be741"
+    },
+    {
+      "path": "06_动态机制/仿真/simulate.py",
+      "dir": "06_动态机制",
+      "ext": ".py",
+      "bytes": 1243,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "29b80920abe422cd"
+    },
+    {
+      "path": "06_动态机制/演化模型/初始状态.json",
+      "dir": "06_动态机制",
+      "ext": ".json",
+      "bytes": 2155,
+      "mtime": "2026-12-30 05:19:54",
+      "sha256": "38662b674fc7ec76"
+    },
+    {
+      "path": "06_动态机制/演化模型/理论状态模型.md",
+      "dir": "06_动态机制",
+      "ext": ".md",
+      "bytes": 2026,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "45ac2afd16999e7a"
+    },
+    {
+      "path": "06_动态机制/重写规则/重写规则.json",
+      "dir": "06_动态机制",
+      "ext": ".json",
+      "bytes": 21653,
+      "mtime": "2026-12-30 05:19:54",
+      "sha256": "1230a247e51d6d0d"
+    },
+    {
+      "path": "06_动态机制/重写规则/重写规则.md",
+      "dir": "06_动态机制",
+      "ext": ".md",
+      "bytes": 1412,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "67dd3bb640aac852"
+    },
+    {
+      "path": "07_经验检验/README.md",
+      "dir": "07_经验检验",
+      "ext": ".md",
+      "bytes": 1031,
+      "mtime": "2026-10-12 21:16:25",
+      "sha256": "0c1147e0f5ba4dce"
+    },
+    {
+      "path": "07_经验检验/因果模型/GN_causal_dag.json",
+      "dir": "07_经验检验",
+      "ext": ".json",
+      "bytes": 2884,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "3a490519173a9903"
+    },
+    {
+      "path": "07_经验检验/因果模型/README.md",
+      "dir": "07_经验检验",
+      "ext": ".md",
+      "bytes": 1866,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "90e5db80e5ef5233"
+    },
+    {
+      "path": "07_经验检验/因果模型/dowhy_model.py",
+      "dir": "07_经验检验",
+      "ext": ".py",
+      "bytes": 1658,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "6cbb4e4fc0c2d99e"
+    },
+    {
+      "path": "07_经验检验/实验设计/design_matrix.csv",
+      "dir": "07_经验检验",
+      "ext": ".csv",
+      "bytes": 940,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "5726fa3d13a75673"
+    },
+    {
+      "path": "07_经验检验/实验设计/isotope_effect_protocol.md",
+      "dir": "07_经验检验",
+      "ext": ".md",
+      "bytes": 1561,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "d5925fbe4cb5635f"
+    },
+    {
+      "path": "07_经验检验/实验设计/pseudogap_arpes_protocol.md",
+      "dir": "07_经验检验",
+      "ext": ".md",
+      "bytes": 1110,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "d4f41612d71a53bc"
+    },
+    {
+      "path": "07_经验检验/贝叶斯网络/gap_closure_model.bif",
+      "dir": "07_经验检验",
+      "ext": ".bif",
+      "bytes": 1326,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "c4bef8be74368be3"
+    },
+    {
+      "path": "07_经验检验/贝叶斯网络/infer.py",
+      "dir": "07_经验检验",
+      "ext": ".py",
+      "bytes": 1124,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "94622a2578399904"
+    },
+    {
+      "path": "07_经验检验/贝叶斯网络/network_spec.md",
+      "dir": "07_经验检验",
+      "ext": ".md",
+      "bytes": 1782,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "b07f919d0cdf4ba5"
+    },
+    {
+      "path": "08_元理论反思/README.md",
+      "dir": "08_元理论反思",
+      "ext": ".md",
+      "bytes": 980,
+      "mtime": "2026-10-16 10:36:56",
+      "sha256": "d0f27fcfb99bf33b"
+    },
+    {
+      "path": "08_元理论反思/哲学假设.md",
+      "dir": "08_元理论反思",
+      "ext": ".md",
+      "bytes": 3738,
+      "mtime": "2026-12-05 08:30:35",
+      "sha256": "6767639573cafbbd"
+    },
+    {
+      "path": "08_元理论反思/类型论基础/类型论基础.md",
+      "dir": "08_元理论反思",
+      "ext": ".md",
+      "bytes": 4231,
+      "mtime": "2026-12-05 08:30:35",
+      "sha256": "c2cd777c1dea8957"
+    },
+    {
+      "path": "08_元理论反思/范畴论模型/catlab_sketch.jl",
+      "dir": "08_元理论反思",
+      "ext": ".jl",
+      "bytes": 1569,
+      "mtime": "2026-10-07 10:44:15",
+      "sha256": "da18fe690a4f33a4"
+    },
+    {
+      "path": "08_元理论反思/范畴论模型/functor.py",
+      "dir": "08_元理论反思",
+      "ext": ".py",
+      "bytes": 2580,
+      "mtime": "2026-10-07 11:09:44",
+      "sha256": "45f6b5991f5507a7"
+    },
+    {
+      "path": "08_元理论反思/范畴论模型/范畴论模型.md",
+      "dir": "08_元理论反思",
+      "ext": ".md",
+      "bytes": 4678,
+      "mtime": "2026-10-16 10:41:58",
+      "sha256": "33269c6baffafefa"
+    },
+    {
+      "path": "09_桥接与翻译/README.md",
+      "dir": "09_桥接与翻译",
+      "ext": ".md",
+      "bytes": 792,
+      "mtime": "2026-11-21 11:06:44",
+      "sha256": "c15d00ef451562fc"
+    },
+    {
+      "path": "09_桥接与翻译/文档间等价映射.csv",
+      "dir": "09_桥接与翻译",
+      "ext": ".csv",
+      "bytes": 1835,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "8e09fe93141442a2"
+    },
+    {
+      "path": "09_桥接与翻译/概念Lean物理映射.csv",
+      "dir": "09_桥接与翻译",
+      "ext": ".csv",
+      "bytes": 4256,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "a75194963f653292"
+    },
+    {
+      "path": "09_桥接与翻译/符号对照表.csv",
+      "dir": "09_桥接与翻译",
+      "ext": ".csv",
+      "bytes": 2298,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "830b0ee04f25436a"
+    },
+    {
+      "path": "09_桥接与翻译/翻译规则.md",
+      "dir": "09_桥接与翻译",
+      "ext": ".md",
+      "bytes": 4203,
+      "mtime": "2026-11-21 11:06:42",
+      "sha256": "ca8a3b7e4fd5bb5a"
+    },
+    {
+      "path": "10_展示可视化/README.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 6825,
+      "mtime": "2026-12-05 12:43:31",
+      "sha256": "200777346608062a"
+    },
+    {
+      "path": "10_展示可视化/报告/建设报告.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 8972,
+      "mtime": "2026-12-10 16:19:18",
+      "sha256": "1d1f802bd260d19a"
+    },
+    {
+      "path": "10_展示可视化/源_可视化/CQM_宣传动画/CQM超导理论宣传动画.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 23109,
+      "mtime": "2026-11-19 22:05:14",
+      "sha256": "a4e76436715222ba"
+    },
+    {
+      "path": "10_展示可视化/源_可视化/assets/cytoscape.min.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 435503,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "5f3b5b529546d5af"
+    },
+    {
+      "path": "10_展示可视化/源_可视化/cytoscape.min.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 435503,
+      "mtime": "2026-10-12 21:26:12",
+      "sha256": "5f3b5b529546d5af"
+    },
+    {
+      "path": "10_展示可视化/源_可视化/检索台/index.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 1537679,
+      "mtime": "2026-12-30 05:19:56",
+      "sha256": "68278895960852e2"
+    },
+    {
+      "path": "10_展示可视化/源_可视化/研究驾驶舱/data.json",
+      "dir": "10_展示可视化",
+      "ext": ".json",
+      "bytes": 308170,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "91048af3027a723f"
+    },
+    {
+      "path": "10_展示可视化/源_可视化/研究驾驶舱/index.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 300109,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "74227f1bf45eb671"
+    },
+    {
+      "path": "10_展示可视化/源_可视化/超图交互.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 125645,
+      "mtime": "2026-12-30 05:19:55",
+      "sha256": "326eb4525da32db6"
+    },
+    {
+      "path": "10_展示可视化/讲稿/第一分册_从问题到链条.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 24188,
+      "mtime": "2026-12-05 12:56:10",
+      "sha256": "0240f1c765921626"
+    },
+    {
+      "path": "10_展示可视化/讲稿/第三分册_谱方程与黎曼零点.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 17479,
+      "mtime": "2026-12-05 12:58:08",
+      "sha256": "f4112b22031e262a"
+    },
+    {
+      "path": "10_展示可视化/讲稿/第二分册_统一体自组装与α.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 16912,
+      "mtime": "2026-12-02 07:09:15",
+      "sha256": "af28ecd52f817aac"
+    },
+    {
+      "path": "10_展示可视化/讲稿/第五分册_与标准理论的关系与涨落伴丛.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 24761,
+      "mtime": "2026-12-05 12:56:10",
+      "sha256": "d1474cfc74275684"
+    },
+    {
+      "path": "10_展示可视化/讲稿/第六分册_量纲发生学专章.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 40048,
+      "mtime": "2026-11-19 01:30:03",
+      "sha256": "78c511932b8b3812"
+    },
+    {
+      "path": "10_展示可视化/讲稿/第四分册_超导涌现链.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 36805,
+      "mtime": "2026-12-05 12:56:10",
+      "sha256": "c6dbdaf9389c5b60"
+    },
+    {
+      "path": "10_展示可视化/讲解文档/01_相变量子与三重恒等.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 2303,
+      "mtime": "2026-11-21 13:09:32",
+      "sha256": "7296e5b33b648e84"
+    },
+    {
+      "path": "10_展示可视化/讲解文档/02_缺口C与退相干稳态.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 2675,
+      "mtime": "2026-11-19 01:30:03",
+      "sha256": "896c31a1bd361645"
+    },
+    {
+      "path": "10_展示可视化/讲解文档/03_超图总览与关系类型.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 3135,
+      "mtime": "2026-12-05 12:56:10",
+      "sha256": "0c5dfcc158c852fd"
+    },
+    {
+      "path": "10_展示可视化/讲解文档/04_GN谱公式与量纲发生学.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 2528,
+      "mtime": "2026-11-21 13:09:36",
+      "sha256": "f8d81870b1272db6"
+    },
+    {
+      "path": "10_展示可视化/讲解文档/README.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 1275,
+      "mtime": "2026-11-21 13:09:37",
+      "sha256": "2a93c745579811e4"
+    },
+    {
+      "path": "10_展示可视化/论文草稿/形式化组织框架.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 4826,
+      "mtime": "2026-12-05 00:41:18",
+      "sha256": "2d7af8b16ea1588b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.netlify/netlify.toml",
+      "dir": "10_展示可视化",
+      "ext": ".toml",
+      "bytes": 700,
+      "mtime": "2026-12-30 05:10:16",
+      "sha256": "6545c360bf1cecd0"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.netlify/state.json",
+      "dir": "10_展示可视化",
+      "ext": ".json",
+      "bytes": 53,
+      "mtime": "2026-12-06 23:55:13",
+      "sha256": "02166d8f2a727787"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/config.mts",
+      "dir": "10_展示可视化",
+      "ext": ".mts",
+      "bytes": 18824,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "78a4c25e6c82c201"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/404.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 17319,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "f917140ee94b877e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D001_项目说明与符号约定.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 146153,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "0ceb6f2f6bbf2c08"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D003_术语表.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 83701,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "340abcaa8cee4cc5"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D004_缺口台账.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 82245,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "4b6f76e2964bea68"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D005_集成理论_总纲.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 217803,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "5adbec3519aedd3f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D006_引力存在论前提.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 118071,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "64885a6f78580b7e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D007_因果网络同步理论.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 139361,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "4b255eaa9e8ff84f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D008_朗兰兹分层共振与相变量子.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 151874,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "1898692fac572b7c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D009_量纲与群论.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 260393,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "4a94f902db03f0a7"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D010_唯物主义群论.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 181220,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "1e1375754d42d133"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D011_声子理论.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 110160,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "072bc9b2f6ffb655"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D012_共形场论与OPE.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 138740,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "9a46a3aa57abc5cf"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D013_量子引力讨论.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 75349,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "64533d9d42bbd580"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D014_GN可能公式.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 112280,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "c5ef25186aa7a911"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D015_引力因果场_退相干.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 149592,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "62bd555763509167"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D016_跨层级深耦合与唯一性难题.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 70966,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "caa08362ba857193"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D017_黎曼猜想证明思路.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 175136,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "9dcdb3cf25319a2f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D019_GN第一性推导公理化.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 73985,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "8b6fef40d7187b1b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D020_质量的量纲地位与自守来源.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 109063,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "99149ed2d7e77b23"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D021_Wyler常数.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 87321,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "24bae4df2b881f50"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D022_贝里曲率与Regge曲率.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 128719,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "d7efc0cb613f1f09"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D023_规范重组超导与SU5五重态.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 139809,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "17c62818af47d615"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D024_相变弧线与自守形式同步.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 105515,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "5da3ba99423bad51"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D025_量子快置乱普适速率极限.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 122160,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "ed413dd7ebaed0d9"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D026_HilbertPolya批判.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 84369,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "8c2d177ac790ee79"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D027_资本主义-旧物理-层级还原论批判.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 132326,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "2b67d36873d9850d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D028_FG核心理论.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 109491,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "4ec294c96d4eb0a0"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D029_FG纤维丛理论.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 143865,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "5567dbf0d3888f7e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D030_超导核心理论.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 362083,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "28b5cbba7065155d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D034_材料设计器总览.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 68982,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "c81329eafc57dd03"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D035_系统架构设计.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 65599,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "3b84da8a05260913"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D036_元素同位素数据库.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 64743,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "8ed273d83222b3e9"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D037_超导判定算法.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 69593,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "4d2e6de8416e30a4"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D038_应用场景与对比分析.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 64320,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "980d717002361bf4"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D039_元素嘉当矩阵参数化设计.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 68053,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "a99c6bb522523bed"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D040_文献调研与专业化路线.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 64509,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "efc9662a820bab39"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D041_目标超导搜索策略.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 65976,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "929a2dddb27d31d5"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D053_反物质引力与GN推导边界.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 143949,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "12e6e6ab8f32e458"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D054_分布式不对易关系与非马尔可夫性.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 120161,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "e2fb983e4fd5aeff"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D055_LQG到Regge显式映射.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 82666,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "6c072071b3bb85ce"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D056_关系性实在论与对称性重组.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 119439,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "b6f2935aa522e040"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D057_超导核心理论_材料与界面卷.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 198818,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "d4087810ef024381"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D058_量子引力发生学_公设的前提.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 267183,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "b14c6dda1a1207a8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/D059_相变量子的双重身份.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 84321,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "9f752d2fed801d61"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F01_01_差异动力学_统一相变链条.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 201880,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "7a6a479ff05efe33"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F02_CQM_核心_历史唯物主义与超导发生学.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 146010,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "5d1abd04732f226b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F03_CQM_引力_SR机制与FG链路.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 166656,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "deaaca47b9de0f43"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F04_CQM_前沿研究_Theta对应与GRH新证明对照.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 110686,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "71c274e4d17fd3a8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F05_CQM_前沿研究_固有时流速判据与引力发生学.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 197084,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "b93210b70aa2fefd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F06_CQM_前沿研究_渗流连通性与临界同步.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 131052,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "7da889ecfc258f69"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F07_CQM_方法论_人-碳基具身小模型_AI-LLM以及共产主义的粗略分析汇总.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 188150,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "672698e871ad382d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F08_CQM_方法论_别论.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 95885,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "dc81360b73990d61"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F09_CQM_方法论_别论2.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 117396,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "d0434d13c0f83277"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F10_CQM_方法论_历史唯物主义发生学诠释_超导篇.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 85942,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "40cbdbe020c5ed69"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F11_CQM_方法论_唯物主义三维统一视角下的理论草案分层评价.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 120794,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "0e27f17e673b382f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F12_CQM_方法论_既有主文档十二分制评分.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 120407,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "4f46f07a5542427a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F13_CQM_超导_第一性重排纲要.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 77187,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "b6ff713b4865b019"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/F14_README.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 68167,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "842b561a0aa097c8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/L000_展开链.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 180223,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "ac66be003140f585"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/L001_第一分册_从问题到链条.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 103563,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "5d662fb0b0c2afdd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/L002_第二分册_统一体自组装与α.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 92020,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "a1a80fba1dd43d3a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/L003_第三分册_谱方程与黎曼零点.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 90283,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "1711c8c2a433b47f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/L004_第四分册_超导涌现链.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 114701,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "149d91087f088580"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/L005_第五分册_与标准理论的关系与涨落伴丛.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 102925,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "3b1d5d0386f4bad3"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/L006_第六分册_量纲发生学专章.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 125934,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "2b38685e963383b9"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/LEAN_Lean对接.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 62883,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "44e5f0f54ff4611a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/REFS_文献总览.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 129938,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "c797c79abb8960ad"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/TERMS_术语表.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 62852,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "c1d7b83a0e08231a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/V000_可视化总览.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 64700,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "afea11399e7882a9"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/V001_可推演超图.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 62525,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "b1d06da19ba36e66"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/V002_研究驾驶舱.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 62483,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "440b64274ea1675b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/V003_检索台.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 62464,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "fd24397be54e2884"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/V004_形式化蓝图.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 62458,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "f111e91b773116ba"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D001_项目说明与符号约定.md.Dwqg9WRT.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 93519,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "370d1603fd83e578"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D001_项目说明与符号约定.md.Dwqg9WRT.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 93519,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "370d1603fd83e578"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D003_术语表.md.CvLO1L6U.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 22245,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "30fd5a5003a84211"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D003_术语表.md.CvLO1L6U.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 406,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "9b95400e3fee3a83"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D004_缺口台账.md.gJ-jIIFc.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 20666,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "2f5b7c0e4fb02708"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D004_缺口台账.md.gJ-jIIFc.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 418,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "65a8dcb586505b7c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D005_集成理论_总纲.md.Cim2xRyL.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 157666,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "7dcbb5ec10eb7428"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D005_集成理论_总纲.md.Cim2xRyL.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 423,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "8a724adf0ece7376"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D006_引力存在论前提.md.B26s-IFa.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 56917,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "b032faa7601bcd82"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D006_引力存在论前提.md.B26s-IFa.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 533,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "8888872c8b917124"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D007_因果网络同步理论.md.DplDKGCr.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 84603,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "d0514b1f12b294cd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D007_因果网络同步理论.md.DplDKGCr.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 84603,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "d0514b1f12b294cd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D008_朗兰兹分层共振与相变量子.md.CBmenCYN.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 98907,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "3a6de510a4bcbd6c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D008_朗兰兹分层共振与相变量子.md.CBmenCYN.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 98907,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "3a6de510a4bcbd6c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D009_量纲与群论.md.C6AniE0C.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 220582,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "a93fdac13bdb17a3"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D009_量纲与群论.md.C6AniE0C.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 220582,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "a93fdac13bdb17a3"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D010_唯物主义群论.md.BRZ0_0zd.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 120557,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "8a89f4e1238cc524"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D010_唯物主义群论.md.BRZ0_0zd.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 511,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "d7bd301be35bd6a6"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D011_声子理论.md.B8uj293A.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 52559,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "47ccad576e3b7a41"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D011_声子理论.md.B8uj293A.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 52559,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "47ccad576e3b7a41"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D012_共形场论与OPE.md.C56-QECa.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 85198,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "1594dc45ca4da995"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D012_共形场论与OPE.md.C56-QECa.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 85198,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "1594dc45ca4da995"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D013_量子引力讨论.md.30bUGJ8L.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 13802,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "64a6b68da5f3f4d2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D013_量子引力讨论.md.30bUGJ8L.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 463,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "a112b0b9c32ac613"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D014_GN可能公式.md.WJxPj_4i.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 51216,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "f5f110f787f5c816"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D014_GN可能公式.md.WJxPj_4i.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 450,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "562c60e3bebd7964"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D015_引力因果场_退相干.md.Sw3tFmFs.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 95664,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "cde411733a509aaf"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D015_引力因果场_退相干.md.Sw3tFmFs.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 95664,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "cde411733a509aaf"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D016_跨层级深耦合与唯一性难题.md.BwhJQV0K.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 9358,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "d08acbf62cf33757"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D016_跨层级深耦合与唯一性难题.md.BwhJQV0K.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 526,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "a1f8230af2bd9b4d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D017_黎曼猜想证明思路.md.BUBw1xmE.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 114911,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "5e53de4ffe3e4189"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D017_黎曼猜想证明思路.md.BUBw1xmE.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 472,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "7f01d724bcfe13d8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D019_GN第一性推导公理化.md.BQVJjjdm.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 12512,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "1f17f307f3b1bf2d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D019_GN第一性推导公理化.md.BQVJjjdm.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 540,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "62de1f9aa6a7959e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D020_质量的量纲地位与自守来源.md.C2tpBk1v.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 48133,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "ec405990dfe51e73"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D020_质量的量纲地位与自守来源.md.C2tpBk1v.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 514,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "9ee38d65b19e43d6"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D021_Wyler常数.md.DkIW-cK6.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 25827,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "6698a73c090607af"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D021_Wyler常数.md.DkIW-cK6.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 451,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "2e616dda697e9446"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D022_贝里曲率与Regge曲率.md.Eyzb0xZp.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 67494,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "baf5c62d9f45cde8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D022_贝里曲率与Regge曲率.md.Eyzb0xZp.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 511,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "0076a3fee56bc5da"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D023_规范重组超导与SU5五重态.md._FhjF5Lt.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 78335,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "2d50df5114447646"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D023_规范重组超导与SU5五重态.md._FhjF5Lt.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 574,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "b9460e28222410e5"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D024_相变弧线与自守形式同步.md.BGwRvBu6.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 47677,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "472f4ae0a51059c8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D024_相变弧线与自守形式同步.md.BGwRvBu6.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 47677,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "472f4ae0a51059c8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D025_量子快置乱普适速率极限.md.T5qt827a.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 65807,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "42f2f1d880d84a04"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D025_量子快置乱普适速率极限.md.T5qt827a.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 65807,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "42f2f1d880d84a04"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D026_HilbertPolya批判.md.D5my-osk.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 22660,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "bc44b40a6bdae595"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D026_HilbertPolya批判.md.D5my-osk.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 456,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "baa5b01a8f98df1b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D027_资本主义-旧物理-层级还原论批判.md.BdOsYE4Z.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 77074,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "7d737f98eb3c465a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D027_资本主义-旧物理-层级还原论批判.md.BdOsYE4Z.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 77074,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "7d737f98eb3c465a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D028_FG核心理论.md.BEcCY7Dy.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 48465,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "01015d575b8e8cf2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D028_FG核心理论.md.BEcCY7Dy.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 422,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "30bc481c164f672b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D029_FG纤维丛理论.md.CMfrsSpd.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 83621,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "1c7145ba22fe95e7"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D029_FG纤维丛理论.md.CMfrsSpd.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 434,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "d1cb805119932d62"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D030_超导核心理论.md.BPhgAkaL.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 304468,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "d6a478f225fe768b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D030_超导核心理论.md.BPhgAkaL.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 487,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "e3b4c285c494baa1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D034_材料设计器总览.md.De1ZxVql.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 7384,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "aa4012e4bfae951f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D034_材料设计器总览.md.De1ZxVql.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 465,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "8233cc1d4e84cb70"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D035_系统架构设计.md.BnXSrAQ3.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 4404,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "928fcaf3331ed0f0"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D035_系统架构设计.md.BnXSrAQ3.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 4404,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "928fcaf3331ed0f0"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D036_元素同位素数据库.md.BtAdUUbq.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 3194,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "b84ec86b5d6c2a1d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D036_元素同位素数据库.md.BtAdUUbq.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 468,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "4121ec0a96a56eb1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D037_超导判定算法.md.DxtTEwpR.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 8709,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "5ff26eb74bab43cd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D037_超导判定算法.md.DxtTEwpR.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 8709,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "5ff26eb74bab43cd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D038_应用场景与对比分析.md.BfvHuFsS.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 2676,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "c20a0cc39f4c1e9c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D038_应用场景与对比分析.md.BfvHuFsS.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 471,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "51cbbf2e123b2a3a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D039_元素嘉当矩阵参数化设计.md.TWcu8UA2.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 6390,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "47e8d8887089cb2d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D039_元素嘉当矩阵参数化设计.md.TWcu8UA2.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 501,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "eed2e3138eaf6a70"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D040_文献调研与专业化路线.md.CbH3qVus.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 2889,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "775447f52df63029"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D040_文献调研与专业化路线.md.CbH3qVus.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 489,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "76619f15288682b8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D041_目标超导搜索策略.md.BRgOZajW.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 4283,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "ea4ceb9290b347eb"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D041_目标超导搜索策略.md.BRgOZajW.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 465,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "7903d2e5e02bbc75"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D053_反物质引力与GN推导边界.md.BxsD3mGW.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 82491,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "c93cc26a904be79e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D053_反物质引力与GN推导边界.md.BxsD3mGW.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 560,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "bceb77c253f916c4"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D054_分布式不对易关系与非马尔可夫性.md.KJOhjdJ7.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 59229,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "2a72b9610d544ee7"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D054_分布式不对易关系与非马尔可夫性.md.KJOhjdJ7.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 579,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "257c6a378780be67"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D055_LQG到Regge显式映射.md.Ce_N3h1x.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 21428,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "43d31872890a4086"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D055_LQG到Regge显式映射.md.Ce_N3h1x.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 497,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "91bf6768bbc8ee5d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D056_关系性实在论与对称性重组.md.CPX02sjz.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 57969,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "7be2c1833485e215"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D056_关系性实在论与对称性重组.md.CPX02sjz.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 567,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "b9427fe0ebe7d3cd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D057_超导核心理论_材料与界面卷.md.BPWtb3mb.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 154093,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "5e6987e22dd692ce"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D057_超导核心理论_材料与界面卷.md.BPWtb3mb.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 154093,
+      "mtime": "2026-12-30 05:20:29",
+      "sha256": "5e6987e22dd692ce"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D058_量子引力发生学_公设的前提.md.ktJm_8FC.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 206748,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "374ef511db4cf239"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D058_量子引力发生学_公设的前提.md.ktJm_8FC.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 477,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "a884b43c78e62b5d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D059_相变量子的双重身份.md.Dvpa3V61.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 22885,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "f6f8c765d06a859c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/D059_相变量子的双重身份.md.Dvpa3V61.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 528,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "8affc5417b360760"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F01_01_差异动力学_统一相变链条.md.BF_gC_nC.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 141414,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "2543b416dbf2d78a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F01_01_差异动力学_统一相变链条.md.BF_gC_nC.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 590,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "ee087082d608e666"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F02_CQM_核心_历史唯物主义与超导发生学.md.-oadJ0C4.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 84616,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "4904cef0be035126"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F02_CQM_核心_历史唯物主义与超导发生学.md.-oadJ0C4.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 584,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "c15abb736c75351d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F03_CQM_引力_SR机制与FG链路.md.CyhZGT41.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 106295,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "a7e8b39dcce27d62"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F03_CQM_引力_SR机制与FG链路.md.CyhZGT41.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 518,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "bb91699e50e29446"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F04_CQM_前沿研究_Theta对应与GRH新证明对照.md.DHM8SXKL.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 49201,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "4fdb20121515b522"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F04_CQM_前沿研究_Theta对应与GRH新证明对照.md.DHM8SXKL.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 574,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "f7150ea3eff6609f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F05_CQM_前沿研究_固有时流速判据与引力发生学.md.sGda1376.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 136045,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "88f24bce9a728fde"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F05_CQM_前沿研究_固有时流速判据与引力发生学.md.sGda1376.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 676,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "9a3f0d8a03c416a7"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F06_CQM_前沿研究_渗流连通性与临界同步.md.CqAy2P1h.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 69260,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "c8d806392674c64b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F06_CQM_前沿研究_渗流连通性与临界同步.md.CqAy2P1h.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 581,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "5135385c8f846adf"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F07_CQM_方法论_人-碳基具身小模型_AI-LLM以及共产主义的粗略分析汇总.md.C7w1lXwt.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 126519,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "807b9a3906277bee"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F07_CQM_方法论_人-碳基具身小模型_AI-LLM以及共产主义的粗略分析汇总.md.C7w1lXwt.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 691,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "98cc4624af38158a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F08_CQM_方法论_别论.md.DWEEhk49.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 34155,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "10a269cabff67dab"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F08_CQM_方法论_别论.md.DWEEhk49.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 441,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "f13f8f2847e2255f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F09_CQM_方法论_别论2.md.D3xeAR4g.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 56025,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "1097cabe42a89494"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F09_CQM_方法论_别论2.md.D3xeAR4g.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 519,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "5935ba25b6fb45a2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F10_CQM_方法论_历史唯物主义发生学诠释_超导篇.md.CEvhVnR4.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 24177,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "d1c579ce386c2b5a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F10_CQM_方法论_历史唯物主义发生学诠释_超导篇.md.CEvhVnR4.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 590,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "7a53b3a016c3a789"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F11_CQM_方法论_唯物主义三维统一视角下的理论草案分层评价.md.CoKH4n8V.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 58993,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "21e467de15560e60"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F11_CQM_方法论_唯物主义三维统一视角下的理论草案分层评价.md.CoKH4n8V.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 645,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "d4f59c9407e7eed1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F12_CQM_方法论_既有主文档十二分制评分.md.CZMnAuJB.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 58572,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "a4edc85237e6b46a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F12_CQM_方法论_既有主文档十二分制评分.md.CZMnAuJB.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 538,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "b927fe21ffbbea6f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F13_CQM_超导_第一性重排纲要.md.CE5cDZM_.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 15690,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "89932232c4692f87"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F13_CQM_超导_第一性重排纲要.md.CE5cDZM_.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 516,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "424486d5ddfb3db7"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F14_README.md.91ndzT3o.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 6519,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "7df01a276b0dc30e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/F14_README.md.91ndzT3o.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 421,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "0163f891c01ae456"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L000_展开链.md.y7xZiXPT.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 119053,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "dcb0d5a91f1cbcf4"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L000_展开链.md.y7xZiXPT.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 420,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "34e2583880ca072c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L001_第一分册_从问题到链条.md.dMuUJYpq.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 42102,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "16242150b2a875f1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L001_第一分册_从问题到链条.md.dMuUJYpq.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 511,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "dbd60488de6b544d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L002_第二分册_统一体自组装与α.md.Dangmdmb.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 30419,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "996132868c626970"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L002_第二分册_统一体自组装与α.md.Dangmdmb.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 550,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "f4d5163e65c6fd05"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L003_第三分册_谱方程与黎曼零点.md.DIuomHYj.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 28660,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "108ddd397db647f5"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L003_第三分册_谱方程与黎曼零点.md.DIuomHYj.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 564,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "5ddb8a83aef2d5a7"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L004_第四分册_超导涌现链.md.BpJEHpbr.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 53398,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "820aa321d1197179"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L004_第四分册_超导涌现链.md.BpJEHpbr.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 556,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "517997d3f8eb77e3"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L005_第五分册_与标准理论的关系与涨落伴丛.md.haIlLA5z.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 41369,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "65f8cd3a07eeb9a7"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L005_第五分册_与标准理论的关系与涨落伴丛.md.haIlLA5z.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 595,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "4b279c2317e5d2d1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L006_第六分册_量纲发生学专章.md.i45vpVN6.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 69933,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "5a6121b61b5f6e21"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/L006_第六分册_量纲发生学专章.md.i45vpVN6.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 69933,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "5a6121b61b5f6e21"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/LEAN_Lean对接.md.T0B7nQlY.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 1428,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "7e42138860050178"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/LEAN_Lean对接.md.T0B7nQlY.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 428,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "60938b9dcacec4e2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/REFS_文献总览.md.CnyxZZdF.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 68417,
+      "mtime": "2026-12-30 05:20:30",
+      "sha256": "05aedd08ed4ff9c2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/REFS_文献总览.md.CnyxZZdF.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 436,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "2d9211a290ed1c48"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/TERMS_术语表.md.CKJpeHkA.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 1298,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "fdb07d8d4c989702"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/TERMS_术语表.md.CKJpeHkA.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 424,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "f50f78be5178a68d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V000_可视化总览.md.hJisahbk.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 3216,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "1c5c011bbf587e78"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V000_可视化总览.md.hJisahbk.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 426,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "1860510b73f04cd1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V001_可推演超图.md.BKexLcVu.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 1036,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "4786727f2c27602b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V001_可推演超图.md.BKexLcVu.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 426,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "c916edab660d7780"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V002_研究驾驶舱.md.CfRr6DRr.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 1018,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "b6297082d5802f49"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V002_研究驾驶舱.md.CfRr6DRr.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 426,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "5fefd3fd9d12d49e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V003_检索台.md.uFJMGy7R.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 974,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "77f708206c5e5f6c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V003_检索台.md.uFJMGy7R.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 402,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "3bc50888020d43ec"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V004_形式化蓝图.md.D6vaK6tX.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 1004,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "f87611ec84eaf83f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/V004_形式化蓝图.md.D6vaK6tX.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 426,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "5d7a6f4cb6a6c368"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/app.D5SRUmrb.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 1352,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "b33ac9299bbc3b71"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/chunks/@localSearchIndexroot.h-ri6f8A.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 9300139,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "995208b789549af2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/chunks/VPLocalSearchBox.K2aoHuzp.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 63620,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "d7452cc6ac414b9e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/chunks/framework.CWgsre3x.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 116401,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "b094ff65ada19d54"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/chunks/theme.DMbA3jHp.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 54765,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "ae75b0247d8d10d1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/index.md.BfZ4P4Cv.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 11960,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "1a61164664492279"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/index.md.BfZ4P4Cv.lean.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 1751,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "c645cd76e3daa4f3"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-italic-cyrillic-ext.r48I6akx.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 43112,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "3f2ea09e148441f8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-italic-cyrillic.By2_1cv3.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 31300,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "2a1c3126375078cd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-italic-greek-ext.1u6EdAuj.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 17404,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "bae39b1cc79168c9"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-italic-greek.DJ8dCoTZ.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 32564,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "138cf731e5a284e2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-italic-latin-ext.CN1xVJS-.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 120840,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "3e166de9aeff2d6a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-italic-latin.C2AdPX0b.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 74784,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "3570e65005ccd9ec"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-italic-vietnamese.BSbpV94h.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 14884,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "a0aae13c473b99b6"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-roman-cyrillic-ext.BBPuwvHQ.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 40488,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "a49e47fb34f94acf"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-roman-cyrillic.C5lxZ8CY.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 29164,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "d888610b6342164a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-roman-greek-ext.CqjqNYQ-.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 16272,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "7b7519f21aff6b3a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-roman-greek.BBVDIX6e.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 29920,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "1a1997dfdcd7a9e0"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-roman-latin-ext.4ZJIpNVo.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 110160,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "539d139f99942e93"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-roman-latin.Di8DUHzh.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 67792,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "f7ab715caa2c78fa"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/inter-roman-vietnamese.BjW4sHH5.woff2",
+      "dir": "10_展示可视化",
+      "ext": ".woff2",
+      "bytes": 14072,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "b315417b28ce251a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/assets/style.DpBq33Qq.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 105959,
+      "mtime": "2026-12-30 05:20:15",
+      "sha256": "f6d3a42e4132cbe6"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/backlink-inject.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 1163,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "679d2de78d5a0925"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/backlinks.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 8718,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "a05a7b050afdc92b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/cqm-depth.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 446,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "9d7f52bbbc926e48"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/cqm-enhance-vp.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 35049,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "ad52a6636530b598"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/cqm-enhance.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 16971,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "956126967e5433a6"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/cqm-glossary.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 388874,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "1b3374e927489fb2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/hashmap.json",
+      "dir": "10_展示可视化",
+      "ext": ".json",
+      "bytes": 3599,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "d88b5c8b4ba2c5b0"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/index.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 38121,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "df28d7e0fddef284"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/lean-page.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 11364,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "7a906cb0c06ec504"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/math-config.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 334,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "b39a21d5482c92d9"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/stylesheets/cqm-enhance.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 5579,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "8543bd5fc034744f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/stylesheets/extra.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 2828,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "0d7911cfce1752cf"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/terms-app.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 7608,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "b2c203b9a14d9b3e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/tex-svg.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 2108588,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "396ffefb7e242d86"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/viz/cytoscape.min.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 435503,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "5f3b5b529546d5af"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/viz/viz_检索台.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 1541125,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "0fcf3ef57a41e1f1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/viz/viz_研究驾驶舱.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 303131,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "0ff40f9d203b89cb"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/viz/viz_蓝图.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 14413,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "76ee08ddf884a67a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/viz/viz_超图交互.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 128651,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "4bc18610238e188d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/viz/驾驶舱数据.json",
+      "dir": "10_展示可视化",
+      "ext": ".json",
+      "bytes": 308170,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "91048af3027a723f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/vp-brand.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 525,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "e209cd8d127cd872"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/vp-home.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 12779,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "bff87cc6d5ffc36d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/vp-icons.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 0,
+      "mtime": "2026-12-30 05:20:28",
+      "sha256": "e3b0c44298fc1c14"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/vp-math.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 2564,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "e1e3a487a48c9a05"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/dist/vp-read.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 5007,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "560c7861c3cb505a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/.vitepress/theme/index.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 2092,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "32d4bb1e03c749f8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D001_项目说明与符号约定.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 57987,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "db8ba6a1a82b9c33"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D003_术语表.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 12753,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "b369d781e7309d50"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D004_缺口台账.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 11880,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "e5099f93f20997aa"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D005_集成理论_总纲.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 115005,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "7a3bc255ebd485e1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D006_引力存在论前提.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 43515,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "45ee55bdf804bc51"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D007_因果网络同步理论.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 52102,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "655f226a24d9f454"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D008_朗兰兹分层共振与相变量子.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 60451,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "d4160a342745ce45"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D009_量纲与群论.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 160689,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "8c4c0fb93a70e838"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D010_唯物主义群论.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 92714,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "dc0e1a3993d95912"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D011_声子理论.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 27718,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "775c3be6293e589f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D012_共形场论与OPE.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 47704,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "e5bb196d0cf2264a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D013_量子引力讨论.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 9359,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "c3a6076c6ba4749d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D014_GN可能公式.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 32371,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "daa882b8fe1ddd1b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D015_引力因果场_退相干.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 63672,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "e79278420078fea5"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D016_跨层级深耦合与唯一性难题.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 6905,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "f0d558fb25bd48f1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D017_黎曼猜想证明思路.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 71873,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "a5231ef1747080fe"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D019_GN第一性推导公理化.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 8101,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "b3ce4ad6004f1f48"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D020_质量的量纲地位与自守来源.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 29567,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "a2199d52af8d6e36"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D021_Wyler常数.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 16179,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "b33f0abcac5bce71"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D022_贝里曲率与Regge曲率.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 49191,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "d06d1c769e42d014"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D023_规范重组超导与SU5五重态.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 60779,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "772b639cdfc24c75"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D024_相变弧线与自守形式同步.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 29193,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "5b2a574d2eec95dd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D025_量子快置乱普适速率极限.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 43327,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "06e0c4512c4d10f4"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D026_HilbertPolya批判.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 15934,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "b28327d9d08849c2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D027_资本主义-旧物理-层级还原论批判.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 54271,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "d0d958da4a3a9c21"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D028_FG核心理论.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 33096,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "7745e84631c982b7"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D029_FG纤维丛理论.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 54930,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "a894686949e1767f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D030_超导核心理论.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 242028,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "49d4c635ba2c39dc"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D034_材料设计器总览.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 3032,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "c369fb5b9435afbd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D035_系统架构设计.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 1686,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "35cd0f49d80af1d8"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D036_元素同位素数据库.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 955,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "f5059407c6a60325"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D037_超导判定算法.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 3373,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "0700c68642d923a5"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D038_应用场景与对比分析.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 1059,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "8d2169e71e4d60e4"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D039_元素嘉当矩阵参数化设计.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 2829,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "313d1a6230cd46dd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D040_文献调研与专业化路线.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 1184,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "bf96aae2b93a0574"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D041_目标超导搜索策略.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 2363,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "9863691f604e082f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D053_反物质引力与GN推导边界.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 58733,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "c390fd4dcff6cbd2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D054_分布式不对易关系与非马尔可夫性.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 43884,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "6e8acefc63840504"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D055_LQG到Regge显式映射.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 15179,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "f5149ba522275170"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D056_关系性实在论与对称性重组.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 44722,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "232747c342573dae"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D057_超导核心理论_材料与界面卷.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 96775,
+      "mtime": "2026-12-30 05:19:58",
+      "sha256": "6b09b9ef91b37192"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D058_量子引力发生学_公设的前提.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 167469,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "779245b9555ce6cc"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/D059_相变量子的双重身份.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 16586,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "f0376b353d2433bd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F01_01_差异动力学_统一相变链条.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 120122,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "2fcddf6ffa93163b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F02_CQM_核心_历史唯物主义与超导发生学.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 65703,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "2a88703241b31b5c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F03_CQM_引力_SR机制与FG链路.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 84470,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "9d02b6534917cc4a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F04_CQM_前沿研究_Theta对应与GRH新证明对照.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 36208,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "05d33e2c7c7b7715"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F05_CQM_前沿研究_固有时流速判据与引力发生学.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 101103,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "825a0a38b602959b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F06_CQM_前沿研究_渗流连通性与临界同步.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 42536,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "87cf52aadb295657"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F07_CQM_方法论_人-碳基具身小模型_AI-LLM以及共产主义的粗略分析汇总.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 95911,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "3b4e96363bb0fd23"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F08_CQM_方法论_别论.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 18928,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "f7d5b43d38fd1fe4"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F09_CQM_方法论_别论2.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 45734,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "02e3a854249a3bfa"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F10_CQM_方法论_历史唯物主义发生学诠释_超导篇.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 19028,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "92ce73bcc90993bc"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F11_CQM_方法论_唯物主义三维统一视角下的理论草案分层评价.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 45790,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "650920ff2e3a4519"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F12_CQM_方法论_既有主文档十二分制评分.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 29732,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "1e47ab23a529b961"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F13_CQM_超导_第一性重排纲要.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 10785,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "4e35dad638f0891c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/F14_README.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 3582,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "b3972961437671bd"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/L000_展开链.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 66802,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "7b59719ec44db704"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/L001_第一分册_从问题到链条.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 26936,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "d1ec2b1fee2824d4"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/L002_第二分册_统一体自组装与α.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 18939,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "e99de6e854601124"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/L003_第三分册_谱方程与黎曼零点.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 19305,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "34e002288ad69b1e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/L004_第四分册_超导涌现链.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 36386,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "34e411ac56a8ac05"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/L005_第五分册_与标准理论的关系与涨落伴丛.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 26165,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "9e2878741181c849"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/L006_第六分册_量纲发生学专章.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 47438,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "e23b17a27884516b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/LEAN_Lean对接.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 717,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "acf73dfedf5e22c1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/REFS_文献总览.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 56985,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "846463ffebe9ab16"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/TERMS_术语表.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 730,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "0518dc944b75d55f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/V000_可视化总览.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 1805,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "8ebced0867e9f605"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/V001_可推演超图.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 480,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "5b2501b4c6388d73"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/V002_研究驾驶舱.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 462,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "bb84d460f05863a2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/V003_检索台.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 460,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "533d5a8f185d6750"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/V004_形式化蓝图.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 448,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "58fc1052e330c27e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/index.md",
+      "dir": "10_展示可视化",
+      "ext": ".md",
+      "bytes": 12415,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "caaab1bdc1bd9a0e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/backlink-inject.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 1163,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "679d2de78d5a0925"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/backlinks.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 8718,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "a05a7b050afdc92b"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/cqm-depth.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 446,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "9d7f52bbbc926e48"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/cqm-enhance-vp.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 35049,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "ad52a6636530b598"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/cqm-enhance.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 16971,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "956126967e5433a6"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/cqm-glossary.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 388874,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "1b3374e927489fb2"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/lean-page.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 11364,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "7a906cb0c06ec504"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/math-config.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 334,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "b39a21d5482c92d9"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/stylesheets/cqm-enhance.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 5579,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "8543bd5fc034744f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/stylesheets/extra.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 2828,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "0d7911cfce1752cf"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/terms-app.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 7608,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "b2c203b9a14d9b3e"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/tex-svg.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 2108588,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "396ffefb7e242d86"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/viz/cytoscape.min.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 435503,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "5f3b5b529546d5af"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/viz/viz_检索台.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 1541125,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "0fcf3ef57a41e1f1"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/viz/viz_研究驾驶舱.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 303131,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "0ff40f9d203b89cb"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/viz/viz_蓝图.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 14413,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "76ee08ddf884a67a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/viz/viz_超图交互.html",
+      "dir": "10_展示可视化",
+      "ext": ".html",
+      "bytes": 128651,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "4bc18610238e188d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/viz/驾驶舱数据.json",
+      "dir": "10_展示可视化",
+      "ext": ".json",
+      "bytes": 308170,
+      "mtime": "2026-12-30 05:19:57",
+      "sha256": "91048af3027a723f"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/vp-brand.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 525,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "e209cd8d127cd872"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/vp-home.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 12779,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "bff87cc6d5ffc36d"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/vp-math.js",
+      "dir": "10_展示可视化",
+      "ext": ".js",
+      "bytes": 2564,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "e1e3a487a48c9a05"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/docs/public/vp-read.css",
+      "dir": "10_展示可视化",
+      "ext": ".css",
+      "bytes": 5007,
+      "mtime": "2026-12-30 05:19:59",
+      "sha256": "560c7861c3cb505a"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/netlify.toml",
+      "dir": "10_展示可视化",
+      "ext": ".toml",
+      "bytes": 1196,
+      "mtime": "2026-11-19 23:48:04",
+      "sha256": "fa1fd509edf80e19"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/package-lock.json",
+      "dir": "10_展示可视化",
+      "ext": ".json",
+      "bytes": 92332,
+      "mtime": "2026-11-28 01:22:31",
+      "sha256": "72831e246b3fbf4c"
+    },
+    {
+      "path": "10_展示可视化/阅读站VitePress/package.json",
+      "dir": "10_展示可视化",
+      "ext": ".json",
+      "bytes": 444,
+      "mtime": "2026-11-28 01:20:44",
+      "sha256": "c12059324a4cb25c"
+    },
+    {
+      "path": "11_元数据/manifest.json",
+      "dir": "11_元数据",
+      "ext": ".json",
+      "bytes": 135053,
+      "mtime": "2026-12-30 05:07:02",
+      "sha256": "a0fe6deb8238debd"
+    },
+    {
+      "path": "11_元数据/变更日志.md",
+      "dir": "11_元数据",
+      "ext": ".md",
+      "bytes": 679487,
+      "mtime": "2026-12-30 05:18:57",
+      "sha256": "dbe0483c89546af5"
+    },
+    {
+      "path": "11_元数据/版本.md",
+      "dir": "11_元数据",
+      "ext": ".md",
+      "bytes": 2097,
+      "mtime": "2026-12-30 05:07:02",
+      "sha256": "ea62086245447950"
+    },
+    {
+      "path": "11_元数据/验证状态.md",
+      "dir": "11_元数据",
+      "ext": ".md",
+      "bytes": 10773,
+      "mtime": "2026-12-30 05:07:02",
+      "sha256": "82110a5ab9c7c05d"
+    },
+    {
+      "path": "AGENTS.md",
+      "dir": ".",
+      "ext": ".md",
+      "bytes": 11718,
+      "mtime": "2026-12-24 02:45:46",
+      "sha256": "66b7c42af3d9a72d"
+    },
+    {
+      "path": "README.md",
+      "dir": ".",
+      "ext": ".md",
+      "bytes": 10085,
+      "mtime": "2026-12-30 05:19:00",
+      "sha256": "f0030f50029649c2"
+    },
+    {
+      "path": "设计方案.md",
+      "dir": ".",
+      "ext": ".md",
+      "bytes": 19182,
+      "mtime": "2026-12-05 00:18:27",
+      "sha256": "e34e80e74f3b0f6a"
+    },
+    {
+      "path": "附录/术语表.md",
+      "dir": "附录",
+      "ext": ".md",
+      "bytes": 11787,
+      "mtime": "2026-12-28 01:00:40",
+      "sha256": "27d84eb27a80a475"
+    },
+    {
+      "path": "附录/缺口台账.md",
+      "dir": "附录",
+      "ext": ".md",
+      "bytes": 11049,
+      "mtime": "2026-12-05 00:14:29",
+      "sha256": "c0cce0d5a749ae9d"
+    }
+  ]
+}
